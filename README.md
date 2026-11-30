@@ -6,7 +6,7 @@ textures (Modules 01–02.1) → skeleton (03/03.1) → assembly (04) → mesh (
 - Engine: **Godot 4.7.2 stable**, renderer **GL Compatibility** (opengl3)
 - Tools: **Python 3.11+** (numpy, scipy, Pillow)
 - Repository: GitHub **private** `HuyenThoaiFC` – source of truth for code, Godot project, production assets, JSON definitions, configs, tests, docs
-- Large review artefacts (review ZIPs, render PNGs, GIFs): **Google Drive** – folder `HuyenThoaiFC/reviews/<module>/` (see `docs/modules/<module>/artifacts.json`)
+- Large review artefacts (review ZIPs, render PNGs, GIFs): **GitHub Releases** (prerelease `module-<id>-review`), see `docs/modules/<module>/artifacts.json`
 
 ## Repository layout
 
@@ -59,4 +59,4 @@ annotated tag `module-<id>-accepted` after acceptance, rollback with `git checko
 |---|---|---|
 | 01 – 06 | accepted | `assets/characters/base/metadata/*validation_report.json` |
 | 06.1 | FAIL (A10 neck, texture-limited) – recommendation NEEDS_MODULE_06_2 | `docs/modules/06.1/module06_1_report.md` |
-| 06.2 | not started (waiting for decisions) | – |
+| 06.2 | in progress on branch `module/06.2` | `docs/modules/06.2/` |

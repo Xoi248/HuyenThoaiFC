@@ -2,11 +2,13 @@
 
 ## Push rule
 Remote: `https://github.com/Xoi248/HuyenThoaiFC` (private). Commits and tags are made locally after every module;
-**nothing is pushed until the project owner explicitly says "push"** (`tools/repo/module_release.sh push`). No force-push, ever.
+the module branch, its commits and the review prerelease are pushed as part of each module delivery (owner instruction, Module 06.2 §29);
+`main` and `module-<id>-accepted` tags are pushed only after acceptance. No force-push, ever.
 
 ## Branches
 - `main` – only accepted or review-ready module states; never force-pushed.
-- `module/<id>` (e.g. `module/06.2`) – work branch of one module; merged into `main` (fast-forward or merge commit) when the module is delivered for review.
+- `module/<id>` (e.g. `module/06.2`) – work branch of one module: baseline commit first, result commit at the end, pushed for review.
+  **Merged into `main` only after the owner accepts the module.** No version is marked APPROVED/accepted before that.
 
 ## One commit per module
 At the end of every module:
@@ -16,7 +18,7 @@ At the end of every module:
    - commits everything tracked by Git with the message `Module <id>: <summary>`
    - writes `docs/modules/<id>/release.json` (commit SHA, date, Godot / Python versions, review ZIP SHA256) in a follow-up commit `docs(<id>): record release`
    - the SHA is also written in the module report sent to the user
-3. Review ZIP + large PNG/GIF are uploaded to Google Drive `HuyenThoaiFC/reviews/<id>/`; `docs/modules/<id>/artifacts.json` keeps file name, size, SHA256 and Drive link (the ZIP itself never enters Git).
+3. Review ZIP + large PNG/GIF are attached to a GitHub **prerelease** `module-<id>-review` on the module commit; `docs/modules/<id>/artifacts.json` keeps file name, size, SHA256 and release URL (the ZIP itself never enters Git history). Google Drive is not used (owner decision, Module 06.2).
 
 ## Tag after acceptance
 Only when the user accepts the module:
