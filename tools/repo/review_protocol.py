@@ -86,7 +86,7 @@ def main() -> int:
               "current_module": "06.2", "current_module_status": "IMPLEMENTED_AWAITING_REVIEW",
               "recommendation_06_2": acc.get("recommendation"),
               "latest_implementation_commit": a.impl_sha, "latest_implementation_branch": "module/06.2",
-              "latest_approved_commit": BASELINE_SHA, "latest_approved_tag": BASELINE_TAG + " (local tag; push pending, see docs/VERSIONING.md)",
+              "latest_approved_commit": BASELINE_SHA, "latest_approved_tag": BASELINE_TAG,
               "approved_baseline": {"modules": "01-06", "commit": BASELINE_SHA},
               "baseline_commit_06_2": BASE_06_2,
               "modules": {m["id"]: m["status"] for m in MODULES},

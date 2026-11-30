@@ -10,7 +10,7 @@
  "baseline_commit": "b4fa70d",
  "implementation_commit": "a1206e296e3e8ffb274f7c5b71f699b879fa4a65",
  "pull_request": "https://github.com/Xoi248/HuyenThoaiFC/pull/1",
- "release_url": null,
+ "release_url": "https://github.com/Xoi248/HuyenThoaiFC/releases/tag/module-06.2-review-1",
  "reading_order": [
   "review/module06_2/module06_2_report.md",
   "review/module06_2/acceptance_report.json",
@@ -175,8 +175,8 @@
      "path": "tools/repo/review_protocol.py",
      "role": "added",
      "exists": true,
-     "sha256": "b54ef8cdf12cfaa7cf4ee00c878ed12b5b239b68869c2d4850745cf2b11274a0",
-     "bytes": 7484
+     "sha256": "ea79fc680684e3a360440d23dbf2c461dfcc0012c4503ac034526fc4964a0326",
+     "bytes": 7429
     }
    ],
    "modified": [
@@ -752,5 +752,6 @@
   "./run_module06_2_verification.sh --all        # full regeneration",
   "sha256sum -c against review/module06_2/hash_manifest.json for downloaded release assets"
  ],
- "missing_paths": []
+ "missing_paths": [],
+ "release_note": "prerelease module-06.2-review-1 at commit 8d3fcfc; its 'Source code (zip)' contains every review file (images, GIFs, reports). The separate module06_2_review.zip (sha256 above) was delivered in chat: asset upload is not possible from the automation session."
 }
