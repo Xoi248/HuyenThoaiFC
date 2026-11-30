@@ -21,12 +21,26 @@ static func init_from_args() -> void:
 			use("v1_2")
 		elif a == "--mesh-set=v1_2_weighted":
 			use("v1_2_weighted")
+		elif a == "--mesh-set=v1_3":
+			use("v1_3")
+		elif a == "--mesh-set=v1_3_weighted":
+			use("v1_3_weighted")
 
 
 static func use(s: String) -> void:
 	set_id = s
 	skin = ""
 	force_mode = ""
+	if s == "v1_3" or s == "v1_3_weighted":
+		# Module 06.2 final rig candidate (per-part hybrid, character definition v4 with neck_v3)
+		cdef = "res://assets/characters/base/metadata/character_definition_v4.json"
+		mdef = "res://assets/characters/base/metadata/mesh_definition_v1_3.json"
+		smoke = "res://assets/characters/base/metadata/mesh_smoke_test_weights_v1_3.json"
+		results = "res://tests/deformation_refine/results_06_2/mesh_tests_v1_3/" if s == "v1_3" else "res://tests/deformation_refine/results_06_2/weighted_v3/"
+		if s == "v1_3_weighted":
+			skin = "res://assets/characters/base/metadata/skin_weights_definition_v3.json"
+			force_mode = "mesh_bound_production"
+		return
 	if s == "v1_2" or s == "v1_2_weighted":
 		cdef = "res://assets/characters/base/metadata/character_definition_v3.json"
 		mdef = "res://assets/characters/base/metadata/mesh_definition_v1_2.json"

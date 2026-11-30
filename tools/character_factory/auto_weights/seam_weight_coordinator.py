@@ -45,6 +45,7 @@ def build_pairs(geoms: dict, joints: dict, cfg: dict) -> list:
 def build_rigid_pairs(geoms: dict, joints: dict, cfg: dict, cdef: dict, base, bones: dict) -> list:
     """mesh vertices under a rigid sprite (alpha > 0 at rest, within radius of the joint) -> must follow that bone"""
     from PIL import Image
+    from scipy import ndimage
     parts = {p["id"]: p for p in cdef["parts"]}
     origin = np.array(cdef["character_origin"]["source"], float)
     out = []
@@ -62,7 +63,20 @@ def build_rigid_pairs(geoms: dict, joints: dict, cfg: dict, cdef: dict, base, bo
         ok = (xi >= 0) & (yi >= 0) & (xi < a.shape[1]) & (yi < a.shape[0])
         cov = np.zeros(g.n, bool)
         cov[ok] = a[yi[ok], xi[ok]] > 0
-        sel = np.nonzero(cov & (np.linalg.norm(g.V - J.J, axis=1) <= r))[0]
+        near = cov & (np.linalg.norm(g.V - J.J, axis=1) <= r)
+        # Module 06.2: optional texture-space masks of the MESH's own texture (e.g. the reconstructed neck region)
+        for key in ("exclude_mask", "include_mask"):
+            if pc.get(key):
+                mp = parts[pc["mesh"]]
+                mk = np.asarray(Image.open(base / pc[key].split("assets/characters/base/", 1)[1]).convert("L")) > 0
+                mk = ndimage.binary_dilation(mk, iterations=int(pc.get("mask_dilate_px", 1)))
+                Tm = g.V + origin - np.array(mp["source_offset"], float)
+                mx, my = np.floor(Tm[:, 0]).astype(int), np.floor(Tm[:, 1]).astype(int)
+                okm = (mx >= 0) & (my >= 0) & (mx < mk.shape[1]) & (my < mk.shape[0])
+                inm = np.zeros(g.n, bool)
+                inm[okm] = mk[my[okm], mx[okm]]
+                near = near & (~inm if key == "exclude_mask" else inm)
+        sel = np.nonzero(near)[0]
         if len(sel):
             out.append({"name": f"{pc['mesh']}~{pc['part']}({pc['bone']})", "mesh": pc["mesh"], "ia": sel, "k": bones[pc["mesh"]].index(pc["bone"]), "bone": pc["bone"],
                         "w": float(pc.get("w", 1.0))})

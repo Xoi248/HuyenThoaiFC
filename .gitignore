@@ -53,13 +53,21 @@ tests/**/results/
 tests/**/results_*/
 tests/deformation_refine/cache/
 tests/deformation_refine/regression_backup/
-tests/deformation_refine/jobs/
+tests/deformation_refine/jobs/*
+!tests/deformation_refine/jobs/extra_06_2.json
 assets/characters/base/debug/
 
-# --- review packages, large images, archives -> Google Drive ---
-review/
+# --- review folders: light reports (JSON / MD) ARE tracked (AI review protocol, section 30);
+#     large media go to the module GitHub Release ---
+/review/module0[1-6]/
+/review/module06_1/
+review/**/*.png
+review/**/*.gif
+review/**/*.zip
+review/**/*.import
 *.zip
 *.gif
 
 # --- large regenerable validation reports (20-26 MB each, rebuilt by every weight run) ---
 assets/characters/base/metadata/weights_python_validation*.json
+/review/module05_1/

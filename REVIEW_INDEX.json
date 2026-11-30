@@ -1,0 +1,306 @@
+{
+ "schema": "huyen_thoai_fc.review_index.v1",
+ "repository": "https://github.com/Xoi248/HuyenThoaiFC",
+ "rule": "status APPROVED is only ever set from the owner's explicit acceptance; paths are repository-relative and must exist",
+ "modules": [
+  {
+   "module_id": "01",
+   "name": "Body splitting (body_splitter)",
+   "status": "ACCEPTED",
+   "dependencies": [],
+   "branch": "main",
+   "implementation_commit": "850783e",
+   "approved_commit": "850783e",
+   "approved_tag": "baseline-modules-01-06-accepted",
+   "baseline_commit": "850783e",
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": null,
+   "reports": [
+    "assets/characters/base/metadata/body_parts.json"
+   ],
+   "runner": null,
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [],
+   "note": "pre-Git review package (images/GIFs) not in the repository; reproduce with the runner"
+  },
+  {
+   "module_id": "02",
+   "name": "Joint texture reconstruction",
+   "status": "ACCEPTED",
+   "dependencies": [
+    "01"
+   ],
+   "branch": "main",
+   "implementation_commit": "850783e",
+   "approved_commit": "850783e",
+   "approved_tag": "baseline-modules-01-06-accepted",
+   "baseline_commit": "850783e",
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": null,
+   "reports": [
+    "assets/characters/base/metadata/reconstruction_report.json",
+    "assets/characters/base/metadata/body_parts_completed.json"
+   ],
+   "runner": null,
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [],
+   "note": "pre-Git review package (images/GIFs) not in the repository; reproduce with the runner"
+  },
+  {
+   "module_id": "02.1",
+   "name": "Joint texture reconstruction v2",
+   "status": "ACCEPTED",
+   "dependencies": [
+    "02"
+   ],
+   "branch": "main",
+   "implementation_commit": "850783e",
+   "approved_commit": "850783e",
+   "approved_tag": "baseline-modules-01-06-accepted",
+   "baseline_commit": "850783e",
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": null,
+   "reports": [
+    "assets/characters/base/metadata/reconstruction_report_v2.json",
+    "assets/characters/base/metadata/body_parts_completed_v2.json"
+   ],
+   "runner": null,
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [],
+   "note": "pre-Git review package (images/GIFs) not in the repository; reproduce with the runner"
+  },
+  {
+   "module_id": "03",
+   "name": "Character assembly / depth sorting / overlap",
+   "status": "ACCEPTED",
+   "dependencies": [
+    "02.1"
+   ],
+   "branch": "main",
+   "implementation_commit": "850783e",
+   "approved_commit": "850783e",
+   "approved_tag": "baseline-modules-01-06-accepted",
+   "baseline_commit": "850783e",
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": null,
+   "reports": [
+    "assets/characters/base/metadata/assembly_validation_report.json"
+   ],
+   "runner": null,
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [],
+   "note": "pre-Git review package (images/GIFs) not in the repository; reproduce with the runner"
+  },
+  {
+   "module_id": "03.1",
+   "name": "Godot runtime verification of the assembly",
+   "status": "ACCEPTED",
+   "dependencies": [
+    "03"
+   ],
+   "branch": "main",
+   "implementation_commit": "850783e",
+   "approved_commit": "850783e",
+   "approved_tag": "baseline-modules-01-06-accepted",
+   "baseline_commit": "850783e",
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": null,
+   "reports": [
+    "assets/characters/base/metadata/assembly_validation_report_v2.json"
+   ],
+   "runner": "run_module03_verification.sh",
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [],
+   "note": "pre-Git review package (images/GIFs) not in the repository; reproduce with the runner"
+  },
+  {
+   "module_id": "04",
+   "name": "Auto skeleton (landmarks, joint limits)",
+   "status": "ACCEPTED",
+   "dependencies": [
+    "03.1"
+   ],
+   "branch": "main",
+   "implementation_commit": "850783e",
+   "approved_commit": "850783e",
+   "approved_tag": "baseline-modules-01-06-accepted",
+   "baseline_commit": "850783e",
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": null,
+   "reports": [
+    "assets/characters/base/metadata/skeleton_validation_report.json"
+   ],
+   "runner": "run_module04_verification.sh",
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [],
+   "note": "pre-Git review package (images/GIFs) not in the repository; reproduce with the runner"
+  },
+  {
+   "module_id": "05",
+   "name": "Auto mesh",
+   "status": "ACCEPTED",
+   "dependencies": [
+    "04"
+   ],
+   "branch": "main",
+   "implementation_commit": "850783e",
+   "approved_commit": "850783e",
+   "approved_tag": "baseline-modules-01-06-accepted",
+   "baseline_commit": "850783e",
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": null,
+   "reports": [
+    "assets/characters/base/metadata/mesh_validation_report.json"
+   ],
+   "runner": "run_module05_verification.sh",
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [],
+   "note": "pre-Git review package (images/GIFs) not in the repository; reproduce with the runner"
+  },
+  {
+   "module_id": "05.1",
+   "name": "Targeted joint coverage repair (hip_near)",
+   "status": "ACCEPTED",
+   "dependencies": [
+    "05"
+   ],
+   "branch": "main",
+   "implementation_commit": "850783e",
+   "approved_commit": "850783e",
+   "approved_tag": "baseline-modules-01-06-accepted",
+   "baseline_commit": "850783e",
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": null,
+   "reports": [
+    "assets/characters/base/metadata/module05_1_validation_report.json"
+   ],
+   "runner": "run_module05_1_verification.sh",
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [],
+   "note": "pre-Git review package (images/GIFs) not in the repository; reproduce with the runner"
+  },
+  {
+   "module_id": "06",
+   "name": "Auto weight painting & deformation optimisation",
+   "status": "ACCEPTED",
+   "dependencies": [
+    "05.1"
+   ],
+   "branch": "main",
+   "implementation_commit": "850783e",
+   "approved_commit": "850783e",
+   "approved_tag": "baseline-modules-01-06-accepted",
+   "baseline_commit": "850783e",
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": null,
+   "reports": [
+    "assets/characters/base/metadata/module06_validation_report.json"
+   ],
+   "runner": "run_module06_verification.sh",
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [],
+   "note": "pre-Git review package (images/GIFs) not in the repository; reproduce with the runner"
+  },
+  {
+   "module_id": "06.1",
+   "name": "Deformation refinement, corrective skinning & optimisation",
+   "status": "FAILED_NEEDS_MODULE_06_2",
+   "dependencies": [
+    "06"
+   ],
+   "branch": "main",
+   "implementation_commit": "850783e",
+   "approved_commit": null,
+   "approved_tag": null,
+   "baseline_commit": "850783e",
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": "docs/modules/06.1/acceptance_report.json",
+   "reports": [
+    "docs/modules/06.1/module06_1_report.md",
+    "docs/modules/06.1/acceptance_report.json"
+   ],
+   "runner": "run_module06_1_verification.sh",
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [
+    "TD-22",
+    "TD-23",
+    "TD-24",
+    "TD-25",
+    "TD-26"
+   ],
+   "note": null
+  },
+  {
+   "module_id": "06.2",
+   "name": "Targeted texture repair & final rig validation",
+   "status": "IMPLEMENTED_AWAITING_REVIEW",
+   "dependencies": [
+    "06.1"
+   ],
+   "branch": "module/06.2",
+   "implementation_commit": null,
+   "approved_commit": null,
+   "approved_tag": null,
+   "baseline_commit": "b4fa70d",
+   "review_dir": "review/module06_2",
+   "review_manifest": "review/module06_2/review_manifest.json",
+   "acceptance_criteria": "review/module06_2/acceptance_report.json",
+   "reports": [
+    "review/module06_2/module06_2_report.md",
+    "review/module06_2/acceptance_report.json"
+   ],
+   "runner": "run_module06_2_verification.sh",
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [
+    "TD-16",
+    "TD-24",
+    "TD-25",
+    "TD-27"
+   ],
+   "note": null
+  },
+  {
+   "module_id": "07",
+   "name": "Animation editor",
+   "status": "NOT_STARTED",
+   "dependencies": [
+    "06.2"
+   ],
+   "branch": "main",
+   "implementation_commit": null,
+   "approved_commit": null,
+   "approved_tag": null,
+   "baseline_commit": null,
+   "review_dir": null,
+   "review_manifest": null,
+   "acceptance_criteria": null,
+   "reports": [],
+   "runner": null,
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [],
+   "note": "must not start before the owner accepts Module 06.2"
+  }
+ ]
+}

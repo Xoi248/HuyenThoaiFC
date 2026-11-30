@@ -1,0 +1,73 @@
+{
+ "rules": "06.2: starts from the 06.1 snapshot (tests/deformation_refine/baseline_module06_1/); every status change keeps a history entry; nothing closed by a metric alone; TD-08 untouched; TD-10/TD-17 never closed on llvmpipe",
+ "changes": [
+  {
+   "id": "TD-06",
+   "from": "OPEN",
+   "to": "OPEN",
+   "note": "06.2K: far-arm outline still OPEN - at 96-256 px gameplay scale the 1-2 px fringe is not distinguishable (gameplay_scale_comparison.png); no texture change made."
+  },
+  {
+   "id": "TD-08",
+   "from": "OPEN",
+   "to": "OPEN",
+   "note": "06.2: still untouched (no alpha quantisation). Consequence documented: hidden neck coverage under head/torso interior alpha 253-254 is visible by <= 3 levels at rest (1178 px) -> B02 NEEDS_REVIEW."
+  },
+  {
+   "id": "TD-10",
+   "from": "PARTIALLY_RESOLVED",
+   "to": "PARTIALLY_RESOLVED",
+   "note": "06.2: Windows runners (run_module06_2_verification.ps1/.bat) written but NOT_TESTED."
+  },
+  {
+   "id": "TD-16",
+   "from": "RESOLVED",
+   "to": "OPEN",
+   "note": "06.2M stress analysis (stress poses only, limits unchanged): stress-group inversions m06 12, 06.1 37, 06.2 40; driven by forearm_far > 90 deg and shin_far > 100 deg (beyond production). Production 0."
+  },
+  {
+   "id": "TD-17",
+   "from": "OPEN",
+   "to": "OPEN",
+   "note": "06.2 llvmpipe, 22 animated: m06 41.277 / 06.1 39.576 / 06.2 39.195 ms median frame; still software GL -> OPEN until a real device."
+  },
+  {
+   "id": "TD-22",
+   "from": "PARTIALLY_RESOLVED",
+   "to": "PARTIALLY_RESOLVED",
+   "note": "06.2E/G: arm_far = mesh v1.2 p2 + local re-optimisation (contact 75 deg): elbow_far +75 64/36 -> 10/7 px, +90 kept (2/0); +45/+60 still above Module 06 ({45: {'m06': [13, 2], 'v12_w2': [37, 27], 'v13': [38, 30]}, 60: {'m06': [24, 7], 'v12_w2': [37, 32], 'v13': [39, 34]}}); knee_far +60 24/3 (target 12/3 not met, leg_far variants D/E worse)."
+  },
+  {
+   "id": "TD-24",
+   "from": "OPEN",
+   "to": "PARTIALLY_RESOLVED",
+   "note": "06.2B neck_v3 (pose-aware hidden coverage, +1182 px only where head/torso alpha >= 252 at rest) + mesh v1_3 neck + local weights: neck -10: 98/95 -> 48/46 px, -5: 41/20 -> 21/18 px (targets <=19/19 and <=8/4 NOT met). Remaining wedge = pixels visible at rest (alpha 0 / AA band of chin and collar): 1066 px could only be filled by changing the rest pose (experimental neck_v3x filled it but altered the rest silhouette -> rejected)."
+  },
+  {
+   "id": "TD-25",
+   "from": "OPEN",
+   "to": "PARTIALLY_RESOLVED",
+   "note": "06.2: elbow_near restored to Module 06 (arm_near variant A); four motion regressions re-measured with the 06.1 sampling: elbow_near 82->82; idle 151->169; pass 564->568; celebration 2105->1496. Production poses worse than Module 06 remaining: elbow_far +45/+60."
+  },
+  {
+   "id": "TD-26",
+   "from": "OPEN",
+   "to": "OPEN",
+   "note": "06.2: local re-optimisation of single parts (frozen others) instead of global re-runs; budget unchanged; elbow_far 75 target reached with a part-local problem."
+  },
+  {
+   "id": "TD-27",
+   "change": "added",
+   "status": "PARTIALLY_RESOLVED",
+   "issue": "the optimiser treats local_bone_constraints.cap (torso <- upper_arm <= 0.35) as a penalty: Module 06 reached 0.373, 06.1 0.3554. 06.2I enforces it as a hard post-pass (hard_caps.py) on the final arrays only."
+  }
+ ],
+ "status_counts": {
+  "ACCEPTED_KEEP": 1,
+  "ACCEPTED_WITH_TOLERANCE": 0,
+  "MITIGATED_AT_REST": 1,
+  "OPEN": 11,
+  "PARTIALLY_RESOLVED": 7,
+  "RESOLVED": 7
+ }
+}

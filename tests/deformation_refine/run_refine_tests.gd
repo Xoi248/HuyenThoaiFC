@@ -13,15 +13,26 @@ extends SceneTree
 
 const OUT := "res://tests/deformation_refine/results/"
 const MD := "res://assets/characters/base/metadata/"
-const CDEF := MD + "character_definition_v3.json"
-const MDEF := MD + "mesh_definition_v1_2.json"
-const SMOKE := MD + "mesh_smoke_test_weights_v1_2.json"
-const W2 := MD + "skin_weights_definition_v2.json"
+var CDEF := MD + "character_definition_v3.json"
+var MDEF := MD + "mesh_definition_v1_2.json"
+var SMOKE := MD + "mesh_smoke_test_weights_v1_2.json"
+var W2 := MD + "skin_weights_definition_v2.json"
+var OUTF := "godot_refine_tests.json"
+var DUMPF := "d11_godot_vertices_v2.json"
 const CORR := MD + "corrective_shapes_definition_v1.json"
 var results: Array = []
 
 
 func _initialize() -> void:
+	# Module 06.2: -- --set=v1_3 runs the same D01-D11 suite on the final rig candidate (character_definition_v4, mesh v1_3, skin v3)
+	for a: String in OS.get_cmdline_user_args():
+		if a == "--set=v1_3":
+			CDEF = MD + "character_definition_v4.json"
+			MDEF = MD + "mesh_definition_v1_3.json"
+			SMOKE = MD + "mesh_smoke_test_weights_v1_3.json"
+			W2 = MD + "skin_weights_definition_v3.json"
+			OUTF = "../results_06_2/godot_refine_tests_v1_3.json"
+			DUMPF = "../results_06_2/d11_godot_vertices_v1_3.json"
 	_run.call_deferred()
 
 
@@ -118,26 +129,34 @@ func _run() -> void:
 	_pose(c1, {"forearm_far": 90, "shin_far": 75, "neck": -10})
 	_rec("D04", "production default has no corrective (polygon stays the rest polygon, Godot skins it)", c1.corrective == null and _same(_polys(c1), rest), {})
 	# D05 - D07 corrective (experimental)
-	var c3 := _make(CORR)
-	_pose(c3, {})
-	var ok5 := c3.corrective != null and _same(_polys(c3), rest)
-	_rec("D05", "experimental corrective: rest polygon bit-identical", ok5, {"loaded": c3.corrective != null})
-	_pose(c3, {"forearm_far": 90, "shin_far": 75})
-	var posed := _polys(c3)
-	var moved := not _same(posed, rest)
-	c3.corrective_enabled = false
-	var off_rest := _same(_polys(c3), rest)
-	c3.corrective_enabled = true
-	c3.corrective.joint_enabled["elbow_far"] = false
-	c3.apply_corrective()
-	var arm_far_rest: bool = (c3.mesh_builder.get_mesh_renderer("arm_far").polygon == rest["arm_far"]) and (c3.mesh_builder.get_mesh_renderer("leg_far").polygon != rest["leg_far"])
-	c3.corrective.joint_enabled["elbow_far"] = true
-	_rec("D06", "corrective toggle (global + per joint)", moved and off_rest and arm_far_rest, {"posed_moved": moved, "disabled_exact_rest": off_rest, "per_joint": arm_far_rest})
-	c3.apply_corrective()
-	var u0 := c3.corrective.updates
-	c3.apply_corrective()
-	c3.apply_corrective()
-	_rec("D07", "corrective runtime cache (no rewrite without pose change)", c3.corrective.updates == u0, {"updates_before": u0, "after": c3.corrective.updates})
+	if MDEF.ends_with("mesh_definition_v1_3.json"):
+		# Module 06.2: corrective_shapes_definition_v1 was authored for mesh v1_2 topology; on v1_3 it must refuse to bind
+		var cx := _make(CORR)
+		_pose(cx, {})
+		var refused := cx.corrective == null and _same(_polys(cx), rest)
+		for did in ["D05", "D06", "D07"]:
+			_rec(did, "corrective N/A on v1_3 (bound to mesh v1_2, rejected; rest unchanged)", refused, {"not_applicable": true, "corrective_loaded": cx.corrective != null})
+	else:
+		var c3 := _make(CORR)
+		_pose(c3, {})
+		var ok5 := c3.corrective != null and _same(_polys(c3), rest)
+		_rec("D05", "experimental corrective: rest polygon bit-identical", ok5, {"loaded": c3.corrective != null})
+		_pose(c3, {"forearm_far": 90, "shin_far": 75})
+		var posed := _polys(c3)
+		var moved := not _same(posed, rest)
+		c3.corrective_enabled = false
+		var off_rest := _same(_polys(c3), rest)
+		c3.corrective_enabled = true
+		c3.corrective.joint_enabled["elbow_far"] = false
+		c3.apply_corrective()
+		var arm_far_rest: bool = (c3.mesh_builder.get_mesh_renderer("arm_far").polygon == rest["arm_far"]) and (c3.mesh_builder.get_mesh_renderer("leg_far").polygon != rest["leg_far"])
+		c3.corrective.joint_enabled["elbow_far"] = true
+		_rec("D06", "corrective toggle (global + per joint)", moved and off_rest and arm_far_rest, {"posed_moved": moved, "disabled_exact_rest": off_rest, "per_joint": arm_far_rest})
+		c3.apply_corrective()
+		var u0 := c3.corrective.updates
+		c3.apply_corrective()
+		c3.apply_corrective()
+		_rec("D07", "corrective runtime cache (no rewrite without pose change)", c3.corrective.updates == u0, {"updates_before": u0, "after": c3.corrective.updates})
 	# D08
 	var crowd: Array = []
 	for i in 22:
@@ -187,7 +206,7 @@ func _run() -> void:
 			dk[pid] = arr
 		dump[k] = dk
 	c2.pose.apply_pose({})
-	var fo := FileAccess.open(OUT + "d11_godot_vertices_v2.json", FileAccess.WRITE)
+	var fo := FileAccess.open(OUT + DUMPF, FileAccess.WRITE)
 	fo.store_string(JSON.stringify(dump))
 	fo.close()
 	results.append({"id": "D11-dump", "name": "CPU/Godot deformation dump (v2)", "status": "DUMPED", "details": {"poses": w21.size()}})
@@ -195,7 +214,7 @@ func _run() -> void:
 	for r: Dictionary in results:
 		if r["status"] == "FAIL":
 			fails += 1
-	var f := FileAccess.open(OUT + "godot_refine_tests.json", FileAccess.WRITE)
+	var f := FileAccess.open(OUT + OUTF, FileAccess.WRITE)
 	f.store_string(JSON.stringify({"godot_version": Engine.get_version_info()["string"], "fail_count": fails, "tests": results}, " "))
 	f.close()
 	print("06.1 runtime tests fails=", fails)

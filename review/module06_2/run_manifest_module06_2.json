@@ -1,0 +1,146 @@
+{
+  "runner": "step chain equivalent to run_module06_2_verification.sh --validate + --regression + --review (same commands, run step by step in the 06.2 session)",
+  "note": "rest_check exit 1 = rest pose differs (reported B02 NEEDS_REVIEW), not a crash; regression_06_1_outputs first exit 1 = runner side effects, restored, then PASS",
+  "godot_version": "4.7.2-stable (official)",
+  "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "steps": [
+    {
+      "name": "mesh_v1_3",
+      "exit_code": 0,
+      "finished": "23:29:44",
+      "log": "chain.log"
+    },
+    {
+      "name": "mesh_v1_3_weighted",
+      "exit_code": 0,
+      "finished": "23:29:45",
+      "log": "chain.log"
+    },
+    {
+      "name": "overlap_v3",
+      "exit_code": 0,
+      "finished": "23:30:01",
+      "log": "chain.log"
+    },
+    {
+      "name": "overlap_v3_py",
+      "exit_code": 0,
+      "finished": "23:30:03",
+      "log": "chain.log"
+    },
+    {
+      "name": "compare_main",
+      "exit_code": 0,
+      "finished": "23:31:00",
+      "log": "chain.log"
+    },
+    {
+      "name": "rest_check",
+      "exit_code": 1,
+      "finished": "23:31:03",
+      "log": "chain.log"
+    },
+    {
+      "name": "holdout",
+      "exit_code": 0,
+      "finished": "23:47:29",
+      "log": "chain.log"
+    },
+    {
+      "name": "motions48",
+      "exit_code": 0,
+      "finished": "00:17:30",
+      "log": "chain.log"
+    },
+    {
+      "name": "benchmark",
+      "exit_code": 0,
+      "finished": "00:18:43",
+      "log": "chain.log"
+    },
+    {
+      "name": "refine_v13",
+      "exit_code": 0,
+      "finished": "00:18:44",
+      "log": "chain.log"
+    },
+    {
+      "name": "d11",
+      "exit_code": 0,
+      "finished": "00:18:45",
+      "log": "chain.log"
+    },
+    {
+      "name": "weight_validation",
+      "exit_code": 0,
+      "finished": "00:18:45",
+      "log": "chain.log"
+    },
+    {
+      "name": "regression_backup",
+      "exit_code": 0,
+      "finished": "00:19:58",
+      "log": "reg.log"
+    },
+    {
+      "name": "regression_module06_runner",
+      "exit_code": 0,
+      "finished": "01:11:43",
+      "log": "reg.log"
+    },
+    {
+      "name": "regression_verify",
+      "exit_code": 0,
+      "finished": "01:11:48",
+      "log": "reg.log"
+    },
+    {
+      "name": "regression_06_1_runtime",
+      "exit_code": 0,
+      "finished": "01:11:49",
+      "log": "reg.log"
+    },
+    {
+      "name": "regression_06_1_outputs",
+      "exit_code": 1,
+      "finished": "01:11:51",
+      "log": "reg.log"
+    },
+    {
+      "name": "restore_regression_side_effects",
+      "exit_code": 0,
+      "note": "git checkout of assembly_validation_report_v2.json (timestamps/benchmark rewritten by the 03.1 runner) and leg_near_v3.png.import (uid) -> regression_06_1_outputs PASS 370/370"
+    },
+    {
+      "name": "holdout_rerun_project_degenerate_threshold",
+      "exit_code": 0,
+      "note": "degenerate = area ratio < 0.01 (weight_config_v2 quality_thresholds); render cache 5226/5226 hits"
+    },
+    {
+      "name": "stress_analysis",
+      "exit_code": 0
+    },
+    {
+      "name": "input_manifest_verify",
+      "exit_code": 0
+    },
+    {
+      "name": "images_06_2",
+      "exit_code": 0
+    },
+    {
+      "name": "gifs_06_2",
+      "exit_code": 0
+    },
+    {
+      "name": "variant_selection",
+      "exit_code": 0
+    },
+    {
+      "name": "build_module06_2_report",
+      "exit_code": 0
+    }
+  ],
+  "windows": "NOT_TESTED (ps1/bat written, never executed on Windows)"
+}

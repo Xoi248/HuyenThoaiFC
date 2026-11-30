@@ -20,12 +20,13 @@ ACCEPTED_W21_PX = 0.000292        # Module 06 W21 accepted max vertex error
 LIMIT_PX = 0.01
 
 
-def d11() -> dict:
-    dump = json.loads((RES / "d11_godot_vertices_v2.json").read_text())
+def d11(dump_path: Path | None = None, mesh_file: str = "mesh_definition_v1_2.json", weights_file: str = "skin_weights_definition_v2.json",
+        out_path: Path | None = None) -> dict:
+    dump = json.loads((dump_path or RES / "d11_godot_vertices_v2.json").read_text())
     poses = json.loads((ROOT / "tests/auto_weights/render_jobs.json").read_text())["w21_poses"]
     sk = Skeleton(MD / "skeleton_definition.json")
-    md = json.loads((MD / "mesh_definition_v1_2.json").read_text())
-    w = json.loads((MD / "skin_weights_definition_v2.json").read_text())
+    md = json.loads((MD / mesh_file).read_text())
+    w = json.loads((MD / weights_file).read_text())
     worst, per = 0.0, {}
     for k, raw in poses.items():
         mats = sk.skin_mats(raw)
@@ -41,7 +42,8 @@ def d11() -> dict:
     out = {"status": "PASS" if worst <= LIMIT_PX else "FAIL", "poses": len(per), "max_vertex_error_px": round(worst, 6), "limit_px": LIMIT_PX,
            "module06_accepted_W21_px": ACCEPTED_W21_PX, "per_pose": per,
            "method": "Godot (Bone2D globals x rest^-1 x bound Polygon2D v2 weights, float32) vs Python FK + LBS (float64), same 56 poses as Module 06 W21"}
-    (RES / "d11_consistency.json").write_text(json.dumps(out, indent=1))
+    out["files"] = {"mesh": mesh_file, "weights": weights_file}
+    (out_path or RES / "d11_consistency.json").write_text(json.dumps(out, indent=1))
     return out
 
 

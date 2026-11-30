@@ -1,0 +1,916 @@
+{
+ "generated_by": "variant_selection_06_2.py",
+ "metric": "Module 06 gap metric (excess vs the same variant at rest / largest excess component), Godot renders",
+ "labels": "A = Module 06 part (mesh v1_1 + skin v1)          B = Module 06.1 part (mesh v1_2 + skin v2)\n  N = 06.2 neck (mesh v1_3_neck on neck_v3 + skin v3_neck_b)    X = experimental neck_v3x (visible fill, rejected)\n  D = 06.2 limb candidate (mesh v1_2 p2 + local re-optimisation, crease contact at 75 deg; skin v3_limbs_d)\n  E = 06.2 limb candidate (mesh v1_2 p2 + local re-optimisation, banded contact 45/75 deg; skin v3_limbs_e)",
+ "rule": "no weight copy across topologies; per-part mesh + its own weights (hash asserted in hybrid_rig.py)",
+ "final_assembly": {
+  "name": "v1_3",
+  "cdef": "character_definition_v4.json",
+  "mesh_out": "mesh_definition_v1_3.json",
+  "weights_out": "skin_weights_definition_v3.json",
+  "default": {
+   "mesh": "mesh_definition_v1_2.json",
+   "weights": "skin_weights_definition_v2.json"
+  },
+  "parts": {
+   "neck": {
+    "mesh": "mesh_definition_v1_3_neck.json",
+    "weights": "skin_weights_definition_v3_neck_b.json"
+   },
+   "arm_near": {
+    "mesh": "mesh_definition_v1_1.json",
+    "weights": "skin_weights_definition_v1.json"
+   },
+   "arm_far": {
+    "mesh": "mesh_definition_v13_pre.json",
+    "weights": "skin_weights_definition_v3_limbs_d.json"
+   }
+  },
+  "selection_note": "06.2D: neck = neck_v3 reconstruction (06.2B/C); arm_near = variant A (Module 06 mesh v1.1 + weights v1); arm_far = variant D (mesh v1.2 p2 + local weights, contact at 75 deg); torso / pelvis / leg_near / leg_far = Module 06.1 (mesh v1.2 + weights v2); 06.2I hard caps enforced on the final arrays (hard_caps.py)",
+  "enforce_hard_caps": true
+ },
+ "parts": {
+  "neck": {
+   "candidates": {
+    "A": "m06",
+    "B": "v12_w2",
+    "N": "v13_h1b",
+    "X": "v13_x"
+   },
+   "chosen": "N",
+   "reason": "N halves the neck wedge (-10: 98->48 px, -5: 41->21 px) with no new error; X fills it but visibly changes the rest pose (rejected); A/B keep the full wedge",
+   "table_[excess,largest,inverted,outline_breaks]": {
+    "A": {
+     "neck@-10": [
+      98,
+      95,
+      0,
+      2
+     ],
+     "neck@-5": [
+      41,
+      20,
+      0,
+      4
+     ],
+     "neck@+5": [
+      -2,
+      -2,
+      0,
+      1
+     ],
+     "neck@+10": [
+      -2,
+      -2,
+      0,
+      1
+     ]
+    },
+    "B": {
+     "neck@-10": [
+      103,
+      101,
+      0,
+      2
+     ],
+     "neck@-5": [
+      42,
+      20,
+      0,
+      4
+     ],
+     "neck@+5": [
+      -2,
+      -2,
+      0,
+      1
+     ],
+     "neck@+10": [
+      -1,
+      -1,
+      0,
+      1
+     ]
+    },
+    "N": {
+     "neck@-10": [
+      48,
+      46,
+      0,
+      2
+     ],
+     "neck@-5": [
+      21,
+      18,
+      0,
+      4
+     ],
+     "neck@+5": [
+      -2,
+      -2,
+      0,
+      1
+     ],
+     "neck@+10": [
+      -2,
+      -2,
+      0,
+      1
+     ]
+    },
+    "X": {
+     "neck@-10": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "neck@-5": [
+      0,
+      0,
+      0,
+      3
+     ],
+     "neck@+5": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "neck@+10": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "source": "tests/deformation_refine/results/c62n_audit/joint_metrics.json"
+  },
+  "arm_near": {
+   "candidates": {
+    "A": "m06",
+    "B": "v12_w2"
+   },
+   "chosen": "A",
+   "reason": "B (06.1) regressed elbow_near motion (82 -> 151 px) and +90 (largest 84); A restores Module 06 behaviour (motion 82 px, +90 largest 19)",
+   "table_[excess,largest,inverted,outline_breaks]": {
+    "A": {
+     "elbow_near@+45": [
+      -7,
+      0,
+      0,
+      0
+     ],
+     "elbow_near@+60": [
+      5,
+      3,
+      0,
+      1
+     ],
+     "elbow_near@+75": [
+      13,
+      12,
+      0,
+      0
+     ],
+     "elbow_near@+90": [
+      2,
+      19,
+      0,
+      2
+     ],
+     "shoulder_near@+45": [
+      -1,
+      0,
+      0,
+      1
+     ]
+    },
+    "B": {
+     "elbow_near@+45": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "elbow_near@+60": [
+      -1,
+      1,
+      0,
+      1
+     ],
+     "elbow_near@+75": [
+      6,
+      7,
+      0,
+      0
+     ],
+     "elbow_near@+90": [
+      71,
+      84,
+      0,
+      0
+     ],
+     "shoulder_near@+45": [
+      -11,
+      -3,
+      0,
+      0
+     ]
+    }
+   },
+   "source": "tests/deformation_refine/results/c62_audit/joint_metrics.json"
+  },
+  "arm_far": {
+   "candidates": {
+    "A": "m06",
+    "B": "v12_w2",
+    "D": "v13_d",
+    "E": "v13_e"
+   },
+   "chosen": "D",
+   "reason": "D is the only variant meeting +75 (<=12 / <=7) while keeping +90; +45/+60 are worse than Module 06 (NEEDS_REVIEW), motion elbow_far 690 -> 268 px",
+   "table_[excess,largest,inverted,outline_breaks]": {
+    "A": {
+     "elbow_far@+45": [
+      13,
+      2,
+      0,
+      3
+     ],
+     "elbow_far@+60": [
+      24,
+      7,
+      0,
+      4
+     ],
+     "elbow_far@+75": [
+      64,
+      36,
+      0,
+      2
+     ],
+     "elbow_far@+90": [
+      176,
+      171,
+      0,
+      1
+     ],
+     "shoulder_far@+45": [
+      8,
+      2,
+      0,
+      1
+     ]
+    },
+    "B": {
+     "elbow_far@+45": [
+      37,
+      27,
+      0,
+      3
+     ],
+     "elbow_far@+60": [
+      37,
+      32,
+      0,
+      3
+     ],
+     "elbow_far@+75": [
+      34,
+      32,
+      0,
+      0
+     ],
+     "elbow_far@+90": [
+      1,
+      -1,
+      0,
+      0
+     ],
+     "shoulder_far@+45": [
+      5,
+      2,
+      0,
+      0
+     ]
+    },
+    "D": {
+     "elbow_far@+45": [
+      38,
+      30,
+      0,
+      4
+     ],
+     "elbow_far@+60": [
+      39,
+      34,
+      0,
+      0
+     ],
+     "elbow_far@+75": [
+      10,
+      7,
+      0,
+      2
+     ],
+     "elbow_far@+90": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "shoulder_far@+45": [
+      5,
+      2,
+      0,
+      0
+     ]
+    },
+    "E": {
+     "elbow_far@+45": [
+      22,
+      7,
+      0,
+      5
+     ],
+     "elbow_far@+60": [
+      27,
+      18,
+      0,
+      2
+     ],
+     "elbow_far@+75": [
+      30,
+      26,
+      0,
+      4
+     ],
+     "elbow_far@+90": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "shoulder_far@+45": [
+      6,
+      2,
+      0,
+      0
+     ]
+    }
+   },
+   "source": "tests/deformation_refine/results/c62_audit/joint_metrics.json"
+  },
+  "leg_far": {
+   "candidates": {
+    "A": "m06",
+    "B": "v12_w2",
+    "D": "v13_d",
+    "E": "v13_e"
+   },
+   "chosen": "B",
+   "reason": "D / E are much worse at +45..+60 (60: 85 / 79 px); B keeps +75 (14/9) but misses the +60 target (24/3 vs <=12/<=3)",
+   "table_[excess,largest,inverted,outline_breaks]": {
+    "A": {
+     "knee_far@+45": [
+      5,
+      1,
+      0,
+      0
+     ],
+     "knee_far@+60": [
+      60,
+      55,
+      0,
+      0
+     ],
+     "knee_far@+75": [
+      161,
+      158,
+      0,
+      0
+     ],
+     "knee_far@+90": [
+      26,
+      36,
+      0,
+      0
+     ],
+     "hip_far@+45": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_far@+60": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "B": {
+     "knee_far@+45": [
+      1,
+      -1,
+      0,
+      1
+     ],
+     "knee_far@+60": [
+      24,
+      3,
+      0,
+      0
+     ],
+     "knee_far@+75": [
+      14,
+      9,
+      0,
+      1
+     ],
+     "knee_far@+90": [
+      -10,
+      -2,
+      0,
+      5
+     ],
+     "hip_far@+45": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_far@+60": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "D": {
+     "knee_far@+45": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "knee_far@+60": [
+      85,
+      85,
+      0,
+      1
+     ],
+     "knee_far@+75": [
+      2,
+      7,
+      0,
+      2
+     ],
+     "knee_far@+90": [
+      -18,
+      -3,
+      0,
+      9
+     ],
+     "hip_far@+45": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_far@+60": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "E": {
+     "knee_far@+45": [
+      37,
+      34,
+      0,
+      1
+     ],
+     "knee_far@+60": [
+      79,
+      62,
+      0,
+      0
+     ],
+     "knee_far@+75": [
+      -7,
+      3,
+      0,
+      0
+     ],
+     "knee_far@+90": [
+      -18,
+      -3,
+      0,
+      0
+     ],
+     "hip_far@+45": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_far@+60": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "source": "tests/deformation_refine/results/c62_audit/joint_metrics.json"
+  },
+  "leg_near": {
+   "candidates": {
+    "A": "m06",
+    "B": "v12_w2"
+   },
+   "chosen": "B",
+   "reason": "06.2H: keep 06.1 (no regression to fix)",
+   "table_[excess,largest,inverted,outline_breaks]": {
+    "A": {
+     "knee_near@+45": [
+      8,
+      3,
+      0,
+      0
+     ],
+     "knee_near@+60": [
+      40,
+      22,
+      0,
+      0
+     ],
+     "knee_near@+90": [
+      8,
+      20,
+      0,
+      3
+     ],
+     "hip_near@+45": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "hip_near@+60": [
+      0,
+      0,
+      4,
+      1
+     ]
+    },
+    "B": {
+     "knee_near@+45": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "knee_near@+60": [
+      -2,
+      7,
+      0,
+      0
+     ],
+     "knee_near@+90": [
+      -19,
+      -3,
+      0,
+      2
+     ],
+     "hip_near@+45": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "hip_near@+60": [
+      0,
+      0,
+      2,
+      2
+     ]
+    }
+   },
+   "source": "tests/deformation_refine/results/c62_audit/joint_metrics.json"
+  },
+  "torso": {
+   "candidates": {
+    "A": "m06",
+    "B": "v12_w2"
+   },
+   "chosen": "B",
+   "reason": "keep 06.1; hard cap upper_arm->torso <= 0.35 enforced on the final arrays (5 vertices, max change 0.0054)",
+   "table_[excess,largest,inverted,outline_breaks]": {
+    "A": {
+     "shoulder_near@+15": [
+      6,
+      0,
+      0,
+      0
+     ],
+     "shoulder_near@-15": [
+      -3,
+      0,
+      0,
+      0
+     ],
+     "shoulder_near@+30": [
+      -2,
+      0,
+      0,
+      0
+     ],
+     "shoulder_far@+15": [
+      7,
+      0,
+      0,
+      0
+     ],
+     "shoulder_far@-15": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shoulder_far@+30": [
+      6,
+      1,
+      0,
+      0
+     ],
+     "spine@+15": [
+      -16,
+      -1,
+      0,
+      0
+     ],
+     "spine@-15": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "chest@+30": [
+      -11,
+      -27,
+      0,
+      2
+     ]
+    },
+    "B": {
+     "shoulder_near@+15": [
+      -1,
+      0,
+      0,
+      0
+     ],
+     "shoulder_near@-15": [
+      -19,
+      -4,
+      0,
+      1
+     ],
+     "shoulder_near@+30": [
+      -6,
+      0,
+      0,
+      0
+     ],
+     "shoulder_far@+15": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "shoulder_far@-15": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shoulder_far@+30": [
+      4,
+      1,
+      0,
+      0
+     ],
+     "spine@+15": [
+      -16,
+      -1,
+      0,
+      0
+     ],
+     "spine@-15": [
+      -2,
+      0,
+      0,
+      1
+     ],
+     "chest@+30": [
+      -7,
+      -27,
+      0,
+      2
+     ]
+    }
+   },
+   "source": "tests/deformation_refine/results/c62_audit/joint_metrics.json"
+  },
+  "pelvis": {
+   "candidates": {
+    "A": "m06",
+    "B": "v12_w2"
+   },
+   "chosen": "B",
+   "reason": "06.2H: keep 06.1 hip",
+   "table_[excess,largest,inverted,outline_breaks]": {
+    "A": {
+     "hip_near@+15": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_near@-15": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_near@+30": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_far@+15": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_far@-15": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_far@+30": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "waist@+30": [
+      20,
+      4,
+      0,
+      0
+     ]
+    },
+    "B": {
+     "hip_near@+15": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_near@-15": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_near@+30": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_far@+15": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_far@-15": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "hip_far@+30": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "waist@+30": [
+      20,
+      4,
+      0,
+      0
+     ]
+    }
+   },
+   "source": "tests/deformation_refine/results/c62_audit/joint_metrics.json"
+  }
+ },
+ "motions_24f_selection": {
+  "elbow_near": {
+   "m06": 82,
+   "v13_h1b": 82,
+   "v13_dA": 82,
+   "v13_eA": 82
+  },
+  "elbow_far": {
+   "m06": 690,
+   "v13_h1b": 224,
+   "v13_dA": 268,
+   "v13_eA": 164
+  },
+  "knee_near": {
+   "m06": 512,
+   "v13_h1b": 234,
+   "v13_dA": 234,
+   "v13_eA": 234
+  },
+  "knee_far": {
+   "m06": 500,
+   "v13_h1b": 188,
+   "v13_dA": 188,
+   "v13_eA": 188
+  },
+  "neck": {
+   "m06": 551,
+   "v13_h1b": 515,
+   "v13_dA": 515,
+   "v13_eA": 515
+  },
+  "shoulder": {
+   "m06": 48,
+   "v13_h1b": 48,
+   "v13_dA": 44,
+   "v13_eA": 48
+  },
+  "hip": {
+   "m06": 0,
+   "v13_h1b": 0,
+   "v13_dA": 0,
+   "v13_eA": 0
+  },
+  "idle": {
+   "m06": 151,
+   "v13_h1b": 179,
+   "v13_dA": 169,
+   "v13_eA": 183
+  },
+  "run": {
+   "m06": 2798,
+   "v13_h1b": 1721,
+   "v13_dA": 1050,
+   "v13_eA": 1392
+  },
+  "sprint": {
+   "m06": 2112,
+   "v13_h1b": 1544,
+   "v13_dA": 921,
+   "v13_eA": 1221
+  },
+  "pass": {
+   "m06": 564,
+   "v13_h1b": 588,
+   "v13_dA": 568,
+   "v13_eA": 546
+  },
+  "shoot": {
+   "m06": 802,
+   "v13_h1b": 653,
+   "v13_dA": 766,
+   "v13_eA": 675
+  },
+  "celebration": {
+   "m06": 2105,
+   "v13_h1b": 1495,
+   "v13_dA": 1496,
+   "v13_eA": 1309
+  }
+ },
+ "motions_24f_selection_totals": {
+  "m06": 10915,
+  "v13_h1b": 7471,
+  "v13_dA": 6301,
+  "v13_eA": 6557
+ },
+ "final_variant_equivalent": "v13_dA (identical weights before the 06.2I hard-cap pass; final = v13)"
+}

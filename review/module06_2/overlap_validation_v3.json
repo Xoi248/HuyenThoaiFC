@@ -1,0 +1,690 @@
+{
+  "status": "PASS",
+  "criterion": "sorted mode: 0 interleaving pixels in every overlap render of A-D",
+  "summary": {
+    "A_naive": {
+      "renders": 1,
+      "overlap_px": 4071,
+      "violation_px": 1930,
+      "renders_with_violation": [
+        "A_naive"
+      ]
+    },
+    "A_sorted": {
+      "renders": 1,
+      "overlap_px": 4071,
+      "violation_px": 0,
+      "renders_with_violation": []
+    },
+    "B_naive": {
+      "renders": 1,
+      "overlap_px": 6608,
+      "violation_px": 2988,
+      "renders_with_violation": [
+        "B_naive"
+      ]
+    },
+    "B_sorted": {
+      "renders": 1,
+      "overlap_px": 6608,
+      "violation_px": 0,
+      "renders_with_violation": []
+    },
+    "C_naive": {
+      "renders": 24,
+      "overlap_px": 105943,
+      "violation_px": 42048,
+      "renders_with_violation": [
+        "case_C_naive_f00",
+        "case_C_naive_f01",
+        "case_C_naive_f02",
+        "case_C_naive_f03",
+        "case_C_naive_f04",
+        "case_C_naive_f05",
+        "case_C_naive_f06",
+        "case_C_naive_f07",
+        "case_C_naive_f08",
+        "case_C_naive_f09",
+        "case_C_naive_f10",
+        "case_C_naive_f11",
+        "case_C_naive_f12",
+        "case_C_naive_f14",
+        "case_C_naive_f15",
+        "case_C_naive_f16",
+        "case_C_naive_f17",
+        "case_C_naive_f18",
+        "case_C_naive_f19",
+        "case_C_naive_f20",
+        "case_C_naive_f21",
+        "case_C_naive_f22",
+        "case_C_naive_f23"
+      ]
+    },
+    "C_sorted": {
+      "renders": 24,
+      "overlap_px": 105943,
+      "violation_px": 0,
+      "renders_with_violation": []
+    },
+    "D_naive": {
+      "renders": 1,
+      "overlap_px": 4524,
+      "violation_px": 17,
+      "renders_with_violation": [
+        "D_naive"
+      ]
+    },
+    "D_sorted": {
+      "renders": 1,
+      "overlap_px": 4524,
+      "violation_px": 0,
+      "renders_with_violation": []
+    }
+  },
+  "per_render": {
+    "A_naive": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4071,
+      "violation_px": 1930,
+      "violation_ratio": 0.4740849914026038,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "A_sorted": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4071,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "B_naive": {
+      "characters": 3,
+      "front_to_back": [
+        1,
+        2,
+        0
+      ],
+      "overlap_px": 6608,
+      "violation_px": 2988,
+      "violation_ratio": 0.45217917675544794,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "B_sorted": {
+      "characters": 3,
+      "front_to_back": [
+        1,
+        2,
+        0
+      ],
+      "overlap_px": 6608,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "D_naive": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4524,
+      "violation_px": 17,
+      "violation_ratio": 0.003757736516357206,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "D_sorted": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4524,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f00": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 3928,
+      "violation_px": 2182,
+      "violation_ratio": 0.5554989816700611,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f01": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4044,
+      "violation_px": 2440,
+      "violation_ratio": 0.6033630069238378,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f02": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4140,
+      "violation_px": 2664,
+      "violation_ratio": 0.6434782608695652,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f03": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4235,
+      "violation_px": 2881,
+      "violation_ratio": 0.6802833530106257,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f04": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4295,
+      "violation_px": 3057,
+      "violation_ratio": 0.7117578579743888,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f05": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4362,
+      "violation_px": 3251,
+      "violation_ratio": 0.7453003209536909,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f06": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4437,
+      "violation_px": 3484,
+      "violation_ratio": 0.7852152355194951,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f07": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4518,
+      "violation_px": 3746,
+      "violation_ratio": 0.8291279327135901,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f08": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4601,
+      "violation_px": 4012,
+      "violation_ratio": 0.8719843512279939,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f09": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4667,
+      "violation_px": 4259,
+      "violation_ratio": 0.9125776730233555,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f10": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4774,
+      "violation_px": 4538,
+      "violation_ratio": 0.9505655634687893,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f11": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4829,
+      "violation_px": 4763,
+      "violation_ratio": 0.9863325740318907,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f12": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4859,
+      "violation_px": 2,
+      "violation_ratio": 0.00041160732661041366,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f13": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4819,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f14": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4724,
+      "violation_px": 10,
+      "violation_ratio": 0.0021168501270110076,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f15": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4646,
+      "violation_px": 28,
+      "violation_ratio": 0.006026689625484288,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f16": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4574,
+      "violation_px": 46,
+      "violation_ratio": 0.010056843025797988,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f17": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4510,
+      "violation_px": 67,
+      "violation_ratio": 0.014855875831485588,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f18": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4453,
+      "violation_px": 84,
+      "violation_ratio": 0.01886368740175163,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f19": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4358,
+      "violation_px": 102,
+      "violation_ratio": 0.023405231757687012,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f20": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4254,
+      "violation_px": 111,
+      "violation_ratio": 0.02609308885754584,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f21": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4104,
+      "violation_px": 112,
+      "violation_ratio": 0.02729044834307992,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f22": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 3980,
+      "violation_px": 109,
+      "violation_ratio": 0.027386934673366833,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_naive_f23": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 3832,
+      "violation_px": 100,
+      "violation_ratio": 0.026096033402922755,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f00": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 3928,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f01": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4044,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f02": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4140,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f03": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4235,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f04": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4295,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f05": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4362,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f06": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4437,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f07": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4518,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f08": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4601,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f09": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4667,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f10": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4774,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f11": {
+      "characters": 2,
+      "front_to_back": [
+        0,
+        1
+      ],
+      "overlap_px": 4829,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f12": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4859,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f13": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4819,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f14": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4724,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f15": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4646,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f16": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4574,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f17": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4510,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f18": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4453,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f19": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4358,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f20": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4254,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f21": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 4104,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f22": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 3980,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    },
+    "case_C_sorted_f23": {
+      "characters": 2,
+      "front_to_back": [
+        1,
+        0
+      ],
+      "overlap_px": 3832,
+      "violation_px": 0,
+      "violation_ratio": 0.0,
+      "silhouette_px_mismatch_outside_overlap": 0
+    }
+  },
+  "gif_frames_reopened": 24,
+  "godot_version": "4.7.2-stable (official)",
+  "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "images": [
+    "character_overlap_test.png",
+    "character_depth_sort_test.gif",
+    "overlap/case_C_sorted_fXX_color.png (PNG sequence)"
+  ]
+}

@@ -38,6 +38,7 @@ Linux without a display: install `xvfb` (the runners use `xvfb-run` automaticall
 ./run_module06_1_verification.sh --joint=elbow_far   # one joint
 ./run_module06_1_verification.sh --production | --holdout | --benchmark | --regression | --review
 ./run_module06_1_verification.sh --rebuild-cache | --no-cache
+./run_module06_2_verification.sh [--all | --validate | --regression | --review]   # Module 06.2
 ./run_module06_verification.sh                       # any earlier module still runs on its own
 ```
 Windows: `powershell -ExecutionPolicy Bypass -File run_module06_1_verification.ps1 -Mode all` (or the `.bat`).
@@ -59,4 +60,4 @@ annotated tag `module-<id>-accepted` after acceptance, rollback with `git checko
 |---|---|---|
 | 01 – 06 | accepted | `assets/characters/base/metadata/*validation_report.json` |
 | 06.1 | FAIL (A10 neck, texture-limited) – recommendation NEEDS_MODULE_06_2 | `docs/modules/06.1/module06_1_report.md` |
-| 06.2 | in progress on branch `module/06.2` | `docs/modules/06.2/` |
+| 06.2 | implemented, awaiting owner review (recommendation READY_WITH_ACCEPTANCE_REQUIRED, NOT approved) on branch `module/06.2` | `review/module06_2/module06_2_report.md`, `docs/modules/06.2/` |

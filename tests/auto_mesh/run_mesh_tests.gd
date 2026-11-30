@@ -70,6 +70,8 @@ func _run() -> void:
 		scene_list.append("res://scenes/characters/MeshBaseCharacter_v1_1.tscn")
 	if MeshTestConfig.set_id == "v1_2":
 		scene_list.append("res://scenes/characters/MeshBaseCharacterWeighted_v2.tscn")
+	if MeshTestConfig.set_id == "v1_3":
+		scene_list.append("res://scenes/characters/MeshBaseCharacterWeighted_v3.tscn")
 	for sp: String in scene_list:
 		var ps := load(sp) as PackedScene
 		var inf := {"loaded": ps != null}

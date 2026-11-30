@@ -1,0 +1,63 @@
+{
+ "schema": "huyen_thoai_fc.project_status.v1",
+ "repository": "https://github.com/Xoi248/HuyenThoaiFC",
+ "current_module": "06.2",
+ "current_module_status": "IMPLEMENTED_AWAITING_REVIEW",
+ "recommendation_06_2": "READY_WITH_ACCEPTANCE_REQUIRED",
+ "latest_implementation_commit": null,
+ "latest_implementation_branch": "module/06.2",
+ "latest_approved_commit": "850783e",
+ "latest_approved_tag": "baseline-modules-01-06-accepted (local tag; push pending, see docs/VERSIONING.md)",
+ "approved_baseline": {
+  "modules": "01-06",
+  "commit": "850783e"
+ },
+ "baseline_commit_06_2": "b4fa70d",
+ "modules": {
+  "01": "ACCEPTED",
+  "02": "ACCEPTED",
+  "02.1": "ACCEPTED",
+  "03": "ACCEPTED",
+  "03.1": "ACCEPTED",
+  "04": "ACCEPTED",
+  "05": "ACCEPTED",
+  "05.1": "ACCEPTED",
+  "06": "ACCEPTED",
+  "06.1": "FAILED_NEEDS_MODULE_06_2",
+  "06.2": "IMPLEMENTED_AWAITING_REVIEW",
+  "07": "NOT_STARTED"
+ },
+ "pending_issues": [
+  "P0 A10/B03 neck: -10 48/46 px (target 19/19), -5 21/18 (target 8/4); Module 06 98/95 and 41/20",
+  "B02 rest pose: 1178 px differ by <= 3 levels (neck_v3 under TD-08 alpha); bbox/ground identical",
+  "A08 elbow_far +45/+60 worse than Module 06: {45: {'m06': [13, 2], 'v12_w2': [37, 27], 'v13': [38, 30]}, 60: {'m06': [24, 7], 'v12_w2': [37, 32], 'v13': [39, 34]}}",
+  "A09/B06 knee_far +60: 24/3 px (target 12/3)",
+  "A15 motions above Module 06 (24f sampling): {'idle': [151, 169]}",
+  "A21 stress inversions (beyond production): {'m06': 12, 'v12_w2': 37, 'v13': 40}",
+  "A11 outline breaks per job max: {'m06': 4, 'v12_w2': 5, 'v13': 5}"
+ ],
+ "technical_debt_open": [
+  "TD-01",
+  "TD-02",
+  "TD-03",
+  "TD-04",
+  "TD-06",
+  "TD-08",
+  "TD-10",
+  "TD-13",
+  "TD-14",
+  "TD-15",
+  "TD-16",
+  "TD-17",
+  "TD-23",
+  "TD-22",
+  "TD-24",
+  "TD-25",
+  "TD-26",
+  "TD-27"
+ ],
+ "next_module": "07 (blocked until the owner accepts 06.2)",
+ "release_06_2": null,
+ "pr_06_2": null,
+ "approval_rule": "no module is APPROVED without the owner's explicit decision"
+}

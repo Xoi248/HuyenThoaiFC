@@ -1,0 +1,976 @@
+{
+ "schema_version": "1.0.0",
+ "character_id": "base_body_v2",
+ "body_base_id": "base_idle_34",
+ "facing_direction": "right",
+ "view_angle": "three_quarter",
+ "source_image_size": [
+  1254,
+  1254
+ ],
+ "source_image_path": "res://assets/characters/base/source/base_idle_34.png",
+ "source_image_sha256": "6b44d3aa1cbef62bd14bbbcb84e7757a19871c8fe7b30b014b87423ac0b40896",
+ "generated_from": {
+  "metadata": "res://assets/characters/base/metadata/body_parts_completed_v2.json",
+  "version": "module02.1_v2",
+  "report_status": "NEEDS_REVIEW",
+  "module06_2": "neck_v3 texture (pose-aware hidden coverage reconstruction, TD-24)"
+ },
+ "coordinate_systems": {
+  "source": "origin top-left of source image, +X right, +Y down, unit = source pixel",
+  "character_local": "origin = character_origin, +X right, +Y down (body at negative Y); character = source - origin",
+  "texture": "origin top-left of part PNG; source = texture + source_offset",
+  "pixel_convention": "continuous coordinates: pixel (i,j) covers [i,i+1)x[j,j+1); centre = (i+0.5, j+0.5)"
+ },
+ "character_origin": {
+  "source": [
+   662.7815868764646,
+   1217.0
+  ],
+  "method": "ground line = bottom edge of the lowest opaque boot-sole row; x = mean of the two feet's contact-zone centres (4 px band above each boot's lowest row)",
+  "feet": {
+   "boot_near": {
+    "lowest_row": 1216,
+    "contact_x_mean": 536.7379310344828,
+    "contact_x_range": [
+     507,
+     588
+    ],
+    "contact_pixels": 145
+   },
+   "boot_far": {
+    "lowest_row": 1206,
+    "contact_x_mean": 787.8252427184466,
+    "contact_x_range": [
+     737,
+     837
+    ],
+    "contact_pixels": 206
+   }
+  }
+ },
+ "ground_line": {
+  "y_source": 1217.0,
+  "y_character": 0.0
+ },
+ "character_bounds": {
+  "source": [
+   369.0,
+   47.0,
+   889.0,
+   1222.0
+  ],
+  "character": [
+   -293.78158687646464,
+   -1170.0,
+   226.21841312353536,
+   5.0
+  ],
+  "silhouette_height_px": 1175.0,
+  "height_above_ground_px": 1170.0,
+  "excludes": "detached alpha-noise pixels (stray mask from Module 01)"
+ },
+ "default_scale": 1.0,
+ "visual_height_reference": "height_above_ground_px: set_visual_height(h) scales uniformly so the silhouette from the ground line to the top of the head is h px",
+ "sprite_convention": {
+  "centered": false,
+  "offset": [
+   0,
+   0
+  ],
+  "position": "texture top-left in character_local space",
+  "group_rest_transform": "identity for every group (no source_offset is ever added twice)"
+ },
+ "render": {
+  "z_as_relative": true,
+  "groups_z_index": 0,
+  "rule": "each Sprite2D z_index = its layer index; every intermediate Node2D keeps z_index 0, so effective z = character root z + layer index regardless of grouping",
+  "texture_filter": "linear_with_mipmaps",
+  "import": {
+   "compress/mode": "lossless",
+   "mipmaps/generate": true,
+   "process/fix_alpha_border": true,
+   "process/premult_alpha": false
+  }
+ },
+ "layer_order": [
+  "arm_far",
+  "leg_far",
+  "boot_far",
+  "leg_near",
+  "boot_near",
+  "pelvis",
+  "neck",
+  "torso",
+  "head",
+  "arm_near"
+ ],
+ "layer_order_source": "Module 02.1 idle_assembly_composite_v2.png: assembly_preview.load_completed() sorts parts by suggested_z_index ascending and alpha-composites in that order",
+ "groups": [
+  {
+   "id": "FarLegGroup",
+   "parent": "VisualRoot"
+  },
+  {
+   "id": "NearLegGroup",
+   "parent": "VisualRoot"
+  },
+  {
+   "id": "PelvisGroup",
+   "parent": "VisualRoot"
+  },
+  {
+   "id": "UpperBodyGroup",
+   "parent": "VisualRoot"
+  },
+  {
+   "id": "FarArmGroup",
+   "parent": "UpperBodyGroup"
+  },
+  {
+   "id": "NearArmGroup",
+   "parent": "UpperBodyGroup"
+  },
+  {
+   "id": "HeadGroup",
+   "parent": "UpperBodyGroup"
+  }
+ ],
+ "parts": [
+  {
+   "id": "head",
+   "node_name": "Head",
+   "texture_path": "res://assets/characters/base/parts_completed_v2/head.png",
+   "texture_sha256": "1eabde93b3ac9542d4ea4c7f1afdb257ccc3a2d21bb3e32e75eaaf1d357d22e9",
+   "texture_mode": "RGBA",
+   "raw_texture_path": "res://assets/characters/base/parts_raw/head.png",
+   "source_offset": [
+    417.0,
+    47.0
+   ],
+   "texture_size": [
+    421,
+    433
+   ],
+   "source_bounds": [
+    417.0,
+    47.0,
+    838.0,
+    480.0
+   ],
+   "character_bounds": [
+    -245.78158687646464,
+    -1170.0,
+    175.21841312353536,
+    -737.0
+   ],
+   "z_index": 8,
+   "visible": true,
+   "parent_group": "HeadGroup",
+   "transform": {
+    "position": [
+     -245.78158687646464,
+     -1170.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "space": "character_local",
+    "convention": "Sprite2D.centered=false, offset=(0,0): position = texture top-left"
+   },
+   "reconstruction_mask_path": "res://assets/characters/base/reconstruction_masks_v2/head/reconstruction_mask.png",
+   "original_visible_mask_path": "res://assets/characters/base/reconstruction_masks_v2/head/original_visible_mask.png",
+   "reconstructed_pixel_count": 0,
+   "confidence": "high",
+   "test_pivot_hint": {
+    "joint": "head_neck",
+    "source": [
+     636.8,
+     461.0
+    ],
+    "character": [
+     -25.98158687646469,
+     -756.0
+    ],
+    "kind": "test_pivot"
+   }
+  },
+  {
+   "id": "neck",
+   "node_name": "Neck",
+   "texture_path": "res://assets/characters/base/parts_completed_v3/neck_v3x.png",
+   "texture_sha256": "ca4e9bf086b09f3db82cb924c659c54e9cef13ae4c46008d0da60c3e5dbf948e",
+   "texture_mode": "RGBA",
+   "raw_texture_path": "res://assets/characters/base/parts_raw/neck.png",
+   "source_offset": [
+    557.0,
+    404.0
+   ],
+   "texture_size": [
+    170,
+    144
+   ],
+   "source_bounds": [
+    557.0,
+    404.0,
+    727.0,
+    548.0
+   ],
+   "character_bounds": [
+    -105.78158687646464,
+    -813.0,
+    64.21841312353536,
+    -669.0
+   ],
+   "z_index": 6,
+   "visible": true,
+   "parent_group": "UpperBodyGroup",
+   "transform": {
+    "position": [
+     -105.78158687646464,
+     -813.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "space": "character_local",
+    "convention": "Sprite2D.centered=false, offset=(0,0): position = texture top-left"
+   },
+   "reconstruction_mask_path": "res://assets/characters/base/reconstruction_masks_v2/neck/reconstruction_mask.png",
+   "original_visible_mask_path": "res://assets/characters/base/reconstruction_masks_v2/neck/original_visible_mask.png",
+   "reconstructed_pixel_count": 7466,
+   "confidence": "medium",
+   "test_pivot_hint": null,
+   "reconstruction": {
+    "module": "06.2B",
+    "parent_texture": "res://assets/characters/base/parts_completed_v2/neck.png",
+    "parent_texture_sha256": "6bf0c315205ec84323910b4ce813b2a624817753835631623df187ba9b2c47ac",
+    "parent_source_offset": [
+     586.0,
+     404.0
+    ],
+    "added_px": 3435,
+    "masks": "res://assets/characters/base/reconstruction_masks_v4/neck_v3x"
+   }
+  },
+  {
+   "id": "torso",
+   "node_name": "Torso",
+   "texture_path": "res://assets/characters/base/parts_completed_v2/torso.png",
+   "texture_sha256": "b00f3643f8389f33a5cc543428fdda10f88f0a7243968c96d85caa23f80ad6f3",
+   "texture_mode": "RGBA",
+   "raw_texture_path": "res://assets/characters/base/parts_raw/torso.png",
+   "source_offset": [
+    493.0,
+    458.0
+   ],
+   "texture_size": [
+    270,
+    286
+   ],
+   "source_bounds": [
+    493.0,
+    458.0,
+    763.0,
+    744.0
+   ],
+   "character_bounds": [
+    -169.78158687646464,
+    -759.0,
+    100.21841312353536,
+    -473.0
+   ],
+   "z_index": 7,
+   "visible": true,
+   "parent_group": "UpperBodyGroup",
+   "transform": {
+    "position": [
+     -169.78158687646464,
+     -759.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "space": "character_local",
+    "convention": "Sprite2D.centered=false, offset=(0,0): position = texture top-left"
+   },
+   "reconstruction_mask_path": "res://assets/characters/base/reconstruction_masks_v2/torso/reconstruction_mask.png",
+   "original_visible_mask_path": "res://assets/characters/base/reconstruction_masks_v2/torso/original_visible_mask.png",
+   "reconstructed_pixel_count": 7882,
+   "confidence": "medium",
+   "test_pivot_hint": null
+  },
+  {
+   "id": "arm_near",
+   "node_name": "ArmNear",
+   "texture_path": "res://assets/characters/base/parts_completed_v2/arm_near.png",
+   "texture_sha256": "ab3b8e50983ae63967ff2f50cb0fe31d2df49fd0299fd27b24bee0c4b3068341",
+   "texture_mode": "RGBA",
+   "raw_texture_path": "res://assets/characters/base/parts_raw/arm_near.png",
+   "source_offset": [
+    369.0,
+    495.0
+   ],
+   "texture_size": [
+    220,
+    348
+   ],
+   "source_bounds": [
+    369.0,
+    495.0,
+    589.0,
+    843.0
+   ],
+   "character_bounds": [
+    -293.78158687646464,
+    -722.0,
+    -73.78158687646464,
+    -374.0
+   ],
+   "z_index": 9,
+   "visible": true,
+   "parent_group": "NearArmGroup",
+   "transform": {
+    "position": [
+     -293.78158687646464,
+     -722.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "space": "character_local",
+    "convention": "Sprite2D.centered=false, offset=(0,0): position = texture top-left"
+   },
+   "reconstruction_mask_path": "res://assets/characters/base/reconstruction_masks_v2/arm_near/reconstruction_mask.png",
+   "original_visible_mask_path": "res://assets/characters/base/reconstruction_masks_v2/arm_near/original_visible_mask.png",
+   "reconstructed_pixel_count": 0,
+   "confidence": "high",
+   "test_pivot_hint": {
+    "joint": "shoulder_near_torso",
+    "source": [
+     543.0,
+     548.8
+    ],
+    "character": [
+     -119.78158687646464,
+     -668.2
+    ],
+    "kind": "test_pivot"
+   }
+  },
+  {
+   "id": "arm_far",
+   "node_name": "ArmFar",
+   "texture_path": "res://assets/characters/base/parts_completed_v2/arm_far.png",
+   "texture_sha256": "f16cd6579dbf08912de862b3d4121eeff134f07d0e5afaa73708d180513c9810",
+   "texture_mode": "RGBA",
+   "raw_texture_path": "res://assets/characters/base/parts_raw/arm_far.png",
+   "source_offset": [
+    683.0,
+    499.0
+   ],
+   "texture_size": [
+    206,
+    322
+   ],
+   "source_bounds": [
+    683.0,
+    499.0,
+    889.0,
+    821.0
+   ],
+   "character_bounds": [
+    20.218413123535356,
+    -718.0,
+    226.21841312353536,
+    -396.0
+   ],
+   "z_index": 0,
+   "visible": true,
+   "parent_group": "FarArmGroup",
+   "transform": {
+    "position": [
+     20.218413123535356,
+     -718.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "space": "character_local",
+    "convention": "Sprite2D.centered=false, offset=(0,0): position = texture top-left"
+   },
+   "reconstruction_mask_path": "res://assets/characters/base/reconstruction_masks_v2/arm_far/reconstruction_mask.png",
+   "original_visible_mask_path": "res://assets/characters/base/reconstruction_masks_v2/arm_far/original_visible_mask.png",
+   "reconstructed_pixel_count": 6588,
+   "confidence": "low",
+   "test_pivot_hint": {
+    "joint": "shoulder_far_torso",
+    "source": [
+     736.5,
+     560.7
+    ],
+    "character": [
+     73.71841312353536,
+     -656.3
+    ],
+    "kind": "test_pivot"
+   }
+  },
+  {
+   "id": "pelvis",
+   "node_name": "Pelvis",
+   "texture_path": "res://assets/characters/base/parts_completed_v2/pelvis.png",
+   "texture_sha256": "d43af69a17c09f5ed710471e114338df97534cfcc50c0577d42adeeebc55985a",
+   "texture_mode": "RGBA",
+   "raw_texture_path": "res://assets/characters/base/parts_raw/pelvis.png",
+   "source_offset": [
+    484.0,
+    695.0
+   ],
+   "texture_size": [
+    310,
+    191
+   ],
+   "source_bounds": [
+    484.0,
+    695.0,
+    794.0,
+    886.0
+   ],
+   "character_bounds": [
+    -178.78158687646464,
+    -522.0,
+    131.21841312353536,
+    -331.0
+   ],
+   "z_index": 5,
+   "visible": true,
+   "parent_group": "PelvisGroup",
+   "transform": {
+    "position": [
+     -178.78158687646464,
+     -522.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "space": "character_local",
+    "convention": "Sprite2D.centered=false, offset=(0,0): position = texture top-left"
+   },
+   "reconstruction_mask_path": "res://assets/characters/base/reconstruction_masks_v2/pelvis/reconstruction_mask.png",
+   "original_visible_mask_path": "res://assets/characters/base/reconstruction_masks_v2/pelvis/original_visible_mask.png",
+   "reconstructed_pixel_count": 9114,
+   "confidence": "medium",
+   "test_pivot_hint": null
+  },
+  {
+   "id": "leg_near",
+   "node_name": "LegNear",
+   "texture_path": "res://assets/characters/base/parts_completed_v3/leg_near_v3.png",
+   "texture_sha256": "0c5d4e9aa177adfc1b38d52ddb1620bf91290ef63c1ec97c0089830cafc97ed6",
+   "texture_mode": "RGBA",
+   "raw_texture_path": "res://assets/characters/base/parts_raw/leg_near.png",
+   "source_offset": [
+    447.0,
+    750.0
+   ],
+   "texture_size": [
+    198,
+    397
+   ],
+   "source_bounds": [
+    447.0,
+    750.0,
+    645.0,
+    1147.0
+   ],
+   "character_bounds": [
+    -215.78158687646464,
+    -467.0,
+    -17.781586876464644,
+    -70.0
+   ],
+   "z_index": 3,
+   "visible": true,
+   "parent_group": "NearLegGroup",
+   "transform": {
+    "position": [
+     -215.78158687646464,
+     -467.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "space": "character_local",
+    "convention": "Sprite2D.centered=false, offset=(0,0): position = texture top-left"
+   },
+   "reconstruction_mask_path": "res://assets/characters/base/reconstruction_masks_v3/leg_near/reconstruction_mask.png",
+   "original_visible_mask_path": "res://assets/characters/base/reconstruction_masks_v3/leg_near/original_visible_mask.png",
+   "reconstructed_pixel_count": 18141,
+   "confidence": "medium",
+   "test_pivot_hint": {
+    "joint": "pelvis_leg_near",
+    "source": [
+     570.1,
+     873.4
+    ],
+    "character": [
+     -92.68158687646462,
+     -343.6
+    ],
+    "kind": "test_pivot"
+   },
+   "texture_version": "v3 (Module 05.1 hip extension)"
+  },
+  {
+   "id": "leg_far",
+   "node_name": "LegFar",
+   "texture_path": "res://assets/characters/base/parts_completed_v2/leg_far.png",
+   "texture_sha256": "6002c10551d40b88d0fbc94b16eec06ba5340386e2d52e4180e8be424af3e0d8",
+   "texture_mode": "RGBA",
+   "raw_texture_path": "res://assets/characters/base/parts_raw/leg_far.png",
+   "source_offset": [
+    640.0,
+    783.0
+   ],
+   "texture_size": [
+    148,
+    335
+   ],
+   "source_bounds": [
+    640.0,
+    783.0,
+    788.0,
+    1118.0
+   ],
+   "character_bounds": [
+    -22.781586876464644,
+    -434.0,
+    125.21841312353536,
+    -99.0
+   ],
+   "z_index": 1,
+   "visible": true,
+   "parent_group": "FarLegGroup",
+   "transform": {
+    "position": [
+     -22.781586876464644,
+     -434.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "space": "character_local",
+    "convention": "Sprite2D.centered=false, offset=(0,0): position = texture top-left"
+   },
+   "reconstruction_mask_path": "res://assets/characters/base/reconstruction_masks_v2/leg_far/reconstruction_mask.png",
+   "original_visible_mask_path": "res://assets/characters/base/reconstruction_masks_v2/leg_far/original_visible_mask.png",
+   "reconstructed_pixel_count": 11432,
+   "confidence": "medium",
+   "test_pivot_hint": {
+    "joint": "pelvis_leg_far",
+    "source": [
+     708.9,
+     815.8
+    ],
+    "character": [
+     46.11841312353533,
+     -401.20000000000005
+    ],
+    "kind": "test_pivot"
+   }
+  },
+  {
+   "id": "boot_near",
+   "node_name": "BootNear",
+   "texture_path": "res://assets/characters/base/parts_completed_v2/boot_near.png",
+   "texture_sha256": "b0fe0e803fbf8085c2128721035bda49109434489f927182967f6db34d404291",
+   "texture_mode": "RGBA",
+   "raw_texture_path": "res://assets/characters/base/parts_raw/boot_near.png",
+   "source_offset": [
+    425.0,
+    1079.0
+   ],
+   "texture_size": [
+    186,
+    143
+   ],
+   "source_bounds": [
+    425.0,
+    1079.0,
+    611.0,
+    1222.0
+   ],
+   "character_bounds": [
+    -237.78158687646464,
+    -138.0,
+    -51.781586876464644,
+    5.0
+   ],
+   "z_index": 4,
+   "visible": true,
+   "parent_group": "NearLegGroup",
+   "transform": {
+    "position": [
+     -237.78158687646464,
+     -138.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "space": "character_local",
+    "convention": "Sprite2D.centered=false, offset=(0,0): position = texture top-left"
+   },
+   "reconstruction_mask_path": "res://assets/characters/base/reconstruction_masks_v2/boot_near/reconstruction_mask.png",
+   "original_visible_mask_path": "res://assets/characters/base/reconstruction_masks_v2/boot_near/original_visible_mask.png",
+   "reconstructed_pixel_count": 0,
+   "confidence": "high",
+   "test_pivot_hint": {
+    "joint": "leg_near_boot_near",
+    "source": [
+     503.5,
+     1097.9
+    ],
+    "character": [
+     -159.28158687646464,
+     -119.09999999999991
+    ],
+    "kind": "test_pivot"
+   }
+  },
+  {
+   "id": "boot_far",
+   "node_name": "BootFar",
+   "texture_path": "res://assets/characters/base/parts_completed_v2/boot_far.png",
+   "texture_sha256": "fe8761ac86fa5ba068e403444d19bb7c3fa31544a47ee69b5b206a376c211201",
+   "texture_mode": "RGBA",
+   "raw_texture_path": "res://assets/characters/base/parts_raw/boot_far.png",
+   "source_offset": [
+    648.0,
+    1056.0
+   ],
+   "texture_size": [
+    213,
+    155
+   ],
+   "source_bounds": [
+    648.0,
+    1056.0,
+    861.0,
+    1211.0
+   ],
+   "character_bounds": [
+    -14.781586876464644,
+    -161.0,
+    198.21841312353536,
+    -6.0
+   ],
+   "z_index": 2,
+   "visible": true,
+   "parent_group": "FarLegGroup",
+   "transform": {
+    "position": [
+     -14.781586876464644,
+     -161.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "space": "character_local",
+    "convention": "Sprite2D.centered=false, offset=(0,0): position = texture top-left"
+   },
+   "reconstruction_mask_path": "res://assets/characters/base/reconstruction_masks_v2/boot_far/reconstruction_mask.png",
+   "original_visible_mask_path": "res://assets/characters/base/reconstruction_masks_v2/boot_far/original_visible_mask.png",
+   "reconstructed_pixel_count": 0,
+   "confidence": "high",
+   "test_pivot_hint": {
+    "joint": "leg_far_boot_far",
+    "source": [
+     704.8,
+     1077.9
+    ],
+    "character": [
+     42.01841312353531,
+     -139.0999999999999
+    ],
+    "kind": "test_pivot"
+   }
+  }
+ ],
+ "joint_hints": [
+  {
+   "id": "head_neck",
+   "parent_part": "neck",
+   "child_part": "head",
+   "test_pivot_source": [
+    636.8,
+    461.0
+   ],
+   "test_pivot_character": [
+    -25.98158687646469,
+    -756.0
+   ],
+   "test_pivot_prior_source": [
+    622.6,
+    460.2
+   ],
+   "kind": "test_pivot",
+   "anatomical_joint": null,
+   "note": "Optimised for overlap coverage in Module 02.1 motion probes. NOT a Skeleton2D joint; Module 04 decides anatomical joints."
+  },
+  {
+   "id": "shoulder_near_torso",
+   "parent_part": "torso",
+   "child_part": "arm_near",
+   "test_pivot_source": [
+    543.0,
+    548.8
+   ],
+   "test_pivot_character": [
+    -119.78158687646464,
+    -668.2
+   ],
+   "test_pivot_prior_source": [
+    542.2,
+    539.1
+   ],
+   "kind": "test_pivot",
+   "anatomical_joint": null,
+   "note": "Optimised for overlap coverage in Module 02.1 motion probes. NOT a Skeleton2D joint; Module 04 decides anatomical joints."
+  },
+  {
+   "id": "shoulder_far_torso",
+   "parent_part": "torso",
+   "child_part": "arm_far",
+   "test_pivot_source": [
+    736.5,
+    560.7
+   ],
+   "test_pivot_character": [
+    73.71841312353536,
+    -656.3
+   ],
+   "test_pivot_prior_source": [
+    735.0,
+    545.0
+   ],
+   "kind": "test_pivot",
+   "anatomical_joint": null,
+   "note": "Optimised for overlap coverage in Module 02.1 motion probes. NOT a Skeleton2D joint; Module 04 decides anatomical joints."
+  },
+  {
+   "id": "pelvis_leg_near",
+   "parent_part": "pelvis",
+   "child_part": "leg_near",
+   "test_pivot_source": [
+    570.1,
+    873.4
+   ],
+   "test_pivot_character": [
+    -92.68158687646462,
+    -343.6
+   ],
+   "test_pivot_prior_source": [
+    565.8,
+    848.0
+   ],
+   "kind": "test_pivot",
+   "anatomical_joint": null,
+   "note": "Optimised for overlap coverage in Module 02.1 motion probes. NOT a Skeleton2D joint; Module 04 decides anatomical joints."
+  },
+  {
+   "id": "pelvis_leg_far",
+   "parent_part": "pelvis",
+   "child_part": "leg_far",
+   "test_pivot_source": [
+    708.9,
+    815.8
+   ],
+   "test_pivot_character": [
+    46.11841312353533,
+    -401.20000000000005
+   ],
+   "test_pivot_prior_source": [
+    716.0,
+    843.5
+   ],
+   "kind": "test_pivot",
+   "anatomical_joint": null,
+   "note": "Optimised for overlap coverage in Module 02.1 motion probes. NOT a Skeleton2D joint; Module 04 decides anatomical joints."
+  },
+  {
+   "id": "leg_near_boot_near",
+   "parent_part": "leg_near",
+   "child_part": "boot_near",
+   "test_pivot_source": [
+    503.5,
+    1097.9
+   ],
+   "test_pivot_character": [
+    -159.28158687646464,
+    -119.09999999999991
+   ],
+   "test_pivot_prior_source": [
+    486.4,
+    1107.6
+   ],
+   "kind": "test_pivot",
+   "anatomical_joint": null,
+   "note": "Optimised for overlap coverage in Module 02.1 motion probes. NOT a Skeleton2D joint; Module 04 decides anatomical joints."
+  },
+  {
+   "id": "leg_far_boot_far",
+   "parent_part": "leg_far",
+   "child_part": "boot_far",
+   "test_pivot_source": [
+    704.8,
+    1077.9
+   ],
+   "test_pivot_character": [
+    42.01841312353531,
+    -139.0999999999999
+   ],
+   "test_pivot_prior_source": [
+    715.4,
+    1095.6
+   ],
+   "kind": "test_pivot",
+   "anatomical_joint": null,
+   "note": "Optimised for overlap coverage in Module 02.1 motion probes. NOT a Skeleton2D joint; Module 04 decides anatomical joints."
+  }
+ ],
+ "technical_debt": [
+  {
+   "id": "TD-01",
+   "area": "far_shoulder",
+   "module_to_resolve": "04 Auto Skeleton / 05 Mesh",
+   "severity": "medium",
+   "issue": "Far shoulder opens a gap at large rotations (stress +-45 deg).",
+   "evidence": {
+    "max_stress_gap_v1_px": 13,
+    "max_stress_gap_v2_px": 101,
+    "metric": "gap_metrics v2"
+   },
+   "proposal": "Anatomical shoulder joint + mesh weights on the sleeve cap; do not grow the reconstruction further."
+  },
+  {
+   "id": "TD-02",
+   "area": "near_shoulder",
+   "module_to_resolve": "05 Mesh",
+   "severity": "low",
+   "issue": "Torso side outline under the near arm is slightly kinked when the arm is raised (+45 deg).",
+   "proposal": "Deform the torso side contour with the arm bone instead of rigid overlap."
+  },
+  {
+   "id": "TD-03",
+   "area": "far_hip",
+   "module_to_resolve": "05 Mesh / Weight Painting",
+   "severity": "medium",
+   "issue": "Far hip still shows gaps at some angles.",
+   "evidence": {
+    "max_gap_v1_px": 129,
+    "max_gap_v2_px": 72,
+    "status": "NEEDS_REVIEW"
+   },
+   "proposal": "Weight the far shorts leg (reconstruction_masks_v2/pelvis/deform_regions/far_shorts_leg.png) to the far thigh bone."
+  },
+  {
+   "id": "TD-04",
+   "area": "waist",
+   "module_to_resolve": "05 Mesh",
+   "severity": "low",
+   "issue": "Upper-body bounce can reveal the waistband area.",
+   "evidence": {
+    "max_gap_v1_px": 52,
+    "max_gap_v2_px": 52,
+    "status": "NEEDS_REVIEW"
+   },
+   "proposal": "Pelvis waist region weighted to the spine root; limit bounce amplitude in animation."
+  },
+  {
+   "id": "TD-05",
+   "area": "pivots",
+   "module_to_resolve": "04 Auto Skeleton",
+   "severity": "high",
+   "issue": "Module 02.1 test pivots were optimised for overlap coverage, not anatomy. E.g. the near-hip test pivot sits close to the lower edge of the shorts, not at a plausible hip joint.",
+   "proposal": "Module 04 derives anatomical joints from pelvis structure and limb lengths; joint_hints keep test pivots for debugging only."
+  },
+  {
+   "id": "TD-06",
+   "area": "module01_far_arm_edge",
+   "module_to_resolve": "01 re-run (needs user approval)",
+   "severity": "medium",
+   "issue": "Ragged half-stroke along the far upper arm / elbow underside, visible when the far arm swings out >= 20 deg. Cause: Module 01 aa_fringe_to_front pass leaked into the far arm's own outline where two outlines merge.",
+   "proposal": "Restrict the fringe transfer to <= 2 px around the front core line and never take pixels lying on the back part's own outline; re-run Module 01 -> 02 -> 02.1 (changes parts_raw, needs explicit approval)."
+  },
+  {
+   "id": "TD-07",
+   "area": "incidental_head_torso",
+   "module_to_resolve": "04/05",
+   "severity": "low",
+   "issue": "Small specks at the chin / back-collar corner when the head tilts (incidental head-torso contact, intentionally not bridged).",
+   "proposal": "Head bone limits + neck mesh."
+  },
+  {
+   "id": "TD-08",
+   "area": "rendering",
+   "module_to_resolve": "03 follow-up",
+   "severity": "medium",
+   "issue": "Source interior alpha is 240-254, not 255: stacked layers let 0.4-6% of underlying reconstructed pixels through (max 3-6 RGB levels in the Python composite).",
+   "proposal": "Accept, or quantise interior alpha to 255 in an export step (would modify texture copies, never the source)."
+  },
+  {
+   "id": "TD-09",
+   "area": "multi_character_layering",
+   "module_to_resolve": "03.1",
+   "severity": "medium",
+   "issue": "z_index per part is relative to the character root; overlapping characters must have root z spaced by >= 10 (or use CanvasGroup) or their parts interleave.",
+   "proposal": "Use CanvasGroup per character or y-sort with z bands in the match scene.",
+   "status": "RESOLVED",
+   "resolution": "scripts/characters/character_depth_sorter.gd: characters ranked by ground Y every frame, rank r -> z_index r*16 (parts keep 0..9, DebugRoot 10); equal Y -> stable child order. Used by CharacterMultiInstanceTest and render_validation. Max characters with band 16: 256 (z max 4096).",
+   "verification": "Godot 4.7.2 overlap_test.gd (ID pass) + validate_overlap.py: with CharacterDepthSorter 0 wrong-order px in A/B/C(24 frames)/D; baseline without sorter: A 1930 px, B 2988 px, C 42048 px in 23/24 frames, D 17 px -> the test detects the bug and the sorter fixes it.",
+   "alternatives_rejected": "y_sort alone (z dominates Y-sort, still interleaves); CanvasGroup per character (22 off-screen passes + extra AA-rim compositing, kept as fallback for whole-character fades)"
+  },
+  {
+   "id": "TD-10",
+   "area": "godot_runtime_verification",
+   "module_to_resolve": "03.1",
+   "severity": "high",
+   "status": "PARTIALLY_RESOLVED",
+   "issue": "Godot runtime verified on Linux (Godot 4.7.2 official, gl_compatibility/opengl3, Mesa llvmpipe under Xvfb): T00-T12 + overlap PASS via run_module03_verification.sh. Remaining: run_module03_verification.ps1/.bat not executed on real Windows; frame times measured on llvmpipe (software GL) are not device numbers.",
+   "proposal": "Run run_module03_verification.bat once on the Windows dev machine; measure FPS on a real Android/iOS device in a later module."
+  },
+  {
+   "id": "TD-11",
+   "area": "texture_import",
+   "module_to_resolve": "03.1 (decision) / 05",
+   "severity": "low",
+   "status": "NEEDS_REVIEW",
+   "issue": "Import option process/fix_alpha_border=true recolours rim pixels with alpha < 20 to the nearest opaque colour (dark lineart). Godot render vs Python composite: alpha identical, position/silhouette/bbox/ground contact identical, opaque max diff 1; 982 rim px (all alpha < 20) differ in RGB, max 15/255 on a checker background, p99.9 = 1. Control run with fix_alpha_border=false (temporary copy of the project) gives max diff 1 everywhere -> cause confirmed.",
+   "proposal": "Keep true (prevents light halos when mipmapped/downscaled to 64-128 px on mobile). Revisit only if exact pixel parity with the Python composite is required."
+  }
+ ],
+ "validation_errors": [],
+ "definition_version": "4.0.0",
+ "parent_definition": "character_definition_v3.json"
+}

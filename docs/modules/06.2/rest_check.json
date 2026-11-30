@@ -1,0 +1,60 @@
+{
+ "reference": "tests/auto_weights/results/render/rest_optimized_1254.png",
+ "reference_stats": {
+  "bbox": [
+   369,
+   47,
+   888,
+   1221
+  ],
+  "ground_row": 1221,
+  "ground_centre_x": 538.07
+ },
+ "variants": {
+  "m06": {
+   "changed_px": 0,
+   "max_channel_diff": 0,
+   "bbox": [
+    369,
+    47,
+    888,
+    1221
+   ],
+   "ground_row": 1221,
+   "ground_centre_x": 538.07,
+   "bbox_identical": true,
+   "ground_anchor_identical": true,
+   "status": "PASS"
+  },
+  "v12_w2": {
+   "changed_px": 0,
+   "max_channel_diff": 0,
+   "bbox": [
+    369,
+    47,
+    888,
+    1221
+   ],
+   "ground_row": 1221,
+   "ground_centre_x": 538.07,
+   "bbox_identical": true,
+   "ground_anchor_identical": true,
+   "status": "PASS"
+  },
+  "v13": {
+   "changed_px": 1178,
+   "max_channel_diff": 3,
+   "bbox": [
+    369,
+    47,
+    888,
+    1221
+   ],
+   "ground_row": 1221,
+   "ground_centre_x": 538.07,
+   "bbox_identical": true,
+   "ground_anchor_identical": true,
+   "status": "BLOCKED_NEEDS_REVIEW"
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "module": "06.2B",
+ "analyses": [
+  "iter0"
+ ],
+ "pose_count": 56,
+ "original_texture": {
+  "path": "res://assets/characters/base/parts_completed_v2/neck.png",
+  "sha256": "6bf0c315205ec84323910b4ce813b2a624817753835631623df187ba9b2c47ac",
+  "source_offset": [
+   586.0,
+   404.0
+  ],
+  "size": [
+   101,
+   141
+  ]
+ },
+ "new_texture": {
+  "path": "res://assets/characters/base/parts_completed_v3/neck_v3.png",
+  "sha256": "a3d34371a6fc15c117990243d5118486d4e5d9de3485f24940e3beac33b4f79c",
+  "source_offset": [
+   574.0,
+   404.0
+  ],
+  "size": [
+   137,
+   142
+  ]
+ },
+ "added_px": 1182,
+ "needed_px": 1143,
+ "needed_but_visible_at_rest_px": 1066,
+ "unattributed_gap_px": [
+  3141
+ ],
+ "original_pixels_preserved": true,
+ "canvas_expanded": [
+  true
+ ],
+ "algorithm": {
+  "mapping": "inverse LBS of the nearest deformed neck vertex (character space)",
+  "max_attach_px": 22.0,
+  "dilate_px": 2,
+  "hidden_rule": "head alpha >= 252 or torso alpha >= 252 (both drawn above the neck, z 8 / 7 vs 6); interiors are 252-254 (TD-08) -> not bit-exact",
+  "smoothing": "binary closing r=3 + hole fill inside the hidden mask; components touching the original neck only",
+  "colour": "nearest original skin pixel (alpha 255, lum >= 110) + 3x3 mean on new pixels",
+  "outline_added": false
+ },
+ "masks": {
+  "reconstruction_mask.png": "res://assets/characters/base/reconstruction_masks_v4/neck/reconstruction_mask.png",
+  "original_pixel_protection_mask.png": "res://assets/characters/base/reconstruction_masks_v4/neck/original_pixel_protection_mask.png",
+  "rest_hidden_region_mask.png": "res://assets/characters/base/reconstruction_masks_v4/neck/rest_hidden_region_mask.png",
+  "pose_needed_mask.png": "res://assets/characters/base/reconstruction_masks_v4/neck/pose_needed_mask.png",
+  "needed_but_visible_at_rest_mask.png": "res://assets/characters/base/reconstruction_masks_v4/neck/needed_but_visible_at_rest_mask.png"
+ }
+}

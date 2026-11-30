@@ -1,0 +1,244 @@
+{
+  "fail_count": 0,
+  "godot_version": "4.7.2-stable (official)",
+  "mesh_definition": "res://assets/characters/base/metadata/mesh_definition_v1_3.json",
+  "mesh_set": "v1_3_weighted",
+  "passed": true,
+  "tests": [
+    {
+      "details": {
+        "AutoMeshPreview.tscn": {
+          "loaded": true,
+          "mesh_characters": 1,
+          "valid": 1
+        },
+        "MeshBaseCharacter.tscn": {
+          "loaded": true,
+          "mesh_characters": 1,
+          "valid": 1
+        },
+        "MeshMultiInstanceTest.tscn": {
+          "loaded": true,
+          "mesh_characters": 22,
+          "valid": 22
+        }
+      },
+      "id": "M00",
+      "name": "Module 05 scenes load and build",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "errors": [],
+        "meshes": 7,
+        "negative_cases": {
+          "missing_key_rejected": true,
+          "out_of_range_index_rejected": true,
+          "uv_length_mismatch_rejected": true
+        }
+      },
+      "id": "M01",
+      "name": "Mesh definition validation",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "mismatch": []
+      },
+      "id": "M02",
+      "name": "Texture hash consistency",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "character": "(662.7816, 1217.0)",
+        "character_definition_hash_matches": true,
+        "mesh": "(662.7816, 1217.0)",
+        "skeleton": "(662.7816, 1217.0)"
+      },
+      "id": "M03",
+      "name": "Character origin consistency",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "skeleton_hash_matches": true,
+        "validate_skeleton": []
+      },
+      "id": "M04",
+      "name": "Skeleton definition consistency (22 bones, rest unchanged)",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "rigid": [
+          "boot_far",
+          "boot_near",
+          "head"
+        ],
+        "validate_renderer": {
+          "errors": [],
+          "mesh_parts": 7,
+          "passed": true,
+          "rigid_parts": 3
+        }
+      },
+      "id": "M05",
+      "name": "Renderer count: 7 mesh, 3 rigid",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "arm_far": {
+          "internal": 93,
+          "min_triangle_area": 22.9621887207031,
+          "triangles": 249,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 158
+        },
+        "arm_near": {
+          "internal": 121,
+          "min_triangle_area": 26.2692184448242,
+          "triangles": 315,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 196
+        },
+        "leg_far": {
+          "internal": 116,
+          "min_triangle_area": 31.359001159668,
+          "triangles": 299,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 185
+        },
+        "leg_near": {
+          "internal": 156,
+          "min_triangle_area": 21.8956680297852,
+          "triangles": 397,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 243
+        },
+        "neck": {
+          "internal": 74,
+          "min_triangle_area": 13.5,
+          "triangles": 205,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 133
+        },
+        "pelvis": {
+          "internal": 135,
+          "min_triangle_area": 24.5,
+          "triangles": 336,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 203
+        },
+        "torso": {
+          "internal": 99,
+          "min_triangle_area": 49.3174819946289,
+          "triangles": 262,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 165
+        }
+      },
+      "id": "M09",
+      "name": "Triangle index validity (runtime Polygon2D.polygons)",
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "id": "M10",
+      "name": "No degenerate triangles (runtime)",
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "id": "M11",
+      "name": "No duplicate triangles (runtime)",
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "id": "M12",
+      "name": "Triangle winding consistency (runtime)",
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "id": "M14",
+      "name": "UV array length (runtime)",
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "id": "M15",
+      "name": "UV coordinate correctness (runtime: uv == texture-local vertex, pixels, no texture transform)",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "assembly": [],
+        "errors": []
+      },
+      "id": "M18",
+      "name": "Polygon2D actual runtime build",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "M19",
+      "name": "Skeleton binding smoke test (NodePaths, bone paths, weight arrays, sum = 1)",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "cases": 16,
+        "max_px": 0.000246040581259876
+      },
+      "id": "M20-data",
+      "name": "Single-bone CPU skinning == rigid sprite transform",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "max_vertex_drift_px": 0.000125827195006423
+      },
+      "id": "M25",
+      "name": "Rest Pose reset (mesh vertices back to rest, both skinned modes)",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "bone2d": 22,
+        "polygon2d": 7,
+        "render_roots": 1,
+        "renderer_valid": true,
+        "skeleton2d": 1,
+        "sprite2d": 3
+      },
+      "id": "M26",
+      "name": "Renderer rebuild without duplicates (10 rebuilds, 5 rigid<->mesh swaps, skeleton-only rebuild)",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "A_arm_bent": true,
+        "A_leg_untouched": true,
+        "B_leg_bent": true,
+        "build_22_ms": 217.552,
+        "distinct_polygon2d": 154,
+        "distinct_skeletons": 22,
+        "mesh_definition_shared": true,
+        "mutation_isolated": true,
+        "others_unchanged": true,
+        "scene_nodes": 968,
+        "scene_triangles": 45386,
+        "scene_vertices": 28226,
+        "textures_shared": true
+      },
+      "id": "M27",
+      "name": "22-instance independence",
+      "status": "PASS"
+    }
+  ]
+}
