@@ -1,0 +1,1687 @@
+{
+ "generated_by": "holdout_eval.py",
+ "render_seconds": 174.2,
+ "render_cache": {
+  "jobs": 2674,
+  "cache_hits": 1337,
+  "cache_misses": 1337,
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "use_cache": true
+ },
+ "variants": [
+  "m06",
+  "v12_w2"
+ ],
+ "sets": {
+  "holdout_m06": {
+   "pose_count": 120,
+   "source": "pose_sets_v2.json[holdout]"
+  },
+  "holdout_v2": {
+   "pose_count": 120,
+   "source": "pose_sets_v2.json[holdout_v2]"
+  },
+  "near_limit": {
+   "pose_count": 40,
+   "source": "pose_sets_v2.json[near_limit]"
+  },
+  "stress_group": {
+   "pose_count": 40,
+   "source": "pose_sets_v2.json[stress_group]"
+  },
+  "production": {
+   "pose_count": 26,
+   "source": "pose_sets_v2.json[production]"
+  }
+ },
+ "seeds": {
+  "holdout_m06": "Module 06 holdout seed (unchanged)",
+  "holdout_v2": {
+   "seed": 20261201,
+   "count": 120,
+   "active_bones_min": 3,
+   "active_bones_max": 10,
+   "near_limit_count": 40,
+   "stress_count": 40,
+   "note": "Module 06.1 holdout: never used for tuning; Module 06 holdout (seed 20261130) kept for regression"
+  }
+ },
+ "image_metrics": {
+  "holdout_m06": {
+   "m06": {
+    "measurements": 507,
+    "visible_deformation_gap_sum_px": 4529,
+    "visible_deformation_gap_max_px": 183,
+    "m06_excess_sum_px": 6146,
+    "m06_largest_excess_max_px": 181,
+    "inverted_triangles": 0,
+    "poses_with_inversion": 0,
+    "outline_breaks_max": 6
+   },
+   "v12_w2": {
+    "measurements": 507,
+    "visible_deformation_gap_sum_px": 2891,
+    "visible_deformation_gap_max_px": 107,
+    "m06_excess_sum_px": 4068,
+    "m06_largest_excess_max_px": 182,
+    "inverted_triangles": 0,
+    "poses_with_inversion": 0,
+    "outline_breaks_max": 7
+   }
+  },
+  "holdout_v2": {
+   "m06": {
+    "measurements": 529,
+    "visible_deformation_gap_sum_px": 4860,
+    "visible_deformation_gap_max_px": 206,
+    "m06_excess_sum_px": 5400,
+    "m06_largest_excess_max_px": 201,
+    "inverted_triangles": 0,
+    "poses_with_inversion": 0,
+    "outline_breaks_max": 5
+   },
+   "v12_w2": {
+    "measurements": 529,
+    "visible_deformation_gap_sum_px": 3516,
+    "visible_deformation_gap_max_px": 124,
+    "m06_excess_sum_px": 3949,
+    "m06_largest_excess_max_px": 135,
+    "inverted_triangles": 0,
+    "poses_with_inversion": 0,
+    "outline_breaks_max": 8
+   }
+  },
+  "near_limit": {
+   "m06": {
+    "measurements": 112,
+    "visible_deformation_gap_sum_px": 557,
+    "visible_deformation_gap_max_px": 85,
+    "m06_excess_sum_px": 765,
+    "m06_largest_excess_max_px": 82,
+    "inverted_triangles": 0,
+    "poses_with_inversion": 0,
+    "outline_breaks_max": 3
+   },
+   "v12_w2": {
+    "measurements": 112,
+    "visible_deformation_gap_sum_px": 459,
+    "visible_deformation_gap_max_px": 88,
+    "m06_excess_sum_px": 676,
+    "m06_largest_excess_max_px": 112,
+    "inverted_triangles": 0,
+    "poses_with_inversion": 0,
+    "outline_breaks_max": 6
+   }
+  },
+  "stress_group": {
+   "m06": {
+    "measurements": 66,
+    "visible_deformation_gap_sum_px": 1035,
+    "visible_deformation_gap_max_px": 168,
+    "m06_excess_sum_px": 1081,
+    "m06_largest_excess_max_px": 167,
+    "inverted_triangles": 12,
+    "poses_with_inversion": 11,
+    "outline_breaks_max": 9
+   },
+   "v12_w2": {
+    "measurements": 66,
+    "visible_deformation_gap_sum_px": 436,
+    "visible_deformation_gap_max_px": 106,
+    "m06_excess_sum_px": 432,
+    "m06_largest_excess_max_px": 104,
+    "inverted_triangles": 38,
+    "poses_with_inversion": 12,
+    "outline_breaks_max": 14
+   }
+  },
+  "production": {
+   "m06": {
+    "measurements": 112,
+    "visible_deformation_gap_sum_px": 814,
+    "visible_deformation_gap_max_px": 171,
+    "m06_excess_sum_px": 960,
+    "m06_largest_excess_max_px": 171,
+    "inverted_triangles": 0,
+    "poses_with_inversion": 0,
+    "outline_breaks_max": 4
+   },
+   "v12_w2": {
+    "measurements": 112,
+    "visible_deformation_gap_sum_px": 482,
+    "visible_deformation_gap_max_px": 45,
+    "m06_excess_sum_px": 561,
+    "m06_largest_excess_max_px": 84,
+    "inverted_triangles": 0,
+    "poses_with_inversion": 0,
+    "outline_breaks_max": 9
+   }
+  }
+ },
+ "cpu_metrics": {
+  "holdout_m06": {
+   "m06": {
+    "poses": 120,
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.0567,
+    "edge_stretch_max": 1.857
+   },
+   "v12_w2": {
+    "poses": 120,
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.0355,
+    "edge_stretch_max": 1.907
+   }
+  },
+  "holdout_v2": {
+   "m06": "not evaluated by this weight set (Module 06 had no such pose set)",
+   "v12_w2": {
+    "poses": 120,
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.0372,
+    "edge_stretch_max": 1.891
+   }
+  },
+  "near_limit": {
+   "m06": "not evaluated by this weight set (Module 06 had no such pose set)",
+   "v12_w2": {
+    "poses": 40,
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.0474,
+    "edge_stretch_max": 1.972
+   }
+  },
+  "stress_group": {
+   "m06": "not evaluated by this weight set (Module 06 had no such pose set)",
+   "v12_w2": {
+    "poses": 40,
+    "inverted": 37,
+    "degenerate": 2,
+    "min_area_ratio": -0.1632,
+    "edge_stretch_max": 2.452
+   }
+  },
+  "production": {
+   "m06": {
+    "poses": 26,
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.0485,
+    "edge_stretch_max": 2.313
+   },
+   "v12_w2": {
+    "poses": 26,
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.0191,
+    "edge_stretch_max": 2.266
+   }
+  }
+ },
+ "worst8": {
+  "holdout_m06": {
+   "visible_deformation_gap_px": [
+    {
+     "job": "holdout_m06__holdout_075__elbow_near__v12_w2",
+     "pose": "holdout_075",
+     "joint": "elbow_near",
+     "final": 107,
+     "m06": 25
+    },
+    {
+     "job": "holdout_m06__holdout_089__neck__v12_w2",
+     "pose": "holdout_089",
+     "joint": "neck",
+     "final": 98,
+     "m06": 93
+    },
+    {
+     "job": "holdout_m06__holdout_037__knee_far__v12_w2",
+     "pose": "holdout_037",
+     "joint": "knee_far",
+     "final": 92,
+     "m06": 64
+    },
+    {
+     "job": "holdout_m06__holdout_105__neck__v12_w2",
+     "pose": "holdout_105",
+     "joint": "neck",
+     "final": 88,
+     "m06": 82
+    },
+    {
+     "job": "holdout_m06__holdout_009__knee_far__v12_w2",
+     "pose": "holdout_009",
+     "joint": "knee_far",
+     "final": 74,
+     "m06": 59
+    },
+    {
+     "job": "holdout_m06__holdout_083__knee_far__v12_w2",
+     "pose": "holdout_083",
+     "joint": "knee_far",
+     "final": 73,
+     "m06": 65
+    },
+    {
+     "job": "holdout_m06__holdout_107__waist__v12_w2",
+     "pose": "holdout_107",
+     "joint": "waist",
+     "final": 70,
+     "m06": 63
+    },
+    {
+     "job": "holdout_m06__holdout_012__neck__v12_w2",
+     "pose": "holdout_012",
+     "joint": "neck",
+     "final": 63,
+     "m06": 60
+    }
+   ],
+   "m06_largest_excess_px": [
+    {
+     "job": "holdout_m06__holdout_030__elbow_near__v12_w2",
+     "pose": "holdout_030",
+     "joint": "elbow_near",
+     "final": 182,
+     "m06": 107
+    },
+    {
+     "job": "holdout_m06__holdout_071__elbow_near__v12_w2",
+     "pose": "holdout_071",
+     "joint": "elbow_near",
+     "final": 158,
+     "m06": 80
+    },
+    {
+     "job": "holdout_m06__holdout_083__elbow_near__v12_w2",
+     "pose": "holdout_083",
+     "joint": "elbow_near",
+     "final": 143,
+     "m06": 69
+    },
+    {
+     "job": "holdout_m06__holdout_103__elbow_near__v12_w2",
+     "pose": "holdout_103",
+     "joint": "elbow_near",
+     "final": 121,
+     "m06": 52
+    },
+    {
+     "job": "holdout_m06__holdout_075__elbow_near__v12_w2",
+     "pose": "holdout_075",
+     "joint": "elbow_near",
+     "final": 116,
+     "m06": 32
+    },
+    {
+     "job": "holdout_m06__holdout_084__knee_far__v12_w2",
+     "pose": "holdout_084",
+     "joint": "knee_far",
+     "final": 109,
+     "m06": 38
+    },
+    {
+     "job": "holdout_m06__holdout_070__elbow_near__v12_w2",
+     "pose": "holdout_070",
+     "joint": "elbow_near",
+     "final": 101,
+     "m06": 33
+    },
+    {
+     "job": "holdout_m06__holdout_037__knee_far__v12_w2",
+     "pose": "holdout_037",
+     "joint": "knee_far",
+     "final": 100,
+     "m06": 51
+    }
+   ],
+   "min_area_ratio": [
+    {
+     "job": "holdout_m06__holdout_005__knee_far__v12_w2",
+     "pose": "holdout_005",
+     "joint": "knee_far",
+     "final": 0.0355,
+     "m06": 0.0653
+    },
+    {
+     "job": "holdout_m06__holdout_076__elbow_far__v12_w2",
+     "pose": "holdout_076",
+     "joint": "elbow_far",
+     "final": 0.0358,
+     "m06": 0.0575
+    },
+    {
+     "job": "holdout_m06__holdout_059__elbow_far__v12_w2",
+     "pose": "holdout_059",
+     "joint": "elbow_far",
+     "final": 0.0378,
+     "m06": 0.058
+    },
+    {
+     "job": "holdout_m06__holdout_054__knee_near__v12_w2",
+     "pose": "holdout_054",
+     "joint": "knee_near",
+     "final": 0.0583,
+     "m06": 0.0567
+    },
+    {
+     "job": "holdout_m06__holdout_030__knee_far__v12_w2",
+     "pose": "holdout_030",
+     "joint": "knee_far",
+     "final": 0.0591,
+     "m06": 0.0776
+    },
+    {
+     "job": "holdout_m06__holdout_055__elbow_far__v12_w2",
+     "pose": "holdout_055",
+     "joint": "elbow_far",
+     "final": 0.0635,
+     "m06": 0.0663
+    },
+    {
+     "job": "holdout_m06__holdout_070__elbow_near__v12_w2",
+     "pose": "holdout_070",
+     "joint": "elbow_near",
+     "final": 0.0674,
+     "m06": 0.0645
+    },
+    {
+     "job": "holdout_m06__holdout_075__elbow_near__v12_w2",
+     "pose": "holdout_075",
+     "joint": "elbow_near",
+     "final": 0.0707,
+     "m06": 0.0703
+    }
+   ],
+   "edge_stretch_max": [
+    {
+     "job": "holdout_m06__holdout_062__shoulder_far__v12_w2",
+     "pose": "holdout_062",
+     "joint": "shoulder_far",
+     "final": 1.9071,
+     "m06": 1.8565
+    },
+    {
+     "job": "holdout_m06__holdout_076__elbow_far__v12_w2",
+     "pose": "holdout_076",
+     "joint": "elbow_far",
+     "final": 1.8957,
+     "m06": 1.5949
+    },
+    {
+     "job": "holdout_m06__holdout_059__elbow_far__v12_w2",
+     "pose": "holdout_059",
+     "joint": "elbow_far",
+     "final": 1.893,
+     "m06": 1.5931
+    },
+    {
+     "job": "holdout_m06__holdout_055__elbow_far__v12_w2",
+     "pose": "holdout_055",
+     "joint": "elbow_far",
+     "final": 1.8602,
+     "m06": 1.5703
+    },
+    {
+     "job": "holdout_m06__holdout_066__elbow_far__v12_w2",
+     "pose": "holdout_066",
+     "joint": "elbow_far",
+     "final": 1.8495,
+     "m06": 1.5629
+    },
+    {
+     "job": "holdout_m06__holdout_066__shoulder_far__v12_w2",
+     "pose": "holdout_066",
+     "joint": "shoulder_far",
+     "final": 1.8495,
+     "m06": 1.5629
+    },
+    {
+     "job": "holdout_m06__holdout_072__elbow_far__v12_w2",
+     "pose": "holdout_072",
+     "joint": "elbow_far",
+     "final": 1.8428,
+     "m06": 1.5582
+    },
+    {
+     "job": "holdout_m06__holdout_019__elbow_far__v12_w2",
+     "pose": "holdout_019",
+     "joint": "elbow_far",
+     "final": 1.8137,
+     "m06": 1.5482
+    }
+   ],
+   "outline_breaks_vs_rest": [
+    {
+     "job": "holdout_m06__holdout_021__knee_far__v12_w2",
+     "pose": "holdout_021",
+     "joint": "knee_far",
+     "final": 7,
+     "m06": 0
+    },
+    {
+     "job": "holdout_m06__holdout_024__elbow_far__v12_w2",
+     "pose": "holdout_024",
+     "joint": "elbow_far",
+     "final": 7,
+     "m06": 3
+    },
+    {
+     "job": "holdout_m06__holdout_051__knee_far__v12_w2",
+     "pose": "holdout_051",
+     "joint": "knee_far",
+     "final": 7,
+     "m06": 1
+    },
+    {
+     "job": "holdout_m06__holdout_060__elbow_far__v12_w2",
+     "pose": "holdout_060",
+     "joint": "elbow_far",
+     "final": 7,
+     "m06": 6
+    },
+    {
+     "job": "holdout_m06__holdout_030__knee_far__v12_w2",
+     "pose": "holdout_030",
+     "joint": "knee_far",
+     "final": 6,
+     "m06": 1
+    },
+    {
+     "job": "holdout_m06__holdout_097__knee_far__v12_w2",
+     "pose": "holdout_097",
+     "joint": "knee_far",
+     "final": 6,
+     "m06": 1
+    },
+    {
+     "job": "holdout_m06__holdout_005__knee_far__v12_w2",
+     "pose": "holdout_005",
+     "joint": "knee_far",
+     "final": 5,
+     "m06": 2
+    },
+    {
+     "job": "holdout_m06__holdout_028__elbow_far__v12_w2",
+     "pose": "holdout_028",
+     "joint": "elbow_far",
+     "final": 5,
+     "m06": 4
+    }
+   ]
+  },
+  "holdout_v2": {
+   "visible_deformation_gap_px": [
+    {
+     "job": "holdout_v2__holdout2_012__elbow_near__v12_w2",
+     "pose": "holdout2_012",
+     "joint": "elbow_near",
+     "final": 124,
+     "m06": 38
+    },
+    {
+     "job": "holdout_v2__holdout2_076__elbow_near__v12_w2",
+     "pose": "holdout2_076",
+     "joint": "elbow_near",
+     "final": 113,
+     "m06": 34
+    },
+    {
+     "job": "holdout_v2__holdout2_032__knee_near__v12_w2",
+     "pose": "holdout2_032",
+     "joint": "knee_near",
+     "final": 102,
+     "m06": 27
+    },
+    {
+     "job": "holdout_v2__holdout2_080__neck__v12_w2",
+     "pose": "holdout2_080",
+     "joint": "neck",
+     "final": 91,
+     "m06": 92
+    },
+    {
+     "job": "holdout_v2__holdout2_108__neck__v12_w2",
+     "pose": "holdout2_108",
+     "joint": "neck",
+     "final": 91,
+     "m06": 88
+    },
+    {
+     "job": "holdout_v2__holdout2_021__neck__v12_w2",
+     "pose": "holdout2_021",
+     "joint": "neck",
+     "final": 89,
+     "m06": 85
+    },
+    {
+     "job": "holdout_v2__holdout2_064__knee_far__v12_w2",
+     "pose": "holdout2_064",
+     "joint": "knee_far",
+     "final": 87,
+     "m06": 72
+    },
+    {
+     "job": "holdout_v2__holdout2_020__neck__v12_w2",
+     "pose": "holdout2_020",
+     "joint": "neck",
+     "final": 78,
+     "m06": 75
+    }
+   ],
+   "m06_largest_excess_px": [
+    {
+     "job": "holdout_v2__holdout2_012__elbow_near__v12_w2",
+     "pose": "holdout2_012",
+     "joint": "elbow_near",
+     "final": 135,
+     "m06": 45
+    },
+    {
+     "job": "holdout_v2__holdout2_090__elbow_near__v12_w2",
+     "pose": "holdout2_090",
+     "joint": "elbow_near",
+     "final": 127,
+     "m06": 50
+    },
+    {
+     "job": "holdout_v2__holdout2_076__elbow_near__v12_w2",
+     "pose": "holdout2_076",
+     "joint": "elbow_near",
+     "final": 119,
+     "m06": 39
+    },
+    {
+     "job": "holdout_v2__holdout2_035__elbow_near__v12_w2",
+     "pose": "holdout2_035",
+     "joint": "elbow_near",
+     "final": 106,
+     "m06": 35
+    },
+    {
+     "job": "holdout_v2__holdout2_080__neck__v12_w2",
+     "pose": "holdout2_080",
+     "joint": "neck",
+     "final": 91,
+     "m06": 92
+    },
+    {
+     "job": "holdout_v2__holdout2_108__neck__v12_w2",
+     "pose": "holdout2_108",
+     "joint": "neck",
+     "final": 89,
+     "m06": 85
+    },
+    {
+     "job": "holdout_v2__holdout2_021__neck__v12_w2",
+     "pose": "holdout2_021",
+     "joint": "neck",
+     "final": 87,
+     "m06": 83
+    },
+    {
+     "job": "holdout_v2__holdout2_064__knee_far__v12_w2",
+     "pose": "holdout2_064",
+     "joint": "knee_far",
+     "final": 85,
+     "m06": 52
+    }
+   ],
+   "min_area_ratio": [
+    {
+     "job": "holdout_v2__holdout2_009__knee_far__v12_w2",
+     "pose": "holdout2_009",
+     "joint": "knee_far",
+     "final": 0.0372,
+     "m06": 0.0661
+    },
+    {
+     "job": "holdout_v2__holdout2_014__elbow_far__v12_w2",
+     "pose": "holdout2_014",
+     "joint": "elbow_far",
+     "final": 0.0395,
+     "m06": 0.0585
+    },
+    {
+     "job": "holdout_v2__holdout2_049__elbow_far__v12_w2",
+     "pose": "holdout2_049",
+     "joint": "elbow_far",
+     "final": 0.0396,
+     "m06": 0.0586
+    },
+    {
+     "job": "holdout_v2__holdout2_049__shoulder_far__v12_w2",
+     "pose": "holdout2_049",
+     "joint": "shoulder_far",
+     "final": 0.0479,
+     "m06": 0.0586
+    },
+    {
+     "job": "holdout_v2__holdout2_026__knee_far__v12_w2",
+     "pose": "holdout2_026",
+     "joint": "knee_far",
+     "final": 0.0548,
+     "m06": 0.0753
+    },
+    {
+     "job": "holdout_v2__holdout2_034__elbow_far__v12_w2",
+     "pose": "holdout2_034",
+     "joint": "elbow_far",
+     "final": 0.0579,
+     "m06": 0.0643
+    },
+    {
+     "job": "holdout_v2__holdout2_034__shoulder_far__v12_w2",
+     "pose": "holdout2_034",
+     "joint": "shoulder_far",
+     "final": 0.064,
+     "m06": 0.0643
+    },
+    {
+     "job": "holdout_v2__holdout2_058__knee_near__v12_w2",
+     "pose": "holdout2_058",
+     "joint": "knee_near",
+     "final": 0.0647,
+     "m06": 0.0649
+    }
+   ],
+   "edge_stretch_max": [
+    {
+     "job": "holdout_v2__holdout2_014__elbow_far__v12_w2",
+     "pose": "holdout2_014",
+     "joint": "elbow_far",
+     "final": 1.8908,
+     "m06": 1.5915
+    },
+    {
+     "job": "holdout_v2__holdout2_049__elbow_far__v12_w2",
+     "pose": "holdout2_049",
+     "joint": "elbow_far",
+     "final": 1.8907,
+     "m06": 1.5915
+    },
+    {
+     "job": "holdout_v2__holdout2_049__shoulder_far__v12_w2",
+     "pose": "holdout2_049",
+     "joint": "shoulder_far",
+     "final": 1.8907,
+     "m06": 1.5915
+    },
+    {
+     "job": "holdout_v2__holdout2_034__elbow_far__v12_w2",
+     "pose": "holdout2_034",
+     "joint": "elbow_far",
+     "final": 1.8673,
+     "m06": 1.5752
+    },
+    {
+     "job": "holdout_v2__holdout2_034__shoulder_far__v12_w2",
+     "pose": "holdout2_034",
+     "joint": "shoulder_far",
+     "final": 1.8673,
+     "m06": 1.5752
+    },
+    {
+     "job": "holdout_v2__holdout2_073__elbow_far__v12_w2",
+     "pose": "holdout2_073",
+     "joint": "elbow_far",
+     "final": 1.8422,
+     "m06": 1.5578
+    },
+    {
+     "job": "holdout_v2__holdout2_108__knee_far__v12_w2",
+     "pose": "holdout2_108",
+     "joint": "knee_far",
+     "final": 1.8272,
+     "m06": 1.8004
+    },
+    {
+     "job": "holdout_v2__holdout2_086__elbow_far__v12_w2",
+     "pose": "holdout2_086",
+     "joint": "elbow_far",
+     "final": 1.8269,
+     "m06": 1.5509
+    }
+   ],
+   "outline_breaks_vs_rest": [
+    {
+     "job": "holdout_v2__holdout2_009__knee_far__v12_w2",
+     "pose": "holdout2_009",
+     "joint": "knee_far",
+     "final": 8,
+     "m06": 1
+    },
+    {
+     "job": "holdout_v2__holdout2_035__knee_far__v12_w2",
+     "pose": "holdout2_035",
+     "joint": "knee_far",
+     "final": 6,
+     "m06": 0
+    },
+    {
+     "job": "holdout_v2__holdout2_042__elbow_far__v12_w2",
+     "pose": "holdout2_042",
+     "joint": "elbow_far",
+     "final": 6,
+     "m06": 3
+    },
+    {
+     "job": "holdout_v2__holdout2_072__elbow_far__v12_w2",
+     "pose": "holdout2_072",
+     "joint": "elbow_far",
+     "final": 6,
+     "m06": 4
+    },
+    {
+     "job": "holdout_v2__holdout2_005__elbow_far__v12_w2",
+     "pose": "holdout2_005",
+     "joint": "elbow_far",
+     "final": 5,
+     "m06": 3
+    },
+    {
+     "job": "holdout_v2__holdout2_026__knee_far__v12_w2",
+     "pose": "holdout2_026",
+     "joint": "knee_far",
+     "final": 5,
+     "m06": 1
+    },
+    {
+     "job": "holdout_v2__holdout2_069__elbow_far__v12_w2",
+     "pose": "holdout2_069",
+     "joint": "elbow_far",
+     "final": 5,
+     "m06": 3
+    },
+    {
+     "job": "holdout_v2__holdout2_076__knee_far__v12_w2",
+     "pose": "holdout2_076",
+     "joint": "knee_far",
+     "final": 5,
+     "m06": 0
+    }
+   ]
+  },
+  "near_limit": {
+   "visible_deformation_gap_px": [
+    {
+     "job": "near_limit__nearlimit_028__neck__v12_w2",
+     "pose": "nearlimit_028",
+     "joint": "neck",
+     "final": 88,
+     "m06": 85
+    },
+    {
+     "job": "near_limit__nearlimit_025__neck__v12_w2",
+     "pose": "nearlimit_025",
+     "joint": "neck",
+     "final": 84,
+     "m06": 80
+    },
+    {
+     "job": "near_limit__nearlimit_033__waist__v12_w2",
+     "pose": "nearlimit_033",
+     "joint": "waist",
+     "final": 68,
+     "m06": 68
+    },
+    {
+     "job": "near_limit__nearlimit_004__elbow_near__v12_w2",
+     "pose": "nearlimit_004",
+     "joint": "elbow_near",
+     "final": 36,
+     "m06": -2
+    },
+    {
+     "job": "near_limit__nearlimit_010__elbow_near__v12_w2",
+     "pose": "nearlimit_010",
+     "joint": "elbow_near",
+     "final": 32,
+     "m06": 25
+    },
+    {
+     "job": "near_limit__nearlimit_025__shoulder_far__v12_w2",
+     "pose": "nearlimit_025",
+     "joint": "shoulder_far",
+     "final": 19,
+     "m06": 18
+    },
+    {
+     "job": "near_limit__nearlimit_032__elbow_near__v12_w2",
+     "pose": "nearlimit_032",
+     "joint": "elbow_near",
+     "final": 16,
+     "m06": 14
+    },
+    {
+     "job": "near_limit__nearlimit_013__elbow_near__v12_w2",
+     "pose": "nearlimit_013",
+     "joint": "elbow_near",
+     "final": 15,
+     "m06": 19
+    }
+   ],
+   "m06_largest_excess_px": [
+    {
+     "job": "near_limit__nearlimit_004__elbow_near__v12_w2",
+     "pose": "nearlimit_004",
+     "joint": "elbow_near",
+     "final": 112,
+     "m06": 36
+    },
+    {
+     "job": "near_limit__nearlimit_016__elbow_near__v12_w2",
+     "pose": "nearlimit_016",
+     "joint": "elbow_near",
+     "final": 106,
+     "m06": 31
+    },
+    {
+     "job": "near_limit__nearlimit_028__neck__v12_w2",
+     "pose": "nearlimit_028",
+     "joint": "neck",
+     "final": 86,
+     "m06": 82
+    },
+    {
+     "job": "near_limit__nearlimit_025__neck__v12_w2",
+     "pose": "nearlimit_025",
+     "joint": "neck",
+     "final": 84,
+     "m06": 80
+    },
+    {
+     "job": "near_limit__nearlimit_004__head__v12_w2",
+     "pose": "nearlimit_004",
+     "joint": "head",
+     "final": 32,
+     "m06": 33
+    },
+    {
+     "job": "near_limit__nearlimit_029__head__v12_w2",
+     "pose": "nearlimit_029",
+     "joint": "head",
+     "final": 21,
+     "m06": 21
+    },
+    {
+     "job": "near_limit__nearlimit_010__elbow_near__v12_w2",
+     "pose": "nearlimit_010",
+     "joint": "elbow_near",
+     "final": 8,
+     "m06": 8
+    },
+    {
+     "job": "near_limit__nearlimit_012__elbow_far__v12_w2",
+     "pose": "nearlimit_012",
+     "joint": "elbow_far",
+     "final": 7,
+     "m06": 32
+    }
+   ],
+   "min_area_ratio": [
+    {
+     "job": "near_limit__nearlimit_024__knee_far__v12_w2",
+     "pose": "nearlimit_024",
+     "joint": "knee_far",
+     "final": 0.0474,
+     "m06": 0.0714
+    },
+    {
+     "job": "near_limit__nearlimit_014__elbow_far__v12_w2",
+     "pose": "nearlimit_014",
+     "joint": "elbow_far",
+     "final": 0.0569,
+     "m06": 0.064
+    },
+    {
+     "job": "near_limit__nearlimit_037__knee_far__v12_w2",
+     "pose": "nearlimit_037",
+     "joint": "knee_far",
+     "final": 0.0587,
+     "m06": 0.0774
+    },
+    {
+     "job": "near_limit__nearlimit_004__knee_far__v12_w2",
+     "pose": "nearlimit_004",
+     "joint": "knee_far",
+     "final": 0.0606,
+     "m06": 0.0784
+    },
+    {
+     "job": "near_limit__nearlimit_014__shoulder_far__v12_w2",
+     "pose": "nearlimit_014",
+     "joint": "shoulder_far",
+     "final": 0.0631,
+     "m06": 0.064
+    },
+    {
+     "job": "near_limit__nearlimit_004__elbow_near__v12_w2",
+     "pose": "nearlimit_004",
+     "joint": "elbow_near",
+     "final": 0.0693,
+     "m06": 0.0679
+    },
+    {
+     "job": "near_limit__nearlimit_016__elbow_near__v12_w2",
+     "pose": "nearlimit_016",
+     "joint": "elbow_near",
+     "final": 0.0695,
+     "m06": 0.0682
+    },
+    {
+     "job": "near_limit__nearlimit_001__knee_near__v12_w2",
+     "pose": "nearlimit_001",
+     "joint": "knee_near",
+     "final": 0.0765,
+     "m06": 0.0764
+    }
+   ],
+   "edge_stretch_max": [
+    {
+     "job": "near_limit__nearlimit_024__knee_far__v12_w2",
+     "pose": "nearlimit_024",
+     "joint": "knee_far",
+     "final": 1.9718,
+     "m06": 1.939
+    },
+    {
+     "job": "near_limit__nearlimit_014__elbow_far__v12_w2",
+     "pose": "nearlimit_014",
+     "joint": "elbow_far",
+     "final": 1.8686,
+     "m06": 1.6121
+    },
+    {
+     "job": "near_limit__nearlimit_014__shoulder_far__v12_w2",
+     "pose": "nearlimit_014",
+     "joint": "shoulder_far",
+     "final": 1.8686,
+     "m06": 1.6121
+    },
+    {
+     "job": "near_limit__nearlimit_012__elbow_far__v12_w2",
+     "pose": "nearlimit_012",
+     "joint": "elbow_far",
+     "final": 1.7824,
+     "m06": 1.5413
+    },
+    {
+     "job": "near_limit__nearlimit_012__shoulder_far__v12_w2",
+     "pose": "nearlimit_012",
+     "joint": "shoulder_far",
+     "final": 1.7824,
+     "m06": 1.5164
+    },
+    {
+     "job": "near_limit__nearlimit_026__neck__v12_w2",
+     "pose": "nearlimit_026",
+     "joint": "neck",
+     "final": 1.7446,
+     "m06": 1.7886
+    },
+    {
+     "job": "near_limit__nearlimit_026__head__v12_w2",
+     "pose": "nearlimit_026",
+     "joint": "head",
+     "final": 1.7446,
+     "m06": 1.7886
+    },
+    {
+     "job": "near_limit__nearlimit_010__hip_near__v12_w2",
+     "pose": "nearlimit_010",
+     "joint": "hip_near",
+     "final": 1.7387,
+     "m06": 1.7146
+    }
+   ],
+   "outline_breaks_vs_rest": [
+    {
+     "job": "near_limit__nearlimit_024__knee_far__v12_w2",
+     "pose": "nearlimit_024",
+     "joint": "knee_far",
+     "final": 6,
+     "m06": 1
+    },
+    {
+     "job": "near_limit__nearlimit_037__knee_far__v12_w2",
+     "pose": "nearlimit_037",
+     "joint": "knee_far",
+     "final": 6,
+     "m06": 1
+    },
+    {
+     "job": "near_limit__nearlimit_004__knee_far__v12_w2",
+     "pose": "nearlimit_004",
+     "joint": "knee_far",
+     "final": 5,
+     "m06": 1
+    },
+    {
+     "job": "near_limit__nearlimit_039__knee_far__v12_w2",
+     "pose": "nearlimit_039",
+     "joint": "knee_far",
+     "final": 5,
+     "m06": 0
+    },
+    {
+     "job": "near_limit__nearlimit_023__knee_near__v12_w2",
+     "pose": "nearlimit_023",
+     "joint": "knee_near",
+     "final": 4,
+     "m06": 2
+    },
+    {
+     "job": "near_limit__nearlimit_014__elbow_far__v12_w2",
+     "pose": "nearlimit_014",
+     "joint": "elbow_far",
+     "final": 3,
+     "m06": 3
+    },
+    {
+     "job": "near_limit__nearlimit_001__knee_near__v12_w2",
+     "pose": "nearlimit_001",
+     "joint": "knee_near",
+     "final": 2,
+     "m06": 2
+    },
+    {
+     "job": "near_limit__nearlimit_012__elbow_far__v12_w2",
+     "pose": "nearlimit_012",
+     "joint": "elbow_far",
+     "final": 2,
+     "m06": 1
+    }
+   ]
+  },
+  "stress_group": {
+   "visible_deformation_gap_px": [
+    {
+     "job": "stress_group__stress_024__neck__v12_w2",
+     "pose": "stress_024",
+     "joint": "neck",
+     "final": 106,
+     "m06": 101
+    },
+    {
+     "job": "stress_group__stress_028__neck__v12_w2",
+     "pose": "stress_028",
+     "joint": "neck",
+     "final": 88,
+     "m06": 80
+    },
+    {
+     "job": "stress_group__stress_004__neck__v12_w2",
+     "pose": "stress_004",
+     "joint": "neck",
+     "final": 41,
+     "m06": 82
+    },
+    {
+     "job": "stress_group__stress_011__elbow_near__v12_w2",
+     "pose": "stress_011",
+     "joint": "elbow_near",
+     "final": 31,
+     "m06": -8
+    },
+    {
+     "job": "stress_group__stress_035__waist__v12_w2",
+     "pose": "stress_035",
+     "joint": "waist",
+     "final": 29,
+     "m06": 42
+    },
+    {
+     "job": "stress_group__stress_003__shoulder_far__v12_w2",
+     "pose": "stress_003",
+     "joint": "shoulder_far",
+     "final": 25,
+     "m06": 25
+    },
+    {
+     "job": "stress_group__stress_012__elbow_near__v12_w2",
+     "pose": "stress_012",
+     "joint": "elbow_near",
+     "final": 22,
+     "m06": -17
+    },
+    {
+     "job": "stress_group__stress_020__waist__v12_w2",
+     "pose": "stress_020",
+     "joint": "waist",
+     "final": 21,
+     "m06": 10
+    }
+   ],
+   "m06_largest_excess_px": [
+    {
+     "job": "stress_group__stress_024__neck__v12_w2",
+     "pose": "stress_024",
+     "joint": "neck",
+     "final": 104,
+     "m06": 99
+    },
+    {
+     "job": "stress_group__stress_011__elbow_near__v12_w2",
+     "pose": "stress_011",
+     "joint": "elbow_near",
+     "final": 79,
+     "m06": 18
+    },
+    {
+     "job": "stress_group__stress_028__neck__v12_w2",
+     "pose": "stress_028",
+     "joint": "neck",
+     "final": 67,
+     "m06": 59
+    },
+    {
+     "job": "stress_group__stress_012__elbow_near__v12_w2",
+     "pose": "stress_012",
+     "joint": "elbow_near",
+     "final": 30,
+     "m06": -1
+    },
+    {
+     "job": "stress_group__stress_003__shoulder_far__v12_w2",
+     "pose": "stress_003",
+     "joint": "shoulder_far",
+     "final": 18,
+     "m06": 18
+    },
+    {
+     "job": "stress_group__stress_004__neck__v12_w2",
+     "pose": "stress_004",
+     "joint": "neck",
+     "final": 10,
+     "m06": 64
+    },
+    {
+     "job": "stress_group__stress_016__head__v12_w2",
+     "pose": "stress_016",
+     "joint": "head",
+     "final": 8,
+     "m06": 9
+    },
+    {
+     "job": "stress_group__stress_002__shoulder_far__v12_w2",
+     "pose": "stress_002",
+     "joint": "shoulder_far",
+     "final": 2,
+     "m06": 2
+    }
+   ],
+   "min_area_ratio": [
+    {
+     "job": "stress_group__stress_035__elbow_far__v12_w2",
+     "pose": "stress_035",
+     "joint": "elbow_far",
+     "final": -0.1632,
+     "m06": -0.0995
+    },
+    {
+     "job": "stress_group__stress_000__knee_far__v12_w2",
+     "pose": "stress_000",
+     "joint": "knee_far",
+     "final": -0.1624,
+     "m06": 0.0155
+    },
+    {
+     "job": "stress_group__stress_003__elbow_far__v12_w2",
+     "pose": "stress_003",
+     "joint": "elbow_far",
+     "final": -0.1593,
+     "m06": -0.0954
+    },
+    {
+     "job": "stress_group__stress_001__knee_far__v12_w2",
+     "pose": "stress_001",
+     "joint": "knee_far",
+     "final": -0.1375,
+     "m06": 0.0126
+    },
+    {
+     "job": "stress_group__stress_007__knee_far__v12_w2",
+     "pose": "stress_007",
+     "joint": "knee_far",
+     "final": -0.1353,
+     "m06": 0.0125
+    },
+    {
+     "job": "stress_group__stress_000__elbow_far__v12_w2",
+     "pose": "stress_000",
+     "joint": "elbow_far",
+     "final": -0.1132,
+     "m06": -0.0488
+    },
+    {
+     "job": "stress_group__stress_018__elbow_far__v12_w2",
+     "pose": "stress_018",
+     "joint": "elbow_far",
+     "final": -0.107,
+     "m06": -0.0425
+    },
+    {
+     "job": "stress_group__stress_014__knee_near__v12_w2",
+     "pose": "stress_014",
+     "joint": "knee_near",
+     "final": -0.1067,
+     "m06": -0.1297
+    }
+   ],
+   "edge_stretch_max": [
+    {
+     "job": "stress_group__stress_031__hip_far__v12_w2",
+     "pose": "stress_031",
+     "joint": "hip_far",
+     "final": 2.4523,
+     "m06": 2.0563
+    },
+    {
+     "job": "stress_group__stress_030__hip_far__v12_w2",
+     "pose": "stress_030",
+     "joint": "hip_far",
+     "final": 2.3838,
+     "m06": 2.0115
+    },
+    {
+     "job": "stress_group__stress_035__elbow_far__v12_w2",
+     "pose": "stress_035",
+     "joint": "elbow_far",
+     "final": 2.2611,
+     "m06": 1.8013
+    },
+    {
+     "job": "stress_group__stress_003__elbow_far__v12_w2",
+     "pose": "stress_003",
+     "joint": "elbow_far",
+     "final": 2.2462,
+     "m06": 1.791
+    },
+    {
+     "job": "stress_group__stress_003__shoulder_far__v12_w2",
+     "pose": "stress_003",
+     "joint": "shoulder_far",
+     "final": 2.2462,
+     "m06": 1.7766
+    },
+    {
+     "job": "stress_group__stress_006__hip_near__v12_w2",
+     "pose": "stress_006",
+     "joint": "hip_near",
+     "final": 2.2251,
+     "m06": 2.1856
+    },
+    {
+     "job": "stress_group__stress_031__hip_near__v12_w2",
+     "pose": "stress_031",
+     "joint": "hip_near",
+     "final": 2.1116,
+     "m06": 2.0361
+    },
+    {
+     "job": "stress_group__stress_000__elbow_far__v12_w2",
+     "pose": "stress_000",
+     "joint": "elbow_far",
+     "final": 2.0949,
+     "m06": 1.7274
+    }
+   ],
+   "outline_breaks_vs_rest": [
+    {
+     "job": "stress_group__stress_000__knee_far__v12_w2",
+     "pose": "stress_000",
+     "joint": "knee_far",
+     "final": 14,
+     "m06": 7
+    },
+    {
+     "job": "stress_group__stress_001__knee_far__v12_w2",
+     "pose": "stress_001",
+     "joint": "knee_far",
+     "final": 12,
+     "m06": 7
+    },
+    {
+     "job": "stress_group__stress_007__knee_far__v12_w2",
+     "pose": "stress_007",
+     "joint": "knee_far",
+     "final": 12,
+     "m06": 9
+    },
+    {
+     "job": "stress_group__stress_026__knee_far__v12_w2",
+     "pose": "stress_026",
+     "joint": "knee_far",
+     "final": 10,
+     "m06": 2
+    },
+    {
+     "job": "stress_group__stress_014__knee_near__v12_w2",
+     "pose": "stress_014",
+     "joint": "knee_near",
+     "final": 8,
+     "m06": 4
+    },
+    {
+     "job": "stress_group__stress_003__elbow_far__v12_w2",
+     "pose": "stress_003",
+     "joint": "elbow_far",
+     "final": 5,
+     "m06": 0
+    },
+    {
+     "job": "stress_group__stress_035__elbow_far__v12_w2",
+     "pose": "stress_035",
+     "joint": "elbow_far",
+     "final": 5,
+     "m06": 1
+    },
+    {
+     "job": "stress_group__stress_000__elbow_far__v12_w2",
+     "pose": "stress_000",
+     "joint": "elbow_far",
+     "final": 4,
+     "m06": 3
+    }
+   ]
+  },
+  "production": {
+   "visible_deformation_gap_px": [
+    {
+     "job": "production__celebration_pose__elbow_far__v12_w2",
+     "pose": "celebration_pose",
+     "joint": "elbow_far",
+     "final": 45,
+     "m06": 25
+    },
+    {
+     "job": "production__running_stride_a__elbow_far__v12_w2",
+     "pose": "running_stride_a",
+     "joint": "elbow_far",
+     "final": 42,
+     "m06": 53
+    },
+    {
+     "job": "production__running_stride_a__elbow_near__v12_w2",
+     "pose": "running_stride_a",
+     "joint": "elbow_near",
+     "final": 32,
+     "m06": 86
+    },
+    {
+     "job": "production__shooting_contact__waist__v12_w2",
+     "pose": "shooting_contact",
+     "joint": "waist",
+     "final": 31,
+     "m06": 42
+    },
+    {
+     "job": "production__shooting_follow_through__waist__v12_w2",
+     "pose": "shooting_follow_through",
+     "joint": "waist",
+     "final": 31,
+     "m06": 28
+    },
+    {
+     "job": "production__running_anticipation__elbow_far__v12_w2",
+     "pose": "running_anticipation",
+     "joint": "elbow_far",
+     "final": 30,
+     "m06": 23
+    },
+    {
+     "job": "production__head_tilt_left__neck__v12_w2",
+     "pose": "head_tilt_left",
+     "joint": "neck",
+     "final": 28,
+     "m06": 26
+    },
+    {
+     "job": "production__elbow_bend_near__elbow_near__v12_w2",
+     "pose": "elbow_bend_near",
+     "joint": "elbow_near",
+     "final": 26,
+     "m06": -11
+    }
+   ],
+   "m06_largest_excess_px": [
+    {
+     "job": "production__elbow_bend_near__elbow_near__v12_w2",
+     "pose": "elbow_bend_near",
+     "joint": "elbow_near",
+     "final": 84,
+     "m06": 19
+    },
+    {
+     "job": "production__celebration_pose__elbow_far__v12_w2",
+     "pose": "celebration_pose",
+     "joint": "elbow_far",
+     "final": 37,
+     "m06": 4
+    },
+    {
+     "job": "production__running_stride_a__elbow_far__v12_w2",
+     "pose": "running_stride_a",
+     "joint": "elbow_far",
+     "final": 33,
+     "m06": 35
+    },
+    {
+     "job": "production__running_anticipation__elbow_far__v12_w2",
+     "pose": "running_anticipation",
+     "joint": "elbow_far",
+     "final": 26,
+     "m06": 2
+    },
+    {
+     "job": "production__running_stride_a__elbow_near__v12_w2",
+     "pose": "running_stride_a",
+     "joint": "elbow_near",
+     "final": 15,
+     "m06": 54
+    },
+    {
+     "job": "production__shooting_follow_through__elbow_far__v12_w2",
+     "pose": "shooting_follow_through",
+     "joint": "elbow_far",
+     "final": 11,
+     "m06": 2
+    },
+    {
+     "job": "production__head_tilt_left__neck__v12_w2",
+     "pose": "head_tilt_left",
+     "joint": "neck",
+     "final": 10,
+     "m06": 10
+    },
+    {
+     "job": "production__ball_control_pose__knee_near__v12_w2",
+     "pose": "ball_control_pose",
+     "joint": "knee_near",
+     "final": 8,
+     "m06": 12
+    }
+   ],
+   "min_area_ratio": [
+    {
+     "job": "production__knee_bend_far__knee_far__v12_w2",
+     "pose": "knee_bend_far",
+     "joint": "knee_far",
+     "final": 0.0191,
+     "m06": 0.0572
+    },
+    {
+     "job": "production__elbow_bend_far__elbow_far__v12_w2",
+     "pose": "elbow_bend_far",
+     "joint": "elbow_far",
+     "final": 0.0341,
+     "m06": 0.057
+    },
+    {
+     "job": "production__knee_bend_near__knee_near__v12_w2",
+     "pose": "knee_bend_near",
+     "joint": "knee_near",
+     "final": 0.0531,
+     "m06": 0.0501
+    },
+    {
+     "job": "production__shooting_backswing__knee_near__v12_w2",
+     "pose": "shooting_backswing",
+     "joint": "knee_near",
+     "final": 0.0531,
+     "m06": 0.0501
+    },
+    {
+     "job": "production__elbow_bend_near__elbow_near__v12_w2",
+     "pose": "elbow_bend_near",
+     "joint": "elbow_near",
+     "final": 0.0583,
+     "m06": 0.0485
+    },
+    {
+     "job": "production__landing_pose__knee_near__v12_w2",
+     "pose": "landing_pose",
+     "joint": "knee_near",
+     "final": 0.0878,
+     "m06": 0.083
+    },
+    {
+     "job": "production__running_stride_b__knee_far__v12_w2",
+     "pose": "running_stride_b",
+     "joint": "knee_far",
+     "final": 0.1023,
+     "m06": 0.1075
+    },
+    {
+     "job": "production__landing_pose__knee_far__v12_w2",
+     "pose": "landing_pose",
+     "joint": "knee_far",
+     "final": 0.1023,
+     "m06": 0.1075
+    }
+   ],
+   "edge_stretch_max": [
+    {
+     "job": "production__shooting_backswing__knee_near__v12_w2",
+     "pose": "shooting_backswing",
+     "joint": "knee_near",
+     "final": 2.2662,
+     "m06": 2.3128
+    },
+    {
+     "job": "production__shooting_backswing__hip_near__v12_w2",
+     "pose": "shooting_backswing",
+     "joint": "hip_near",
+     "final": 2.2662,
+     "m06": 2.2744
+    },
+    {
+     "job": "production__running_stride_b__knee_far__v12_w2",
+     "pose": "running_stride_b",
+     "joint": "knee_far",
+     "final": 1.972,
+     "m06": 1.928
+    },
+    {
+     "job": "production__elbow_bend_far__elbow_far__v12_w2",
+     "pose": "elbow_bend_far",
+     "joint": "elbow_far",
+     "final": 1.8979,
+     "m06": 1.5965
+    },
+    {
+     "job": "production__running_stride_b__knee_near__v12_w2",
+     "pose": "running_stride_b",
+     "joint": "knee_near",
+     "final": 1.8943,
+     "m06": 1.914
+    },
+    {
+     "job": "production__running_stride_b__hip_near__v12_w2",
+     "pose": "running_stride_b",
+     "joint": "hip_near",
+     "final": 1.8943,
+     "m06": 1.8889
+    },
+    {
+     "job": "production__landing_pose__knee_far__v12_w2",
+     "pose": "landing_pose",
+     "joint": "knee_far",
+     "final": 1.8917,
+     "m06": 1.8551
+    },
+    {
+     "job": "production__running_stride_b__waist__v12_w2",
+     "pose": "running_stride_b",
+     "joint": "waist",
+     "final": 1.8019,
+     "m06": 1.7664
+    }
+   ],
+   "outline_breaks_vs_rest": [
+    {
+     "job": "production__knee_bend_far__knee_far__v12_w2",
+     "pose": "knee_bend_far",
+     "joint": "knee_far",
+     "final": 9,
+     "m06": 1
+    },
+    {
+     "job": "production__running_stride_b__elbow_far__v12_w2",
+     "pose": "running_stride_b",
+     "joint": "elbow_far",
+     "final": 7,
+     "m06": 1
+    },
+    {
+     "job": "production__landing_pose__elbow_far__v12_w2",
+     "pose": "landing_pose",
+     "joint": "elbow_far",
+     "final": 5,
+     "m06": 4
+    },
+    {
+     "job": "production__shooting_backswing__elbow_far__v12_w2",
+     "pose": "shooting_backswing",
+     "joint": "elbow_far",
+     "final": 4,
+     "m06": 2
+    },
+    {
+     "job": "production__shooting_follow_through__elbow_far__v12_w2",
+     "pose": "shooting_follow_through",
+     "joint": "elbow_far",
+     "final": 4,
+     "m06": 2
+    },
+    {
+     "job": "production__landing_pose__knee_near__v12_w2",
+     "pose": "landing_pose",
+     "joint": "knee_near",
+     "final": 4,
+     "m06": 4
+    },
+    {
+     "job": "production__landing_pose__knee_far__v12_w2",
+     "pose": "landing_pose",
+     "joint": "knee_far",
+     "final": 4,
+     "m06": 0
+    },
+    {
+     "job": "production__celebration_pose__hip_near__v12_w2",
+     "pose": "celebration_pose",
+     "joint": "hip_near",
+     "final": 4,
+     "m06": 4
+    }
+   ]
+  }
+ }
+}

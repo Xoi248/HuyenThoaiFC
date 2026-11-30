@@ -1,0 +1,11 @@
+{
+  "generator_version": "05.1.0",
+  "notes": "Module 05.1 override for leg_near only: the anatomical hip is now inside leg_near_v3 -> joint-centred rows across the thigh at the hip (in units of the half-width).",
+  "parts": {
+    "leg_near": {
+      "joints": [{"id": "hip_near", "landmark": "hip_near", "axis_from": "hip_near", "axis_to": "knee_near", "rows": [-0.45, 0.0, 0.45, 0.9], "radius_k": 0.6, "bones": ["pelvis", "thigh_near"]},
+                 {"id": "knee_near", "landmark": "knee_near", "axis_from": "hip_near", "axis_to": "ankle_near", "rows": [-0.9, -0.45, 0.0, 0.45, 0.9], "radius_k": 0.9, "bones": ["thigh_near", "shin_near"]},
+                 {"id": "ankle_near", "landmark": "ankle_near", "axis_from": "knee_near", "axis_to": "ankle_near", "rows": [-0.5, -0.2], "radius_k": 0.5, "bones": ["shin_near", "foot_near"]}]
+    }
+  }
+}

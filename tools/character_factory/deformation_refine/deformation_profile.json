@@ -1,0 +1,73 @@
+{
+ "profile_version": "06.1.0",
+ "adaptive_padding": {
+  "base_pad_px": 4,
+  "candidates_inner_pad_px": [
+   1,
+   2,
+   3
+  ],
+  "half_length_k": 0.55,
+  "ramp_k": 0.35,
+  "lateral_soft_k": 0.12,
+  "note": "zone = inner crease side within half_length (x joint width) along the bisector axis, smooth ramp back to 4 px; outer side 4 px"
+ },
+ "joint_rows": {
+  "elbow": 7,
+  "knee": 7,
+  "neck": 5
+ },
+ "corrective": {
+  "note": "06.1H angle-blend crease corrective; per-joint toggle; hip/ankle/wrist/spine off (hip: Module 05.1 inseam / TD-21 invariants, not a target)",
+  "joints": [
+   {
+    "joint": "elbow_near",
+    "parent_bone": "upper_arm_near",
+    "child_bone": "forearm_near",
+    "enabled": true
+   },
+   {
+    "joint": "elbow_far",
+    "parent_bone": "upper_arm_far",
+    "child_bone": "forearm_far",
+    "enabled": true
+   },
+   {
+    "joint": "knee_near",
+    "parent_bone": "thigh_near",
+    "child_bone": "shin_near",
+    "enabled": true
+   },
+   {
+    "joint": "knee_far",
+    "parent_bone": "thigh_far",
+    "child_bone": "shin_far",
+    "enabled": true
+   },
+   {
+    "joint": "neck",
+    "parent_bone": "chest",
+    "child_bone": "neck",
+    "enabled": true
+   },
+   {
+    "joint": "head",
+    "parent_bone": "neck",
+    "child_bone": "head",
+    "enabled": true
+   },
+   {
+    "joint": "shoulder_near",
+    "parent_bone": "shoulder_near",
+    "child_bone": "upper_arm_near",
+    "enabled": true
+   },
+   {
+    "joint": "shoulder_far",
+    "parent_bone": "shoulder_far",
+    "child_bone": "upper_arm_far",
+    "enabled": true
+   }
+  ]
+ }
+}

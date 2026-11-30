@@ -1,0 +1,289 @@
+{
+ "validator": "Pillow (frame count, unique frames, per-frame body change, loop, duration)",
+ "gifs": {
+  "elbow_near_refinement": {
+   "file": "review/module06_1/gifs/elbow_near_refinement.gif",
+   "readable": true,
+   "sha256": "5bfa499fcfe91f27731425fb41ea5b8e2561aeb22a0b0dc775f173c4b622ad01",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    686,
+    394
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.111,
+   "bytes": 2185800,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "elbow_near",
+   "source_frames": 24
+  },
+  "elbow_far_refinement": {
+   "file": "review/module06_1/gifs/elbow_far_refinement.gif",
+   "readable": true,
+   "sha256": "3508213afbf34d5d91cf0c490f3a032b297746567200da8bd9f695e44bdd9fa8",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    686,
+    394
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.1044,
+   "bytes": 2498024,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "elbow_far",
+   "source_frames": 24
+  },
+  "knee_near_refinement": {
+   "file": "review/module06_1/gifs/knee_near_refinement.gif",
+   "readable": true,
+   "sha256": "537e7fa521a0bb96abf3747cbcd3b8cc902fbff5b2f7a05329b897c31c07524f",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    686,
+    394
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.1251,
+   "bytes": 2594847,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "knee_near",
+   "source_frames": 24
+  },
+  "knee_far_refinement": {
+   "file": "review/module06_1/gifs/knee_far_refinement.gif",
+   "readable": true,
+   "sha256": "9c0402de6634955515b373bf62606f3efd33810e1c4ba46af82169806580c5df",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    686,
+    394
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.1245,
+   "bytes": 2365420,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "knee_far",
+   "source_frames": 24
+  },
+  "neck_refinement": {
+   "file": "review/module06_1/gifs/neck_refinement.gif",
+   "readable": true,
+   "sha256": "358ad0f421c348d133df74712ed9c3f6b858d3b9a42f3dad644fb4494ec94532",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    686,
+    394
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0916,
+   "bytes": 3076817,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "neck",
+   "source_frames": 24
+  },
+  "shoulder_refinement": {
+   "file": "review/module06_1/gifs/shoulder_refinement.gif",
+   "readable": true,
+   "sha256": "e5b7d142be99cb98564f1b48bfe21ea28f9887f1e67440da7bee559579fdcb8b",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    686,
+    394
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.1253,
+   "bytes": 2505112,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "shoulder",
+   "source_frames": 24
+  },
+  "hip_regression": {
+   "file": "review/module06_1/gifs/hip_regression.gif",
+   "readable": true,
+   "sha256": "c13a4b95189f4d543b416d216adce9f5e8fddf948f446e5bcd9ab872120cc61e",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    686,
+    394
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.1464,
+   "bytes": 3348364,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "hip",
+   "source_frames": 24
+  },
+  "idle_preview": {
+   "file": "review/module06_1/gifs/idle_preview.gif",
+   "readable": true,
+   "sha256": "8eea59fad46f74981ed8856b6f1309cfdadc5d6d49d65e60f2ceab50a0ab4e45",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    606,
+    484
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0356,
+   "bytes": 1573322,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "idle",
+   "source_frames": 24
+  },
+  "run_preview": {
+   "file": "review/module06_1/gifs/run_preview.gif",
+   "readable": true,
+   "sha256": "6282aafc97566a646a2ea58cb7b55120d1dc420dd6e2a925500f8d4147dd87bc",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    606,
+    484
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0993,
+   "bytes": 1553817,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "run",
+   "source_frames": 24
+  },
+  "sprint_preview": {
+   "file": "review/module06_1/gifs/sprint_preview.gif",
+   "readable": true,
+   "sha256": "24a859244b4bc016332bc5df8ea8b1da0af70fac602eb233a22b65ccfaf731a7",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    606,
+    484
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.1052,
+   "bytes": 1568374,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "sprint",
+   "source_frames": 24
+  },
+  "pass_preview": {
+   "file": "review/module06_1/gifs/pass_preview.gif",
+   "readable": true,
+   "sha256": "81b23b2ccff2e5405ace18afb175215d320bcb8a78de30824d7f163d1e0fe3e3",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    606,
+    484
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.096,
+   "bytes": 1613423,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "pass",
+   "source_frames": 24
+  },
+  "shoot_preview": {
+   "file": "review/module06_1/gifs/shoot_preview.gif",
+   "readable": true,
+   "sha256": "e795ccb46fd935627a17f43f2bb5eeecdd20d0c2a66ba919bc30979e06252a3d",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    606,
+    484
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.2376,
+   "bytes": 1619483,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "shoot",
+   "source_frames": 24
+  },
+  "celebration_preview": {
+   "file": "review/module06_1/gifs/celebration_preview.gif",
+   "readable": true,
+   "sha256": "a8bc053e037c5e736889c598e15959120ab17f5e7e6c832e7e591e55f805e9f9",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    606,
+    484
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.1297,
+   "bytes": 1627908,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "celebration",
+   "source_frames": 24
+  },
+  "multi_character_preview": {
+   "file": "review/module06_1/gifs/multi_character_preview.gif",
+   "readable": true,
+   "sha256": "d4df9485e93ff5e7968a946d7bf3f3adc9749b67913b82c3dfb1aa0adf9f0315",
+   "frames": 24,
+   "unique_frames": 24,
+   "size": [
+    840,
+    836
+   ],
+   "duration_ms": 90,
+   "total_duration_ms": 2160,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0497,
+   "bytes": 3234158,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "run (22 instances, phase offsets)",
+   "source_frames": 24
+  }
+ },
+ "summary": {
+  "count": 14,
+  "pass": 14
+ }
+}

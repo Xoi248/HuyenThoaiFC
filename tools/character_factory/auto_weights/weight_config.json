@@ -1,0 +1,598 @@
+{
+ "generator_version": "06.0.0",
+ "weight_set_id": "base_body_v2_hybrid_mesh_v1_1_skin_v1",
+ "notes": "All lengths in character pixels. Joint half-width h = half_width_k * joint_width (joint width measured by Module 05.1 in the mesh that owns the joint row). Pose angles are raw Bone2D rotation deltas in degrees unless named 'anat'.",
+ "joints": {
+  "waist": {
+   "parent": "pelvis",
+   "child": "spine",
+   "landmark": "spine_base",
+   "cut": "bisector",
+   "half_width_k": 0.18,
+   "width_from": [
+    "pelvis",
+    "waist"
+   ]
+  },
+  "chest": {
+   "parent": "spine",
+   "child": "chest",
+   "landmark": "chest_centre",
+   "cut": "bisector",
+   "half_width_k": 0.3,
+   "width_from": [
+    "torso",
+    "chest"
+   ]
+  },
+  "neck_torso": {
+   "parent": "chest",
+   "child": "neck",
+   "landmark": "neck_base",
+   "cut": "bisector",
+   "half_width_k": 0.22,
+   "width_from": [
+    "neck",
+    "neck_torso"
+   ]
+  },
+  "head_neck": {
+   "parent": "neck",
+   "child": "head",
+   "landmark": "head_pivot",
+   "cut": "bisector",
+   "half_width_k": 0.16,
+   "width_from": [
+    "neck",
+    "head_neck"
+   ]
+  },
+  "clavicle_near": {
+   "parent": "chest",
+   "child": "shoulder_near",
+   "landmark": "clavicle_root",
+   "cut": "axis_fraction",
+   "axis_from": 0.45,
+   "axis_to": 0.95
+  },
+  "clavicle_far": {
+   "parent": "chest",
+   "child": "shoulder_far",
+   "landmark": "clavicle_root",
+   "cut": "axis_fraction",
+   "axis_from": 0.45,
+   "axis_to": 0.95
+  },
+  "shoulder_near": {
+   "parent": "shoulder_near",
+   "child": "upper_arm_near",
+   "landmark": "shoulder_near",
+   "cut": "child",
+   "half_width_k": 0.28,
+   "offset_k": 0.1,
+   "width_from": [
+    "arm_near",
+    "shoulder_near"
+   ]
+  },
+  "shoulder_far": {
+   "parent": "shoulder_far",
+   "child": "upper_arm_far",
+   "landmark": "shoulder_far",
+   "cut": "child",
+   "half_width_k": 0.28,
+   "offset_k": 0.1,
+   "width_from": [
+    "arm_far",
+    "shoulder_far"
+   ]
+  },
+  "elbow_near": {
+   "parent": "upper_arm_near",
+   "child": "forearm_near",
+   "landmark": "elbow_near",
+   "cut": "bisector",
+   "half_width_k": 0.32,
+   "width_from": [
+    "arm_near",
+    "elbow_near"
+   ]
+  },
+  "elbow_far": {
+   "parent": "upper_arm_far",
+   "child": "forearm_far",
+   "landmark": "elbow_far",
+   "cut": "bisector",
+   "half_width_k": 0.32,
+   "width_from": [
+    "arm_far",
+    "elbow_far"
+   ]
+  },
+  "wrist_near": {
+   "parent": "forearm_near",
+   "child": "hand_near",
+   "landmark": "wrist_near",
+   "cut": "bisector",
+   "half_width_k": 0.14,
+   "offset_k": -0.05,
+   "width_from": [
+    "arm_near",
+    "wrist_near"
+   ]
+  },
+  "wrist_far": {
+   "parent": "forearm_far",
+   "child": "hand_far",
+   "landmark": "wrist_far",
+   "cut": "bisector",
+   "half_width_k": 0.14,
+   "offset_k": -0.05,
+   "width_from": [
+    "arm_far",
+    "wrist_far"
+   ]
+  },
+  "hip_near": {
+   "parent": "pelvis",
+   "child": "thigh_near",
+   "landmark": "hip_near",
+   "cut": "child",
+   "half_width_k": 0.75,
+   "width_from": [
+    "leg_near",
+    "hip_near"
+   ],
+   "crotch_falloff": {
+    "lateral_k": 1.6,
+    "gate_from_k": 0.5,
+    "gate_to_k": 1.5
+   }
+  },
+  "hip_far": {
+   "parent": "pelvis",
+   "child": "thigh_far",
+   "landmark": "hip_far",
+   "cut": "child",
+   "half_width_k": 0.75,
+   "width_from": [
+    "leg_far",
+    "hip_far"
+   ],
+   "crotch_falloff": {
+    "lateral_k": 1.6,
+    "gate_from_k": 0.5,
+    "gate_to_k": 1.5
+   }
+  },
+  "knee_near": {
+   "parent": "thigh_near",
+   "child": "shin_near",
+   "landmark": "knee_near",
+   "cut": "bisector",
+   "half_width_k": 0.3,
+   "width_from": [
+    "leg_near",
+    "knee_near"
+   ]
+  },
+  "knee_far": {
+   "parent": "thigh_far",
+   "child": "shin_far",
+   "landmark": "knee_far",
+   "cut": "bisector",
+   "half_width_k": 0.3,
+   "width_from": [
+    "leg_far",
+    "knee_far"
+   ]
+  },
+  "ankle_near": {
+   "parent": "shin_near",
+   "child": "foot_near",
+   "landmark": "ankle_near",
+   "cut": "bisector",
+   "half_width_k": 0.2,
+   "width_from": [
+    "leg_near",
+    "ankle_near"
+   ]
+  },
+  "ankle_far": {
+   "parent": "shin_far",
+   "child": "foot_far",
+   "landmark": "ankle_far",
+   "cut": "bisector",
+   "half_width_k": 0.2,
+   "width_from": [
+    "leg_far",
+    "ankle_far"
+   ]
+  }
+ },
+ "parts": {
+  "neck": {
+   "root": "chest",
+   "joints": [
+    "neck_torso",
+    "head_neck"
+   ]
+  },
+  "torso": {
+   "root": "pelvis",
+   "joints": [
+    "waist",
+    "chest",
+    "clavicle_near",
+    "clavicle_far",
+    "shoulder_near",
+    "shoulder_far"
+   ],
+   "local_bones": {
+    "upper_arm_near": {
+     "landmark": "shoulder_near",
+     "radius_k": 0.55,
+     "width_from": [
+      "arm_near",
+      "shoulder_near"
+     ],
+     "cap": 0.35
+    },
+    "upper_arm_far": {
+     "landmark": "shoulder_far",
+     "radius_k": 0.55,
+     "width_from": [
+      "arm_far",
+      "shoulder_far"
+     ],
+     "cap": 0.35
+    }
+   },
+   "local_bones_note": "the torso may follow the upper arm only inside the shoulder stub (radius around the shoulder joint) and by at most cap; enforced as allowed-set restriction + optimizer cap penalty"
+  },
+  "arm_near": {
+   "root": "shoulder_near",
+   "joints": [
+    "shoulder_near",
+    "elbow_near",
+    "wrist_near"
+   ]
+  },
+  "arm_far": {
+   "root": "shoulder_far",
+   "joints": [
+    "shoulder_far",
+    "elbow_far",
+    "wrist_far"
+   ]
+  },
+  "pelvis": {
+   "root": "pelvis",
+   "joints": [
+    "waist",
+    "hip_near",
+    "hip_far"
+   ],
+   "inseam_gate": true
+  },
+  "leg_near": {
+   "root": "pelvis",
+   "joints": [
+    "hip_near",
+    "knee_near",
+    "ankle_near"
+   ],
+   "local_bones": {
+    "pelvis": {
+     "landmark": "hip_near",
+     "radius_k": 1.1,
+     "width_from": [
+      "leg_near",
+      "hip_near"
+     ],
+     "cap": 1.0
+    }
+   }
+  },
+  "leg_far": {
+   "root": "pelvis",
+   "joints": [
+    "hip_far",
+    "knee_far",
+    "ankle_far"
+   ],
+   "local_bones": {
+    "pelvis": {
+     "landmark": "hip_far",
+     "radius_k": 1.1,
+     "width_from": [
+      "leg_far",
+      "hip_far"
+     ],
+     "cap": 1.0
+    }
+   }
+  }
+ },
+ "isolation": {
+  "forbidden_pairs": [
+   [
+    "arm_near",
+    "_far"
+   ],
+   [
+    "arm_far",
+    "_near"
+   ],
+   [
+    "leg_near",
+    "_far"
+   ],
+   [
+    "leg_far",
+    "_near"
+   ]
+  ],
+  "pelvis_exception": "pelvis may use thigh_near and thigh_far, gated by the inseam side"
+ },
+ "pelvis": {
+  "inseam_side_margin_px": 4.0,
+  "region_isolation": {
+   "region:near_shorts_leg": [
+    "thigh_far"
+   ],
+   "region:far_shorts_leg": [
+    "thigh_near"
+   ]
+  },
+  "region_isolation_note": "Module 05 region labels: a vertex of one shorts leg may never receive the other thigh (hard, allowed-set level)"
+ },
+ "seam_coordination": {
+  "pairs": [
+   {
+    "a": "pelvis",
+    "b": "leg_near",
+    "joint": "hip_near",
+    "radius_k": 0.9
+   },
+   {
+    "a": "pelvis",
+    "b": "leg_far",
+    "joint": "hip_far",
+    "radius_k": 0.9
+   },
+   {
+    "a": "torso",
+    "b": "pelvis",
+    "joint": "waist",
+    "radius_k": 0.6
+   },
+   {
+    "a": "torso",
+    "b": "neck",
+    "joint": "neck_torso",
+    "radius_k": 0.8
+   },
+   {
+    "a": "torso",
+    "b": "arm_near",
+    "joint": "shoulder_near",
+    "radius_k": 0.5,
+    "parent_side_only": true
+   },
+   {
+    "a": "torso",
+    "b": "arm_far",
+    "joint": "shoulder_far",
+    "radius_k": 0.5,
+    "parent_side_only": true
+   }
+  ],
+  "note": "samples = vertices of one mesh inside a rest triangle of the other, within radius_k*joint_width of the joint; for the shoulders only on the attachment side of the joint cut (s <= half width): the hanging arm over the torso side must move independently"
+ },
+ "allowed_widen": 1.6,
+ "max_influences": 4,
+ "prune_below": 0.02,
+ "smoothing": {
+  "iterations": 4,
+  "alpha": 0.35,
+  "note": "constrained Laplacian: only free (non-anchor) vertices, only over the vertex's allowed bones, mesh edges only (the pelvis inseam is a mesh boundary -> no edges across it), normalised every iteration"
+ },
+ "optimizer": {
+  "method": "L-BFGS-B on per-vertex softmax logits (allowed bones only), analytic gradient",
+  "max_iter": 600,
+  "collapse_tau": 0.06,
+  "area_min": 0.2,
+  "area_max": 1.8,
+  "edge_min": 0.62,
+  "edge_max": 1.55,
+  "w_inversion": 400.0,
+  "w_area": 12.0,
+  "w_edge": 15.0,
+  "w_seam": 0.05,
+  "w_smooth": 0.6,
+  "w_prior": 0.15,
+  "stress_pose_weight": 0.3,
+  "w_cap": 300.0,
+  "collapse_note": "tau 0.30 kept the inner elbow/knee crease open (transparent 4 px mesh padding became a visible pocket at 90 deg: 246 px). 0.06 closes most of it (61 px) while det F > 0 is still enforced; 0.025 only reached 54 px and raised stress inversions 12 -> 16, so 0.06 is kept.",
+  "w_rigid": 0.05
+ },
+ "quality_thresholds": {
+  "production": {
+   "inverted": 0,
+   "degenerate_area_ratio": 0.01,
+   "min_area_ratio": 0.03,
+   "edge_stretch_max": 2.3,
+   "edge_compress_min": 0.2,
+   "seam_excess_px": 30,
+   "crease_pocket_largest_px": 40,
+   "recon_visible_px": 0,
+   "td21_visible_excess_px": 60
+  },
+  "stress": {
+   "inverted": "reported as STRESS_WARNING"
+  },
+  "note": "inversions must be 0 in every production pose (FAIL otherwise); the other limits flag NEEDS_REVIEW. Elbow/knee creases are allowed to compress to 3 % area (inner fold) but never invert. seam/pocket px are measured on 1:1 source-scale Godot renders."
+ },
+ "holdout": {
+  "seed": 20261130,
+  "count": 120,
+  "active_bones_min": 3,
+  "active_bones_max": 10
+ },
+ "pose_tests": {
+  "elbow_deg": [
+   0,
+   15,
+   30,
+   45,
+   60,
+   75,
+   90,
+   105,
+   120
+  ],
+  "knee_deg": [
+   0,
+   15,
+   30,
+   45,
+   60,
+   75,
+   90,
+   105,
+   120
+  ],
+  "hip_deg": [
+   -60,
+   -45,
+   -30,
+   -15,
+   0,
+   15,
+   30,
+   45,
+   60
+  ]
+ },
+ "training": {
+  "random_poses": 160,
+  "random_bones_min": 2,
+  "random_bones_max": 9,
+  "stress_fraction": 0.15,
+  "seed_offset": 7,
+  "pair_grid": [
+   [
+    "shoulder_near",
+    "upper_arm_near"
+   ],
+   [
+    "shoulder_far",
+    "upper_arm_far"
+   ],
+   [
+    "upper_arm_near",
+    "forearm_near"
+   ],
+   [
+    "upper_arm_far",
+    "forearm_far"
+   ],
+   [
+    "forearm_near",
+    "hand_near"
+   ],
+   [
+    "forearm_far",
+    "hand_far"
+   ],
+   [
+    "thigh_near",
+    "shin_near"
+   ],
+   [
+    "thigh_far",
+    "shin_far"
+   ],
+   [
+    "shin_near",
+    "foot_near"
+   ],
+   [
+    "shin_far",
+    "foot_far"
+   ],
+   [
+    "pelvis",
+    "thigh_near"
+   ],
+   [
+    "pelvis",
+    "thigh_far"
+   ],
+   [
+    "thigh_near",
+    "thigh_far"
+   ],
+   [
+    "pelvis",
+    "spine"
+   ],
+   [
+    "spine",
+    "chest"
+   ],
+   [
+    "chest",
+    "neck"
+   ],
+   [
+    "neck",
+    "head"
+   ],
+   [
+    "chest",
+    "shoulder_near"
+   ],
+   [
+    "chest",
+    "shoulder_far"
+   ],
+   [
+    "chest",
+    "upper_arm_near"
+   ],
+   [
+    "chest",
+    "upper_arm_far"
+   ]
+  ],
+  "pair_grid_note": "coupled neighbouring joints: every combination of {soft_min, 0, soft_max} (training only; holdout uses a different seed and random subsets)"
+ },
+ "rigid_attachments": {
+  "pairs": [
+   {
+    "mesh": "neck",
+    "part": "head",
+    "bone": "head",
+    "joint": "head_neck",
+    "radius_k": 1.0
+   },
+   {
+    "mesh": "leg_near",
+    "part": "boot_near",
+    "bone": "foot_near",
+    "joint": "ankle_near",
+    "radius_k": 1.2
+   },
+   {
+    "mesh": "leg_far",
+    "part": "boot_far",
+    "bone": "foot_far",
+    "joint": "ankle_far",
+    "radius_k": 1.2
+   }
+  ],
+  "note": "mesh vertices covered by a rigid sprite (alpha>0 at rest) near its joint should move with that sprite's bone (head / boots stay rigid Sprite2D)"
+ }
+}

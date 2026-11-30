@@ -1,0 +1,2291 @@
+{
+  "schema_version": "1.0.0",
+  "source_width": 1254,
+  "source_height": 1254,
+  "coordinate_system": {
+    "origin": "top_left",
+    "x_axis": "right",
+    "y_axis": "down"
+  },
+  "note": "Boundary info and reconstruction zones only. No inpainting has been performed in Module 01.",
+  "joints": [
+    {
+      "name": "head_neck",
+      "parts": [
+        "head",
+        "neck"
+      ],
+      "adjacent": true,
+      "front_part": "head",
+      "back_part": "neck",
+      "boundary_type": "fill_contact",
+      "boundary_pixel_count": 214,
+      "boundary_length_px": 91.2,
+      "boundary_bbox": [
+        589,
+        449,
+        675,
+        477
+      ],
+      "boundary_bbox_normalized": [
+        0.4697,
+        0.35805,
+        0.53828,
+        0.38038
+      ],
+      "boundary_centroid": [
+        631.0,
+        463.5
+      ],
+      "boundary_polyline": [
+        [
+          590.0,
+          452.5
+        ],
+        [
+          592.5,
+          451.0
+        ],
+        [
+          594.6,
+          450.2
+        ],
+        [
+          596.2,
+          451.0
+        ],
+        [
+          597.6,
+          452.8
+        ],
+        [
+          599.0,
+          454.5
+        ],
+        [
+          601.0,
+          455.0
+        ],
+        [
+          602.6,
+          455.8
+        ],
+        [
+          604.5,
+          456.5
+        ],
+        [
+          606.2,
+          456.4
+        ],
+        [
+          607.8,
+          457.2
+        ],
+        [
+          609.5,
+          458.0
+        ],
+        [
+          611.5,
+          458.0
+        ],
+        [
+          613.5,
+          458.5
+        ],
+        [
+          615.0,
+          458.5
+        ],
+        [
+          616.5,
+          459.5
+        ],
+        [
+          618.5,
+          459.5
+        ],
+        [
+          620.5,
+          460.5
+        ],
+        [
+          622.0,
+          461.5
+        ],
+        [
+          623.7,
+          461.5
+        ],
+        [
+          625.4,
+          462.2
+        ],
+        [
+          627.6,
+          462.2
+        ],
+        [
+          629.0,
+          463.2
+        ],
+        [
+          631.0,
+          463.2
+        ],
+        [
+          632.6,
+          463.8
+        ],
+        [
+          634.6,
+          464.2
+        ],
+        [
+          636.2,
+          465.0
+        ],
+        [
+          637.7,
+          465.7
+        ],
+        [
+          639.5,
+          466.5
+        ],
+        [
+          641.6,
+          466.2
+        ],
+        [
+          643.0,
+          467.2
+        ],
+        [
+          645.0,
+          467.5
+        ],
+        [
+          646.5,
+          468.5
+        ],
+        [
+          648.3,
+          468.5
+        ],
+        [
+          650.2,
+          469.2
+        ],
+        [
+          652.0,
+          469.8
+        ],
+        [
+          653.7,
+          469.7
+        ],
+        [
+          655.5,
+          470.5
+        ],
+        [
+          657.3,
+          470.7
+        ],
+        [
+          659.0,
+          472.0
+        ],
+        [
+          660.8,
+          472.0
+        ],
+        [
+          662.4,
+          473.2
+        ],
+        [
+          664.6,
+          473.2
+        ],
+        [
+          666.2,
+          473.4
+        ],
+        [
+          667.5,
+          474.5
+        ],
+        [
+          669.5,
+          475.0
+        ],
+        [
+          671.5,
+          475.5
+        ],
+        [
+          673.5,
+          475.5
+        ]
+      ],
+      "boundary_endpoints": [
+        [
+          590.0,
+          452.5
+        ],
+        [
+          673.5,
+          475.5
+        ]
+      ],
+      "lineart_ratio": 0.192,
+      "seam_cut_ratio": 0.0,
+      "back_part_edge_lineart_ratio": 0.106,
+      "boundary_mask_path": "metadata/joint_masks/head_neck_boundary.png",
+      "reconstruction": {
+        "target_part": "neck",
+        "reason": "'neck' is hidden under 'head' at this joint; it needs painted overlap so the joint does not open when rotating.",
+        "zone_pixel_count": 1680,
+        "zone_bbox": [
+          576,
+          435,
+          689,
+          476
+        ],
+        "zone_mask_path": "metadata/joint_masks/head_neck_reconstruction_zone.png",
+        "suggested_overlap_px": 14,
+        "do_not_close_with_black_outline": true,
+        "status": "pending_module_02"
+      }
+    },
+    {
+      "name": "neck_torso",
+      "parts": [
+        "neck",
+        "torso"
+      ],
+      "adjacent": true,
+      "front_part": "torso",
+      "back_part": "neck",
+      "boundary_type": "fill_contact",
+      "boundary_pixel_count": 376,
+      "boundary_length_px": 136.0,
+      "boundary_bbox": [
+        587,
+        462,
+        688,
+        506
+      ],
+      "boundary_bbox_normalized": [
+        0.4681,
+        0.36842,
+        0.54864,
+        0.40351
+      ],
+      "boundary_centroid": [
+        641.9,
+        488.1
+      ],
+      "boundary_polyline": [
+        [
+          588.0,
+          464.3
+        ],
+        [
+          589.7,
+          467.2
+        ],
+        [
+          592.0,
+          467.7
+        ],
+        [
+          594.0,
+          467.3
+        ],
+        [
+          596.6,
+          467.2
+        ],
+        [
+          597.5,
+          470.3
+        ],
+        [
+          598.6,
+          477.2
+        ],
+        [
+          600.4,
+          478.2
+        ],
+        [
+          602.2,
+          479.8
+        ],
+        [
+          604.5,
+          480.5
+        ],
+        [
+          606.2,
+          481.8
+        ],
+        [
+          607.6,
+          483.2
+        ],
+        [
+          609.8,
+          484.4
+        ],
+        [
+          612.0,
+          484.8
+        ],
+        [
+          614.0,
+          485.8
+        ],
+        [
+          616.0,
+          486.8
+        ],
+        [
+          618.0,
+          487.8
+        ],
+        [
+          620.0,
+          488.8
+        ],
+        [
+          622.2,
+          490.0
+        ],
+        [
+          623.6,
+          491.2
+        ],
+        [
+          626.0,
+          492.2
+        ],
+        [
+          628.1,
+          492.6
+        ],
+        [
+          630.0,
+          494.2
+        ],
+        [
+          632.3,
+          494.3
+        ],
+        [
+          634.2,
+          495.7
+        ],
+        [
+          636.5,
+          496.5
+        ],
+        [
+          638.5,
+          497.5
+        ],
+        [
+          640.5,
+          498.0
+        ],
+        [
+          642.5,
+          498.5
+        ],
+        [
+          644.5,
+          499.5
+        ],
+        [
+          646.5,
+          500.0
+        ],
+        [
+          648.5,
+          500.5
+        ],
+        [
+          650.8,
+          501.4
+        ],
+        [
+          653.0,
+          501.8
+        ],
+        [
+          655.2,
+          502.6
+        ],
+        [
+          657.5,
+          502.5
+        ],
+        [
+          659.5,
+          503.0
+        ],
+        [
+          661.8,
+          503.4
+        ],
+        [
+          664.2,
+          503.6
+        ],
+        [
+          670.8,
+          488.9
+        ],
+        [
+          673.1,
+          486.7
+        ],
+        [
+          674.2,
+          491.6
+        ],
+        [
+          675.3,
+          495.9
+        ],
+        [
+          678.5,
+          492.7
+        ],
+        [
+          680.0,
+          495.6
+        ],
+        [
+          682.0,
+          496.0
+        ],
+        [
+          684.3,
+          496.5
+        ],
+        [
+          686.1,
+          497.8
+        ]
+      ],
+      "boundary_endpoints": [
+        [
+          588.0,
+          464.3
+        ],
+        [
+          686.1,
+          497.8
+        ]
+      ],
+      "lineart_ratio": 0.298,
+      "seam_cut_ratio": 0.0,
+      "back_part_edge_lineart_ratio": 0.14,
+      "boundary_mask_path": "metadata/joint_masks/neck_torso_boundary.png",
+      "reconstruction": {
+        "target_part": "neck",
+        "reason": "'neck' is hidden under 'torso' at this joint; it needs painted overlap so the joint does not open when rotating.",
+        "zone_pixel_count": 2580,
+        "zone_bbox": [
+          574,
+          458,
+          702,
+          520
+        ],
+        "zone_mask_path": "metadata/joint_masks/neck_torso_reconstruction_zone.png",
+        "suggested_overlap_px": 14,
+        "do_not_close_with_black_outline": true,
+        "status": "pending_module_02"
+      }
+    },
+    {
+      "name": "shoulder_near_torso",
+      "parts": [
+        "arm_near",
+        "torso"
+      ],
+      "adjacent": true,
+      "front_part": "arm_near",
+      "back_part": "torso",
+      "boundary_type": "seam_cut",
+      "boundary_pixel_count": 469,
+      "boundary_length_px": 230.8,
+      "boundary_bbox": [
+        520,
+        495,
+        590,
+        675
+      ],
+      "boundary_bbox_normalized": [
+        0.41467,
+        0.39474,
+        0.47049,
+        0.53828
+      ],
+      "boundary_centroid": [
+        565.6,
+        578.9
+      ],
+      "boundary_polyline": [
+        [
+          520.8,
+          496.8
+        ],
+        [
+          526.5,
+          500.5
+        ],
+        [
+          536.8,
+          502.7
+        ],
+        [
+          547.5,
+          506.0
+        ],
+        [
+          553.5,
+          509.0
+        ],
+        [
+          559.0,
+          512.2
+        ],
+        [
+          561.8,
+          516.0
+        ],
+        [
+          564.0,
+          519.5
+        ],
+        [
+          565.9,
+          523.3
+        ],
+        [
+          568.0,
+          526.7
+        ],
+        [
+          570.0,
+          530.5
+        ],
+        [
+          572.2,
+          534.0
+        ],
+        [
+          574.0,
+          537.5
+        ],
+        [
+          575.8,
+          541.0
+        ],
+        [
+          578.0,
+          544.5
+        ],
+        [
+          579.2,
+          548.5
+        ],
+        [
+          580.8,
+          552.0
+        ],
+        [
+          582.0,
+          555.5
+        ],
+        [
+          583.2,
+          559.5
+        ],
+        [
+          584.5,
+          563.0
+        ],
+        [
+          585.6,
+          566.8
+        ],
+        [
+          587.3,
+          570.3
+        ],
+        [
+          588.2,
+          574.0
+        ],
+        [
+          588.2,
+          577.5
+        ],
+        [
+          587.4,
+          581.7
+        ],
+        [
+          586.2,
+          585.5
+        ],
+        [
+          585.3,
+          589.1
+        ],
+        [
+          584.3,
+          592.7
+        ],
+        [
+          584.2,
+          596.5
+        ],
+        [
+          582.4,
+          600.8
+        ],
+        [
+          580.6,
+          604.5
+        ],
+        [
+          578.8,
+          608.8
+        ],
+        [
+          577.2,
+          612.3
+        ],
+        [
+          575.3,
+          616.4
+        ],
+        [
+          573.8,
+          619.5
+        ],
+        [
+          572.5,
+          623.7
+        ],
+        [
+          570.8,
+          627.4
+        ],
+        [
+          568.6,
+          631.2
+        ],
+        [
+          566.3,
+          635.7
+        ],
+        [
+          563.1,
+          639.5
+        ],
+        [
+          551.4,
+          644.0
+        ],
+        [
+          545.4,
+          647.1
+        ],
+        [
+          531.5,
+          669.0
+        ],
+        [
+          529.5,
+          672.5
+        ]
+      ],
+      "boundary_endpoints": [
+        [
+          520.8,
+          496.8
+        ],
+        [
+          529.5,
+          672.5
+        ]
+      ],
+      "lineart_ratio": 0.122,
+      "seam_cut_ratio": 0.433,
+      "back_part_edge_lineart_ratio": 0.114,
+      "boundary_mask_path": "metadata/joint_masks/shoulder_near_torso_boundary.png",
+      "reconstruction": {
+        "target_part": "torso",
+        "reason": "'torso' is hidden under 'arm_near' at this joint; it needs painted overlap so the joint does not open when rotating.",
+        "zone_pixel_count": 3503,
+        "zone_bbox": [
+          509,
+          495,
+          589,
+          684
+        ],
+        "zone_mask_path": "metadata/joint_masks/shoulder_near_torso_reconstruction_zone.png",
+        "suggested_overlap_px": 14,
+        "do_not_close_with_black_outline": true,
+        "status": "pending_module_02"
+      }
+    },
+    {
+      "name": "shoulder_far_torso",
+      "parts": [
+        "arm_far",
+        "torso"
+      ],
+      "adjacent": true,
+      "front_part": "torso",
+      "back_part": "arm_far",
+      "boundary_type": "fill_contact",
+      "boundary_pixel_count": 523,
+      "boundary_length_px": 227.5,
+      "boundary_bbox": [
+        728,
+        498,
+        764,
+        721
+      ],
+      "boundary_bbox_normalized": [
+        0.58054,
+        0.39713,
+        0.60925,
+        0.57496
+      ],
+      "boundary_centroid": [
+        743.6,
+        615.6
+      ],
+      "boundary_polyline": [
+        [
+          734.9,
+          500.9
+        ],
+        [
+          732.5,
+          505.5
+        ],
+        [
+          733.2,
+          509.9
+        ],
+        [
+          730.7,
+          515.0
+        ],
+        [
+          729.5,
+          520.0
+        ],
+        [
+          728.7,
+          525.0
+        ],
+        [
+          728.4,
+          529.8
+        ],
+        [
+          730.7,
+          534.5
+        ],
+        [
+          732.5,
+          538.5
+        ],
+        [
+          733.6,
+          543.0
+        ],
+        [
+          735.3,
+          547.8
+        ],
+        [
+          734.8,
+          552.2
+        ],
+        [
+          736.3,
+          556.8
+        ],
+        [
+          737.6,
+          561.2
+        ],
+        [
+          738.6,
+          566.2
+        ],
+        [
+          740.0,
+          570.2
+        ],
+        [
+          739.5,
+          575.0
+        ],
+        [
+          740.1,
+          580.0
+        ],
+        [
+          739.5,
+          584.5
+        ],
+        [
+          740.5,
+          589.0
+        ],
+        [
+          742.0,
+          593.7
+        ],
+        [
+          742.6,
+          598.1
+        ],
+        [
+          741.5,
+          603.0
+        ],
+        [
+          742.5,
+          607.5
+        ],
+        [
+          741.9,
+          612.0
+        ],
+        [
+          741.5,
+          617.0
+        ],
+        [
+          741.1,
+          622.0
+        ],
+        [
+          743.2,
+          626.2
+        ],
+        [
+          743.5,
+          631.0
+        ],
+        [
+          743.4,
+          635.8
+        ],
+        [
+          743.6,
+          640.2
+        ],
+        [
+          743.5,
+          645.0
+        ],
+        [
+          743.1,
+          650.0
+        ],
+        [
+          744.0,
+          654.5
+        ],
+        [
+          744.1,
+          659.0
+        ],
+        [
+          745.4,
+          663.9
+        ],
+        [
+          747.4,
+          667.9
+        ],
+        [
+          750.1,
+          672.4
+        ],
+        [
+          752.7,
+          676.7
+        ],
+        [
+          754.3,
+          681.0
+        ],
+        [
+          754.7,
+          685.8
+        ],
+        [
+          753.6,
+          691.2
+        ],
+        [
+          755.6,
+          694.8
+        ],
+        [
+          759.6,
+          699.6
+        ],
+        [
+          758.6,
+          703.8
+        ],
+        [
+          757.5,
+          708.5
+        ],
+        [
+          759.7,
+          714.3
+        ],
+        [
+          761.1,
+          718.0
+        ]
+      ],
+      "boundary_endpoints": [
+        [
+          734.9,
+          500.9
+        ],
+        [
+          761.1,
+          718.0
+        ]
+      ],
+      "lineart_ratio": 0.176,
+      "seam_cut_ratio": 0.145,
+      "back_part_edge_lineart_ratio": 0.141,
+      "boundary_mask_path": "metadata/joint_masks/shoulder_far_torso_boundary.png",
+      "reconstruction": {
+        "target_part": "arm_far",
+        "reason": "'arm_far' is hidden under 'torso' at this joint; it needs painted overlap so the joint does not open when rotating.",
+        "zone_pixel_count": 3762,
+        "zone_bbox": [
+          714,
+          490,
+          763,
+          725
+        ],
+        "zone_mask_path": "metadata/joint_masks/shoulder_far_torso_reconstruction_zone.png",
+        "suggested_overlap_px": 14,
+        "do_not_close_with_black_outline": true,
+        "status": "pending_module_02"
+      }
+    },
+    {
+      "name": "torso_pelvis",
+      "parts": [
+        "torso",
+        "pelvis"
+      ],
+      "adjacent": true,
+      "front_part": "torso",
+      "back_part": "pelvis",
+      "boundary_type": "fill_contact",
+      "boundary_pixel_count": 521,
+      "boundary_length_px": 227.4,
+      "boundary_bbox": [
+        530,
+        723,
+        756,
+        745
+      ],
+      "boundary_bbox_normalized": [
+        0.42265,
+        0.57656,
+        0.60287,
+        0.5941
+      ],
+      "boundary_centroid": [
+        642.5,
+        737.0
+      ],
+      "boundary_polyline": [
+        [
+          531.8,
+          725.2
+        ],
+        [
+          537.2,
+          724.7
+        ],
+        [
+          542.1,
+          727.6
+        ],
+        [
+          546.4,
+          729.5
+        ],
+        [
+          550.9,
+          730.8
+        ],
+        [
+          556.0,
+          732.2
+        ],
+        [
+          560.5,
+          733.0
+        ],
+        [
+          565.2,
+          735.1
+        ],
+        [
+          569.8,
+          736.8
+        ],
+        [
+          574.2,
+          737.1
+        ],
+        [
+          579.0,
+          737.5
+        ],
+        [
+          584.0,
+          738.7
+        ],
+        [
+          588.5,
+          739.5
+        ],
+        [
+          593.0,
+          739.9
+        ],
+        [
+          598.0,
+          740.5
+        ],
+        [
+          602.5,
+          741.0
+        ],
+        [
+          607.0,
+          741.5
+        ],
+        [
+          612.0,
+          741.9
+        ],
+        [
+          616.5,
+          742.5
+        ],
+        [
+          621.0,
+          742.5
+        ],
+        [
+          626.0,
+          742.5
+        ],
+        [
+          631.0,
+          743.1
+        ],
+        [
+          635.5,
+          743.5
+        ],
+        [
+          640.0,
+          743.5
+        ],
+        [
+          645.0,
+          743.5
+        ],
+        [
+          649.5,
+          743.5
+        ],
+        [
+          654.0,
+          743.5
+        ],
+        [
+          659.0,
+          743.5
+        ],
+        [
+          663.5,
+          742.8
+        ],
+        [
+          668.0,
+          742.5
+        ],
+        [
+          673.0,
+          742.5
+        ],
+        [
+          677.5,
+          742.8
+        ],
+        [
+          682.5,
+          742.5
+        ],
+        [
+          686.7,
+          741.0
+        ],
+        [
+          691.5,
+          741.2
+        ],
+        [
+          696.0,
+          739.9
+        ],
+        [
+          701.0,
+          740.3
+        ],
+        [
+          706.0,
+          739.5
+        ],
+        [
+          710.5,
+          738.2
+        ],
+        [
+          714.9,
+          737.3
+        ],
+        [
+          720.0,
+          736.9
+        ],
+        [
+          724.5,
+          735.8
+        ],
+        [
+          729.2,
+          734.2
+        ],
+        [
+          734.1,
+          732.6
+        ],
+        [
+          738.8,
+          731.3
+        ],
+        [
+          742.9,
+          729.2
+        ],
+        [
+          747.4,
+          725.8
+        ],
+        [
+          752.8,
+          724.5
+        ]
+      ],
+      "boundary_endpoints": [
+        [
+          531.8,
+          725.2
+        ],
+        [
+          752.8,
+          724.5
+        ]
+      ],
+      "lineart_ratio": 0.1,
+      "seam_cut_ratio": 0.0,
+      "back_part_edge_lineart_ratio": 0.101,
+      "boundary_mask_path": "metadata/joint_masks/torso_pelvis_boundary.png",
+      "reconstruction": {
+        "target_part": "pelvis",
+        "reason": "'pelvis' is hidden under 'torso' at this joint; it needs painted overlap so the joint does not open when rotating.",
+        "zone_pixel_count": 3630,
+        "zone_bbox": [
+          524,
+          709,
+          762,
+          744
+        ],
+        "zone_mask_path": "metadata/joint_masks/torso_pelvis_reconstruction_zone.png",
+        "suggested_overlap_px": 14,
+        "do_not_close_with_black_outline": true,
+        "status": "pending_module_02"
+      }
+    },
+    {
+      "name": "pelvis_leg_near",
+      "parts": [
+        "pelvis",
+        "leg_near"
+      ],
+      "adjacent": true,
+      "front_part": "pelvis",
+      "back_part": "leg_near",
+      "boundary_type": "fill_contact",
+      "boundary_pixel_count": 276,
+      "boundary_length_px": 124.8,
+      "boundary_bbox": [
+        498,
+        861,
+        617,
+        887
+      ],
+      "boundary_bbox_normalized": [
+        0.39713,
+        0.6866,
+        0.49203,
+        0.70734
+      ],
+      "boundary_centroid": [
+        554.5,
+        876.8
+      ],
+      "boundary_polyline": [
+        [
+          499.0,
+          866.2
+        ],
+        [
+          502.0,
+          864.8
+        ],
+        [
+          505.5,
+          863.5
+        ],
+        [
+          507.8,
+          862.2
+        ],
+        [
+          510.3,
+          861.8
+        ],
+        [
+          512.5,
+          864.0
+        ],
+        [
+          514.5,
+          865.8
+        ],
+        [
+          516.7,
+          867.0
+        ],
+        [
+          519.2,
+          868.3
+        ],
+        [
+          521.6,
+          868.8
+        ],
+        [
+          523.4,
+          870.2
+        ],
+        [
+          526.0,
+          871.5
+        ],
+        [
+          528.5,
+          872.5
+        ],
+        [
+          531.0,
+          873.2
+        ],
+        [
+          533.2,
+          873.8
+        ],
+        [
+          535.6,
+          874.3
+        ],
+        [
+          538.1,
+          874.9
+        ],
+        [
+          540.2,
+          876.0
+        ],
+        [
+          542.7,
+          876.4
+        ],
+        [
+          545.3,
+          876.8
+        ],
+        [
+          547.7,
+          877.7
+        ],
+        [
+          550.2,
+          877.6
+        ],
+        [
+          552.5,
+          878.5
+        ],
+        [
+          554.9,
+          879.5
+        ],
+        [
+          557.5,
+          879.5
+        ],
+        [
+          559.5,
+          880.5
+        ],
+        [
+          562.0,
+          880.8
+        ],
+        [
+          564.5,
+          881.5
+        ],
+        [
+          567.0,
+          881.8
+        ],
+        [
+          569.6,
+          881.8
+        ],
+        [
+          571.9,
+          883.0
+        ],
+        [
+          574.5,
+          882.5
+        ],
+        [
+          577.0,
+          883.0
+        ],
+        [
+          579.2,
+          884.6
+        ],
+        [
+          582.0,
+          883.5
+        ],
+        [
+          584.5,
+          883.5
+        ],
+        [
+          587.0,
+          883.8
+        ],
+        [
+          589.5,
+          885.5
+        ],
+        [
+          592.0,
+          884.8
+        ],
+        [
+          594.5,
+          885.5
+        ],
+        [
+          597.0,
+          884.5
+        ],
+        [
+          599.5,
+          884.5
+        ],
+        [
+          602.0,
+          884.5
+        ],
+        [
+          604.8,
+          884.4
+        ],
+        [
+          607.2,
+          885.0
+        ],
+        [
+          610.0,
+          883.2
+        ],
+        [
+          612.5,
+          882.5
+        ],
+        [
+          615.0,
+          883.8
+        ]
+      ],
+      "boundary_endpoints": [
+        [
+          499.0,
+          866.2
+        ],
+        [
+          615.0,
+          883.8
+        ]
+      ],
+      "lineart_ratio": 0.181,
+      "seam_cut_ratio": 0.0,
+      "back_part_edge_lineart_ratio": 0.165,
+      "boundary_mask_path": "metadata/joint_masks/pelvis_leg_near_boundary.png",
+      "reconstruction": {
+        "target_part": "leg_near",
+        "reason": "'leg_near' is hidden under 'pelvis' at this joint; it needs painted overlap so the joint does not open when rotating.",
+        "zone_pixel_count": 2081,
+        "zone_bbox": [
+          491,
+          847,
+          631,
+          886
+        ],
+        "zone_mask_path": "metadata/joint_masks/pelvis_leg_near_reconstruction_zone.png",
+        "suggested_overlap_px": 14,
+        "do_not_close_with_black_outline": true,
+        "status": "pending_module_02"
+      }
+    },
+    {
+      "name": "pelvis_leg_far",
+      "parts": [
+        "pelvis",
+        "leg_far"
+      ],
+      "adjacent": true,
+      "front_part": "pelvis",
+      "back_part": "leg_far",
+      "boundary_type": "fill_contact",
+      "boundary_pixel_count": 243,
+      "boundary_length_px": 119.8,
+      "boundary_bbox": [
+        657,
+        862,
+        772,
+        881
+      ],
+      "boundary_bbox_normalized": [
+        0.52392,
+        0.6874,
+        0.61563,
+        0.70255
+      ],
+      "boundary_centroid": [
+        715.3,
+        874.3
+      ],
+      "boundary_polyline": [
+        [
+          770.0,
+          864.5
+        ],
+        [
+          767.0,
+          862.8
+        ],
+        [
+          764.5,
+          863.5
+        ],
+        [
+          762.5,
+          865.5
+        ],
+        [
+          760.4,
+          868.0
+        ],
+        [
+          758.2,
+          869.0
+        ],
+        [
+          755.8,
+          869.6
+        ],
+        [
+          753.5,
+          869.5
+        ],
+        [
+          751.0,
+          869.5
+        ],
+        [
+          748.5,
+          870.5
+        ],
+        [
+          746.5,
+          871.0
+        ],
+        [
+          744.2,
+          872.6
+        ],
+        [
+          741.8,
+          873.6
+        ],
+        [
+          739.5,
+          873.5
+        ],
+        [
+          737.0,
+          873.8
+        ],
+        [
+          734.4,
+          874.3
+        ],
+        [
+          732.6,
+          874.8
+        ],
+        [
+          730.0,
+          875.5
+        ],
+        [
+          727.5,
+          875.5
+        ],
+        [
+          725.5,
+          876.0
+        ],
+        [
+          723.0,
+          876.2
+        ],
+        [
+          720.5,
+          877.5
+        ],
+        [
+          718.0,
+          876.8
+        ],
+        [
+          715.5,
+          876.5
+        ],
+        [
+          713.5,
+          877.0
+        ],
+        [
+          711.0,
+          878.5
+        ],
+        [
+          708.5,
+          878.0
+        ],
+        [
+          706.2,
+          877.4
+        ],
+        [
+          703.8,
+          877.6
+        ],
+        [
+          701.5,
+          878.5
+        ],
+        [
+          699.0,
+          878.5
+        ],
+        [
+          696.5,
+          878.5
+        ],
+        [
+          694.5,
+          879.0
+        ],
+        [
+          692.0,
+          878.5
+        ],
+        [
+          689.5,
+          877.5
+        ],
+        [
+          687.0,
+          878.2
+        ],
+        [
+          684.5,
+          878.5
+        ],
+        [
+          682.2,
+          877.8
+        ],
+        [
+          679.8,
+          877.6
+        ],
+        [
+          677.5,
+          877.5
+        ],
+        [
+          675.0,
+          877.2
+        ],
+        [
+          672.5,
+          877.0
+        ],
+        [
+          670.0,
+          877.2
+        ],
+        [
+          667.8,
+          876.2
+        ],
+        [
+          665.0,
+          875.5
+        ],
+        [
+          662.5,
+          873.5
+        ],
+        [
+          660.5,
+          874.5
+        ],
+        [
+          658.0,
+          876.5
+        ]
+      ],
+      "boundary_endpoints": [
+        [
+          770.0,
+          864.5
+        ],
+        [
+          658.0,
+          876.5
+        ]
+      ],
+      "lineart_ratio": 0.198,
+      "seam_cut_ratio": 0.0,
+      "back_part_edge_lineart_ratio": 0.164,
+      "boundary_mask_path": "metadata/joint_masks/pelvis_leg_far_boundary.png",
+      "reconstruction": {
+        "target_part": "leg_far",
+        "reason": "'leg_far' is hidden under 'pelvis' at this joint; it needs painted overlap so the joint does not open when rotating.",
+        "zone_pixel_count": 2024,
+        "zone_bbox": [
+          643,
+          848,
+          785,
+          880
+        ],
+        "zone_mask_path": "metadata/joint_masks/pelvis_leg_far_reconstruction_zone.png",
+        "suggested_overlap_px": 14,
+        "do_not_close_with_black_outline": true,
+        "status": "pending_module_02"
+      }
+    },
+    {
+      "name": "leg_near_boot_near",
+      "parts": [
+        "leg_near",
+        "boot_near"
+      ],
+      "adjacent": true,
+      "front_part": "boot_near",
+      "back_part": "leg_near",
+      "boundary_type": "fill_contact",
+      "boundary_pixel_count": 278,
+      "boundary_length_px": 126.1,
+      "boundary_bbox": [
+        449,
+        1078,
+        552,
+        1108
+      ],
+      "boundary_bbox_normalized": [
+        0.35805,
+        0.85965,
+        0.44019,
+        0.88357
+      ],
+      "boundary_centroid": [
+        494.0,
+        1088.6
+      ],
+      "boundary_polyline": [
+        [
+          550.5,
+          1086.0
+        ],
+        [
+          548.3,
+          1086.3
+        ],
+        [
+          546.5,
+          1087.5
+        ],
+        [
+          543.9,
+          1087.1
+        ],
+        [
+          541.2,
+          1083.5
+        ],
+        [
+          538.5,
+          1081.0
+        ],
+        [
+          536.2,
+          1081.2
+        ],
+        [
+          534.0,
+          1080.0
+        ],
+        [
+          531.8,
+          1080.2
+        ],
+        [
+          529.5,
+          1079.5
+        ],
+        [
+          527.1,
+          1079.3
+        ],
+        [
+          525.2,
+          1078.8
+        ],
+        [
+          522.8,
+          1078.6
+        ],
+        [
+          520.5,
+          1078.5
+        ],
+        [
+          518.5,
+          1079.5
+        ],
+        [
+          516.5,
+          1078.5
+        ],
+        [
+          514.5,
+          1079.0
+        ],
+        [
+          512.5,
+          1079.5
+        ],
+        [
+          510.2,
+          1079.2
+        ],
+        [
+          507.8,
+          1078.6
+        ],
+        [
+          505.5,
+          1078.5
+        ],
+        [
+          503.5,
+          1079.0
+        ],
+        [
+          501.5,
+          1079.5
+        ],
+        [
+          499.5,
+          1079.5
+        ],
+        [
+          497.5,
+          1080.5
+        ],
+        [
+          495.5,
+          1081.0
+        ],
+        [
+          493.4,
+          1081.8
+        ],
+        [
+          491.6,
+          1082.8
+        ],
+        [
+          489.5,
+          1083.5
+        ],
+        [
+          487.5,
+          1084.5
+        ],
+        [
+          485.8,
+          1085.8
+        ],
+        [
+          483.7,
+          1086.7
+        ],
+        [
+          482.4,
+          1088.8
+        ],
+        [
+          480.5,
+          1090.0
+        ],
+        [
+          478.5,
+          1092.0
+        ],
+        [
+          477.3,
+          1094.9
+        ],
+        [
+          475.5,
+          1097.0
+        ],
+        [
+          474.3,
+          1100.0
+        ],
+        [
+          472.5,
+          1102.0
+        ],
+        [
+          470.5,
+          1103.0
+        ],
+        [
+          468.6,
+          1104.7
+        ],
+        [
+          465.8,
+          1103.8
+        ],
+        [
+          462.7,
+          1098.0
+        ],
+        [
+          461.5,
+          1100.2
+        ],
+        [
+          458.2,
+          1095.4
+        ],
+        [
+          455.5,
+          1094.1
+        ],
+        [
+          452.6,
+          1090.3
+        ],
+        [
+          450.0,
+          1088.2
+        ]
+      ],
+      "boundary_endpoints": [
+        [
+          550.5,
+          1086.0
+        ],
+        [
+          450.0,
+          1088.2
+        ]
+      ],
+      "lineart_ratio": 0.212,
+      "seam_cut_ratio": 0.0,
+      "back_part_edge_lineart_ratio": 0.188,
+      "boundary_mask_path": "metadata/joint_masks/leg_near_boot_near_boundary.png",
+      "reconstruction": {
+        "target_part": "leg_near",
+        "reason": "'leg_near' is hidden under 'boot_near' at this joint; it needs painted overlap so the joint does not open when rotating.",
+        "zone_pixel_count": 2041,
+        "zone_bbox": [
+          443,
+          1079,
+          560,
+          1122
+        ],
+        "zone_mask_path": "metadata/joint_masks/leg_near_boot_near_reconstruction_zone.png",
+        "suggested_overlap_px": 14,
+        "do_not_close_with_black_outline": true,
+        "status": "pending_module_02"
+      }
+    },
+    {
+      "name": "leg_far_boot_far",
+      "parts": [
+        "leg_far",
+        "boot_far"
+      ],
+      "adjacent": true,
+      "front_part": "boot_far",
+      "back_part": "leg_far",
+      "boundary_type": "fill_contact",
+      "boundary_pixel_count": 314,
+      "boundary_length_px": 136.7,
+      "boundary_bbox": [
+        669,
+        1055,
+        771,
+        1099
+      ],
+      "boundary_bbox_normalized": [
+        0.53349,
+        0.84131,
+        0.61483,
+        0.8764
+      ],
+      "boundary_centroid": [
+        715.4,
+        1077.9
+      ],
+      "boundary_polyline": [
+        [
+          769.5,
+          1056.0
+        ],
+        [
+          767.0,
+          1058.5
+        ],
+        [
+          765.8,
+          1060.0
+        ],
+        [
+          764.0,
+          1060.3
+        ],
+        [
+          761.0,
+          1058.2
+        ],
+        [
+          758.8,
+          1059.2
+        ],
+        [
+          758.3,
+          1063.0
+        ],
+        [
+          756.2,
+          1064.4
+        ],
+        [
+          754.0,
+          1064.5
+        ],
+        [
+          751.8,
+          1063.8
+        ],
+        [
+          749.2,
+          1063.4
+        ],
+        [
+          747.3,
+          1064.5
+        ],
+        [
+          745.2,
+          1064.4
+        ],
+        [
+          743.0,
+          1065.0
+        ],
+        [
+          741.0,
+          1065.8
+        ],
+        [
+          738.7,
+          1066.3
+        ],
+        [
+          737.0,
+          1066.8
+        ],
+        [
+          735.0,
+          1067.8
+        ],
+        [
+          733.0,
+          1068.8
+        ],
+        [
+          731.3,
+          1069.7
+        ],
+        [
+          729.4,
+          1070.8
+        ],
+        [
+          727.6,
+          1071.8
+        ],
+        [
+          725.4,
+          1073.4
+        ],
+        [
+          724.0,
+          1075.0
+        ],
+        [
+          722.5,
+          1077.0
+        ],
+        [
+          720.5,
+          1079.0
+        ],
+        [
+          718.7,
+          1079.7
+        ],
+        [
+          717.4,
+          1083.4
+        ],
+        [
+          716.4,
+          1087.6
+        ],
+        [
+          715.3,
+          1090.0
+        ],
+        [
+          713.9,
+          1092.6
+        ],
+        [
+          712.0,
+          1093.8
+        ],
+        [
+          709.7,
+          1094.6
+        ],
+        [
+          707.8,
+          1094.2
+        ],
+        [
+          705.4,
+          1094.4
+        ],
+        [
+          703.9,
+          1096.0
+        ],
+        [
+          701.5,
+          1097.0
+        ],
+        [
+          699.5,
+          1097.5
+        ],
+        [
+          697.5,
+          1097.5
+        ],
+        [
+          695.0,
+          1097.2
+        ],
+        [
+          692.5,
+          1096.5
+        ],
+        [
+          685.4,
+          1080.9
+        ],
+        [
+          684.0,
+          1083.4
+        ],
+        [
+          682.2,
+          1083.9
+        ],
+        [
+          678.3,
+          1079.5
+        ],
+        [
+          675.6,
+          1079.2
+        ],
+        [
+          673.2,
+          1077.3
+        ],
+        [
+          670.0,
+          1075.2
+        ]
+      ],
+      "boundary_endpoints": [
+        [
+          769.5,
+          1056.0
+        ],
+        [
+          670.0,
+          1075.2
+        ]
+      ],
+      "lineart_ratio": 0.207,
+      "seam_cut_ratio": 0.0,
+      "back_part_edge_lineart_ratio": 0.191,
+      "boundary_mask_path": "metadata/joint_masks/leg_far_boot_far_boundary.png",
+      "reconstruction": {
+        "target_part": "leg_far",
+        "reason": "'leg_far' is hidden under 'boot_far' at this joint; it needs painted overlap so the joint does not open when rotating.",
+        "zone_pixel_count": 2143,
+        "zone_bbox": [
+          662,
+          1056,
+          779,
+          1113
+        ],
+        "zone_mask_path": "metadata/joint_masks/leg_far_boot_far_reconstruction_zone.png",
+        "suggested_overlap_px": 14,
+        "do_not_close_with_black_outline": true,
+        "status": "pending_module_02"
+      }
+    }
+  ],
+  "other_adjacencies": [
+    {
+      "parts": [
+        "head",
+        "torso"
+      ],
+      "boundary_pixel_count": 103,
+      "front_part": "head"
+    },
+    {
+      "parts": [
+        "arm_near",
+        "pelvis"
+      ],
+      "boundary_pixel_count": 76,
+      "front_part": "arm_near"
+    },
+    {
+      "parts": [
+        "arm_far",
+        "pelvis"
+      ],
+      "boundary_pixel_count": 44,
+      "front_part": "pelvis"
+    }
+  ]
+}

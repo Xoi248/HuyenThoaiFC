@@ -1,0 +1,1198 @@
+{
+  "schema_version": "1.0.0",
+  "body_base_id": "base_idle_34",
+  "character_origin": [
+    662.7815868764646,
+    1217.0
+  ],
+  "note": "anatomical joints (Module 04). Module 02.1 test pivots stay in character_definition.joint_hints and are only compared.",
+  "landmarks": {
+    "knee_near": {
+      "id": "knee_near",
+      "source": [
+        537.5,
+        929.6
+      ],
+      "confidence": 0.65,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "leg centre (row run) at 0.3 of the visible skin band above the sock top",
+      "related_parts": [
+        "leg_near"
+      ],
+      "evidence": {
+        "shorts_hem_y": 875.0,
+        "sock_top_y": 953.0,
+        "leg_width_range_in_skin_band": [
+          3.0,
+          135.0
+        ]
+      },
+      "related_bone": "shin_near",
+      "character": [
+        -125.28158687646464,
+        -287.4
+      ],
+      "attached_bone": "shin_near",
+      "bone_local": [
+        2.842170943040401e-14,
+        0.0
+      ]
+    },
+    "knee_far": {
+      "id": "knee_far",
+      "source": [
+        713.5,
+        922.9
+      ],
+      "confidence": 0.65,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "leg centre (row run) at 0.3 of the visible skin band above the sock top",
+      "related_parts": [
+        "leg_far"
+      ],
+      "evidence": {
+        "shorts_hem_y": 876.0,
+        "sock_top_y": 943.0,
+        "leg_width_range_in_skin_band": [
+          56.0,
+          131.0
+        ]
+      },
+      "related_bone": "shin_far",
+      "character": [
+        50.718413123535356,
+        -294.1
+      ],
+      "attached_bone": "shin_far",
+      "bone_local": [
+        0.0,
+        0.0
+      ]
+    },
+    "ankle_near": {
+      "id": "ankle_near",
+      "source": [
+        496.39171779141105,
+        1102.52
+      ],
+      "confidence": 0.6,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "detection_method": "sock centre just above the boot collar, continued along the knee->sock shin direction to collar + 0.18 x (collar->sole line)",
+      "related_parts": [
+        "leg_near",
+        "boot_near"
+      ],
+      "evidence": {
+        "boot_collar_y": 1082.0,
+        "sole_line_y": 1196.0,
+        "sock_centre_above_collar": [
+          506.5,
+          1060.0
+        ]
+      },
+      "related_bone": "foot_near",
+      "character": [
+        -166.3898690850536,
+        -114.48000000000002
+      ],
+      "attached_bone": "foot_near",
+      "bone_local": [
+        2.842170943040401e-14,
+        0.0
+      ],
+      "test_pivot_difference": {
+        "joint": "leg_near_boot_near",
+        "distance_px": 8.477740026501234,
+        "delta": [
+          -7.108282208588946,
+          4.619999999999891
+        ]
+      }
+    },
+    "heel_near": {
+      "id": "heel_near",
+      "source": [
+        432.5,
+        1164.4107142857142
+      ],
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "rearmost boot pixel in the band above the sole line",
+      "related_parts": [
+        "boot_near"
+      ],
+      "evidence": {
+        "sole_band_ratio": 0.35
+      },
+      "related_bone": null,
+      "character": [
+        -230.28158687646464,
+        -52.58928571428578
+      ],
+      "attached_bone": "foot_near",
+      "bone_local": [
+        5.801500030779778,
+        88.76347624178588
+      ]
+    },
+    "toe_near_end": {
+      "id": "toe_near_end",
+      "source": [
+        606.5,
+        1170.5795454545455
+      ],
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "foremost (+X, facing right) boot pixel in the band above the sole line",
+      "related_parts": [
+        "boot_near"
+      ],
+      "evidence": {
+        "sole_band_ratio": 0.35
+      },
+      "related_bone": "toe_near",
+      "character": [
+        -56.281586876464644,
+        -46.420454545454504
+      ],
+      "attached_bone": "toe_near",
+      "bone_local": [
+        52.00111450053278,
+        0.0
+      ]
+    },
+    "ball_of_foot_near": {
+      "id": "ball_of_foot_near",
+      "source": [
+        554.5,
+        1170.92
+      ],
+      "confidence": 0.5,
+      "confidence_label": "low",
+      "visibility": "inferred",
+      "detection_method": "heel->toe 0.7 along the boot, 0.22 of collar->sole line above the sole line",
+      "related_parts": [
+        "boot_near"
+      ],
+      "evidence": {
+        "heel_x": 432.0,
+        "toe_x": 607.0
+      },
+      "related_bone": "toe_near",
+      "character": [
+        -108.28158687646464,
+        -46.07999999999993
+      ],
+      "attached_bone": "toe_near",
+      "bone_local": [
+        -1.4210854715202004e-14,
+        0.0
+      ]
+    },
+    "sole_contact_near": {
+      "id": "sole_contact_near",
+      "source": [
+        543.546511627907,
+        1217.0
+      ],
+      "confidence": 0.9,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "centre of the lowest 4-row opaque band of the boot (cleats)",
+      "related_parts": [
+        "boot_near"
+      ],
+      "evidence": {
+        "lowest_row": 1216
+      },
+      "related_bone": null,
+      "character": [
+        -119.23507524855768,
+        0.0
+      ],
+      "attached_bone": "foot_near",
+      "bone_local": [
+        117.77682633530407,
+        38.18198737816134
+      ]
+    },
+    "ankle_far": {
+      "id": "ankle_far",
+      "source": [
+        703.1661971830986,
+        1109.66
+      ],
+      "confidence": 0.6,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "detection_method": "sock centre just above the boot collar, continued along the knee->sock shin direction to collar + 0.18 x (collar->sole line)",
+      "related_parts": [
+        "leg_far",
+        "boot_far"
+      ],
+      "evidence": {
+        "boot_collar_y": 1094.0,
+        "sole_line_y": 1181.0,
+        "sock_centre_above_collar": [
+          705.25,
+          1072.0
+        ]
+      },
+      "related_bone": "foot_far",
+      "character": [
+        40.38461030663393,
+        -107.33999999999992
+      ],
+      "attached_bone": "foot_far",
+      "bone_local": [
+        -1.4210854715202004e-14,
+        0.0
+      ],
+      "test_pivot_difference": {
+        "joint": "leg_far_boot_far",
+        "distance_px": 31.80199540350439,
+        "delta": [
+          -1.6338028169013796,
+          31.75999999999999
+        ]
+      }
+    },
+    "heel_far": {
+      "id": "heel_far",
+      "source": [
+        655.5,
+        1154.86
+      ],
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "rearmost boot pixel in the band above the sole line",
+      "related_parts": [
+        "boot_far"
+      ],
+      "evidence": {
+        "sole_band_ratio": 0.35
+      },
+      "related_bone": null,
+      "character": [
+        -7.281586876464644,
+        -62.1400000000001
+      ],
+      "attached_bone": "foot_far",
+      "bone_local": [
+        -19.70927414217996,
+        62.662994396106015
+      ]
+    },
+    "toe_far_end": {
+      "id": "toe_far_end",
+      "source": [
+        857.5,
+        1161.1533333333334
+      ],
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "foremost (+X, facing right) boot pixel in the band above the sole line",
+      "related_parts": [
+        "boot_far"
+      ],
+      "evidence": {
+        "sole_band_ratio": 0.35
+      },
+      "related_bone": "toe_far",
+      "character": [
+        194.71841312353536,
+        -55.84666666666658
+      ],
+      "attached_bone": "toe_far",
+      "bone_local": [
+        60.404133780543276,
+        0.0
+      ]
+    },
+    "ball_of_foot_far": {
+      "id": "ball_of_foot_far",
+      "source": [
+        797.1,
+        1161.86
+      ],
+      "confidence": 0.5,
+      "confidence_label": "low",
+      "visibility": "inferred",
+      "detection_method": "heel->toe 0.7 along the boot, 0.22 of collar->sole line above the sole line",
+      "related_parts": [
+        "boot_far"
+      ],
+      "evidence": {
+        "heel_x": 655.0,
+        "toe_x": 858.0
+      },
+      "related_bone": "toe_far",
+      "character": [
+        134.31841312353538,
+        -55.1400000000001
+      ],
+      "attached_bone": "toe_far",
+      "bone_local": [
+        -2.842170943040401e-14,
+        0.0
+      ]
+    },
+    "sole_contact_far": {
+      "id": "sole_contact_far",
+      "source": [
+        787.7131147540983,
+        1207.0
+      ],
+      "confidence": 0.9,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "centre of the lowest 4-row opaque band of the boot (cleats)",
+      "related_parts": [
+        "boot_far"
+      ],
+      "evidence": {
+        "lowest_row": 1206
+      },
+      "related_bone": null,
+      "character": [
+        124.9315278776337,
+        -10.0
+      ],
+      "attached_bone": "foot_far",
+      "bone_local": [
+        121.1849980021243,
+        44.016509743305846
+      ]
+    },
+    "crotch": {
+      "id": "crotch",
+      "source": [
+        647.5,
+        864.0
+      ],
+      "confidence": 0.75,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "highest bottom edge of the shorts between the two legs (column scan)",
+      "related_parts": [
+        "pelvis"
+      ],
+      "evidence": {
+        "waist_y": 743.0
+      },
+      "related_bone": null,
+      "character": [
+        -15.281586876464644,
+        -353.0
+      ],
+      "attached_bone": "pelvis",
+      "bone_local": [
+        -65.3245427878756,
+        -2.054108890891092
+      ]
+    },
+    "hip_near": {
+      "id": "hip_near",
+      "source": [
+        584.9153846153846,
+        798.44
+      ],
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "detection_method": "y = waist + 0.42 x (shorts hem - waist); x = 0.2 x thigh axis + 0.8 x shorts-tube centre",
+      "related_parts": [
+        "pelvis",
+        "leg_near"
+      ],
+      "evidence": {
+        "waist_y": 743.0,
+        "shorts_hem_y": 875.0,
+        "thigh_axis_x": 621.576923076923,
+        "shorts_tube_centre_x": 575.75,
+        "outer_shorts_edge_x": 504.0,
+        "crotch_x": 647.5
+      },
+      "related_bone": "thigh_near",
+      "character": [
+        -77.86620226108005,
+        -418.55999999999995
+      ],
+      "attached_bone": "thigh_near",
+      "bone_local": [
+        -5.684341886080802e-14,
+        0.0
+      ],
+      "test_pivot_difference": {
+        "joint": "pelvis_leg_near",
+        "distance_px": 76.41005968654757,
+        "delta": [
+          14.815384615384573,
+          -74.95999999999992
+        ]
+      }
+    },
+    "hip_far": {
+      "id": "hip_far",
+      "source": [
+        711.974328358209,
+        798.86
+      ],
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "detection_method": "y = waist + 0.42 x (shorts hem - waist); x = 0.2 x thigh axis + 0.8 x shorts-tube centre",
+      "related_parts": [
+        "pelvis",
+        "leg_far"
+      ],
+      "evidence": {
+        "waist_y": 743.0,
+        "shorts_hem_y": 876.0,
+        "thigh_axis_x": 708.8716417910448,
+        "shorts_tube_centre_x": 712.75,
+        "outer_shorts_edge_x": 778.0,
+        "crotch_x": 647.5
+      },
+      "related_bone": "thigh_far",
+      "character": [
+        49.192741481744406,
+        -418.14
+      ],
+      "attached_bone": "thigh_far",
+      "bone_local": [
+        0.0,
+        0.0
+      ],
+      "test_pivot_difference": {
+        "joint": "pelvis_leg_far",
+        "distance_px": 17.216709756921805,
+        "delta": [
+          3.0743283582090726,
+          -16.93999999999994
+        ]
+      }
+    },
+    "pelvis_centre": {
+      "id": "pelvis_centre",
+      "source": [
+        648.4448564867969,
+        798.6500000000001
+      ],
+      "confidence": 0.6,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "detection_method": "midpoint of the two anatomical hips (inside the shorts)",
+      "related_parts": [
+        "pelvis"
+      ],
+      "evidence": {
+        "hip_near": [
+          584.9153846153846,
+          798.44
+        ],
+        "hip_far": [
+          711.974328358209,
+          798.86
+        ]
+      },
+      "related_bone": "pelvis",
+      "character": [
+        -14.336730389667764,
+        -418.3499999999999
+      ],
+      "attached_bone": "pelvis",
+      "bone_local": [
+        0.0,
+        -8.881784197001252e-16
+      ]
+    },
+    "neck_base": {
+      "id": "neck_base",
+      "source": [
+        641.5,
+        494.0
+      ],
+      "confidence": 0.8,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "mean of the shirt collar (top edge of torso) across the visible neck columns",
+      "related_parts": [
+        "neck",
+        "torso"
+      ],
+      "evidence": {
+        "collar_points": 91
+      },
+      "related_bone": "neck",
+      "character": [
+        -21.281586876464644,
+        -723.0
+      ],
+      "attached_bone": "neck",
+      "bone_local": [
+        0.0,
+        0.0
+      ]
+    },
+    "head_pivot": {
+      "id": "head_pivot",
+      "source": [
+        637.1941176470589,
+        472.0329411764706
+      ],
+      "confidence": 0.7,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "jaw/neck contact centroid moved 0.2 of the way to the neck base (top of the cervical spine, NOT the head centre)",
+      "related_parts": [
+        "head",
+        "neck"
+      ],
+      "evidence": {
+        "jaw_contact_centroid": [
+          636.1176470588235,
+          466.54117647058825
+        ],
+        "jaw_contact_px": 170
+      },
+      "related_bone": "head",
+      "character": [
+        -25.58746922940577,
+        -744.9670588235294
+      ],
+      "attached_bone": "head",
+      "bone_local": [
+        0.0,
+        0.0
+      ],
+      "test_pivot_difference": {
+        "joint": "head_neck",
+        "distance_px": 11.039978248311183,
+        "delta": [
+          0.39411764705891983,
+          11.032941176470615
+        ]
+      }
+    },
+    "head_centre": {
+      "id": "head_centre",
+      "source": [
+        635.7960771137268,
+        264.297439176837
+      ],
+      "confidence": 0.9,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "area centroid of the visible head",
+      "related_parts": [
+        "head"
+      ],
+      "evidence": {},
+      "related_bone": "head",
+      "character": [
+        -26.98550976273782,
+        -952.702560823163
+      ],
+      "attached_bone": "head",
+      "bone_local": [
+        207.74020628749895,
+        1.7763568394002505e-14
+      ]
+    },
+    "head_top": {
+      "id": "head_top",
+      "source": [
+        635.5,
+        50.0
+      ],
+      "confidence": 0.9,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "topmost head pixel",
+      "related_parts": [
+        "head"
+      ],
+      "evidence": {},
+      "related_bone": null,
+      "character": [
+        -27.281586876464644,
+        -1167.0
+      ],
+      "attached_bone": "head",
+      "bone_local": [
+        422.0347852137983,
+        1.1460986901030559
+      ]
+    },
+    "spine_base": {
+      "id": "spine_base",
+      "source": [
+        647.5,
+        743.0
+      ],
+      "confidence": 0.7,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "torso centre at the shirt hem (waist line)",
+      "related_parts": [
+        "torso",
+        "pelvis"
+      ],
+      "evidence": {
+        "waist_y": 743.0
+      },
+      "related_bone": "spine",
+      "character": [
+        -15.281586876464644,
+        -474.0
+      ],
+      "attached_bone": "spine",
+      "bone_local": [
+        0.0,
+        4.440892098500626e-16
+      ]
+    },
+    "chest_centre": {
+      "id": "chest_centre",
+      "source": [
+        643.9,
+        593.6
+      ],
+      "confidence": 0.6,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "detection_method": "waist->collar axis, 0.4 below the collar",
+      "related_parts": [
+        "torso"
+      ],
+      "evidence": {},
+      "related_bone": "chest",
+      "character": [
+        -18.881586876464667,
+        -623.4
+      ],
+      "attached_bone": "chest",
+      "bone_local": [
+        0.0,
+        1.7763568394002505e-15
+      ]
+    },
+    "abdomen": {
+      "id": "abdomen",
+      "source": [
+        645.82,
+        673.28
+      ],
+      "confidence": 0.6,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "detection_method": "waist->collar axis, 0.72 below the collar",
+      "related_parts": [
+        "torso"
+      ],
+      "evidence": {},
+      "related_bone": null,
+      "character": [
+        -16.961586876464594,
+        -543.72
+      ],
+      "attached_bone": "spine",
+      "bone_local": [
+        69.74023802655103,
+        6.88338275267597e-14
+      ]
+    },
+    "clavicle_root": {
+      "id": "clavicle_root",
+      "source": [
+        642.1,
+        518.9
+      ],
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "detection_method": "sternal notch: just below the collar on the torso axis (start of both shoulder-control bones)",
+      "related_parts": [
+        "torso"
+      ],
+      "evidence": {},
+      "related_bone": "shoulder_near/shoulder_far",
+      "character": [
+        -20.68158687646462,
+        -698.1
+      ],
+      "attached_bone": "shoulder_near",
+      "bone_local": [
+        5.684341886080802e-14,
+        -1.1368683772161603e-13
+      ]
+    },
+    "shoulder_near": {
+      "id": "shoulder_near",
+      "source": [
+        541.5628752790228,
+        551.9502739496814
+      ],
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "detection_method": "inside the sleeve: cuff centre -> sleeve centroid extended x1.3",
+      "related_parts": [
+        "torso",
+        "arm_near"
+      ],
+      "evidence": {
+        "cuff_centre": [
+          507.37841191066997,
+          608.8498759305211
+        ],
+        "sleeve_centroid": [
+          533.6741529632491,
+          565.0809513298752
+        ]
+      },
+      "related_bone": "upper_arm_near",
+      "character": [
+        -121.21871159744182,
+        -665.0497260503186
+      ],
+      "attached_bone": "upper_arm_near",
+      "bone_local": [
+        1.1368683772161603e-13,
+        5.684341886080802e-14
+      ],
+      "test_pivot_difference": {
+        "joint": "shoulder_near_torso",
+        "distance_px": 3.4625934531338736,
+        "delta": [
+          -1.437124720977181,
+          3.150273949681491
+        ]
+      }
+    },
+    "elbow_near": {
+      "id": "elbow_near",
+      "source": [
+        485.93611877969056,
+        647.4572930177592
+      ],
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "max centreline turning angle within the arc-ratio window",
+      "related_parts": [
+        "arm_near"
+      ],
+      "evidence": {
+        "arc_ratio": 0.5757269443287906,
+        "max_turn_deg_in_window": 6.664783408687676
+      },
+      "related_bone": "forearm_near",
+      "character": [
+        -176.84546809677408,
+        -569.5427069822408
+      ],
+      "attached_bone": "forearm_near",
+      "bone_local": [
+        0.0,
+        5.684341886080802e-14
+      ]
+    },
+    "wrist_near": {
+      "id": "wrist_near",
+      "source": [
+        448.6153546774903,
+        721.3614823828057
+      ],
+      "confidence": 0.75,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "narrowest skin cross-section between forearm and hand",
+      "related_parts": [
+        "arm_near"
+      ],
+      "evidence": {
+        "width_px": 57.0,
+        "t_cuff_to_tip": 0.5179856115107914
+      },
+      "related_bone": "hand_near",
+      "character": [
+        -214.16623219897434,
+        -495.63851761719434
+      ],
+      "attached_bone": "hand_near",
+      "bone_local": [
+        0.0,
+        -5.684341886080802e-14
+      ]
+    },
+    "hand_near_end": {
+      "id": "hand_near_end",
+      "source": [
+        400.09072190418846,
+        790.312306548242
+      ],
+      "confidence": 0.7,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "hand centreline at 0.7 of wrist->farthest fingertip",
+      "related_parts": [
+        "arm_near"
+      ],
+      "evidence": {
+        "fingertip": [
+          408.5,
+          832.5
+        ]
+      },
+      "related_bone": null,
+      "character": [
+        -262.6908649722762,
+        -426.68769345175804
+      ],
+      "attached_bone": "hand_near",
+      "bone_local": [
+        84.31403287043452,
+        -5.684341886080802e-14
+      ]
+    },
+    "sleeve_cuff_near": {
+      "id": "sleeve_cuff_near",
+      "source": [
+        507.37841191066997,
+        608.8498759305211
+      ],
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "centroid of the skin/sleeve contact",
+      "related_parts": [
+        "arm_near"
+      ],
+      "evidence": {
+        "points": 403
+      },
+      "related_bone": null,
+      "character": [
+        -155.40317496579468,
+        -608.1501240694789
+      ],
+      "attached_bone": "upper_arm_near",
+      "bone_local": [
+        66.37264709761558,
+        0.9021965504314267
+      ]
+    },
+    "shoulder_far": {
+      "id": "shoulder_far",
+      "source": [
+        751.8914972478078,
+        555.1383536635965
+      ],
+      "confidence": 0.5,
+      "confidence_label": "low",
+      "visibility": "inferred",
+      "detection_method": "inside the sleeve: cuff centre -> sleeve centroid extended x1.3 (partly hidden behind the torso)",
+      "related_parts": [
+        "torso",
+        "arm_far"
+      ],
+      "evidence": {
+        "cuff_centre": [
+          759.0128205128206,
+          620.7051282051282
+        ],
+        "sleeve_centroid": [
+          753.5348795397339,
+          570.2691477885653
+        ]
+      },
+      "related_bone": "upper_arm_far",
+      "character": [
+        89.10991037134318,
+        -661.8616463364035
+      ],
+      "attached_bone": "upper_arm_far",
+      "bone_local": [
+        0.0,
+        0.0
+      ],
+      "test_pivot_difference": {
+        "joint": "shoulder_far_torso",
+        "distance_px": 16.365515497548703,
+        "delta": [
+          15.39149724780782,
+          -5.561646336403555
+        ]
+      }
+    },
+    "elbow_far": {
+      "id": "elbow_far",
+      "source": [
+        767.5961882489344,
+        649.6443107583187
+      ],
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "max centreline turning angle within the arc-ratio window",
+      "related_parts": [
+        "arm_far"
+      ],
+      "evidence": {
+        "arc_ratio": 0.5440601347151224,
+        "max_turn_deg_in_window": 18.537627869956292
+      },
+      "related_bone": "forearm_far",
+      "character": [
+        104.81460137246972,
+        -567.3556892416813
+      ],
+      "attached_bone": "forearm_far",
+      "bone_local": [
+        5.684341886080802e-14,
+        0.0
+      ]
+    },
+    "wrist_far": {
+      "id": "wrist_far",
+      "source": [
+        808.4837385567943,
+        714.4142988991041
+      ],
+      "confidence": 0.75,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "narrowest skin cross-section between forearm and hand",
+      "related_parts": [
+        "arm_far"
+      ],
+      "evidence": {
+        "width_px": 49.5,
+        "t_cuff_to_tip": 0.49640287769784175
+      },
+      "related_bone": "hand_far",
+      "character": [
+        145.70215168032962,
+        -502.5857011008959
+      ],
+      "attached_bone": "hand_far",
+      "bone_local": [
+        -2.842170943040401e-14,
+        0.0
+      ]
+    },
+    "hand_far_end": {
+      "id": "hand_far_end",
+      "source": [
+        862.7839880591596,
+        769.0349679705486
+      ],
+      "confidence": 0.7,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "detection_method": "hand centreline at 0.7 of wrist->farthest fingertip",
+      "related_parts": [
+        "arm_far"
+      ],
+      "evidence": {
+        "fingertip": [
+          871.5,
+          801.5
+        ]
+      },
+      "related_bone": null,
+      "character": [
+        200.00240118269494,
+        -447.96503202945144
+      ],
+      "attached_bone": "hand_far",
+      "bone_local": [
+        77.01905339480206,
+        -5.684341886080802e-14
+      ]
+    },
+    "sleeve_cuff_far": {
+      "id": "sleeve_cuff_far",
+      "source": [
+        759.0128205128206,
+        620.7051282051282
+      ],
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "centroid of the skin/sleeve contact",
+      "related_parts": [
+        "arm_far"
+      ],
+      "evidence": {
+        "points": 156
+      },
+      "related_bone": null,
+      "character": [
+        96.23123363635591,
+        -596.2948717948718
+      ],
+      "attached_bone": "upper_arm_far",
+      "bone_local": [
+        65.84718884065046,
+        3.7232902933519085
+      ]
+    },
+    "ground_origin": {
+      "id": "ground_origin",
+      "source": [
+        662.7815868764646,
+        1217.0
+      ],
+      "confidence": 1.0,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "detection_method": "Character Origin from character_definition.json (unchanged)",
+      "related_parts": [
+        "boot_near",
+        "boot_far"
+      ],
+      "evidence": {},
+      "related_bone": "root",
+      "character": [
+        0.0,
+        0.0
+      ],
+      "attached_bone": "root",
+      "bone_local": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "test_pivot_comparison": [
+    {
+      "landmark": "head_pivot",
+      "test_pivot_joint": "head_neck",
+      "anatomical_source": [
+        637.1941176470589,
+        472.0329411764706
+      ],
+      "test_pivot_source": [
+        636.8,
+        461.0
+      ],
+      "delta_source": [
+        0.39411764705891983,
+        11.032941176470615
+      ],
+      "distance_px": 11.039978248311183
+    },
+    {
+      "landmark": "shoulder_near",
+      "test_pivot_joint": "shoulder_near_torso",
+      "anatomical_source": [
+        541.5628752790228,
+        551.9502739496814
+      ],
+      "test_pivot_source": [
+        543.0,
+        548.8
+      ],
+      "delta_source": [
+        -1.437124720977181,
+        3.150273949681491
+      ],
+      "distance_px": 3.4625934531338736
+    },
+    {
+      "landmark": "shoulder_far",
+      "test_pivot_joint": "shoulder_far_torso",
+      "anatomical_source": [
+        751.8914972478078,
+        555.1383536635965
+      ],
+      "test_pivot_source": [
+        736.5,
+        560.7
+      ],
+      "delta_source": [
+        15.39149724780782,
+        -5.561646336403555
+      ],
+      "distance_px": 16.365515497548703
+    },
+    {
+      "landmark": "hip_near",
+      "test_pivot_joint": "pelvis_leg_near",
+      "anatomical_source": [
+        584.9153846153846,
+        798.44
+      ],
+      "test_pivot_source": [
+        570.1,
+        873.4
+      ],
+      "delta_source": [
+        14.815384615384573,
+        -74.95999999999992
+      ],
+      "distance_px": 76.41005968654757
+    },
+    {
+      "landmark": "hip_far",
+      "test_pivot_joint": "pelvis_leg_far",
+      "anatomical_source": [
+        711.974328358209,
+        798.86
+      ],
+      "test_pivot_source": [
+        708.9,
+        815.8
+      ],
+      "delta_source": [
+        3.0743283582090726,
+        -16.93999999999994
+      ],
+      "distance_px": 17.216709756921805
+    },
+    {
+      "landmark": "ankle_near",
+      "test_pivot_joint": "leg_near_boot_near",
+      "anatomical_source": [
+        496.39171779141105,
+        1102.52
+      ],
+      "test_pivot_source": [
+        503.5,
+        1097.9
+      ],
+      "delta_source": [
+        -7.108282208588946,
+        4.619999999999891
+      ],
+      "distance_px": 8.477740026501234
+    },
+    {
+      "landmark": "ankle_far",
+      "test_pivot_joint": "leg_far_boot_far",
+      "anatomical_source": [
+        703.1661971830986,
+        1109.66
+      ],
+      "test_pivot_source": [
+        704.8,
+        1077.9
+      ],
+      "delta_source": [
+        -1.6338028169013796,
+        31.75999999999999
+      ],
+      "distance_px": 31.80199540350439
+    }
+  ]
+}

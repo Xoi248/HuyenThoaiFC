@@ -1,0 +1,15 @@
+{
+  "layer_order": [
+    "arm_far",
+    "leg_far",
+    "boot_far",
+    "leg_near",
+    "boot_near",
+    "pelvis",
+    "neck",
+    "torso",
+    "head",
+    "arm_near"
+  ],
+  "source": "Module 02.1 idle_assembly_composite_v2.png: assembly_preview.load_completed() sorts parts by suggested_z_index ascending and alpha-composites in that order"
+}

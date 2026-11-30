@@ -1,0 +1,3074 @@
+{
+  "schema_version": "1.0.0",
+  "skeleton_id": "base_body_v2_skeleton",
+  "body_base_id": "base_idle_34",
+  "character_id": "base_body_v2",
+  "character_definition_path": "res://assets/characters/base/metadata/character_definition.json",
+  "character_definition_hash": "c6dfe824dd26575f81b95561bd7c2ef07b34526cedfcced53ecc6c995966ebd5",
+  "source_image_size": [
+    1254,
+    1254
+  ],
+  "character_origin": [
+    662.7815868764646,
+    1217.0
+  ],
+  "coordinate_system": {
+    "bones_in": "character_local (= source - character_origin), +X right, +Y down",
+    "skeleton2d_transform": "identity inside VisualRoot"
+  },
+  "bone_axis_convention": {
+    "axis": "+X from start joint to end joint",
+    "bone_angle": 0.0,
+    "length": "explicit (autocalculate off)",
+    "scale": [
+      1,
+      1
+    ],
+    "note": "Node2D rotation carries the bone direction; Bone2D.bone_angle stays 0 so nothing is rotated twice"
+  },
+  "rest_pose_id": "idle_34_rest",
+  "bone_count": 22,
+  "bones": [
+    {
+      "id": "root",
+      "parent_id": null,
+      "role": "root_control",
+      "start_landmark_id": "ground_origin",
+      "end_landmark_id": "pelvis_centre",
+      "source_start": [
+        662.7815868764646,
+        1217.0
+      ],
+      "source_end": [
+        648.4448564867969,
+        798.6500000000001
+      ],
+      "character_start": [
+        0.0,
+        0.0
+      ],
+      "character_end": [
+        -14.336730389667764,
+        -418.3499999999999
+      ],
+      "local_position": [
+        0.0,
+        0.0
+      ],
+      "local_rotation_rad": -1.605052623983888,
+      "local_scale": [
+        1.0,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          -0.034249597656148455,
+          -0.999413310427869
+        ],
+        "y": [
+          0.999413310427869,
+          -0.034249597656148455
+        ],
+        "origin": [
+          0.0,
+          0.0
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.034249597656148455,
+          -0.999413310427869
+        ],
+        "y": [
+          0.999413310427869,
+          -0.034249597656148455
+        ],
+        "origin": [
+          0.0,
+          0.0
+        ]
+      },
+      "global_rest_angle_rad": -1.605052623983888,
+      "length": 418.59558566504967,
+      "confidence": 0.6,
+      "detection_method": "start = ground_origin (visible), end = pelvis_centre (inferred)",
+      "is_deform_bone": false,
+      "related_parts": [],
+      "expected_children": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "pelvis",
+      "parent_id": "root",
+      "role": "pelvis",
+      "start_landmark_id": "pelvis_centre",
+      "end_landmark_id": "spine_base",
+      "source_start": [
+        648.4448564867969,
+        798.6500000000001
+      ],
+      "source_end": [
+        647.5,
+        743.0
+      ],
+      "character_start": [
+        -14.336730389667764,
+        -418.3499999999999
+      ],
+      "character_end": [
+        -15.281586876464644,
+        -474.0
+      ],
+      "local_position": [
+        418.59558566504967,
+        1.46749534302252e-14
+      ],
+      "local_rotation_rad": 0.017279375161362028,
+      "local_scale": [
+        1.0,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          0.9998507153114841,
+          0.017278515304091337
+        ],
+        "y": [
+          -0.017278515304091333,
+          0.9998507153114841
+        ],
+        "origin": [
+          418.59558566504967,
+          1.46749534302252e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.01697610653629005,
+          -0.9998558955203838
+        ],
+        "y": [
+          0.9998558955203838,
+          -0.01697610653629005
+        ],
+        "origin": [
+          -14.336730389667764,
+          -418.3499999999999
+        ]
+      },
+      "global_rest_angle_rad": -1.587773248822526,
+      "length": 55.65802057009081,
+      "confidence": 0.6,
+      "detection_method": "start = pelvis_centre (inferred), end = spine_base (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "pelvis",
+        "torso"
+      ],
+      "expected_children": [
+        "spine",
+        "thigh_near",
+        "thigh_far"
+      ]
+    },
+    {
+      "id": "spine",
+      "parent_id": "pelvis",
+      "role": "spine",
+      "start_landmark_id": "spine_base",
+      "end_landmark_id": "chest_centre",
+      "source_start": [
+        647.5,
+        743.0
+      ],
+      "source_end": [
+        643.9,
+        593.6
+      ],
+      "character_start": [
+        -15.281586876464644,
+        -474.0
+      ],
+      "character_end": [
+        -18.881586876464667,
+        -623.4
+      ],
+      "local_position": [
+        55.6580205700908,
+        3.552713678800501e-15
+      ],
+      "local_rotation_rad": -0.007114801397292149,
+      "local_scale": [
+        0.9999999999999999,
+        1.0000000000000002
+      ],
+      "rest_transform": {
+        "x": [
+          0.999974689907306,
+          -0.007114741371763243
+        ],
+        "y": [
+          0.007114741371763241,
+          0.9999746899073062
+        ],
+        "origin": [
+          55.6580205700908,
+          3.552713678800501e-15
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.024089392975120295,
+          -0.9997098084674824
+        ],
+        "y": [
+          0.9997098084674824,
+          -0.024089392975120295
+        ],
+        "origin": [
+          -15.281586876464644,
+          -474.0
+        ]
+      },
+      "global_rest_angle_rad": -1.5948880502198182,
+      "length": 149.44336719975226,
+      "confidence": 0.6,
+      "detection_method": "start = spine_base (visible), end = chest_centre (inferred)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "torso",
+        "pelvis"
+      ],
+      "expected_children": [
+        "chest"
+      ]
+    },
+    {
+      "id": "chest",
+      "parent_id": "spine",
+      "role": "chest",
+      "start_landmark_id": "chest_centre",
+      "end_landmark_id": "neck_base",
+      "source_start": [
+        643.9,
+        593.6
+      ],
+      "source_end": [
+        641.5,
+        494.0
+      ],
+      "character_start": [
+        -18.881586876464667,
+        -623.4
+      ],
+      "character_end": [
+        -21.281586876464644,
+        -723.0
+      ],
+      "local_position": [
+        149.44336719975223,
+        1.1546319456101628e-14
+      ],
+      "local_rotation_rad": 4.434329655331184e-16,
+      "local_scale": [
+        0.9999999999999999,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          0.9999999999999999,
+          4.4343296553311836e-16
+        ],
+        "y": [
+          -4.472910431116481e-16,
+          1.0
+        ],
+        "origin": [
+          149.44336719975223,
+          1.1546319456101628e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.02408939297511985,
+          -0.9997098084674824
+        ],
+        "y": [
+          0.9997098084674824,
+          -0.02408939297511985
+        ],
+        "origin": [
+          -18.881586876464667,
+          -623.4
+        ]
+      },
+      "global_rest_angle_rad": -1.5948880502198177,
+      "length": 99.62891146650155,
+      "confidence": 0.6,
+      "detection_method": "start = chest_centre (inferred), end = neck_base (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "torso"
+      ],
+      "expected_children": [
+        "neck",
+        "shoulder_near",
+        "shoulder_far"
+      ]
+    },
+    {
+      "id": "neck",
+      "parent_id": "chest",
+      "role": "neck",
+      "start_landmark_id": "neck_base",
+      "end_landmark_id": "head_pivot",
+      "source_start": [
+        641.5,
+        494.0
+      ],
+      "source_end": [
+        637.1941176470589,
+        472.0329411764706
+      ],
+      "character_start": [
+        -21.281586876464644,
+        -723.0
+      ],
+      "character_end": [
+        -25.58746922940577,
+        -744.9670588235294
+      ],
+      "local_position": [
+        99.62891146650156,
+        2.6645352591003757e-15
+      ],
+      "local_rotation_rad": -0.16946959423754243,
+      "local_scale": [
+        0.9999999999999999,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          0.9856743635607919,
+          -0.16865956545369046
+        ],
+        "y": [
+          0.16865956545369043,
+          0.985674363560792
+        ],
+        "origin": [
+          99.62891146650156,
+          2.6645352591003757e-15
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.19235491896523474,
+          -0.98132542265544
+        ],
+        "y": [
+          0.98132542265544,
+          -0.19235491896523474
+        ],
+        "origin": [
+          -21.281586876464644,
+          -723.0
+        ]
+      },
+      "global_rest_angle_rad": -1.76435764445736,
+      "length": 22.385090935570766,
+      "confidence": 0.7,
+      "detection_method": "start = neck_base (visible), end = head_pivot (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "neck"
+      ],
+      "expected_children": [
+        "head"
+      ]
+    },
+    {
+      "id": "head",
+      "parent_id": "neck",
+      "role": "head",
+      "start_landmark_id": "head_pivot",
+      "end_landmark_id": "head_centre",
+      "source_start": [
+        637.1941176470589,
+        472.0329411764706
+      ],
+      "source_end": [
+        635.7960771137268,
+        264.297439176837
+      ],
+      "character_start": [
+        -25.58746922940577,
+        -744.9670588235294
+      ],
+      "character_end": [
+        -26.98550976273782,
+        -952.702560823163
+      ],
+      "local_position": [
+        22.385090935570815,
+        -1.4210854715202004e-14
+      ],
+      "local_rotation_rad": 0.18683151262706632,
+      "local_scale": [
+        1.0,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          0.98259770182058,
+          0.18574648415761386
+        ],
+        "y": [
+          -0.18574648415761386,
+          0.9825977018205799
+        ],
+        "origin": [
+          22.385090935570815,
+          -1.4210854715202004e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.006729754236391154,
+          -0.9999773549475597
+        ],
+        "y": [
+          0.9999773549475597,
+          -0.006729754236391154
+        ],
+        "origin": [
+          -25.58746922940577,
+          -744.9670588235294
+        ]
+      },
+      "global_rest_angle_rad": -1.5775261318302938,
+      "length": 207.74020628749892,
+      "confidence": 0.7,
+      "detection_method": "start = head_pivot (visible), end = head_centre (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "head"
+      ],
+      "expected_children": []
+    },
+    {
+      "id": "shoulder_near",
+      "parent_id": "chest",
+      "role": "shoulder_control (clavicle)",
+      "start_landmark_id": "clavicle_root",
+      "end_landmark_id": "shoulder_near",
+      "source_start": [
+        642.1,
+        518.9
+      ],
+      "source_end": [
+        541.5628752790228,
+        551.9502739496814
+      ],
+      "character_start": [
+        -20.68158687646462,
+        -698.1
+      ],
+      "character_end": [
+        -121.21871159744182,
+        -665.0497260503186
+      ],
+      "local_position": [
+        74.7216835998762,
+        3.197442310920451e-14
+      ],
+      "local_rotation_rad": -1.8643127800833177,
+      "local_scale": [
+        1.0,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          -0.2893200700262691,
+          -0.9572324153934586
+        ],
+        "y": [
+          0.9572324153934585,
+          -0.28932007002626914
+        ],
+        "origin": [
+          74.7216835998762,
+          3.197442310920451e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.949985089789408,
+          0.3122952596146963
+        ],
+        "y": [
+          -0.3122952596146963,
+          -0.949985089789408
+        ],
+        "origin": [
+          -20.68158687646462,
+          -698.1
+        ]
+      },
+      "global_rest_angle_rad": 2.823984476876451,
+      "length": 105.83021333867904,
+      "confidence": 0.55,
+      "detection_method": "start = clavicle_root (inferred), end = shoulder_near (inferred)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "torso",
+        "arm_near"
+      ],
+      "expected_children": [
+        "upper_arm_near"
+      ]
+    },
+    {
+      "id": "upper_arm_near",
+      "parent_id": "shoulder_near",
+      "role": "upper_arm",
+      "start_landmark_id": "shoulder_near",
+      "end_landmark_id": "elbow_near",
+      "source_start": [
+        541.5628752790228,
+        551.9502739496814
+      ],
+      "source_end": [
+        485.93611877969056,
+        647.4572930177592
+      ],
+      "character_start": [
+        -121.21871159744182,
+        -665.0497260503186
+      ],
+      "character_end": [
+        -176.84546809677408,
+        -569.5427069822408
+      ],
+      "local_position": [
+        105.83021333867909,
+        -1.1368683772161603e-13
+      ],
+      "local_rotation_rad": -0.7257832388720434,
+      "local_scale": [
+        0.9999999999999999,
+        0.9999999999999999
+      ],
+      "rest_transform": {
+        "x": [
+          0.7479797989747585,
+          -0.6637214930418327
+        ],
+        "y": [
+          0.6637214930418326,
+          0.7479797989747586
+        ],
+        "origin": [
+          105.83021333867909,
+          -1.1368683772161603e-13
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.5032925805083465,
+          0.8641160676698759
+        ],
+        "y": [
+          -0.8641160676698759,
+          -0.5032925805083465
+        ],
+        "origin": [
+          -121.21871159744182,
+          -665.0497260503186
+        ]
+      },
+      "global_rest_angle_rad": 2.0982012380044077,
+      "length": 110.52568357583756,
+      "confidence": 0.55,
+      "detection_method": "start = shoulder_near (inferred), end = elbow_near (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "arm_near"
+      ],
+      "expected_children": [
+        "forearm_near"
+      ]
+    },
+    {
+      "id": "forearm_near",
+      "parent_id": "upper_arm_near",
+      "role": "forearm",
+      "start_landmark_id": "elbow_near",
+      "end_landmark_id": "wrist_near",
+      "source_start": [
+        485.93611877969056,
+        647.4572930177592
+      ],
+      "source_end": [
+        448.6153546774903,
+        721.3614823828057
+      ],
+      "character_start": [
+        -176.84546809677408,
+        -569.5427069822408
+      ],
+      "character_end": [
+        -214.16623219897434,
+        -495.63851761719434
+      ],
+      "local_position": [
+        110.5256835758376,
+        5.684341886080802e-14
+      ],
+      "local_rotation_rad": -0.05977448821564703,
+      "local_scale": [
+        1.0,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          0.9982140371431617,
+          -0.05973889897169799
+        ],
+        "y": [
+          0.059738898971697964,
+          0.9982140371431617
+        ],
+        "origin": [
+          110.5256835758376,
+          5.684341886080802e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.45077237618708454,
+          0.8926389330892136
+        ],
+        "y": [
+          -0.8926389330892136,
+          -0.45077237618708454
+        ],
+        "origin": [
+          -176.84546809677408,
+          -569.5427069822408
+        ]
+      },
+      "global_rest_angle_rad": 2.0384267497887607,
+      "length": 82.79292626110475,
+      "confidence": 0.55,
+      "detection_method": "start = elbow_near (visible), end = wrist_near (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "arm_near"
+      ],
+      "expected_children": [
+        "hand_near"
+      ]
+    },
+    {
+      "id": "hand_near",
+      "parent_id": "forearm_near",
+      "role": "hand",
+      "start_landmark_id": "wrist_near",
+      "end_landmark_id": "hand_near_end",
+      "source_start": [
+        448.6153546774903,
+        721.3614823828057
+      ],
+      "source_end": [
+        400.09072190418846,
+        790.312306548242
+      ],
+      "character_start": [
+        -214.16623219897434,
+        -495.63851761719434
+      ],
+      "character_end": [
+        -262.6908649722762,
+        -426.68769345175804
+      ],
+      "local_position": [
+        82.79292626110475,
+        5.684341886080802e-14
+      ],
+      "local_rotation_rad": 0.14561264376298275,
+      "local_scale": [
+        1.0,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          0.9894171977952743,
+          0.1450986171779288
+        ],
+        "y": [
+          -0.1450986171779288,
+          0.9894171977952743
+        ],
+        "origin": [
+          82.79292626110475,
+          5.684341886080802e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.575522616120969,
+          0.8177858633733379
+        ],
+        "y": [
+          -0.8177858633733379,
+          -0.575522616120969
+        ],
+        "origin": [
+          -214.16623219897434,
+          -495.63851761719434
+        ]
+      },
+      "global_rest_angle_rad": 2.1840393935517435,
+      "length": 84.31403287043453,
+      "confidence": 0.7,
+      "detection_method": "start = wrist_near (visible), end = hand_near_end (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "arm_near"
+      ],
+      "expected_children": []
+    },
+    {
+      "id": "shoulder_far",
+      "parent_id": "chest",
+      "role": "shoulder_control (clavicle)",
+      "start_landmark_id": "clavicle_root",
+      "end_landmark_id": "shoulder_far",
+      "source_start": [
+        642.1,
+        518.9
+      ],
+      "source_end": [
+        751.8914972478078,
+        555.1383536635965
+      ],
+      "character_start": [
+        -20.68158687646462,
+        -698.1
+      ],
+      "character_end": [
+        89.10991037134318,
+        -661.8616463364035
+      ],
+      "local_position": [
+        74.7216835998762,
+        3.197442310920451e-14
+      ],
+      "local_rotation_rad": 1.9136944160840612,
+      "local_scale": [
+        1.0,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          -0.33621787504974415,
+          0.9417842324529725
+        ],
+        "y": [
+          -0.9417842324529725,
+          -0.3362178750497442
+        ],
+        "origin": [
+          74.7216835998762,
+          3.197442310920451e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          0.9496102191605891,
+          0.31343329699599237
+        ],
+        "y": [
+          -0.31343329699599237,
+          0.9496102191605891
+        ],
+        "origin": [
+          -20.68158687646462,
+          -698.1
+        ]
+      },
+      "global_rest_angle_rad": 0.31880636586424355,
+      "length": 115.61743442994783,
+      "confidence": 0.5,
+      "detection_method": "start = clavicle_root (inferred), end = shoulder_far (inferred)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "torso",
+        "arm_far"
+      ],
+      "expected_children": [
+        "upper_arm_far"
+      ]
+    },
+    {
+      "id": "upper_arm_far",
+      "parent_id": "shoulder_far",
+      "role": "upper_arm",
+      "start_landmark_id": "shoulder_far",
+      "end_landmark_id": "elbow_far",
+      "source_start": [
+        751.8914972478078,
+        555.1383536635965
+      ],
+      "source_end": [
+        767.5961882489344,
+        649.6443107583187
+      ],
+      "character_start": [
+        89.10991037134318,
+        -661.8616463364035
+      ],
+      "character_end": [
+        104.81460137246972,
+        -567.3556892416813
+      ],
+      "local_position": [
+        115.61743442994779,
+        0.0
+      ],
+      "local_rotation_rad": 1.0873180156096187,
+      "local_scale": [
+        1.0,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          0.464861620232265,
+          0.8853833486321242
+        ],
+        "y": [
+          -0.8853833486321242,
+          0.46486162023226496
+        ],
+        "origin": [
+          115.61743442994779,
+          0.0
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          0.16392872300098876,
+          0.9864721860119854
+        ],
+        "y": [
+          -0.9864721860119854,
+          0.16392872300098876
+        ],
+        "origin": [
+          89.10991037134318,
+          -661.8616463364035
+        ]
+      },
+      "global_rest_angle_rad": 1.4061243814738624,
+      "length": 95.80194802732535,
+      "confidence": 0.5,
+      "detection_method": "start = shoulder_far (inferred), end = elbow_far (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "arm_far"
+      ],
+      "expected_children": [
+        "forearm_far"
+      ]
+    },
+    {
+      "id": "forearm_far",
+      "parent_id": "upper_arm_far",
+      "role": "forearm",
+      "start_landmark_id": "elbow_far",
+      "end_landmark_id": "wrist_far",
+      "source_start": [
+        767.5961882489344,
+        649.6443107583187
+      ],
+      "source_end": [
+        808.4837385567943,
+        714.4142988991041
+      ],
+      "character_start": [
+        104.81460137246972,
+        -567.3556892416813
+      ],
+      "character_end": [
+        145.70215168032962,
+        -502.5857011008959
+      ],
+      "local_position": [
+        95.80194802732524,
+        -2.842170943040401e-14
+      ],
+      "local_rotation_rad": -0.3984256406786569,
+      "local_scale": [
+        1.0000000000000002,
+        0.9999999999999999
+      ],
+      "rest_transform": {
+        "x": [
+          0.9216729366727315,
+          -0.3879677793387787
+        ],
+        "y": [
+          0.38796777933877885,
+          0.9216729366727312
+        ],
+        "origin": [
+          95.80194802732524,
+          -2.842170943040401e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          0.5338080909198727,
+          0.8456056539951001
+        ],
+        "y": [
+          -0.8456056539951001,
+          0.5338080909198727
+        ],
+        "origin": [
+          104.81460137246972,
+          -567.3556892416813
+        ]
+      },
+      "global_rest_angle_rad": 1.0076987407952054,
+      "length": 76.59597335327263,
+      "confidence": 0.55,
+      "detection_method": "start = elbow_far (visible), end = wrist_far (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "arm_far"
+      ],
+      "expected_children": [
+        "hand_far"
+      ]
+    },
+    {
+      "id": "hand_far",
+      "parent_id": "forearm_far",
+      "role": "hand",
+      "start_landmark_id": "wrist_far",
+      "end_landmark_id": "hand_far_end",
+      "source_start": [
+        808.4837385567943,
+        714.4142988991041
+      ],
+      "source_end": [
+        862.7839880591596,
+        769.0349679705486
+      ],
+      "character_start": [
+        145.70215168032962,
+        -502.5857011008959
+      ],
+      "character_end": [
+        200.00240118269494,
+        -447.96503202945144
+      ],
+      "local_position": [
+        76.59597335327265,
+        0.0
+      ],
+      "local_rotation_rad": -0.21935882250825725,
+      "local_scale": [
+        1.0,
+        0.9999999999999999
+      ],
+      "rest_transform": {
+        "x": [
+          0.9760371726434707,
+          -0.21760385478694952
+        ],
+        "y": [
+          0.21760385478694955,
+          0.9760371726434706
+        ],
+        "origin": [
+          76.59597335327265,
+          0.0
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          0.7050235897346145,
+          0.7091838533960837
+        ],
+        "y": [
+          -0.7091838533960837,
+          0.7050235897346145
+        ],
+        "origin": [
+          145.70215168032962,
+          -502.5857011008959
+        ]
+      },
+      "global_rest_angle_rad": 0.7883399182869482,
+      "length": 77.01905339480209,
+      "confidence": 0.7,
+      "detection_method": "start = wrist_far (visible), end = hand_far_end (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "arm_far"
+      ],
+      "expected_children": []
+    },
+    {
+      "id": "thigh_near",
+      "parent_id": "pelvis",
+      "role": "thigh",
+      "start_landmark_id": "hip_near",
+      "end_landmark_id": "knee_near",
+      "source_start": [
+        584.9153846153846,
+        798.44
+      ],
+      "source_end": [
+        537.5,
+        929.6
+      ],
+      "character_start": [
+        -77.86620226108005,
+        -418.55999999999995
+      ],
+      "character_end": [
+        -125.28158687646464,
+        -287.4
+      ],
+      "local_position": [
+        1.2884528207426342,
+        -63.51675200755534
+      ],
+      "local_rotation_rad": -2.777725838669562,
+      "local_scale": [
+        1.0,
+        1.0000000000000002
+      ],
+      "rest_transform": {
+        "x": [
+          -0.9345276509348085,
+          -0.3558905304138741
+        ],
+        "y": [
+          0.35589053041387403,
+          -0.9345276509348087
+        ],
+        "origin": [
+          1.2884528207426342,
+          -63.51675200755534
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.3399746040308102,
+          0.9404346168735463
+        ],
+        "y": [
+          -0.9404346168735463,
+          -0.3399746040308102
+        ],
+        "origin": [
+          -77.86620226108005,
+          -418.55999999999995
+        ]
+      },
+      "global_rest_angle_rad": 1.9176862196874984,
+      "length": 139.46743095871824,
+      "confidence": 0.55,
+      "detection_method": "start = hip_near (inferred), end = knee_near (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "pelvis",
+        "leg_near"
+      ],
+      "expected_children": [
+        "shin_near"
+      ]
+    },
+    {
+      "id": "shin_near",
+      "parent_id": "thigh_near",
+      "role": "shin",
+      "start_landmark_id": "knee_near",
+      "end_landmark_id": "ankle_near",
+      "source_start": [
+        537.5,
+        929.6
+      ],
+      "source_end": [
+        496.39171779141105,
+        1102.52
+      ],
+      "character_start": [
+        -125.28158687646464,
+        -287.4
+      ],
+      "character_end": [
+        -166.3898690850536,
+        -114.48000000000002
+      ],
+      "local_position": [
+        139.4674309587182,
+        0.0
+      ],
+      "local_rotation_rad": -0.11349232616629497,
+      "local_scale": [
+        0.9999999999999999,
+        0.9999999999999999
+      ],
+      "rest_transform": {
+        "x": [
+          0.9935666557953831,
+          -0.11324884322401986
+        ],
+        "y": [
+          0.11324884322401987,
+          0.9935666557953831
+        ],
+        "origin": [
+          139.4674309587182,
+          0.0
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.23128429789349822,
+          0.9728862079132953
+        ],
+        "y": [
+          -0.9728862079132953,
+          -0.23128429789349822
+        ],
+        "origin": [
+          -125.28158687646464,
+          -287.4
+        ]
+      },
+      "global_rest_angle_rad": 1.8041938935212034,
+      "length": 177.73918326058825,
+      "confidence": 0.6,
+      "detection_method": "start = knee_near (visible), end = ankle_near (inferred)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "leg_near"
+      ],
+      "expected_children": [
+        "foot_near"
+      ]
+    },
+    {
+      "id": "foot_near",
+      "parent_id": "shin_near",
+      "role": "foot",
+      "start_landmark_id": "ankle_near",
+      "end_landmark_id": "ball_of_foot_near",
+      "source_start": [
+        496.39171779141105,
+        1102.52
+      ],
+      "source_end": [
+        554.5,
+        1170.92
+      ],
+      "character_start": [
+        -166.3898690850536,
+        -114.48000000000002
+      ],
+      "character_end": [
+        -108.28158687646464,
+        -46.07999999999993
+      ],
+      "local_position": [
+        177.73918326058828,
+        -2.842170943040401e-14
+      ],
+      "local_rotation_rad": -0.9376223615792043,
+      "local_scale": [
+        0.9999999999999999,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          0.591706437304992,
+          -0.806153516429615
+        ],
+        "y": [
+          0.8061535164296151,
+          0.5917064373049918
+        ],
+        "origin": [
+          177.73918326058828,
+          -2.842170943040401e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          0.6474432296840282,
+          0.7621136820293378
+        ],
+        "y": [
+          -0.7621136820293378,
+          0.6474432296840282
+        ],
+        "origin": [
+          -166.3898690850536,
+          -114.48000000000002
+        ]
+      },
+      "global_rest_angle_rad": 0.8665715319419992,
+      "length": 89.75038975532657,
+      "confidence": 0.5,
+      "detection_method": "start = ankle_near (inferred), end = ball_of_foot_near (inferred)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "boot_near"
+      ],
+      "expected_children": [
+        "toe_near"
+      ]
+    },
+    {
+      "id": "toe_near",
+      "parent_id": "foot_near",
+      "role": "toe",
+      "start_landmark_id": "ball_of_foot_near",
+      "end_landmark_id": "toe_near_end",
+      "source_start": [
+        554.5,
+        1170.92
+      ],
+      "source_end": [
+        606.5,
+        1170.5795454545455
+      ],
+      "character_start": [
+        -108.28158687646464,
+        -46.07999999999993
+      ],
+      "character_end": [
+        -56.281586876464644,
+        -46.420454545454504
+      ],
+      "local_position": [
+        89.7503897553266,
+        7.105427357601002e-15
+      ],
+      "local_rotation_rad": -0.873118641191106,
+      "local_scale": [
+        1.0,
+        0.9999999999999999
+      ],
+      "rest_transform": {
+        "x": [
+          0.6424397476332392,
+          -0.7663361994979357
+        ],
+        "y": [
+          0.7663361994979356,
+          0.6424397476332392
+        ],
+        "origin": [
+          89.7503897553266,
+          7.105427357601002e-15
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          0.9999785677567974,
+          -0.006547062475960755
+        ],
+        "y": [
+          0.006547062475960755,
+          0.9999785677567974
+        ],
+        "origin": [
+          -108.28158687646464,
+          -46.07999999999993
+        ]
+      },
+      "global_rest_angle_rad": -0.006547109249106819,
+      "length": 52.001114500532786,
+      "confidence": 0.5,
+      "detection_method": "start = ball_of_foot_near (inferred), end = toe_near_end (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "boot_near"
+      ],
+      "expected_children": []
+    },
+    {
+      "id": "thigh_far",
+      "parent_id": "pelvis",
+      "role": "thigh",
+      "start_landmark_id": "hip_far",
+      "end_landmark_id": "knee_far",
+      "source_start": [
+        711.974328358209,
+        798.86
+      ],
+      "source_end": [
+        713.5,
+        922.9
+      ],
+      "character_start": [
+        49.192741481744406,
+        -418.14
+      ],
+      "character_end": [
+        50.718413123535356,
+        -294.1
+      ],
+      "local_position": [
+        -1.2884528207425774,
+        63.516752007555226
+      ],
+      "local_rotation_rad": -3.1369149472281292,
+      "local_scale": [
+        0.9999999999999999,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          -0.9999890595515458,
+          -0.004677689302916636
+        ],
+        "y": [
+          0.0046776893029166385,
+          -0.999989059551546
+        ],
+        "origin": [
+          -1.2884528207425774,
+          63.516752007555226
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          0.012298905583137704,
+          0.9999243656004473
+        ],
+        "y": [
+          -0.9999243656004473,
+          0.012298905583137704
+        ],
+        "origin": [
+          49.192741481744406,
+          -418.14
+        ]
+      },
+      "global_rest_angle_rad": 1.5584971111289314,
+      "length": 124.0493824005527,
+      "confidence": 0.55,
+      "detection_method": "start = hip_far (inferred), end = knee_far (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "pelvis",
+        "leg_far"
+      ],
+      "expected_children": [
+        "shin_far"
+      ]
+    },
+    {
+      "id": "shin_far",
+      "parent_id": "thigh_far",
+      "role": "shin",
+      "start_landmark_id": "knee_far",
+      "end_landmark_id": "ankle_far",
+      "source_start": [
+        713.5,
+        922.9
+      ],
+      "source_end": [
+        703.1661971830986,
+        1109.66
+      ],
+      "character_start": [
+        50.718413123535356,
+        -294.1
+      ],
+      "character_end": [
+        40.38461030663393,
+        -107.33999999999992
+      ],
+      "local_position": [
+        124.0493824005527,
+        -7.105427357601002e-15
+      ],
+      "local_rotation_rad": 0.06757484243986146,
+      "local_scale": [
+        0.9999999999999999,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          0.9977176890206109,
+          0.0675234256785858
+        ],
+        "y": [
+          -0.06752342567858578,
+          0.997717689020611
+        ],
+        "origin": [
+          124.0493824005527,
+          -7.105427357601002e-15
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          -0.05524748292893801,
+          0.9984726914793497
+        ],
+        "y": [
+          -0.9984726914793497,
+          -0.05524748292893801
+        ],
+        "origin": [
+          50.718413123535356,
+          -294.1
+        ]
+      },
+      "global_rest_angle_rad": 1.6260719535687929,
+      "length": 187.04567645540124,
+      "confidence": 0.6,
+      "detection_method": "start = knee_far (visible), end = ankle_far (inferred)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "leg_far"
+      ],
+      "expected_children": [
+        "foot_far"
+      ]
+    },
+    {
+      "id": "foot_far",
+      "parent_id": "shin_far",
+      "role": "foot",
+      "start_landmark_id": "ankle_far",
+      "end_landmark_id": "ball_of_foot_far",
+      "source_start": [
+        703.1661971830986,
+        1109.66
+      ],
+      "source_end": [
+        797.1,
+        1161.86
+      ],
+      "character_start": [
+        40.38461030663393,
+        -107.33999999999992
+      ],
+      "character_end": [
+        134.31841312353538,
+        -55.1400000000001
+      ],
+      "local_position": [
+        187.04567645540124,
+        -2.1316282072803006e-14
+      ],
+      "local_rotation_rad": -1.1188550603345864,
+      "local_scale": [
+        1.0000000000000002,
+        1.0
+      ],
+      "rest_transform": {
+        "x": [
+          0.4367127211854976,
+          -0.8996010222063768
+        ],
+        "y": [
+          0.8996010222063767,
+          0.4367127211854976
+        ],
+        "origin": [
+          187.04567645540124,
+          -2.1316282072803006e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          0.8740997752914293,
+          0.48574641824255654
+        ],
+        "y": [
+          -0.48574641824255654,
+          0.8740997752914293
+        ],
+        "origin": [
+          40.38461030663393,
+          -107.33999999999992
+        ]
+      },
+      "global_rest_angle_rad": 0.5072168932342066,
+      "length": 107.46347896678435,
+      "confidence": 0.5,
+      "detection_method": "start = ankle_far (inferred), end = ball_of_foot_far (inferred)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "boot_far"
+      ],
+      "expected_children": [
+        "toe_far"
+      ]
+    },
+    {
+      "id": "toe_far",
+      "parent_id": "foot_far",
+      "role": "toe",
+      "start_landmark_id": "ball_of_foot_far",
+      "end_landmark_id": "toe_far_end",
+      "source_start": [
+        797.1,
+        1161.86
+      ],
+      "source_end": [
+        857.5,
+        1161.1533333333334
+      ],
+      "character_start": [
+        134.31841312353538,
+        -55.1400000000001
+      ],
+      "character_end": [
+        194.71841312353536,
+        -55.84666666666658
+      ],
+      "local_position": [
+        107.46347896678434,
+        -1.4210854715202004e-14
+      ],
+      "local_rotation_rad": -0.5189161386867103,
+      "local_scale": [
+        0.9999999999999999,
+        1.0000000000000002
+      ],
+      "rest_transform": {
+        "x": [
+          0.8683572189933961,
+          -0.49593925053584414
+        ],
+        "y": [
+          0.49593925053584414,
+          0.8683572189933965
+        ],
+        "origin": [
+          107.46347896678434,
+          -1.4210854715202004e-14
+        ]
+      },
+      "global_rest_transform": {
+        "x": [
+          0.9999315646085024,
+          -0.011698978570471644
+        ],
+        "y": [
+          0.011698978570471644,
+          0.9999315646085024
+        ],
+        "origin": [
+          134.31841312353538,
+          -55.1400000000001
+        ]
+      },
+      "global_rest_angle_rad": -0.011699245452503526,
+      "length": 60.40413378054332,
+      "confidence": 0.5,
+      "detection_method": "start = ball_of_foot_far (inferred), end = toe_far_end (visible)",
+      "is_deform_bone": true,
+      "related_parts": [
+        "boot_far"
+      ],
+      "expected_children": []
+    }
+  ],
+  "anatomical_landmarks": {
+    "knee_near": {
+      "source": [
+        537.5,
+        929.6
+      ],
+      "character": [
+        -125.28158687646464,
+        -287.4
+      ],
+      "attached_bone": "shin_near",
+      "bone_local": [
+        2.842170943040401e-14,
+        0.0
+      ],
+      "confidence": 0.65,
+      "visibility": "visible"
+    },
+    "knee_far": {
+      "source": [
+        713.5,
+        922.9
+      ],
+      "character": [
+        50.718413123535356,
+        -294.1
+      ],
+      "attached_bone": "shin_far",
+      "bone_local": [
+        0.0,
+        0.0
+      ],
+      "confidence": 0.65,
+      "visibility": "visible"
+    },
+    "ankle_near": {
+      "source": [
+        496.39171779141105,
+        1102.52
+      ],
+      "character": [
+        -166.3898690850536,
+        -114.48000000000002
+      ],
+      "attached_bone": "foot_near",
+      "bone_local": [
+        2.842170943040401e-14,
+        0.0
+      ],
+      "confidence": 0.6,
+      "visibility": "inferred"
+    },
+    "heel_near": {
+      "source": [
+        432.5,
+        1164.4107142857142
+      ],
+      "character": [
+        -230.28158687646464,
+        -52.58928571428578
+      ],
+      "attached_bone": "foot_near",
+      "bone_local": [
+        5.801500030779778,
+        88.76347624178588
+      ],
+      "confidence": 0.85,
+      "visibility": "visible"
+    },
+    "toe_near_end": {
+      "source": [
+        606.5,
+        1170.5795454545455
+      ],
+      "character": [
+        -56.281586876464644,
+        -46.420454545454504
+      ],
+      "attached_bone": "toe_near",
+      "bone_local": [
+        52.00111450053278,
+        0.0
+      ],
+      "confidence": 0.85,
+      "visibility": "visible"
+    },
+    "ball_of_foot_near": {
+      "source": [
+        554.5,
+        1170.92
+      ],
+      "character": [
+        -108.28158687646464,
+        -46.07999999999993
+      ],
+      "attached_bone": "toe_near",
+      "bone_local": [
+        -1.4210854715202004e-14,
+        0.0
+      ],
+      "confidence": 0.5,
+      "visibility": "inferred"
+    },
+    "sole_contact_near": {
+      "source": [
+        543.546511627907,
+        1217.0
+      ],
+      "character": [
+        -119.23507524855768,
+        0.0
+      ],
+      "attached_bone": "foot_near",
+      "bone_local": [
+        117.77682633530407,
+        38.18198737816134
+      ],
+      "confidence": 0.9,
+      "visibility": "visible"
+    },
+    "ankle_far": {
+      "source": [
+        703.1661971830986,
+        1109.66
+      ],
+      "character": [
+        40.38461030663393,
+        -107.33999999999992
+      ],
+      "attached_bone": "foot_far",
+      "bone_local": [
+        -1.4210854715202004e-14,
+        0.0
+      ],
+      "confidence": 0.6,
+      "visibility": "inferred"
+    },
+    "heel_far": {
+      "source": [
+        655.5,
+        1154.86
+      ],
+      "character": [
+        -7.281586876464644,
+        -62.1400000000001
+      ],
+      "attached_bone": "foot_far",
+      "bone_local": [
+        -19.70927414217996,
+        62.662994396106015
+      ],
+      "confidence": 0.85,
+      "visibility": "visible"
+    },
+    "toe_far_end": {
+      "source": [
+        857.5,
+        1161.1533333333334
+      ],
+      "character": [
+        194.71841312353536,
+        -55.84666666666658
+      ],
+      "attached_bone": "toe_far",
+      "bone_local": [
+        60.404133780543276,
+        0.0
+      ],
+      "confidence": 0.85,
+      "visibility": "visible"
+    },
+    "ball_of_foot_far": {
+      "source": [
+        797.1,
+        1161.86
+      ],
+      "character": [
+        134.31841312353538,
+        -55.1400000000001
+      ],
+      "attached_bone": "toe_far",
+      "bone_local": [
+        -2.842170943040401e-14,
+        0.0
+      ],
+      "confidence": 0.5,
+      "visibility": "inferred"
+    },
+    "sole_contact_far": {
+      "source": [
+        787.7131147540983,
+        1207.0
+      ],
+      "character": [
+        124.9315278776337,
+        -10.0
+      ],
+      "attached_bone": "foot_far",
+      "bone_local": [
+        121.1849980021243,
+        44.016509743305846
+      ],
+      "confidence": 0.9,
+      "visibility": "visible"
+    },
+    "crotch": {
+      "source": [
+        647.5,
+        864.0
+      ],
+      "character": [
+        -15.281586876464644,
+        -353.0
+      ],
+      "attached_bone": "pelvis",
+      "bone_local": [
+        -65.3245427878756,
+        -2.054108890891092
+      ],
+      "confidence": 0.75,
+      "visibility": "visible"
+    },
+    "hip_near": {
+      "source": [
+        584.9153846153846,
+        798.44
+      ],
+      "character": [
+        -77.86620226108005,
+        -418.55999999999995
+      ],
+      "attached_bone": "thigh_near",
+      "bone_local": [
+        -5.684341886080802e-14,
+        0.0
+      ],
+      "confidence": 0.55,
+      "visibility": "inferred"
+    },
+    "hip_far": {
+      "source": [
+        711.974328358209,
+        798.86
+      ],
+      "character": [
+        49.192741481744406,
+        -418.14
+      ],
+      "attached_bone": "thigh_far",
+      "bone_local": [
+        0.0,
+        0.0
+      ],
+      "confidence": 0.55,
+      "visibility": "inferred"
+    },
+    "pelvis_centre": {
+      "source": [
+        648.4448564867969,
+        798.6500000000001
+      ],
+      "character": [
+        -14.336730389667764,
+        -418.3499999999999
+      ],
+      "attached_bone": "pelvis",
+      "bone_local": [
+        0.0,
+        -8.881784197001252e-16
+      ],
+      "confidence": 0.6,
+      "visibility": "inferred"
+    },
+    "neck_base": {
+      "source": [
+        641.5,
+        494.0
+      ],
+      "character": [
+        -21.281586876464644,
+        -723.0
+      ],
+      "attached_bone": "neck",
+      "bone_local": [
+        0.0,
+        0.0
+      ],
+      "confidence": 0.8,
+      "visibility": "visible"
+    },
+    "head_pivot": {
+      "source": [
+        637.1941176470589,
+        472.0329411764706
+      ],
+      "character": [
+        -25.58746922940577,
+        -744.9670588235294
+      ],
+      "attached_bone": "head",
+      "bone_local": [
+        0.0,
+        0.0
+      ],
+      "confidence": 0.7,
+      "visibility": "visible"
+    },
+    "head_centre": {
+      "source": [
+        635.7960771137268,
+        264.297439176837
+      ],
+      "character": [
+        -26.98550976273782,
+        -952.702560823163
+      ],
+      "attached_bone": "head",
+      "bone_local": [
+        207.74020628749895,
+        1.7763568394002505e-14
+      ],
+      "confidence": 0.9,
+      "visibility": "visible"
+    },
+    "head_top": {
+      "source": [
+        635.5,
+        50.0
+      ],
+      "character": [
+        -27.281586876464644,
+        -1167.0
+      ],
+      "attached_bone": "head",
+      "bone_local": [
+        422.0347852137983,
+        1.1460986901030559
+      ],
+      "confidence": 0.9,
+      "visibility": "visible"
+    },
+    "spine_base": {
+      "source": [
+        647.5,
+        743.0
+      ],
+      "character": [
+        -15.281586876464644,
+        -474.0
+      ],
+      "attached_bone": "spine",
+      "bone_local": [
+        0.0,
+        4.440892098500626e-16
+      ],
+      "confidence": 0.7,
+      "visibility": "visible"
+    },
+    "chest_centre": {
+      "source": [
+        643.9,
+        593.6
+      ],
+      "character": [
+        -18.881586876464667,
+        -623.4
+      ],
+      "attached_bone": "chest",
+      "bone_local": [
+        0.0,
+        1.7763568394002505e-15
+      ],
+      "confidence": 0.6,
+      "visibility": "inferred"
+    },
+    "abdomen": {
+      "source": [
+        645.82,
+        673.28
+      ],
+      "character": [
+        -16.961586876464594,
+        -543.72
+      ],
+      "attached_bone": "spine",
+      "bone_local": [
+        69.74023802655103,
+        6.88338275267597e-14
+      ],
+      "confidence": 0.6,
+      "visibility": "inferred"
+    },
+    "clavicle_root": {
+      "source": [
+        642.1,
+        518.9
+      ],
+      "character": [
+        -20.68158687646462,
+        -698.1
+      ],
+      "attached_bone": "shoulder_near",
+      "bone_local": [
+        5.684341886080802e-14,
+        -1.1368683772161603e-13
+      ],
+      "confidence": 0.55,
+      "visibility": "inferred"
+    },
+    "shoulder_near": {
+      "source": [
+        541.5628752790228,
+        551.9502739496814
+      ],
+      "character": [
+        -121.21871159744182,
+        -665.0497260503186
+      ],
+      "attached_bone": "upper_arm_near",
+      "bone_local": [
+        1.1368683772161603e-13,
+        5.684341886080802e-14
+      ],
+      "confidence": 0.55,
+      "visibility": "inferred"
+    },
+    "elbow_near": {
+      "source": [
+        485.93611877969056,
+        647.4572930177592
+      ],
+      "character": [
+        -176.84546809677408,
+        -569.5427069822408
+      ],
+      "attached_bone": "forearm_near",
+      "bone_local": [
+        0.0,
+        5.684341886080802e-14
+      ],
+      "confidence": 0.55,
+      "visibility": "visible"
+    },
+    "wrist_near": {
+      "source": [
+        448.6153546774903,
+        721.3614823828057
+      ],
+      "character": [
+        -214.16623219897434,
+        -495.63851761719434
+      ],
+      "attached_bone": "hand_near",
+      "bone_local": [
+        0.0,
+        -5.684341886080802e-14
+      ],
+      "confidence": 0.75,
+      "visibility": "visible"
+    },
+    "hand_near_end": {
+      "source": [
+        400.09072190418846,
+        790.312306548242
+      ],
+      "character": [
+        -262.6908649722762,
+        -426.68769345175804
+      ],
+      "attached_bone": "hand_near",
+      "bone_local": [
+        84.31403287043452,
+        -5.684341886080802e-14
+      ],
+      "confidence": 0.7,
+      "visibility": "visible"
+    },
+    "sleeve_cuff_near": {
+      "source": [
+        507.37841191066997,
+        608.8498759305211
+      ],
+      "character": [
+        -155.40317496579468,
+        -608.1501240694789
+      ],
+      "attached_bone": "upper_arm_near",
+      "bone_local": [
+        66.37264709761558,
+        0.9021965504314267
+      ],
+      "confidence": 0.85,
+      "visibility": "visible"
+    },
+    "shoulder_far": {
+      "source": [
+        751.8914972478078,
+        555.1383536635965
+      ],
+      "character": [
+        89.10991037134318,
+        -661.8616463364035
+      ],
+      "attached_bone": "upper_arm_far",
+      "bone_local": [
+        0.0,
+        0.0
+      ],
+      "confidence": 0.5,
+      "visibility": "inferred"
+    },
+    "elbow_far": {
+      "source": [
+        767.5961882489344,
+        649.6443107583187
+      ],
+      "character": [
+        104.81460137246972,
+        -567.3556892416813
+      ],
+      "attached_bone": "forearm_far",
+      "bone_local": [
+        5.684341886080802e-14,
+        0.0
+      ],
+      "confidence": 0.55,
+      "visibility": "visible"
+    },
+    "wrist_far": {
+      "source": [
+        808.4837385567943,
+        714.4142988991041
+      ],
+      "character": [
+        145.70215168032962,
+        -502.5857011008959
+      ],
+      "attached_bone": "hand_far",
+      "bone_local": [
+        -2.842170943040401e-14,
+        0.0
+      ],
+      "confidence": 0.75,
+      "visibility": "visible"
+    },
+    "hand_far_end": {
+      "source": [
+        862.7839880591596,
+        769.0349679705486
+      ],
+      "character": [
+        200.00240118269494,
+        -447.96503202945144
+      ],
+      "attached_bone": "hand_far",
+      "bone_local": [
+        77.01905339480206,
+        -5.684341886080802e-14
+      ],
+      "confidence": 0.7,
+      "visibility": "visible"
+    },
+    "sleeve_cuff_far": {
+      "source": [
+        759.0128205128206,
+        620.7051282051282
+      ],
+      "character": [
+        96.23123363635591,
+        -596.2948717948718
+      ],
+      "attached_bone": "upper_arm_far",
+      "bone_local": [
+        65.84718884065046,
+        3.7232902933519085
+      ],
+      "confidence": 0.85,
+      "visibility": "visible"
+    },
+    "ground_origin": {
+      "source": [
+        662.7815868764646,
+        1217.0
+      ],
+      "character": [
+        0.0,
+        0.0
+      ],
+      "attached_bone": "root",
+      "bone_local": [
+        0.0,
+        0.0
+      ],
+      "confidence": 1.0,
+      "visibility": "visible"
+    }
+  },
+  "attachments": [
+    {
+      "part_id": "head",
+      "bone_id": "head",
+      "mode": "rigid_bind",
+      "bind": "bind_offset = bone_rest_global^-1 * sprite_rest_global (computed at runtime from the built nodes)"
+    },
+    {
+      "part_id": "neck",
+      "bone_id": "neck",
+      "mode": "rigid_bind",
+      "bind": "bind_offset = bone_rest_global^-1 * sprite_rest_global (computed at runtime from the built nodes)"
+    },
+    {
+      "part_id": "torso",
+      "bone_id": "chest",
+      "mode": "rigid_bind",
+      "bind": "bind_offset = bone_rest_global^-1 * sprite_rest_global (computed at runtime from the built nodes)"
+    },
+    {
+      "part_id": "arm_near",
+      "bone_id": "upper_arm_near",
+      "mode": "rigid_bind",
+      "bind": "bind_offset = bone_rest_global^-1 * sprite_rest_global (computed at runtime from the built nodes)"
+    },
+    {
+      "part_id": "arm_far",
+      "bone_id": "upper_arm_far",
+      "mode": "rigid_bind",
+      "bind": "bind_offset = bone_rest_global^-1 * sprite_rest_global (computed at runtime from the built nodes)"
+    },
+    {
+      "part_id": "pelvis",
+      "bone_id": "pelvis",
+      "mode": "rigid_bind",
+      "bind": "bind_offset = bone_rest_global^-1 * sprite_rest_global (computed at runtime from the built nodes)"
+    },
+    {
+      "part_id": "leg_near",
+      "bone_id": "thigh_near",
+      "mode": "rigid_bind",
+      "bind": "bind_offset = bone_rest_global^-1 * sprite_rest_global (computed at runtime from the built nodes)"
+    },
+    {
+      "part_id": "leg_far",
+      "bone_id": "thigh_far",
+      "mode": "rigid_bind",
+      "bind": "bind_offset = bone_rest_global^-1 * sprite_rest_global (computed at runtime from the built nodes)"
+    },
+    {
+      "part_id": "boot_near",
+      "bone_id": "foot_near",
+      "mode": "rigid_bind",
+      "bind": "bind_offset = bone_rest_global^-1 * sprite_rest_global (computed at runtime from the built nodes)"
+    },
+    {
+      "part_id": "boot_far",
+      "bone_id": "foot_far",
+      "mode": "rigid_bind",
+      "bind": "bind_offset = bone_rest_global^-1 * sprite_rest_global (computed at runtime from the built nodes)"
+    }
+  ],
+  "joint_limits": {
+    "schema_version": "1.0.0",
+    "units": "degrees, delta relative to rest pose (Bone2D local rotation)",
+    "soft_limits": "preview/editor clamp (optional API clamp_to_soft_limits); NOT applied automatically at runtime",
+    "stress_limits": "upper bound used by stress tests only; hard limits will be decided with the Animation Library",
+    "rotation_sign": "Godot 2D: +Y down, positive rotation = clockwise on screen",
+    "bones": {
+      "root": {
+        "type": "unlimited",
+        "note": "root carries translation/placement only"
+      },
+      "pelvis": {
+        "type": "sym",
+        "label": "pelvis tilt",
+        "soft_deg": [
+          -20,
+          20
+        ],
+        "stress_deg": [
+          -30,
+          30
+        ],
+        "positive_anatomical_motion": "tilt forward",
+        "anatomical_motion_sign": 1,
+        "meaning": "rotation delta +x deg = tilt forward for this bone in the 3/4 right-facing view"
+      },
+      "spine": {
+        "type": "sym",
+        "label": "spine bend",
+        "soft_deg": [
+          -15,
+          15
+        ],
+        "stress_deg": [
+          -25,
+          25
+        ],
+        "positive_anatomical_motion": "lean forward",
+        "anatomical_motion_sign": 1,
+        "meaning": "rotation delta +x deg = lean forward for this bone in the 3/4 right-facing view"
+      },
+      "chest": {
+        "type": "sym",
+        "label": "chest tilt",
+        "soft_deg": [
+          -20,
+          20
+        ],
+        "stress_deg": [
+          -30,
+          30
+        ],
+        "positive_anatomical_motion": "lean forward",
+        "anatomical_motion_sign": 1,
+        "meaning": "rotation delta +x deg = lean forward for this bone in the 3/4 right-facing view"
+      },
+      "neck": {
+        "type": "sym",
+        "label": "neck tilt",
+        "soft_deg": [
+          -10,
+          10
+        ],
+        "stress_deg": [
+          -15,
+          15
+        ],
+        "positive_anatomical_motion": "nod forward",
+        "anatomical_motion_sign": 1,
+        "meaning": "rotation delta +x deg = nod forward for this bone in the 3/4 right-facing view"
+      },
+      "head": {
+        "type": "sym",
+        "label": "head tilt",
+        "soft_deg": [
+          -15,
+          15
+        ],
+        "stress_deg": [
+          -25,
+          25
+        ],
+        "positive_anatomical_motion": "tilt forward (toward facing direction)",
+        "anatomical_motion_sign": 1,
+        "meaning": "rotation delta +x deg = tilt forward (toward facing direction) for this bone in the 3/4 right-facing view"
+      },
+      "shoulder_near": {
+        "type": "sym",
+        "label": "shoulder control",
+        "soft_deg": [
+          -15,
+          15
+        ],
+        "stress_deg": [
+          -20,
+          20
+        ],
+        "positive_anatomical_motion": "shrug up",
+        "anatomical_motion_sign": 1,
+        "meaning": "rotation delta +x deg = shrug up for this bone in the 3/4 right-facing view"
+      },
+      "upper_arm_near": {
+        "type": "sym",
+        "label": "upper arm swing",
+        "soft_deg": [
+          -30,
+          30
+        ],
+        "stress_deg": [
+          -45,
+          45
+        ],
+        "positive_anatomical_motion": "arm raise forward",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = arm raise forward for this bone in the 3/4 right-facing view"
+      },
+      "forearm_near": {
+        "type": "flex",
+        "label": "elbow flexion",
+        "soft_deg": [
+          -90,
+          5
+        ],
+        "stress_deg": [
+          -120,
+          5
+        ],
+        "positive_anatomical_motion": "elbow flexion (hand forward/up)",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = elbow flexion (hand forward/up) for this bone in the 3/4 right-facing view"
+      },
+      "hand_near": {
+        "type": "sym",
+        "label": "wrist",
+        "soft_deg": [
+          -20,
+          20
+        ],
+        "stress_deg": [
+          -30,
+          30
+        ],
+        "positive_anatomical_motion": "wrist up",
+        "anatomical_motion_sign": 1,
+        "meaning": "rotation delta +x deg = wrist up for this bone in the 3/4 right-facing view"
+      },
+      "shoulder_far": {
+        "type": "sym",
+        "label": "shoulder control",
+        "soft_deg": [
+          -15,
+          15
+        ],
+        "stress_deg": [
+          -20,
+          20
+        ],
+        "positive_anatomical_motion": "shrug up",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = shrug up for this bone in the 3/4 right-facing view"
+      },
+      "upper_arm_far": {
+        "type": "sym",
+        "label": "upper arm swing",
+        "soft_deg": [
+          -30,
+          30
+        ],
+        "stress_deg": [
+          -45,
+          45
+        ],
+        "positive_anatomical_motion": "arm raise forward",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = arm raise forward for this bone in the 3/4 right-facing view"
+      },
+      "forearm_far": {
+        "type": "flex",
+        "label": "elbow flexion",
+        "soft_deg": [
+          -90,
+          5
+        ],
+        "stress_deg": [
+          -120,
+          5
+        ],
+        "positive_anatomical_motion": "elbow flexion (hand forward/up)",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = elbow flexion (hand forward/up) for this bone in the 3/4 right-facing view"
+      },
+      "hand_far": {
+        "type": "sym",
+        "label": "wrist",
+        "soft_deg": [
+          -20,
+          20
+        ],
+        "stress_deg": [
+          -30,
+          30
+        ],
+        "positive_anatomical_motion": "wrist up",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = wrist up for this bone in the 3/4 right-facing view"
+      },
+      "thigh_near": {
+        "type": "sym",
+        "label": "hip swing",
+        "soft_deg": [
+          -30,
+          30
+        ],
+        "stress_deg": [
+          -60,
+          60
+        ],
+        "positive_anatomical_motion": "thigh lift / hip flexion (knee forward/up)",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = thigh lift / hip flexion (knee forward/up) for this bone in the 3/4 right-facing view"
+      },
+      "shin_near": {
+        "type": "flex",
+        "label": "knee flexion",
+        "soft_deg": [
+          -5,
+          100
+        ],
+        "stress_deg": [
+          -5,
+          130
+        ],
+        "positive_anatomical_motion": "knee flexion (foot backward/up)",
+        "anatomical_motion_sign": 1,
+        "meaning": "rotation delta +x deg = knee flexion (foot backward/up) for this bone in the 3/4 right-facing view"
+      },
+      "foot_near": {
+        "type": "sym",
+        "label": "ankle",
+        "soft_deg": [
+          -20,
+          20
+        ],
+        "stress_deg": [
+          -30,
+          30
+        ],
+        "positive_anatomical_motion": "dorsiflexion (toes up)",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = dorsiflexion (toes up) for this bone in the 3/4 right-facing view"
+      },
+      "toe_near": {
+        "type": "sym",
+        "label": "toe",
+        "soft_deg": [
+          -15,
+          15
+        ],
+        "stress_deg": [
+          -25,
+          25
+        ],
+        "positive_anatomical_motion": "toe up",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = toe up for this bone in the 3/4 right-facing view"
+      },
+      "thigh_far": {
+        "type": "sym",
+        "label": "hip swing",
+        "soft_deg": [
+          -30,
+          30
+        ],
+        "stress_deg": [
+          -60,
+          60
+        ],
+        "positive_anatomical_motion": "thigh lift / hip flexion (knee forward/up)",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = thigh lift / hip flexion (knee forward/up) for this bone in the 3/4 right-facing view"
+      },
+      "shin_far": {
+        "type": "flex",
+        "label": "knee flexion",
+        "soft_deg": [
+          -5,
+          100
+        ],
+        "stress_deg": [
+          -5,
+          130
+        ],
+        "positive_anatomical_motion": "knee flexion (foot backward/up)",
+        "anatomical_motion_sign": 1,
+        "meaning": "rotation delta +x deg = knee flexion (foot backward/up) for this bone in the 3/4 right-facing view"
+      },
+      "foot_far": {
+        "type": "sym",
+        "label": "ankle",
+        "soft_deg": [
+          -20,
+          20
+        ],
+        "stress_deg": [
+          -30,
+          30
+        ],
+        "positive_anatomical_motion": "dorsiflexion (toes up)",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = dorsiflexion (toes up) for this bone in the 3/4 right-facing view"
+      },
+      "toe_far": {
+        "type": "sym",
+        "label": "toe",
+        "soft_deg": [
+          -15,
+          15
+        ],
+        "stress_deg": [
+          -25,
+          25
+        ],
+        "positive_anatomical_motion": "toe up",
+        "anatomical_motion_sign": -1,
+        "meaning": "rotation delta -x deg = toe up for this bone in the 3/4 right-facing view"
+      }
+    }
+  },
+  "test_pivot_comparison": [
+    {
+      "landmark": "head_pivot",
+      "test_pivot_joint": "head_neck",
+      "anatomical_source": [
+        637.1941176470589,
+        472.0329411764706
+      ],
+      "test_pivot_source": [
+        636.8,
+        461.0
+      ],
+      "delta_source": [
+        0.39411764705891983,
+        11.032941176470615
+      ],
+      "distance_px": 11.039978248311183
+    },
+    {
+      "landmark": "shoulder_near",
+      "test_pivot_joint": "shoulder_near_torso",
+      "anatomical_source": [
+        541.5628752790228,
+        551.9502739496814
+      ],
+      "test_pivot_source": [
+        543.0,
+        548.8
+      ],
+      "delta_source": [
+        -1.437124720977181,
+        3.150273949681491
+      ],
+      "distance_px": 3.4625934531338736
+    },
+    {
+      "landmark": "shoulder_far",
+      "test_pivot_joint": "shoulder_far_torso",
+      "anatomical_source": [
+        751.8914972478078,
+        555.1383536635965
+      ],
+      "test_pivot_source": [
+        736.5,
+        560.7
+      ],
+      "delta_source": [
+        15.39149724780782,
+        -5.561646336403555
+      ],
+      "distance_px": 16.365515497548703
+    },
+    {
+      "landmark": "hip_near",
+      "test_pivot_joint": "pelvis_leg_near",
+      "anatomical_source": [
+        584.9153846153846,
+        798.44
+      ],
+      "test_pivot_source": [
+        570.1,
+        873.4
+      ],
+      "delta_source": [
+        14.815384615384573,
+        -74.95999999999992
+      ],
+      "distance_px": 76.41005968654757
+    },
+    {
+      "landmark": "hip_far",
+      "test_pivot_joint": "pelvis_leg_far",
+      "anatomical_source": [
+        711.974328358209,
+        798.86
+      ],
+      "test_pivot_source": [
+        708.9,
+        815.8
+      ],
+      "delta_source": [
+        3.0743283582090726,
+        -16.93999999999994
+      ],
+      "distance_px": 17.216709756921805
+    },
+    {
+      "landmark": "ankle_near",
+      "test_pivot_joint": "leg_near_boot_near",
+      "anatomical_source": [
+        496.39171779141105,
+        1102.52
+      ],
+      "test_pivot_source": [
+        503.5,
+        1097.9
+      ],
+      "delta_source": [
+        -7.108282208588946,
+        4.619999999999891
+      ],
+      "distance_px": 8.477740026501234
+    },
+    {
+      "landmark": "ankle_far",
+      "test_pivot_joint": "leg_far_boot_far",
+      "anatomical_source": [
+        703.1661971830986,
+        1109.66
+      ],
+      "test_pivot_source": [
+        704.8,
+        1077.9
+      ],
+      "delta_source": [
+        -1.6338028169013796,
+        31.75999999999999
+      ],
+      "distance_px": 31.80199540350439
+    }
+  ],
+  "confidence_summary": {
+    "landmarks": 35,
+    "visible": 23,
+    "inferred": 12,
+    "high": 12,
+    "medium": 20,
+    "low": 3,
+    "lowest": [
+      [
+        0.5,
+        "ball_of_foot_far"
+      ],
+      [
+        0.5,
+        "ball_of_foot_near"
+      ],
+      [
+        0.5,
+        "shoulder_far"
+      ],
+      [
+        0.55,
+        "clavicle_root"
+      ],
+      [
+        0.55,
+        "elbow_far"
+      ],
+      [
+        0.55,
+        "elbow_near"
+      ]
+    ]
+  },
+  "technical_debt": [
+    {
+      "id": "TD-01",
+      "area": "far_shoulder",
+      "module_to_resolve": "06",
+      "severity": "medium",
+      "issue": "Far shoulder opens a gap at large rotations (stress +-45 deg).",
+      "evidence": {
+        "max_stress_gap_v1_px": 13,
+        "max_stress_gap_v2_px": 101,
+        "metric": "gap_metrics v2"
+      },
+      "proposal": "Anatomical shoulder joint + mesh weights on the sleeve cap; do not grow the reconstruction further.",
+      "module04_notes": [
+        "Module 04 rigid sweep +-30 deg about the anatomical far shoulder: up to 8241 gap px in the 60 px band around the shoulder seam (test pivot 8036). Still open for Module 05/06 mesh."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "Mesh: arm_far has shoulder rows; far shoulder joint inside arm_far texture (coverage OK, overlap 1191 px). Rigid gaps remain until torso/arm weights blend (Module 06)."
+      ]
+    },
+    {
+      "id": "TD-02",
+      "area": "near_shoulder",
+      "module_to_resolve": "06",
+      "severity": "low",
+      "issue": "Torso side outline under the near arm is slightly kinked when the arm is raised (+45 deg).",
+      "proposal": "Deform the torso side contour with the arm bone instead of rigid overlap.",
+      "module04_notes": [
+        "Unchanged by Module 04 (contour issue of the texture, not of the skeleton). Kept for mesh contour work."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "Near-shoulder contour preserved by the mesh (100% alpha coverage, per-part render pixel-identical). Deformation quality depends on Module 06 weights."
+      ]
+    },
+    {
+      "id": "TD-03",
+      "area": "far_hip",
+      "module_to_resolve": "06",
+      "severity": "medium",
+      "issue": "Far hip still shows gaps at some angles.",
+      "evidence": {
+        "max_gap_v1_px": 129,
+        "max_gap_v2_px": 72,
+        "status": "NEEDS_REVIEW"
+      },
+      "proposal": "Weight the far shorts leg (reconstruction_masks_v2/pelvis/deform_regions/far_shorts_leg.png) to the far thigh bone.",
+      "module04_notes": [
+        "Anatomical far hip (inside the shorts) rigid sweep: 3411 gap px vs 2874 with the test pivot. Needs shorts mesh + thigh influence."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "Far hip inside leg_far texture; pelvis has a separate far-shorts-leg region + hip_far deformation region. Needs thigh_far/pelvis weights (Module 06)."
+      ]
+    },
+    {
+      "id": "TD-04",
+      "area": "waist",
+      "module_to_resolve": "06",
+      "severity": "low",
+      "issue": "Upper-body bounce can reveal the waistband area.",
+      "evidence": {
+        "max_gap_v1_px": 52,
+        "max_gap_v2_px": 52,
+        "status": "NEEDS_REVIEW"
+      },
+      "proposal": "Pelvis waist region weighted to the spine root; limit bounce amplitude in animation.",
+      "module04_notes": [
+        "Unchanged; waist/spine deformation needs mesh (spine bone exists: spine_base -> chest_centre)."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "Waist vertex rows exist in torso (waist/abdomen rows) and pelvis (waist rows); waist compression needs pelvis/spine weights (Module 06)."
+      ]
+    },
+    {
+      "id": "TD-05",
+      "area": "pivots",
+      "module_to_resolve": "04",
+      "severity": "high",
+      "issue": "Module 02.1 test pivots were optimised for overlap coverage, not anatomy. E.g. the near-hip test pivot sits close to the lower edge of the shorts, not at a plausible hip joint.",
+      "proposal": "Module 04 derives anatomical joints from pelvis structure and limb lengths; joint_hints keep test pivots for debugging only.",
+      "status": "RESOLVED",
+      "resolution": "Module 04 builds 35 anatomical landmarks independently of the Module 02.1 test pivots (stored separately: anatomical_landmarks.json vs character_definition.joint_hints) and a 22-bone Skeleton2D from them. Near hip moved 76.4 px up into the shorts (585.0, 798.4) vs test pivot (570.1, 873.4). Verified in Godot 4.7.2: S00-S25 PASS (hierarchy, rest transforms, FK, reset, idempotent poses, 22 instances), pose probes P00-P14 rendered.",
+      "remaining": "hidden joints (hips, shoulders, ankles, ball of foot) are INFERRED with confidence 0.5-0.6 -> TD-13"
+    },
+    {
+      "id": "TD-06",
+      "area": "module01_far_arm_edge",
+      "module_to_resolve": "01 re-run (needs user approval)",
+      "severity": "medium",
+      "issue": "Ragged half-stroke along the far upper arm / elbow underside, visible when the far arm swings out >= 20 deg. Cause: Module 01 aa_fringe_to_front pass leaked into the far arm's own outline where two outlines merge.",
+      "proposal": "Restrict the fringe transfer to <= 2 px around the front core line and never take pixels lying on the back part's own outline; re-run Module 01 -> 02 -> 02.1 (changes parts_raw, needs explicit approval).",
+      "module04_notes": [
+        "Not touched (Module 01 not re-run). Not a skeleton issue."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "NOT resolved: the mesh covers the existing far-arm pixels only, it cannot restore missing lineart."
+      ]
+    },
+    {
+      "id": "TD-07",
+      "area": "incidental_head_torso",
+      "module_to_resolve": "05",
+      "severity": "low",
+      "issue": "Small specks at the chin / back-collar corner when the head tilts (incidental head-torso contact, intentionally not bridged).",
+      "proposal": "Head bone limits + neck mesh.",
+      "module04_notes": [
+        "Rechecked with the anatomical head pivot (11 px from the test pivot): rigid +-30 deg sweep gap 1907 px vs 1820 (same order). Head is meant to stay rigid on the head bone; remaining contact artifacts go to the neck mesh."
+      ],
+      "status": "MITIGATED_AT_REST",
+      "module05_notes": [
+        "Head-neck: the neck texture reaches the anatomical head pivot (overlap 2034 px in radius); neck mesh has head_neck/neck_torso rows. Kept open for head-tilt animation review."
+      ]
+    },
+    {
+      "id": "TD-08",
+      "area": "rendering",
+      "module_to_resolve": "03 follow-up",
+      "severity": "medium",
+      "issue": "Source interior alpha is 240-254, not 255: stacked layers let 0.4-6% of underlying reconstructed pixels through (max 3-6 RGB levels in the Python composite).",
+      "proposal": "Accept, or quantise interior alpha to 255 in an export step (would modify texture copies, never the source).",
+      "module04_notes": [
+        "Textures untouched in Module 04."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "Mesh rendering keeps the PNG alpha exactly (per-part renders pixel-identical to Sprite2D, M23). The interior alpha 240-254 in the PNGs is unchanged (not fixed, by design)."
+      ]
+    },
+    {
+      "id": "TD-09",
+      "area": "multi_character_layering",
+      "module_to_resolve": "03.1",
+      "severity": "medium",
+      "issue": "z_index per part is relative to the character root; overlapping characters must have root z spaced by >= 10 (or use CanvasGroup) or their parts interleave.",
+      "proposal": "Use CanvasGroup per character or y-sort with z bands in the match scene.",
+      "status": "RESOLVED",
+      "resolution": "scripts/characters/character_depth_sorter.gd: characters ranked by ground Y every frame, rank r -> z_index r*16 (parts keep 0..9, DebugRoot 10); equal Y -> stable child order. Used by CharacterMultiInstanceTest and render_validation. Max characters with band 16: 256 (z max 4096).",
+      "verification": "Godot 4.7.2 overlap_test.gd (ID pass) + validate_overlap.py: with CharacterDepthSorter 0 wrong-order px in A/B/C(24 frames)/D; baseline without sorter: A 1930 px, B 2988 px, C 42048 px in 23/24 frames, D 17 px -> the test detects the bug and the sorter fixes it.",
+      "alternatives_rejected": "y_sort alone (z dominates Y-sort, still interleaves); CanvasGroup per character (22 off-screen passes + extra AA-rim compositing, kept as fallback for whole-character fades)",
+      "module04_notes": [
+        "Regression with RiggedCharacter (Sprite2D re-parented under Bone2D): overlap A-D 0 wrong-order px with CharacterDepthSorter, identical baseline numbers without it; effective z = character z + layer index verified in S22."
+      ],
+      "module05_notes": [
+        "Regression with MeshCharacter (Polygon2D parts): A-D 0 wrong-order px with the sorter, identical baselines (M28)."
+      ]
+    },
+    {
+      "id": "TD-10",
+      "area": "godot_runtime_verification",
+      "module_to_resolve": "03.1",
+      "severity": "high",
+      "status": "PARTIALLY_RESOLVED",
+      "issue": "Godot runtime verified on Linux (Godot 4.7.2 official, gl_compatibility/opengl3, Mesa llvmpipe under Xvfb): T00-T12 + overlap PASS via run_module03_verification.sh. Remaining: run_module03_verification.ps1/.bat not executed on real Windows; frame times measured on llvmpipe (software GL) are not device numbers.",
+      "proposal": "Run run_module03_verification.bat once on the Windows dev machine; measure FPS on a real Android/iOS device in a later module.",
+      "module04_notes": [
+        "Module 04 runner run_module04_verification.ps1/.bat written but not executed on Windows (no Windows/PowerShell in the build environment); .sh executed on Linux."
+      ],
+      "module05_notes": [
+        "Module 05 runner .ps1/.bat written, not executed on Windows; .sh executed on Linux."
+      ]
+    },
+    {
+      "id": "TD-11",
+      "area": "texture_import",
+      "module_to_resolve": "03.1 (decision) / 05",
+      "severity": "low",
+      "status": "ACCEPTED_KEEP",
+      "issue": "Import option process/fix_alpha_border=true recolours rim pixels with alpha < 20 to the nearest opaque colour (dark lineart). Godot render vs Python composite: alpha identical, position/silhouette/bbox/ground contact identical, opaque max diff 1; 982 rim px (all alpha < 20) differ in RGB, max 15/255 on a checker background, p99.9 = 1. Control run with fix_alpha_border=false (temporary copy of the project) gives max diff 1 everywhere -> cause confirmed.",
+      "proposal": "Keep true (prevents light halos when mipmapped/downscaled to 64-128 px on mobile). Revisit only if exact pixel parity with the Python composite is required.",
+      "module04_notes": [
+        "Kept fix_alpha_border=true (no change). Rigged rest render is pixel-identical to the Module 03.1 Godot render."
+      ],
+      "decision": "Keep fix_alpha_border=true (Module 04 spec). Revisit only if a real artifact appears in mesh or gameplay.",
+      "module05_notes": [
+        "Unchanged; mesh rest render is pixel-identical to Module 04 with the same import settings."
+      ]
+    },
+    {
+      "id": "TD-12",
+      "area": "near_hip_texture_coverage",
+      "module_to_resolve": "06 / reconstruction v3 (needs approval)",
+      "severity": "high",
+      "status": "OPEN",
+      "issue": "With the anatomical near hip, a RIGID +-30 deg rotation of leg_near (+boot) leaves up to 3598 transparent px in the 60 px band around the pelvis/leg seam, vs 856 with the Module 02.1 test pivot (which was optimised for this metric, not anatomy). The leg texture's hidden top (inside the shorts) does not reach the anatomical hip.",
+      "proposal": "Module 05: mesh the shorts/pelvis with thigh_near/thigh_far influence and/or extend the leg_near reconstruction upward inside the pelvis. Do NOT move the hip down to reduce gaps.",
+      "evidence": "assets/characters/base/debug/auto_skeleton/joint_coverage_analysis.json",
+      "module05_notes": [
+        "Confirmed by Module 05 coverage analysis: anatomical near hip is 27.5 px outside leg_near, ~1007 px of thigh texture missing (preview anatomical_joint_coverage.png). Mesh NOT stretched to reach it. Options: pelvis near-shorts region weighted to thigh_near (Module 06) and/or a versioned reconstruction extending leg_near upward (V2 kept)."
+      ]
+    },
+    {
+      "id": "TD-13",
+      "area": "inferred_landmarks",
+      "module_to_resolve": "05/06",
+      "severity": "medium",
+      "status": "OPEN",
+      "issue": "Hips, shoulders, ankles, balls of foot, chest centre, clavicle root are inferred inside clothing (confidence 0.5-0.6) with base_idle_34-specific ratios (anatomical_config.json). A new body base needs its own profile/validation.",
+      "proposal": "Re-evaluate with mesh deformation previews in Module 05; adjust only the ratios in anatomical_config.json (data), re-run main.py."
+    },
+    {
+      "id": "TD-14",
+      "area": "rigid_attachment_limits",
+      "module_to_resolve": "06",
+      "severity": "expected",
+      "status": "PARTIALLY_RESOLVED",
+      "issue": "Rigid preview: each one-piece arm/leg texture follows only upper_arm/thigh. Rotating forearm/shin/foot moves child bones and the boot sprite, but the arm/leg texture does not bend; boots separate from legs at knee bend (P09/P10/P13/P14).",
+      "proposal": "Module 05 replaces the Sprite2D under each bone with a skinned Polygon2D using part_bone_mapping.json candidates.",
+      "module05_notes": [
+        "Mesh parts bend for real (M21/M22: texture bends, GPU == CPU skinning IoU >= 0.997, no inversion up to 60 deg) with TEMPORARY two-bone weights; boots stay attached to the sock at knee bend. Production weights -> Module 06."
+      ]
+    },
+    {
+      "id": "TD-15",
+      "area": "legacy_groups",
+      "module_to_resolve": "05",
+      "severity": "low",
+      "status": "OPEN",
+      "issue": "In RiggedCharacter the Module 03 groups (UpperBodyGroup, NearLegGroup...) stay in the tree but are empty; set_group_transform() on a rigged character has no visible effect (pose via BonePoseController instead).",
+      "proposal": "Remove or alias the groups to bones when the mesh renderer replaces the Sprite2D parts."
+    },
+    {
+      "id": "TD-16",
+      "area": "stress_inversions",
+      "module_to_resolve": "06",
+      "severity": "medium",
+      "status": "OPEN",
+      "issue": "With the TEMPORARY smoke weights, 90 deg bends invert triangles on the inner side of the joint: arm_near 6, leg_near 5 (0 up to 60 deg). Rest pose has 0 inverted/degenerate triangles.",
+      "proposal": "Module 06: wider/curved weight falloff on the flexion side, optional extra rows if still needed; do not tune topology for the smoke weights."
+    },
+    {
+      "id": "TD-17",
+      "area": "mesh_performance",
+      "module_to_resolve": "device test",
+      "severity": "medium",
+      "status": "OPEN",
+      "issue": "22 animated characters on llvmpipe (software GL): mesh 31.2 ms vs rigid 16.9 ms median frame time; build 149 ms vs 53 ms; 26,466 mesh vertices in the scene. Not a mobile number.",
+      "proposal": "Measure on a real Android/iOS device; if needed add a gameplay LOD mesh (fewer interior vertices) for 64-128 px characters."
+    },
+    {
+      "id": "TD-18",
+      "area": "one_piece_shorts",
+      "module_to_resolve": "06",
+      "severity": "medium",
+      "status": "OPEN",
+      "issue": "Pelvis stays one texture: the inseam constraint separates the two shorts legs only below the pelvis centre; above it both thighs will influence the same waist/central vertices. Large opposite leg swings (sprint, kick) may shear the central region.",
+      "proposal": "Module 06 region-restricted weights (near/far shorts leg labels). Fallback if insufficient: separate shorts-leg layers or a corrective mesh (not implemented now)."
+    },
+    {
+      "id": "TD-19",
+      "area": "knee_shape",
+      "module_to_resolve": "06",
+      "severity": "low",
+      "status": "OPEN",
+      "issue": "At 75-90 deg knee flexion with smoke weights the knee outline is angular (single-texture leg, no crease art).",
+      "proposal": "Module 06 weights; corrective shape/sprite swap only if still needed."
+    }
+  ],
+  "python_validation": [
+    {
+      "id": "PY-S01",
+      "name": "definition fields",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "id": "PY-S02",
+      "name": "unique bone ids",
+      "status": "PASS",
+      "details": {
+        "count": 22
+      }
+    },
+    {
+      "id": "PY-S03",
+      "name": "valid parents (single root)",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "id": "PY-S04",
+      "name": "no cycles",
+      "status": "PASS",
+      "details": {
+        "cycles": []
+      }
+    },
+    {
+      "id": "PY-S08",
+      "name": "parent_global * local == global",
+      "status": "PASS",
+      "details": {
+        "max_abs_err": 1.1368683772161603e-13
+      }
+    },
+    {
+      "id": "PY-S11",
+      "name": "bone lengths finite and > 4 px; uniform unit scale",
+      "status": "PASS",
+      "details": {
+        "min": [
+          "neck",
+          22.385090935570766
+        ]
+      }
+    },
+    {
+      "id": "PY-S10",
+      "name": "bone +X axis points start->end",
+      "status": "PASS",
+      "details": {
+        "max_err_px": 2.842170943040401e-14
+      }
+    },
+    {
+      "id": "PY-S09",
+      "name": "anatomical landmark consistency",
+      "status": "PASS",
+      "details": {
+        "hip_near_inside_pelvis_texture_region": true,
+        "hip_near_above_shorts_hem": true,
+        "knee_near_between_hip_and_ankle": true,
+        "elbow_near_between_shoulder_and_wrist": true,
+        "ankle_near_above_sole": true,
+        "hip_far_inside_pelvis_texture_region": true,
+        "hip_far_above_shorts_hem": true,
+        "knee_far_between_hip_and_ankle": true,
+        "elbow_far_between_shoulder_and_wrist": true,
+        "ankle_far_above_sole": true,
+        "hips_distinct": true,
+        "head_pivot_below_head_centre": true,
+        "pelvis_centre_between_waist_and_crotch": true
+      }
+    }
+  ]
+}

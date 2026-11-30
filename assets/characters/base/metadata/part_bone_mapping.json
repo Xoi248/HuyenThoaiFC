@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "note": "candidate influences for Module 05; NOT vertex weights. rigid_bone = Module 04 temporary attachment",
+  "parts": {
+    "head": {
+      "rigid_bone": "head",
+      "candidate_influences": [
+        {
+          "bone": "head",
+          "status": "candidate"
+        }
+      ]
+    },
+    "neck": {
+      "rigid_bone": "neck",
+      "candidate_influences": [
+        {
+          "bone": "neck",
+          "status": "candidate"
+        },
+        {
+          "bone": "chest",
+          "status": "candidate"
+        },
+        {
+          "bone": "head",
+          "status": "candidate"
+        }
+      ]
+    },
+    "torso": {
+      "rigid_bone": "chest",
+      "candidate_influences": [
+        {
+          "bone": "pelvis",
+          "status": "candidate"
+        },
+        {
+          "bone": "spine",
+          "status": "candidate"
+        },
+        {
+          "bone": "chest",
+          "status": "candidate"
+        },
+        {
+          "bone": "shoulder_near",
+          "status": "candidate"
+        },
+        {
+          "bone": "shoulder_far",
+          "status": "candidate"
+        },
+        {
+          "bone": "upper_arm_near",
+          "status": "candidate"
+        },
+        {
+          "bone": "upper_arm_far",
+          "status": "candidate"
+        }
+      ]
+    },
+    "arm_near": {
+      "rigid_bone": "upper_arm_near",
+      "candidate_influences": [
+        {
+          "bone": "shoulder_near",
+          "status": "candidate"
+        },
+        {
+          "bone": "upper_arm_near",
+          "status": "candidate"
+        },
+        {
+          "bone": "forearm_near",
+          "status": "candidate"
+        },
+        {
+          "bone": "hand_near",
+          "status": "candidate"
+        }
+      ]
+    },
+    "arm_far": {
+      "rigid_bone": "upper_arm_far",
+      "candidate_influences": [
+        {
+          "bone": "shoulder_far",
+          "status": "candidate"
+        },
+        {
+          "bone": "upper_arm_far",
+          "status": "candidate"
+        },
+        {
+          "bone": "forearm_far",
+          "status": "candidate"
+        },
+        {
+          "bone": "hand_far",
+          "status": "candidate"
+        }
+      ]
+    },
+    "pelvis": {
+      "rigid_bone": "pelvis",
+      "candidate_influences": [
+        {
+          "bone": "pelvis",
+          "status": "candidate"
+        },
+        {
+          "bone": "spine",
+          "status": "candidate"
+        },
+        {
+          "bone": "thigh_near",
+          "status": "candidate"
+        },
+        {
+          "bone": "thigh_far",
+          "status": "candidate"
+        }
+      ]
+    },
+    "leg_near": {
+      "rigid_bone": "thigh_near",
+      "candidate_influences": [
+        {
+          "bone": "thigh_near",
+          "status": "candidate"
+        },
+        {
+          "bone": "shin_near",
+          "status": "candidate"
+        },
+        {
+          "bone": "foot_near",
+          "status": "candidate"
+        }
+      ]
+    },
+    "leg_far": {
+      "rigid_bone": "thigh_far",
+      "candidate_influences": [
+        {
+          "bone": "thigh_far",
+          "status": "candidate"
+        },
+        {
+          "bone": "shin_far",
+          "status": "candidate"
+        },
+        {
+          "bone": "foot_far",
+          "status": "candidate"
+        }
+      ]
+    },
+    "boot_near": {
+      "rigid_bone": "foot_near",
+      "candidate_influences": [
+        {
+          "bone": "foot_near",
+          "status": "candidate"
+        },
+        {
+          "bone": "toe_near",
+          "status": "future_optional"
+        }
+      ]
+    },
+    "boot_far": {
+      "rigid_bone": "foot_far",
+      "candidate_influences": [
+        {
+          "bone": "foot_far",
+          "status": "candidate"
+        },
+        {
+          "bone": "toe_far",
+          "status": "future_optional"
+        }
+      ]
+    }
+  }
+}

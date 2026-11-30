@@ -1,0 +1,829 @@
+{
+  "module_version": "03.1",
+  "generated": "2026-11-30T18:08:34+07:00",
+  "godot_executed": true,
+  "godot_executable": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64",
+  "godot_version": "4.7.2-stable (official)",
+  "rendering_backend": {
+    "rendering_method": "gl_compatibility",
+    "rendering_driver": "opengl3",
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "vendor": "Mesa"
+  },
+  "operating_system": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "report_built_on": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "execution_started": "2026-11-30T18:07:11+07:00",
+  "execution_finished": "2026-11-30T18:08:34+07:00",
+  "commands": [
+    {
+      "name": "godot_import",
+      "command": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --audio-driver Dummy --path /home/claude/huyen_thoai_fc --import",
+      "exit_code": 0,
+      "log": "godot_import.log"
+    },
+    {
+      "name": "godot_tests_T00_T11",
+      "command": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --audio-driver Dummy --path /home/claude/huyen_thoai_fc -s res://tests/character_assembly/run_assembly_tests.gd",
+      "exit_code": 0,
+      "log": "godot_runtime.log"
+    },
+    {
+      "name": "godot_render_T12_gameplay_multi",
+      "command": "xvfb-run -a -s -screen 0 1920x1400x24 /opt/godot/Godot_v4.7.2-stable_linux.x86_64 --audio-driver Dummy --path /home/claude/huyen_thoai_fc --rendering-driver opengl3 -s res://tests/character_assembly/render_validation.gd",
+      "exit_code": 0,
+      "log": "godot_runtime.log"
+    },
+    {
+      "name": "godot_overlap_TD09",
+      "command": "xvfb-run -a -s -screen 0 1920x1400x24 /opt/godot/Godot_v4.7.2-stable_linux.x86_64 --audio-driver Dummy --path /home/claude/huyen_thoai_fc --rendering-driver opengl3 -s res://tests/character_assembly/overlap_test.gd",
+      "exit_code": 0,
+      "log": "godot_runtime.log"
+    },
+    {
+      "name": "python_definition",
+      "command": "/usr/local/bin/python3 tools/character_factory/character_assembly/validate_definition.py --definition assets/characters/base/metadata/character_definition.json --out tests/character_assembly/python_definition_report.json",
+      "exit_code": 0,
+      "log": "python_validation.log"
+    },
+    {
+      "name": "python_gifs_T13",
+      "command": "/usr/local/bin/python3 tools/character_factory/character_assembly/validate_gifs.py --gifs assets/characters/base/debug/reconstruction_v2/gifs --out assets/characters/base/debug/reconstruction_v2/gifs/gif_validation_report.json",
+      "exit_code": 0,
+      "log": "python_validation.log"
+    },
+    {
+      "name": "python_render_compare_T12",
+      "command": "/usr/local/bin/python3 tools/character_factory/character_assembly/validate_render.py --out-dir tests/character_assembly/results",
+      "exit_code": 0,
+      "log": "python_validation.log"
+    },
+    {
+      "name": "python_overlap_compare",
+      "command": "/usr/local/bin/python3 tools/character_factory/character_assembly/validate_overlap.py",
+      "exit_code": 0,
+      "log": "python_validation.log"
+    }
+  ],
+  "tests": [
+    {
+      "id": "T00",
+      "name": "Scenes load and instantiate",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "BaseCharacter.tscn": {
+          "instantiated": true,
+          "loaded": true,
+          "parts_built": 10,
+          "validate_assembly": true
+        },
+        "CharacterAssemblyPreview.tscn": {
+          "assemblers_found": 2,
+          "instantiated": true,
+          "loaded": true,
+          "parts_built": 10,
+          "validate_assembly": true
+        },
+        "CharacterMultiInstanceTest.tscn": {
+          "assemblers_found": 22,
+          "instantiated": true,
+          "loaded": true,
+          "parts_built": 10,
+          "validate_assembly": true
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "T01",
+      "name": "Definition validation",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "errors": [],
+        "negative_cases": {
+          "duplicate_id_rejected": true,
+          "missing_file_rejected": true,
+          "missing_key_rejected": true
+        },
+        "parts": 10
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "T02",
+      "name": "Texture existence",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "imported": true,
+        "missing": []
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "T03",
+      "name": "Texture dimensions",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "mismatch": []
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "Coordinate conversion",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "max_round_trip_error_px": 0.000366528693120927,
+        "note": "Vector2 is float32 in Godot; Python float64 test max err < 1e-9"
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "T05",
+      "name": "Assembly position",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "built_errors": [],
+        "errors": [],
+        "validate_assembly": []
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "T06",
+      "name": "Layer order",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "definition": [
+          "arm_far",
+          "leg_far",
+          "boot_far",
+          "leg_near",
+          "boot_near",
+          "pelvis",
+          "neck",
+          "torso",
+          "head",
+          "arm_near"
+        ],
+        "effective_order": [
+          "arm_far",
+          "leg_far",
+          "boot_far",
+          "leg_near",
+          "boot_near",
+          "pelvis",
+          "neck",
+          "torso",
+          "head",
+          "arm_near"
+        ]
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "T07",
+      "name": "Rest pose reset",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "groups_identity": true,
+        "max_drift": 0.0
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "T08",
+      "name": "Rebuild character (20 cycles)",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "all_cycles_ok": true,
+        "cycles": 20,
+        "last_cycle": {
+          "duplicate_paths": false,
+          "invalid_refs": 0,
+          "last_errors": 0,
+          "nodes": 19,
+          "parts": 10,
+          "sprites": 10,
+          "visual_roots": 1
+        },
+        "old_sprites_freed": "200/200",
+        "texture_cache_entries": 10
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "T09",
+      "name": "Group transform",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "follow_errors": [],
+        "probes": 2,
+        "reset_back_to_rest": true,
+        "unexpected": []
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "T10",
+      "name": "Instance independence (22 instances)",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "instances": 22,
+        "others_changed": [],
+        "texture_cache_entries": 10,
+        "textures_shared_same_object": true,
+        "victim_changed": true
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "T11",
+      "name": "Gameplay scaling",
+      "godot_runtime": "PASS",
+      "godot_details": {
+        "errors": [],
+        "note": "origin stays (0,0) -> feet on ground; height measured with definition silhouette (alpha) bounds"
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "Actual Godot rendering validation",
+      "godot_runtime": "PASS",
+      "python_validation": "N/A (Python only compares)"
+    },
+    {
+      "id": "T13",
+      "name": "GIF validation",
+      "godot_runtime": "N/A",
+      "python_validation": "PASS"
+    }
+  ],
+  "character_overlap_test": {
+    "status": "PASS",
+    "summary": {
+      "A_naive": {
+        "renders": 1,
+        "overlap_px": 4071,
+        "violation_px": 1930,
+        "renders_with_violation": [
+          "A_naive"
+        ]
+      },
+      "A_sorted": {
+        "renders": 1,
+        "overlap_px": 4071,
+        "violation_px": 0,
+        "renders_with_violation": []
+      },
+      "B_naive": {
+        "renders": 1,
+        "overlap_px": 6608,
+        "violation_px": 2988,
+        "renders_with_violation": [
+          "B_naive"
+        ]
+      },
+      "B_sorted": {
+        "renders": 1,
+        "overlap_px": 6608,
+        "violation_px": 0,
+        "renders_with_violation": []
+      },
+      "C_naive": {
+        "renders": 24,
+        "overlap_px": 105943,
+        "violation_px": 42048,
+        "renders_with_violation": [
+          "case_C_naive_f00",
+          "case_C_naive_f01",
+          "case_C_naive_f02",
+          "case_C_naive_f03",
+          "case_C_naive_f04",
+          "case_C_naive_f05",
+          "case_C_naive_f06",
+          "case_C_naive_f07",
+          "case_C_naive_f08",
+          "case_C_naive_f09",
+          "case_C_naive_f10",
+          "case_C_naive_f11",
+          "case_C_naive_f12",
+          "case_C_naive_f14",
+          "case_C_naive_f15",
+          "case_C_naive_f16",
+          "case_C_naive_f17",
+          "case_C_naive_f18",
+          "case_C_naive_f19",
+          "case_C_naive_f20",
+          "case_C_naive_f21",
+          "case_C_naive_f22",
+          "case_C_naive_f23"
+        ]
+      },
+      "C_sorted": {
+        "renders": 24,
+        "overlap_px": 105943,
+        "violation_px": 0,
+        "renders_with_violation": []
+      },
+      "D_naive": {
+        "renders": 1,
+        "overlap_px": 4524,
+        "violation_px": 17,
+        "renders_with_violation": [
+          "D_naive"
+        ]
+      },
+      "D_sorted": {
+        "renders": 1,
+        "overlap_px": 4524,
+        "violation_px": 0,
+        "renders_with_violation": []
+      }
+    },
+    "criterion": "sorted mode: 0 interleaving pixels in every overlap render of A-D",
+    "solution": "CharacterDepthSorter (character-level z bands by ground Y)"
+  },
+  "render_validation_metrics": {
+    "size_godot": [
+      1254,
+      1254
+    ],
+    "size_reference": [
+      1254,
+      1254
+    ],
+    "position": {
+      "best_shift_px": [
+        0,
+        0
+      ],
+      "mismatch_at_zero": 0,
+      "mismatch_at_best": 0,
+      "ok": true
+    },
+    "silhouette": {
+      "mismatch_px": 0,
+      "godot_only": 0,
+      "reference_only": 0,
+      "ok": true,
+      "iou": 1.0
+    },
+    "opaque": {
+      "pixels": 45978,
+      "max_abs": 1.0,
+      "mean_abs": 0.12803949715081125,
+      "mean_signed_rgb": [
+        -0.03584322937056853,
+        -0.06211666449171343,
+        -0.18667623646091608
+      ],
+      "ok": true
+    },
+    "import": {
+      "global_bias_rgb": [
+        -0.03584322937056853,
+        -0.06211666449171343,
+        -0.18667623646091608
+      ],
+      "ok": true,
+      "hint": "a global bias points to colour-space / lossy import, not placement"
+    },
+    "aa_edge": {
+      "pixels": 325302,
+      "alpha_mean_abs": 0.0,
+      "alpha_p99": 0.0,
+      "ok": true
+    },
+    "blending": {
+      "pixels": 7120,
+      "mae_vs_straight": 37.35575842696629,
+      "mae_vs_premultiplied": 0.3406165087757948,
+      "godot_output_looks": "premultiplied"
+    },
+    "visual_on_checker": {
+      "max_abs": 15.0,
+      "mean_abs": 0.046136531511875384,
+      "p999": 1.0117647058823422
+    },
+    "bounding_box": {
+      "godot": [
+        374,
+        50,
+        886,
+        1217
+      ],
+      "reference": [
+        374,
+        50,
+        886,
+        1217
+      ],
+      "diff": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ground_contact": {
+      "godot": {
+        "lowest_row": 1216,
+        "contact_x_min": 509,
+        "contact_x_max": 584
+      },
+      "reference": {
+        "lowest_row": 1216,
+        "contact_x_min": 509,
+        "contact_x_max": 584
+      },
+      "lowest_row_diff": 0
+    },
+    "global": {
+      "alpha_mae": 0.0,
+      "alpha_max": 0.0,
+      "rgb_mae_where_either_visible": 3.3668126921590735,
+      "max_channel_diff": 255.0,
+      "note": "RGB over semi-transparent pixels is dominated by straight-vs-premultiplied storage; see 'blending'"
+    },
+    "status": "PASS",
+    "godot_render": "tests/character_assembly/results/godot_idle_render.png",
+    "reference": "assets/characters/base/debug/reconstruction_v2/idle_assembly_composite_v2.png",
+    "images": [
+      "godot_vs_python_comparison.png",
+      "godot_render_difference.png"
+    ]
+  },
+  "render_info": {
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "gameplay_scale_preview": {
+      "heights": [
+        64.0,
+        96.0,
+        128.0,
+        192.0,
+        256.0
+      ],
+      "size": "(1000, 340)"
+    },
+    "godot_idle_render.png": {
+      "size": "(1254, 1254)",
+      "validate_assembly": true
+    },
+    "godot_idle_render_nearest.png": {
+      "size": "(1254, 1254)",
+      "validate_assembly": true
+    },
+    "godot_version": "4.7.2-stable (official)",
+    "multi_instance_frame_ms": {
+      "frames": 120,
+      "median": 17.701,
+      "note": "frame time of this test process incl. vsync; only meaningful for the reported adapter",
+      "p95": 23.045
+    },
+    "multi_instance_preview": {
+      "build_all_ms": 14.317,
+      "instances": 22,
+      "size": "(1200, 560)",
+      "texture_cache_entries": 10
+    },
+    "rendering_driver": "opengl3",
+    "rendering_method": "gl_compatibility",
+    "vendor": "Mesa"
+  },
+  "outputs": {
+    "godot_idle_render.png": {
+      "path": "tests/character_assembly/results/godot_idle_render.png",
+      "exists": true,
+      "mtime": "2026-11-30T18:08:17",
+      "inside_run_window": true,
+      "producer": "Godot"
+    },
+    "godot_idle_render_nearest.png": {
+      "path": "tests/character_assembly/results/godot_idle_render_nearest.png",
+      "exists": true,
+      "mtime": "2026-11-30T18:08:17",
+      "inside_run_window": true,
+      "producer": "Godot"
+    },
+    "godot_gameplay_scale_preview.png": {
+      "path": "tests/character_assembly/results/godot_gameplay_scale_preview.png",
+      "exists": true,
+      "mtime": "2026-11-30T18:08:17",
+      "inside_run_window": true,
+      "producer": "Godot"
+    },
+    "godot_multi_instance_preview.png": {
+      "path": "tests/character_assembly/results/godot_multi_instance_preview.png",
+      "exists": true,
+      "mtime": "2026-11-30T18:08:17",
+      "inside_run_window": true,
+      "producer": "Godot"
+    },
+    "godot_vs_python_comparison.png": {
+      "path": "tests/character_assembly/results/godot_vs_python_comparison.png",
+      "exists": true,
+      "mtime": "2026-11-30T18:08:33",
+      "inside_run_window": true,
+      "producer": "Python (validate_render.py) from the Godot render"
+    },
+    "godot_render_difference.png": {
+      "path": "tests/character_assembly/results/godot_render_difference.png",
+      "exists": true,
+      "mtime": "2026-11-30T18:08:33",
+      "inside_run_window": true,
+      "producer": "Python (validate_render.py) from the Godot render"
+    },
+    "character_overlap_test.png": {
+      "path": "tests/character_assembly/results/character_overlap_test.png",
+      "exists": true,
+      "mtime": "2026-11-30T18:08:34",
+      "inside_run_window": true,
+      "producer": "Python (validate_overlap.py) from Godot overlap renders"
+    },
+    "character_depth_sort_test.gif": {
+      "path": "tests/character_assembly/results/character_depth_sort_test.gif",
+      "exists": true,
+      "mtime": "2026-11-30T18:08:34",
+      "inside_run_window": true,
+      "producer": "Python (validate_overlap.py) from Godot overlap renders"
+    }
+  },
+  "logs": {
+    "godot_import.log": "tests/character_assembly/results/godot_import.log",
+    "godot_runtime.log": "tests/character_assembly/results/godot_runtime.log",
+    "python_validation.log": "tests/character_assembly/results/python_validation.log"
+  },
+  "errors_and_warnings": [],
+  "known_differences": [
+    "T12: 982 rim pixels with alpha < 20 differ in RGB (max 15/255 on checker) because of import fix_alpha_border=true; verified by a control render with fix_alpha_border=false (max diff 1). See TD-11.",
+    "Godot transparent viewport stores premultiplied RGB; comparison accounts for it (render_validation_metrics.blending).",
+    "Frame times in render_info were measured on the reported adapter only (llvmpipe = software GL), not a mobile device."
+  ],
+  "technical_debt": [
+    {
+      "id": "TD-01",
+      "area": "far_shoulder",
+      "module_to_resolve": "06",
+      "severity": "medium",
+      "issue": "Far shoulder opens a gap at large rotations (stress +-45 deg).",
+      "evidence": {
+        "max_stress_gap_v1_px": 13,
+        "max_stress_gap_v2_px": 101,
+        "metric": "gap_metrics v2"
+      },
+      "proposal": "Anatomical shoulder joint + mesh weights on the sleeve cap; do not grow the reconstruction further.",
+      "module04_notes": [
+        "Module 04 rigid sweep +-30 deg about the anatomical far shoulder: up to 8241 gap px in the 60 px band around the shoulder seam (test pivot 8036). Still open for Module 05/06 mesh."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "Mesh: arm_far has shoulder rows; far shoulder joint inside arm_far texture (coverage OK, overlap 1191 px). Rigid gaps remain until torso/arm weights blend (Module 06)."
+      ]
+    },
+    {
+      "id": "TD-02",
+      "area": "near_shoulder",
+      "module_to_resolve": "06",
+      "severity": "low",
+      "issue": "Torso side outline under the near arm is slightly kinked when the arm is raised (+45 deg).",
+      "proposal": "Deform the torso side contour with the arm bone instead of rigid overlap.",
+      "module04_notes": [
+        "Unchanged by Module 04 (contour issue of the texture, not of the skeleton). Kept for mesh contour work."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "Near-shoulder contour preserved by the mesh (100% alpha coverage, per-part render pixel-identical). Deformation quality depends on Module 06 weights."
+      ]
+    },
+    {
+      "id": "TD-03",
+      "area": "far_hip",
+      "module_to_resolve": "06",
+      "severity": "medium",
+      "issue": "Far hip still shows gaps at some angles.",
+      "evidence": {
+        "max_gap_v1_px": 129,
+        "max_gap_v2_px": 72,
+        "status": "NEEDS_REVIEW"
+      },
+      "proposal": "Weight the far shorts leg (reconstruction_masks_v2/pelvis/deform_regions/far_shorts_leg.png) to the far thigh bone.",
+      "module04_notes": [
+        "Anatomical far hip (inside the shorts) rigid sweep: 3411 gap px vs 2874 with the test pivot. Needs shorts mesh + thigh influence."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "Far hip inside leg_far texture; pelvis has a separate far-shorts-leg region + hip_far deformation region. Needs thigh_far/pelvis weights (Module 06)."
+      ]
+    },
+    {
+      "id": "TD-04",
+      "area": "waist",
+      "module_to_resolve": "06",
+      "severity": "low",
+      "issue": "Upper-body bounce can reveal the waistband area.",
+      "evidence": {
+        "max_gap_v1_px": 52,
+        "max_gap_v2_px": 52,
+        "status": "NEEDS_REVIEW"
+      },
+      "proposal": "Pelvis waist region weighted to the spine root; limit bounce amplitude in animation.",
+      "module04_notes": [
+        "Unchanged; waist/spine deformation needs mesh (spine bone exists: spine_base -> chest_centre)."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "Waist vertex rows exist in torso (waist/abdomen rows) and pelvis (waist rows); waist compression needs pelvis/spine weights (Module 06)."
+      ]
+    },
+    {
+      "id": "TD-05",
+      "area": "pivots",
+      "module_to_resolve": "04",
+      "severity": "high",
+      "issue": "Module 02.1 test pivots were optimised for overlap coverage, not anatomy. E.g. the near-hip test pivot sits close to the lower edge of the shorts, not at a plausible hip joint.",
+      "proposal": "Module 04 derives anatomical joints from pelvis structure and limb lengths; joint_hints keep test pivots for debugging only.",
+      "status": "RESOLVED",
+      "resolution": "Module 04 builds 35 anatomical landmarks independently of the Module 02.1 test pivots (stored separately: anatomical_landmarks.json vs character_definition.joint_hints) and a 22-bone Skeleton2D from them. Near hip moved 76.4 px up into the shorts (585.0, 798.4) vs test pivot (570.1, 873.4). Verified in Godot 4.7.2: S00-S25 PASS (hierarchy, rest transforms, FK, reset, idempotent poses, 22 instances), pose probes P00-P14 rendered.",
+      "remaining": "hidden joints (hips, shoulders, ankles, ball of foot) are INFERRED with confidence 0.5-0.6 -> TD-13"
+    },
+    {
+      "id": "TD-06",
+      "area": "module01_far_arm_edge",
+      "module_to_resolve": "01 re-run (needs user approval)",
+      "severity": "medium",
+      "issue": "Ragged half-stroke along the far upper arm / elbow underside, visible when the far arm swings out >= 20 deg. Cause: Module 01 aa_fringe_to_front pass leaked into the far arm's own outline where two outlines merge.",
+      "proposal": "Restrict the fringe transfer to <= 2 px around the front core line and never take pixels lying on the back part's own outline; re-run Module 01 -> 02 -> 02.1 (changes parts_raw, needs explicit approval).",
+      "module04_notes": [
+        "Not touched (Module 01 not re-run). Not a skeleton issue."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "NOT resolved: the mesh covers the existing far-arm pixels only, it cannot restore missing lineart."
+      ]
+    },
+    {
+      "id": "TD-07",
+      "area": "incidental_head_torso",
+      "module_to_resolve": "05",
+      "severity": "low",
+      "issue": "Small specks at the chin / back-collar corner when the head tilts (incidental head-torso contact, intentionally not bridged).",
+      "proposal": "Head bone limits + neck mesh.",
+      "module04_notes": [
+        "Rechecked with the anatomical head pivot (11 px from the test pivot): rigid +-30 deg sweep gap 1907 px vs 1820 (same order). Head is meant to stay rigid on the head bone; remaining contact artifacts go to the neck mesh."
+      ],
+      "status": "MITIGATED_AT_REST",
+      "module05_notes": [
+        "Head-neck: the neck texture reaches the anatomical head pivot (overlap 2034 px in radius); neck mesh has head_neck/neck_torso rows. Kept open for head-tilt animation review."
+      ]
+    },
+    {
+      "id": "TD-08",
+      "area": "rendering",
+      "module_to_resolve": "03 follow-up",
+      "severity": "medium",
+      "issue": "Source interior alpha is 240-254, not 255: stacked layers let 0.4-6% of underlying reconstructed pixels through (max 3-6 RGB levels in the Python composite).",
+      "proposal": "Accept, or quantise interior alpha to 255 in an export step (would modify texture copies, never the source).",
+      "module04_notes": [
+        "Textures untouched in Module 04."
+      ],
+      "status": "OPEN",
+      "module05_notes": [
+        "Mesh rendering keeps the PNG alpha exactly (per-part renders pixel-identical to Sprite2D, M23). The interior alpha 240-254 in the PNGs is unchanged (not fixed, by design)."
+      ]
+    },
+    {
+      "id": "TD-09",
+      "area": "multi_character_layering",
+      "module_to_resolve": "03.1",
+      "severity": "medium",
+      "issue": "z_index per part is relative to the character root; overlapping characters must have root z spaced by >= 10 (or use CanvasGroup) or their parts interleave.",
+      "proposal": "Use CanvasGroup per character or y-sort with z bands in the match scene.",
+      "status": "RESOLVED",
+      "resolution": "scripts/characters/character_depth_sorter.gd: characters ranked by ground Y every frame, rank r -> z_index r*16 (parts keep 0..9, DebugRoot 10); equal Y -> stable child order. Used by CharacterMultiInstanceTest and render_validation. Max characters with band 16: 256 (z max 4096).",
+      "verification": "Godot 4.7.2 overlap_test.gd (ID pass) + validate_overlap.py: with CharacterDepthSorter 0 wrong-order px in A/B/C(24 frames)/D; baseline without sorter: A 1930 px, B 2988 px, C 42048 px in 23/24 frames, D 17 px -> the test detects the bug and the sorter fixes it.",
+      "alternatives_rejected": "y_sort alone (z dominates Y-sort, still interleaves); CanvasGroup per character (22 off-screen passes + extra AA-rim compositing, kept as fallback for whole-character fades)",
+      "module04_notes": [
+        "Regression with RiggedCharacter (Sprite2D re-parented under Bone2D): overlap A-D 0 wrong-order px with CharacterDepthSorter, identical baseline numbers without it; effective z = character z + layer index verified in S22."
+      ],
+      "module05_notes": [
+        "Regression with MeshCharacter (Polygon2D parts): A-D 0 wrong-order px with the sorter, identical baselines (M28)."
+      ]
+    },
+    {
+      "id": "TD-10",
+      "area": "godot_runtime_verification",
+      "module_to_resolve": "03.1",
+      "severity": "high",
+      "status": "PARTIALLY_RESOLVED",
+      "issue": "Godot runtime verified on Linux (Godot 4.7.2 official, gl_compatibility/opengl3, Mesa llvmpipe under Xvfb): T00-T12 + overlap PASS via run_module03_verification.sh. Remaining: run_module03_verification.ps1/.bat not executed on real Windows; frame times measured on llvmpipe (software GL) are not device numbers.",
+      "proposal": "Run run_module03_verification.bat once on the Windows dev machine; measure FPS on a real Android/iOS device in a later module.",
+      "module04_notes": [
+        "Module 04 runner run_module04_verification.ps1/.bat written but not executed on Windows (no Windows/PowerShell in the build environment); .sh executed on Linux."
+      ],
+      "module05_notes": [
+        "Module 05 runner .ps1/.bat written, not executed on Windows; .sh executed on Linux."
+      ]
+    },
+    {
+      "id": "TD-11",
+      "area": "texture_import",
+      "module_to_resolve": "03.1 (decision) / 05",
+      "severity": "low",
+      "status": "ACCEPTED_KEEP",
+      "issue": "Import option process/fix_alpha_border=true recolours rim pixels with alpha < 20 to the nearest opaque colour (dark lineart). Godot render vs Python composite: alpha identical, position/silhouette/bbox/ground contact identical, opaque max diff 1; 982 rim px (all alpha < 20) differ in RGB, max 15/255 on a checker background, p99.9 = 1. Control run with fix_alpha_border=false (temporary copy of the project) gives max diff 1 everywhere -> cause confirmed.",
+      "proposal": "Keep true (prevents light halos when mipmapped/downscaled to 64-128 px on mobile). Revisit only if exact pixel parity with the Python composite is required.",
+      "module04_notes": [
+        "Kept fix_alpha_border=true (no change). Rigged rest render is pixel-identical to the Module 03.1 Godot render."
+      ],
+      "decision": "Keep fix_alpha_border=true (Module 04 spec). Revisit only if a real artifact appears in mesh or gameplay.",
+      "module05_notes": [
+        "Unchanged; mesh rest render is pixel-identical to Module 04 with the same import settings."
+      ]
+    },
+    {
+      "id": "TD-12",
+      "area": "near_hip_texture_coverage",
+      "module_to_resolve": "06 / reconstruction v3 (needs approval)",
+      "severity": "high",
+      "status": "OPEN",
+      "issue": "With the anatomical near hip, a RIGID +-30 deg rotation of leg_near (+boot) leaves up to 3598 transparent px in the 60 px band around the pelvis/leg seam, vs 856 with the Module 02.1 test pivot (which was optimised for this metric, not anatomy). The leg texture's hidden top (inside the shorts) does not reach the anatomical hip.",
+      "proposal": "Module 05: mesh the shorts/pelvis with thigh_near/thigh_far influence and/or extend the leg_near reconstruction upward inside the pelvis. Do NOT move the hip down to reduce gaps.",
+      "evidence": "assets/characters/base/debug/auto_skeleton/joint_coverage_analysis.json",
+      "module05_notes": [
+        "Confirmed by Module 05 coverage analysis: anatomical near hip is 27.5 px outside leg_near, ~1007 px of thigh texture missing (preview anatomical_joint_coverage.png). Mesh NOT stretched to reach it. Options: pelvis near-shorts region weighted to thigh_near (Module 06) and/or a versioned reconstruction extending leg_near upward (V2 kept)."
+      ]
+    },
+    {
+      "id": "TD-13",
+      "area": "inferred_landmarks",
+      "module_to_resolve": "05/06",
+      "severity": "medium",
+      "status": "OPEN",
+      "issue": "Hips, shoulders, ankles, balls of foot, chest centre, clavicle root are inferred inside clothing (confidence 0.5-0.6) with base_idle_34-specific ratios (anatomical_config.json). A new body base needs its own profile/validation.",
+      "proposal": "Re-evaluate with mesh deformation previews in Module 05; adjust only the ratios in anatomical_config.json (data), re-run main.py."
+    },
+    {
+      "id": "TD-14",
+      "area": "rigid_attachment_limits",
+      "module_to_resolve": "06",
+      "severity": "expected",
+      "status": "PARTIALLY_RESOLVED",
+      "issue": "Rigid preview: each one-piece arm/leg texture follows only upper_arm/thigh. Rotating forearm/shin/foot moves child bones and the boot sprite, but the arm/leg texture does not bend; boots separate from legs at knee bend (P09/P10/P13/P14).",
+      "proposal": "Module 05 replaces the Sprite2D under each bone with a skinned Polygon2D using part_bone_mapping.json candidates.",
+      "module05_notes": [
+        "Mesh parts bend for real (M21/M22: texture bends, GPU == CPU skinning IoU >= 0.997, no inversion up to 60 deg) with TEMPORARY two-bone weights; boots stay attached to the sock at knee bend. Production weights -> Module 06."
+      ]
+    },
+    {
+      "id": "TD-15",
+      "area": "legacy_groups",
+      "module_to_resolve": "05",
+      "severity": "low",
+      "status": "OPEN",
+      "issue": "In RiggedCharacter the Module 03 groups (UpperBodyGroup, NearLegGroup...) stay in the tree but are empty; set_group_transform() on a rigged character has no visible effect (pose via BonePoseController instead).",
+      "proposal": "Remove or alias the groups to bones when the mesh renderer replaces the Sprite2D parts."
+    },
+    {
+      "id": "TD-16",
+      "area": "stress_inversions",
+      "module_to_resolve": "06",
+      "severity": "medium",
+      "status": "OPEN",
+      "issue": "With the TEMPORARY smoke weights, 90 deg bends invert triangles on the inner side of the joint: arm_near 6, leg_near 5 (0 up to 60 deg). Rest pose has 0 inverted/degenerate triangles.",
+      "proposal": "Module 06: wider/curved weight falloff on the flexion side, optional extra rows if still needed; do not tune topology for the smoke weights."
+    },
+    {
+      "id": "TD-17",
+      "area": "mesh_performance",
+      "module_to_resolve": "device test",
+      "severity": "medium",
+      "status": "OPEN",
+      "issue": "22 animated characters on llvmpipe (software GL): mesh 31.2 ms vs rigid 16.9 ms median frame time; build 149 ms vs 53 ms; 26,466 mesh vertices in the scene. Not a mobile number.",
+      "proposal": "Measure on a real Android/iOS device; if needed add a gameplay LOD mesh (fewer interior vertices) for 64-128 px characters."
+    },
+    {
+      "id": "TD-18",
+      "area": "one_piece_shorts",
+      "module_to_resolve": "06",
+      "severity": "medium",
+      "status": "OPEN",
+      "issue": "Pelvis stays one texture: the inseam constraint separates the two shorts legs only below the pelvis centre; above it both thighs will influence the same waist/central vertices. Large opposite leg swings (sprint, kick) may shear the central region.",
+      "proposal": "Module 06 region-restricted weights (near/far shorts leg labels). Fallback if insufficient: separate shorts-leg layers or a corrective mesh (not implemented now)."
+    },
+    {
+      "id": "TD-19",
+      "area": "knee_shape",
+      "module_to_resolve": "06",
+      "severity": "low",
+      "status": "OPEN",
+      "issue": "At 75-90 deg knee flexion with smoke weights the knee outline is angular (single-texture leg, no crease art).",
+      "proposal": "Module 06 weights; corrective shape/sprite swap only if still needed."
+    }
+  ],
+  "status_legend": {
+    "PASS/FAIL": "executed and measured",
+    "NOT_TESTED": "not executed",
+    "NEEDS_REVIEW": "result exists but provenance or criterion unclear"
+  }
+}

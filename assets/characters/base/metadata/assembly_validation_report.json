@@ -1,0 +1,340 @@
+{
+  "module": "03 Character Assembly",
+  "generated": "2026-11-28T21:34:24",
+  "godot_executed": false,
+  "godot_version": null,
+  "render_info": null,
+  "status_legend": {
+    "PASS/FAIL": "measured",
+    "PARTIAL_PYTHON_ONLY": "same check verified on the definition data with Python; the Godot run is still NOT_TESTED",
+    "NOT_TESTED": "not executed; no result claimed"
+  },
+  "tests": [
+    {
+      "id": "T01",
+      "name": "Definition validation",
+      "godot": "NOT_TESTED",
+      "python_data_level": "PASS",
+      "status": "PARTIAL_PYTHON_ONLY"
+    },
+    {
+      "id": "T02",
+      "name": "Texture existence",
+      "godot": "NOT_TESTED",
+      "python_data_level": "PASS",
+      "status": "PARTIAL_PYTHON_ONLY"
+    },
+    {
+      "id": "T03",
+      "name": "Texture dimensions",
+      "godot": "NOT_TESTED",
+      "python_data_level": "PASS",
+      "status": "PARTIAL_PYTHON_ONLY"
+    },
+    {
+      "id": "T04",
+      "name": "Coordinate conversion",
+      "godot": "NOT_TESTED",
+      "python_data_level": "PASS",
+      "status": "PARTIAL_PYTHON_ONLY"
+    },
+    {
+      "id": "T05",
+      "name": "Assembly position",
+      "godot": "NOT_TESTED",
+      "python_data_level": "PASS",
+      "status": "PARTIAL_PYTHON_ONLY"
+    },
+    {
+      "id": "T06",
+      "name": "Layer order",
+      "godot": "NOT_TESTED",
+      "python_data_level": "PASS",
+      "status": "PARTIAL_PYTHON_ONLY"
+    },
+    {
+      "id": "T07",
+      "name": "Rest pose reset",
+      "godot": "NOT_TESTED",
+      "python_data_level": "N/A (needs scene tree)",
+      "status": "NOT_TESTED"
+    },
+    {
+      "id": "T08",
+      "name": "Rebuild character",
+      "godot": "NOT_TESTED",
+      "python_data_level": "N/A (needs scene tree)",
+      "status": "NOT_TESTED"
+    },
+    {
+      "id": "T09",
+      "name": "Group transform",
+      "godot": "NOT_TESTED",
+      "python_data_level": "N/A (needs scene tree)",
+      "status": "NOT_TESTED"
+    },
+    {
+      "id": "T10",
+      "name": "Instance independence",
+      "godot": "NOT_TESTED",
+      "python_data_level": "N/A (needs scene tree)",
+      "status": "NOT_TESTED"
+    },
+    {
+      "id": "T11",
+      "name": "Gameplay scaling",
+      "godot": "NOT_TESTED",
+      "python_data_level": "PASS",
+      "status": "PARTIAL_PYTHON_ONLY"
+    },
+    {
+      "id": "T12",
+      "name": "Actual Godot rendering validation",
+      "status": "NOT_TESTED",
+      "source": "render_validation.gd + validate_render.py",
+      "reason": "Godot binary not executed in this environment; no godot_idle_render.png exists"
+    },
+    {
+      "id": "T13",
+      "name": "GIF validation",
+      "status": "PASS",
+      "source": "validate_gifs.py (Pillow reopen + ffprobe)"
+    }
+  ],
+  "python_definition_report": {
+    "definition": "assets/characters/base/metadata/character_definition.json",
+    "results": [
+      {
+        "id": "T01",
+        "test": "Definition validation",
+        "status": "PASS",
+        "details": {
+          "missing": [],
+          "part_missing": {},
+          "duplicates": [],
+          "ids": [
+            "head",
+            "neck",
+            "torso",
+            "arm_near",
+            "arm_far",
+            "pelvis",
+            "leg_near",
+            "leg_far",
+            "boot_near",
+            "boot_far"
+          ],
+          "non_res_paths": []
+        }
+      },
+      {
+        "id": "T02",
+        "test": "Texture existence (10 PNG)",
+        "status": "PASS",
+        "details": null
+      },
+      {
+        "id": "T03",
+        "test": "Texture dimensions match metadata (RGBA)",
+        "status": "PASS",
+        "details": null
+      },
+      {
+        "id": "T04",
+        "test": "Coordinate conversion round trip (no early rounding)",
+        "status": "PASS",
+        "details": {
+          "max_abs_error": 2.2737367544323206e-13
+        }
+      },
+      {
+        "id": "T05",
+        "test": "Assembly position (reference assembly from definition == composite V2)",
+        "status": "PASS",
+        "details": {
+          "pixels_different": 0,
+          "max_abs": 0
+        }
+      },
+      {
+        "id": "T06",
+        "test": "Layer order (unique z, matches composite order)",
+        "status": "PASS",
+        "details": {
+          "layer_order": [
+            "arm_far",
+            "leg_far",
+            "boot_far",
+            "leg_near",
+            "boot_near",
+            "pelvis",
+            "neck",
+            "torso",
+            "head",
+            "arm_near"
+          ],
+          "by_z": [
+            "arm_far",
+            "leg_far",
+            "boot_far",
+            "leg_near",
+            "boot_near",
+            "pelvis",
+            "neck",
+            "torso",
+            "head",
+            "arm_near"
+          ]
+        }
+      },
+      {
+        "id": "T11",
+        "test": "Gameplay scaling (uniform, silhouette height above ground = target)",
+        "status": "PASS",
+        "details": {
+          "max_error_px": 0.0
+        }
+      },
+      {
+        "id": "T-origin",
+        "test": "Character origin between the feet on the ground line",
+        "status": "PASS",
+        "details": [
+          662.7815868764646,
+          1217.0
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "gif_validation": {
+    "min_frames": 24,
+    "passed": true,
+    "files": {
+      "head_tilt_test.gif": {
+        "n_frames": 60,
+        "distinct_frames": 31,
+        "durations_ms": [
+          60
+        ],
+        "sha256": "b159297975be0bbbd656e6283af1036bb3ecb2109731f81d9eb7a415fb6eaf66",
+        "bytes": 1912036,
+        "ffprobe_frames": 60,
+        "passed": true
+      },
+      "arm_near_swing_test.gif": {
+        "n_frames": 60,
+        "distinct_frames": 31,
+        "durations_ms": [
+          60
+        ],
+        "sha256": "599b6325627a5d0a4a1dc5b582208d3d9fe1ded2d10cb6421e8d7d818db516bf",
+        "bytes": 2547938,
+        "ffprobe_frames": 60,
+        "passed": true
+      },
+      "arm_far_swing_test.gif": {
+        "n_frames": 60,
+        "distinct_frames": 31,
+        "durations_ms": [
+          60
+        ],
+        "sha256": "d9ab079b5efdc98229777c01af8c4446cfdf919710c0ddcd1b25d2289d2082db",
+        "bytes": 1945054,
+        "ffprobe_frames": 60,
+        "passed": true
+      },
+      "leg_near_swing_test.gif": {
+        "n_frames": 60,
+        "distinct_frames": 31,
+        "durations_ms": [
+          60
+        ],
+        "sha256": "988ff4ca588ef29e5e954272fc557fc4672dee89c79ee591c25792c4d50de13a",
+        "bytes": 3137354,
+        "ffprobe_frames": 60,
+        "passed": true
+      },
+      "leg_far_swing_test.gif": {
+        "n_frames": 60,
+        "distinct_frames": 31,
+        "durations_ms": [
+          60
+        ],
+        "sha256": "297f74db8e528cb992c6b2d9faa7c77ae9455660746cc0d007215d34178f29a5",
+        "bytes": 3109638,
+        "ffprobe_frames": 60,
+        "passed": true
+      },
+      "ankle_test.gif": {
+        "n_frames": 60,
+        "distinct_frames": 31,
+        "durations_ms": [
+          60
+        ],
+        "sha256": "49b766334a4ef9685d3f33f1a431460607eb74e12afcfa4429cd9193c93024f1",
+        "bytes": 3750629,
+        "ffprobe_frames": 60,
+        "passed": true
+      },
+      "upper_body_bounce_test.gif": {
+        "n_frames": 60,
+        "distinct_frames": 31,
+        "durations_ms": [
+          60
+        ],
+        "sha256": "39f7e325b5318665e2ee360cf0f1d2ea4dffbb03f520e073a51b89bc59712bdf",
+        "bytes": 6365010,
+        "ffprobe_frames": 60,
+        "passed": true
+      }
+    }
+  },
+  "render_validation": {
+    "status": "NOT_TESTED",
+    "reason": "tests/character_assembly/results/godot_idle_render.png not found — run tests/character_assembly/render_validation.gd in Godot first"
+  },
+  "static_gdscript_check": {
+    "tool": "gdtoolkit 4.5.0 (gdparse/gdlint) — syntax/style only, NOT Godot's type checker",
+    "files": {
+      "scripts/characters/character_assembler.gd": {
+        "parse": "OK",
+        "lint_non_style_issues": [
+          "scripts/characters/character_assembler.gd:29: Error: Definition out of order in global scope (class-definitions-order)"
+        ]
+      },
+      "scripts/characters/character_debug_renderer.gd": {
+        "parse": "OK",
+        "lint_non_style_issues": []
+      },
+      "scripts/characters/character_definition.gd": {
+        "parse": "OK",
+        "lint_non_style_issues": []
+      },
+      "scripts/characters/character_multi_instance_test.gd": {
+        "parse": "OK",
+        "lint_non_style_issues": []
+      },
+      "scripts/characters/character_part.gd": {
+        "parse": "OK",
+        "lint_non_style_issues": []
+      },
+      "scripts/characters/character_preview.gd": {
+        "parse": "OK",
+        "lint_non_style_issues": []
+      },
+      "scripts/characters/coordinate_converter.gd": {
+        "parse": "OK",
+        "lint_non_style_issues": []
+      },
+      "tests/character_assembly/render_validation.gd": {
+        "parse": "OK",
+        "lint_non_style_issues": []
+      },
+      "tests/character_assembly/run_assembly_tests.gd": {
+        "parse": "OK",
+        "lint_non_style_issues": []
+      }
+    }
+  }
+}

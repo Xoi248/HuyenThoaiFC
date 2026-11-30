@@ -1,0 +1,939 @@
+{
+ "tests": [
+  {
+   "id": "M06",
+   "part": "neck",
+   "name": "contour validity (simple closed outline)",
+   "status": "PASS",
+   "details": {
+    "outline_vertices": 43,
+    "self_intersections": 0
+   }
+  },
+  {
+   "id": "M07",
+   "part": "neck",
+   "name": "boundary vertices valid (finite, inside texture rect, unique)",
+   "status": "PASS",
+   "details": {
+    "out_of_texture_rect": 0
+   }
+  },
+  {
+   "id": "M08",
+   "part": "neck",
+   "name": "internal vertices valid (inside outline, no duplicates)",
+   "status": "PASS",
+   "details": {
+    "internal": 58,
+    "outside_outline": 0,
+    "duplicate_vertices": 0
+   }
+  },
+  {
+   "id": "M09",
+   "part": "neck",
+   "name": "triangle index validity",
+   "status": "PASS",
+   "details": {
+    "triangles": 157,
+    "max_index": 100,
+    "vertices": 101
+   }
+  },
+  {
+   "id": "M10",
+   "part": "neck",
+   "name": "no degenerate triangles",
+   "status": "PASS",
+   "details": {
+    "min_area": 22.75
+   }
+  },
+  {
+   "id": "M11",
+   "part": "neck",
+   "name": "no duplicate triangles",
+   "status": "PASS",
+   "details": {}
+  },
+  {
+   "id": "M12",
+   "part": "neck",
+   "name": "consistent winding",
+   "status": "PASS",
+   "details": {
+    "positive": 157,
+    "negative": 0,
+    "convention": "all triangles counter-clockwise in a y-down frame (positive (b-a)x(c-a))"
+   }
+  },
+  {
+   "id": "M13",
+   "part": "neck",
+   "name": "mesh coverage (all alpha>0 pixel centres covered, no holes/overlaps, single disc)",
+   "status": "PASS",
+   "details": {
+    "alpha_coverage_ratio": 1.0,
+    "edges_used_more_than_twice": 0,
+    "open_edges_equal_outline": true,
+    "euler_characteristic": 1,
+    "triangle_area_sum": 11331.75,
+    "outline_area": 11331.75
+   }
+  },
+  {
+   "id": "M14",
+   "part": "neck",
+   "name": "UV array length == vertex count",
+   "status": "PASS",
+   "details": {
+    "uv": 101,
+    "vertices": 101
+   }
+  },
+  {
+   "id": "M15",
+   "part": "neck",
+   "name": "UV correctness (uv == texture-local vertex, inside texture)",
+   "status": "PASS",
+   "details": {
+    "max_uv_minus_vertex": 0.0,
+    "convention": "pixels"
+   }
+  },
+  {
+   "id": "M16",
+   "part": "neck",
+   "name": "joint region vertex density",
+   "status": "PASS",
+   "details": {
+    "head_neck": {
+     "vertices_in_radius": 62,
+     "rows": 3,
+     "radius_px": 54.3,
+     "inside_domain": true
+    },
+    "neck_torso": {
+     "vertices_in_radius": 63,
+     "rows": 1,
+     "radius_px": 55.2,
+     "inside_domain": true
+    }
+   }
+  },
+  {
+   "id": "M06",
+   "part": "torso",
+   "name": "contour validity (simple closed outline)",
+   "status": "PASS",
+   "details": {
+    "outline_vertices": 66,
+    "self_intersections": 0
+   }
+  },
+  {
+   "id": "M07",
+   "part": "torso",
+   "name": "boundary vertices valid (finite, inside texture rect, unique)",
+   "status": "PASS",
+   "details": {
+    "out_of_texture_rect": 0
+   }
+  },
+  {
+   "id": "M08",
+   "part": "torso",
+   "name": "internal vertices valid (inside outline, no duplicates)",
+   "status": "PASS",
+   "details": {
+    "internal": 99,
+    "outside_outline": 0,
+    "duplicate_vertices": 0
+   }
+  },
+  {
+   "id": "M09",
+   "part": "torso",
+   "name": "triangle index validity",
+   "status": "PASS",
+   "details": {
+    "triangles": 262,
+    "max_index": 164,
+    "vertices": 165
+   }
+  },
+  {
+   "id": "M10",
+   "part": "torso",
+   "name": "no degenerate triangles",
+   "status": "PASS",
+   "details": {
+    "min_area": 49.31749999999997
+   }
+  },
+  {
+   "id": "M11",
+   "part": "torso",
+   "name": "no duplicate triangles",
+   "status": "PASS",
+   "details": {}
+  },
+  {
+   "id": "M12",
+   "part": "torso",
+   "name": "consistent winding",
+   "status": "PASS",
+   "details": {
+    "positive": 262,
+    "negative": 0,
+    "convention": "all triangles counter-clockwise in a y-down frame (positive (b-a)x(c-a))"
+   }
+  },
+  {
+   "id": "M13",
+   "part": "torso",
+   "name": "mesh coverage (all alpha>0 pixel centres covered, no holes/overlaps, single disc)",
+   "status": "PASS",
+   "details": {
+    "alpha_coverage_ratio": 1.0,
+    "edges_used_more_than_twice": 0,
+    "open_edges_equal_outline": true,
+    "euler_characteristic": 1,
+    "triangle_area_sum": 59220.25,
+    "outline_area": 59220.25
+   }
+  },
+  {
+   "id": "M14",
+   "part": "torso",
+   "name": "UV array length == vertex count",
+   "status": "PASS",
+   "details": {
+    "uv": 165,
+    "vertices": 165
+   }
+  },
+  {
+   "id": "M15",
+   "part": "torso",
+   "name": "UV correctness (uv == texture-local vertex, inside texture)",
+   "status": "PASS",
+   "details": {
+    "max_uv_minus_vertex": 0.0,
+    "convention": "pixels"
+   }
+  },
+  {
+   "id": "M16",
+   "part": "torso",
+   "name": "joint region vertex density",
+   "status": "PASS",
+   "details": {
+    "collar": {
+     "vertices_in_radius": 15,
+     "rows": 0,
+     "radius_px": 44.62,
+     "inside_domain": false
+    },
+    "shoulder_near": {
+     "vertices_in_radius": 76,
+     "rows": 2,
+     "radius_px": 133.75,
+     "inside_domain": true
+    },
+    "shoulder_far": {
+     "vertices_in_radius": 37,
+     "rows": 1,
+     "radius_px": 103.75,
+     "inside_domain": false
+    },
+    "chest": {
+     "vertices_in_radius": 24,
+     "rows": 1,
+     "radius_px": 61.35,
+     "inside_domain": true
+    },
+    "abdomen": {
+     "vertices_in_radius": 40,
+     "rows": 3,
+     "radius_px": 79.27,
+     "inside_domain": true
+    },
+    "waist": {
+     "vertices_in_radius": 9,
+     "rows": 1,
+     "radius_px": 38.5,
+     "inside_domain": true
+    }
+   }
+  },
+  {
+   "id": "M06",
+   "part": "arm_near",
+   "name": "contour validity (simple closed outline)",
+   "status": "PASS",
+   "details": {
+    "outline_vertices": 75,
+    "self_intersections": 0
+   }
+  },
+  {
+   "id": "M07",
+   "part": "arm_near",
+   "name": "boundary vertices valid (finite, inside texture rect, unique)",
+   "status": "PASS",
+   "details": {
+    "out_of_texture_rect": 0
+   }
+  },
+  {
+   "id": "M08",
+   "part": "arm_near",
+   "name": "internal vertices valid (inside outline, no duplicates)",
+   "status": "PASS",
+   "details": {
+    "internal": 121,
+    "outside_outline": 0,
+    "duplicate_vertices": 0
+   }
+  },
+  {
+   "id": "M09",
+   "part": "arm_near",
+   "name": "triangle index validity",
+   "status": "PASS",
+   "details": {
+    "triangles": 315,
+    "max_index": 195,
+    "vertices": 196
+   }
+  },
+  {
+   "id": "M10",
+   "part": "arm_near",
+   "name": "no degenerate triangles",
+   "status": "PASS",
+   "details": {
+    "min_area": 26.269199999999955
+   }
+  },
+  {
+   "id": "M11",
+   "part": "arm_near",
+   "name": "no duplicate triangles",
+   "status": "PASS",
+   "details": {}
+  },
+  {
+   "id": "M12",
+   "part": "arm_near",
+   "name": "consistent winding",
+   "status": "PASS",
+   "details": {
+    "positive": 315,
+    "negative": 0,
+    "convention": "all triangles counter-clockwise in a y-down frame (positive (b-a)x(c-a))"
+   }
+  },
+  {
+   "id": "M13",
+   "part": "arm_near",
+   "name": "mesh coverage (all alpha>0 pixel centres covered, no holes/overlaps, single disc)",
+   "status": "PASS",
+   "details": {
+    "alpha_coverage_ratio": 1.0,
+    "edges_used_more_than_twice": 0,
+    "open_edges_equal_outline": true,
+    "euler_characteristic": 1,
+    "triangle_area_sum": 38475.5,
+    "outline_area": 38475.5
+   }
+  },
+  {
+   "id": "M14",
+   "part": "arm_near",
+   "name": "UV array length == vertex count",
+   "status": "PASS",
+   "details": {
+    "uv": 196,
+    "vertices": 196
+   }
+  },
+  {
+   "id": "M15",
+   "part": "arm_near",
+   "name": "UV correctness (uv == texture-local vertex, inside texture)",
+   "status": "PASS",
+   "details": {
+    "max_uv_minus_vertex": 0.0,
+    "convention": "pixels"
+   }
+  },
+  {
+   "id": "M16",
+   "part": "arm_near",
+   "name": "joint region vertex density",
+   "status": "PASS",
+   "details": {
+    "shoulder_near": {
+     "vertices_in_radius": 41,
+     "rows": 2,
+     "radius_px": 56.0,
+     "inside_domain": true
+    },
+    "elbow_near": {
+     "vertices_in_radius": 105,
+     "rows": 5,
+     "radius_px": 90.9,
+     "inside_domain": true
+    },
+    "wrist_near": {
+     "vertices_in_radius": 39,
+     "rows": 3,
+     "radius_px": 50.5,
+     "inside_domain": true
+    }
+   }
+  },
+  {
+   "id": "M06",
+   "part": "arm_far",
+   "name": "contour validity (simple closed outline)",
+   "status": "PASS",
+   "details": {
+    "outline_vertices": 65,
+    "self_intersections": 0
+   }
+  },
+  {
+   "id": "M07",
+   "part": "arm_far",
+   "name": "boundary vertices valid (finite, inside texture rect, unique)",
+   "status": "PASS",
+   "details": {
+    "out_of_texture_rect": 0
+   }
+  },
+  {
+   "id": "M08",
+   "part": "arm_far",
+   "name": "internal vertices valid (inside outline, no duplicates)",
+   "status": "PASS",
+   "details": {
+    "internal": 84,
+    "outside_outline": 0,
+    "duplicate_vertices": 0
+   }
+  },
+  {
+   "id": "M09",
+   "part": "arm_far",
+   "name": "triangle index validity",
+   "status": "PASS",
+   "details": {
+    "triangles": 231,
+    "max_index": 148,
+    "vertices": 149
+   }
+  },
+  {
+   "id": "M10",
+   "part": "arm_far",
+   "name": "no degenerate triangles",
+   "status": "PASS",
+   "details": {
+    "min_area": 21.0
+   }
+  },
+  {
+   "id": "M11",
+   "part": "arm_far",
+   "name": "no duplicate triangles",
+   "status": "PASS",
+   "details": {}
+  },
+  {
+   "id": "M12",
+   "part": "arm_far",
+   "name": "consistent winding",
+   "status": "PASS",
+   "details": {
+    "positive": 231,
+    "negative": 0,
+    "convention": "all triangles counter-clockwise in a y-down frame (positive (b-a)x(c-a))"
+   }
+  },
+  {
+   "id": "M13",
+   "part": "arm_far",
+   "name": "mesh coverage (all alpha>0 pixel centres covered, no holes/overlaps, single disc)",
+   "status": "PASS",
+   "details": {
+    "alpha_coverage_ratio": 1.0,
+    "edges_used_more_than_twice": 0,
+    "open_edges_equal_outline": true,
+    "euler_characteristic": 1,
+    "triangle_area_sum": 30248.625,
+    "outline_area": 30248.625
+   }
+  },
+  {
+   "id": "M14",
+   "part": "arm_far",
+   "name": "UV array length == vertex count",
+   "status": "PASS",
+   "details": {
+    "uv": 149,
+    "vertices": 149
+   }
+  },
+  {
+   "id": "M15",
+   "part": "arm_far",
+   "name": "UV correctness (uv == texture-local vertex, inside texture)",
+   "status": "PASS",
+   "details": {
+    "max_uv_minus_vertex": 0.0,
+    "convention": "pixels"
+   }
+  },
+  {
+   "id": "M16",
+   "part": "arm_far",
+   "name": "joint region vertex density",
+   "status": "PASS",
+   "details": {
+    "shoulder_far": {
+     "vertices_in_radius": 26,
+     "rows": 2,
+     "radius_px": 42.75,
+     "inside_domain": true
+    },
+    "elbow_far": {
+     "vertices_in_radius": 68,
+     "rows": 5,
+     "radius_px": 76.05,
+     "inside_domain": true
+    },
+    "wrist_far": {
+     "vertices_in_radius": 30,
+     "rows": 3,
+     "radius_px": 46.0,
+     "inside_domain": true
+    }
+   }
+  },
+  {
+   "id": "M06",
+   "part": "pelvis",
+   "name": "contour validity (simple closed outline)",
+   "status": "PASS",
+   "details": {
+    "outline_vertices": 68,
+    "self_intersections": 0
+   }
+  },
+  {
+   "id": "M07",
+   "part": "pelvis",
+   "name": "boundary vertices valid (finite, inside texture rect, unique)",
+   "status": "PASS",
+   "details": {
+    "out_of_texture_rect": 0
+   }
+  },
+  {
+   "id": "M08",
+   "part": "pelvis",
+   "name": "internal vertices valid (inside outline, no duplicates)",
+   "status": "PASS",
+   "details": {
+    "internal": 135,
+    "outside_outline": 0,
+    "duplicate_vertices": 0
+   }
+  },
+  {
+   "id": "M09",
+   "part": "pelvis",
+   "name": "triangle index validity",
+   "status": "PASS",
+   "details": {
+    "triangles": 336,
+    "max_index": 202,
+    "vertices": 203
+   }
+  },
+  {
+   "id": "M10",
+   "part": "pelvis",
+   "name": "no degenerate triangles",
+   "status": "PASS",
+   "details": {
+    "min_area": 24.5
+   }
+  },
+  {
+   "id": "M11",
+   "part": "pelvis",
+   "name": "no duplicate triangles",
+   "status": "PASS",
+   "details": {}
+  },
+  {
+   "id": "M12",
+   "part": "pelvis",
+   "name": "consistent winding",
+   "status": "PASS",
+   "details": {
+    "positive": 336,
+    "negative": 0,
+    "convention": "all triangles counter-clockwise in a y-down frame (positive (b-a)x(c-a))"
+   }
+  },
+  {
+   "id": "M13",
+   "part": "pelvis",
+   "name": "mesh coverage (all alpha>0 pixel centres covered, no holes/overlaps, single disc)",
+   "status": "PASS",
+   "details": {
+    "alpha_coverage_ratio": 1.0,
+    "edges_used_more_than_twice": 0,
+    "open_edges_equal_outline": true,
+    "euler_characteristic": 1,
+    "triangle_area_sum": 50491.25,
+    "outline_area": 50491.25
+   }
+  },
+  {
+   "id": "M14",
+   "part": "pelvis",
+   "name": "UV array length == vertex count",
+   "status": "PASS",
+   "details": {
+    "uv": 203,
+    "vertices": 203
+   }
+  },
+  {
+   "id": "M15",
+   "part": "pelvis",
+   "name": "UV correctness (uv == texture-local vertex, inside texture)",
+   "status": "PASS",
+   "details": {
+    "max_uv_minus_vertex": 0.0,
+    "convention": "pixels"
+   }
+  },
+  {
+   "id": "M16",
+   "part": "pelvis",
+   "name": "joint region vertex density",
+   "status": "PASS",
+   "details": {
+    "waist": {
+     "vertices_in_radius": 39,
+     "rows": 2,
+     "radius_px": 63.75,
+     "inside_domain": true
+    },
+    "hip_near": {
+     "vertices_in_radius": 89,
+     "rows": 4,
+     "radius_px": 92.4,
+     "inside_domain": true
+    },
+    "hip_far": {
+     "vertices_in_radius": 71,
+     "rows": 4,
+     "radius_px": 83.7,
+     "inside_domain": true
+    },
+    "crotch": {
+     "vertices_in_radius": 25,
+     "rows": 1,
+     "radius_px": 51.48,
+     "inside_domain": true
+    }
+   }
+  },
+  {
+   "id": "M17",
+   "part": "pelvis",
+   "name": "pelvis region topology (7 logical regions, inseam constraint not crossed, near/far legs on the correct side)",
+   "status": "PASS",
+   "details": {
+    "region_vertex_counts": {
+     "region:waist": 65,
+     "region:hip_near_deformation": 89,
+     "region:central_pelvis": 22,
+     "region:near_shorts_leg": 61,
+     "region:crotch_transition": 24,
+     "region:far_shorts_leg": 55,
+     "region:hip_far_deformation": 71
+    },
+    "seam_vertices": 5,
+    "triangles_crossing_inseam_below_seam_top": 0,
+    "near_far_orientation_ok": true
+   }
+  },
+  {
+   "id": "M06",
+   "part": "leg_near",
+   "name": "contour validity (simple closed outline)",
+   "status": "PASS",
+   "details": {
+    "outline_vertices": 79,
+    "self_intersections": 0
+   }
+  },
+  {
+   "id": "M07",
+   "part": "leg_near",
+   "name": "boundary vertices valid (finite, inside texture rect, unique)",
+   "status": "PASS",
+   "details": {
+    "out_of_texture_rect": 0
+   }
+  },
+  {
+   "id": "M08",
+   "part": "leg_near",
+   "name": "internal vertices valid (inside outline, no duplicates)",
+   "status": "PASS",
+   "details": {
+    "internal": 140,
+    "outside_outline": 0,
+    "duplicate_vertices": 0
+   }
+  },
+  {
+   "id": "M09",
+   "part": "leg_near",
+   "name": "triangle index validity",
+   "status": "PASS",
+   "details": {
+    "triangles": 357,
+    "max_index": 218,
+    "vertices": 219
+   }
+  },
+  {
+   "id": "M10",
+   "part": "leg_near",
+   "name": "no degenerate triangles",
+   "status": "PASS",
+   "details": {
+    "min_area": 29.906800000000004
+   }
+  },
+  {
+   "id": "M11",
+   "part": "leg_near",
+   "name": "no duplicate triangles",
+   "status": "PASS",
+   "details": {}
+  },
+  {
+   "id": "M12",
+   "part": "leg_near",
+   "name": "consistent winding",
+   "status": "PASS",
+   "details": {
+    "positive": 357,
+    "negative": 0,
+    "convention": "all triangles counter-clockwise in a y-down frame (positive (b-a)x(c-a))"
+   }
+  },
+  {
+   "id": "M13",
+   "part": "leg_near",
+   "name": "mesh coverage (all alpha>0 pixel centres covered, no holes/overlaps, single disc)",
+   "status": "PASS",
+   "details": {
+    "alpha_coverage_ratio": 1.0,
+    "edges_used_more_than_twice": 0,
+    "open_edges_equal_outline": true,
+    "euler_characteristic": 1,
+    "triangle_area_sum": 39473.0,
+    "outline_area": 39473.0
+   }
+  },
+  {
+   "id": "M14",
+   "part": "leg_near",
+   "name": "UV array length == vertex count",
+   "status": "PASS",
+   "details": {
+    "uv": 219,
+    "vertices": 219
+   }
+  },
+  {
+   "id": "M15",
+   "part": "leg_near",
+   "name": "UV correctness (uv == texture-local vertex, inside texture)",
+   "status": "PASS",
+   "details": {
+    "max_uv_minus_vertex": 0.0,
+    "convention": "pixels"
+   }
+  },
+  {
+   "id": "M16",
+   "part": "leg_near",
+   "name": "joint region vertex density",
+   "status": "PASS",
+   "details": {
+    "hip_near": {
+     "vertices_in_radius": 0,
+     "rows": 0,
+     "radius_px": 22.2,
+     "inside_domain": false
+    },
+    "knee_near": {
+     "vertices_in_radius": 148,
+     "rows": 5,
+     "radius_px": 116.55,
+     "inside_domain": true
+    },
+    "ankle_near": {
+     "vertices_in_radius": 41,
+     "rows": 2,
+     "radius_px": 51.25,
+     "inside_domain": true
+    }
+   }
+  },
+  {
+   "id": "M06",
+   "part": "leg_far",
+   "name": "contour validity (simple closed outline)",
+   "status": "PASS",
+   "details": {
+    "outline_vertices": 67,
+    "self_intersections": 0
+   }
+  },
+  {
+   "id": "M07",
+   "part": "leg_far",
+   "name": "boundary vertices valid (finite, inside texture rect, unique)",
+   "status": "PASS",
+   "details": {
+    "out_of_texture_rect": 0
+   }
+  },
+  {
+   "id": "M08",
+   "part": "leg_far",
+   "name": "internal vertices valid (inside outline, no duplicates)",
+   "status": "PASS",
+   "details": {
+    "internal": 103,
+    "outside_outline": 0,
+    "duplicate_vertices": 0
+   }
+  },
+  {
+   "id": "M09",
+   "part": "leg_far",
+   "name": "triangle index validity",
+   "status": "PASS",
+   "details": {
+    "triangles": 271,
+    "max_index": 169,
+    "vertices": 170
+   }
+  },
+  {
+   "id": "M10",
+   "part": "leg_far",
+   "name": "no degenerate triangles",
+   "status": "PASS",
+   "details": {
+    "min_area": 32.26354999999998
+   }
+  },
+  {
+   "id": "M11",
+   "part": "leg_far",
+   "name": "no duplicate triangles",
+   "status": "PASS",
+   "details": {}
+  },
+  {
+   "id": "M12",
+   "part": "leg_far",
+   "name": "consistent winding",
+   "status": "PASS",
+   "details": {
+    "positive": 271,
+    "negative": 0,
+    "convention": "all triangles counter-clockwise in a y-down frame (positive (b-a)x(c-a))"
+   }
+  },
+  {
+   "id": "M13",
+   "part": "leg_far",
+   "name": "mesh coverage (all alpha>0 pixel centres covered, no holes/overlaps, single disc)",
+   "status": "PASS",
+   "details": {
+    "alpha_coverage_ratio": 1.0,
+    "edges_used_more_than_twice": 0,
+    "open_edges_equal_outline": true,
+    "euler_characteristic": 1,
+    "triangle_area_sum": 38734.99999999999,
+    "outline_area": 38735.0
+   }
+  },
+  {
+   "id": "M14",
+   "part": "leg_far",
+   "name": "UV array length == vertex count",
+   "status": "PASS",
+   "details": {
+    "uv": 170,
+    "vertices": 170
+   }
+  },
+  {
+   "id": "M15",
+   "part": "leg_far",
+   "name": "UV correctness (uv == texture-local vertex, inside texture)",
+   "status": "PASS",
+   "details": {
+    "max_uv_minus_vertex": 0.0,
+    "convention": "pixels"
+   }
+  },
+  {
+   "id": "M16",
+   "part": "leg_far",
+   "name": "joint region vertex density",
+   "status": "PASS",
+   "details": {
+    "hip_far": {
+     "vertices_in_radius": 24,
+     "rows": 3,
+     "radius_px": 46.5,
+     "inside_domain": true
+    },
+    "knee_far": {
+     "vertices_in_radius": 114,
+     "rows": 5,
+     "radius_px": 116.1,
+     "inside_domain": true
+    },
+    "ankle_far": {
+     "vertices_in_radius": 11,
+     "rows": 2,
+     "radius_px": 27.75,
+     "inside_domain": true
+    }
+   }
+  }
+ ],
+ "passed": true
+}

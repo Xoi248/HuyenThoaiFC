@@ -1,0 +1,2217 @@
+{
+  "module_version": "04",
+  "generated": "2026-11-30T11:52:38+07:00",
+  "godot_executed": true,
+  "godot_executable": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64",
+  "godot_version": "4.7.2-stable (official)",
+  "rendering_backend": {
+    "rendering_method": "gl_compatibility",
+    "rendering_driver": "opengl3",
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+  },
+  "operating_system": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "execution_started": "2026-11-30T11:50:31+07:00",
+  "execution_finished": "2026-11-30T11:52:38+07:00",
+  "commands": [
+    {
+      "name": "module03_regression",
+      "command": "env GODOT_PATH=/opt/godot/Godot_v4.7.2-stable_linux.x86_64 /home/claude/huyen_thoai_fc/run_module03_verification.sh",
+      "exit_code": 0,
+      "log": "skeleton_regression.log"
+    },
+    {
+      "name": "python_skeleton_data",
+      "command": "/usr/local/bin/python3 tools/character_factory/auto_skeleton/main.py --base assets/characters/base",
+      "exit_code": 0,
+      "log": "python_skeleton.log"
+    },
+    {
+      "name": "python_joint_coverage",
+      "command": "/usr/local/bin/python3 tools/character_factory/auto_skeleton/coverage_analysis.py --base assets/characters/base",
+      "exit_code": 0,
+      "log": "python_skeleton.log"
+    },
+    {
+      "name": "godot_import",
+      "command": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --audio-driver Dummy --path /home/claude/huyen_thoai_fc --import",
+      "exit_code": 0,
+      "log": "godot_skeleton_import.log"
+    },
+    {
+      "name": "godot_skeleton_tests",
+      "command": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --audio-driver Dummy --path /home/claude/huyen_thoai_fc -s res://tests/auto_skeleton/run_skeleton_tests.gd",
+      "exit_code": 0,
+      "log": "godot_skeleton_runtime.log"
+    },
+    {
+      "name": "godot_render",
+      "command": "xvfb-run -a -s -screen 0 1920x1400x24 /opt/godot/Godot_v4.7.2-stable_linux.x86_64 --audio-driver Dummy --path /home/claude/huyen_thoai_fc --rendering-driver opengl3 -s res://tests/auto_skeleton/render_validation.gd",
+      "exit_code": 0,
+      "log": "godot_skeleton_runtime.log"
+    },
+    {
+      "name": "godot_pose_probe",
+      "command": "xvfb-run -a -s -screen 0 1920x1400x24 /opt/godot/Godot_v4.7.2-stable_linux.x86_64 --audio-driver Dummy --path /home/claude/huyen_thoai_fc --rendering-driver opengl3 -s res://tests/auto_skeleton/pose_probe.gd",
+      "exit_code": 0,
+      "log": "godot_skeleton_runtime.log"
+    },
+    {
+      "name": "godot_overlap_rigged",
+      "command": "xvfb-run -a -s -screen 0 1920x1400x24 /opt/godot/Godot_v4.7.2-stable_linux.x86_64 --audio-driver Dummy --path /home/claude/huyen_thoai_fc --rendering-driver opengl3 -s res://tests/character_assembly/overlap_test.gd -- --rigged",
+      "exit_code": 0,
+      "log": "godot_skeleton_runtime.log"
+    },
+    {
+      "name": "python_render_compare",
+      "command": "/usr/local/bin/python3 tools/character_factory/auto_skeleton/validate_skeleton_render.py",
+      "exit_code": 0,
+      "log": "python_skeleton.log"
+    },
+    {
+      "name": "python_pose_sheets_gifs",
+      "command": "/usr/local/bin/python3 tools/character_factory/auto_skeleton/pack_pose_probes.py",
+      "exit_code": 0,
+      "log": "python_skeleton.log"
+    },
+    {
+      "name": "python_overlap_compare",
+      "command": "/usr/local/bin/python3 tools/character_factory/character_assembly/validate_overlap.py --src tests/auto_skeleton/results/overlap_rigged --out-dir tests/auto_skeleton/results",
+      "exit_code": 0,
+      "log": "python_skeleton.log"
+    }
+  ],
+  "bone_count": 22,
+  "bones": [
+    {
+      "id": "root",
+      "parent": null,
+      "start": "ground_origin",
+      "end": "pelvis_centre",
+      "length_px": 418.6,
+      "global_rest_angle_deg": -91.96,
+      "confidence": 0.6
+    },
+    {
+      "id": "pelvis",
+      "parent": "root",
+      "start": "pelvis_centre",
+      "end": "spine_base",
+      "length_px": 55.66,
+      "global_rest_angle_deg": -90.97,
+      "confidence": 0.6
+    },
+    {
+      "id": "spine",
+      "parent": "pelvis",
+      "start": "spine_base",
+      "end": "chest_centre",
+      "length_px": 149.44,
+      "global_rest_angle_deg": -91.38,
+      "confidence": 0.6
+    },
+    {
+      "id": "chest",
+      "parent": "spine",
+      "start": "chest_centre",
+      "end": "neck_base",
+      "length_px": 99.63,
+      "global_rest_angle_deg": -91.38,
+      "confidence": 0.6
+    },
+    {
+      "id": "neck",
+      "parent": "chest",
+      "start": "neck_base",
+      "end": "head_pivot",
+      "length_px": 22.39,
+      "global_rest_angle_deg": -101.09,
+      "confidence": 0.7
+    },
+    {
+      "id": "head",
+      "parent": "neck",
+      "start": "head_pivot",
+      "end": "head_centre",
+      "length_px": 207.74,
+      "global_rest_angle_deg": -90.39,
+      "confidence": 0.7
+    },
+    {
+      "id": "shoulder_near",
+      "parent": "chest",
+      "start": "clavicle_root",
+      "end": "shoulder_near",
+      "length_px": 105.83,
+      "global_rest_angle_deg": 161.8,
+      "confidence": 0.55
+    },
+    {
+      "id": "upper_arm_near",
+      "parent": "shoulder_near",
+      "start": "shoulder_near",
+      "end": "elbow_near",
+      "length_px": 110.53,
+      "global_rest_angle_deg": 120.22,
+      "confidence": 0.55
+    },
+    {
+      "id": "forearm_near",
+      "parent": "upper_arm_near",
+      "start": "elbow_near",
+      "end": "wrist_near",
+      "length_px": 82.79,
+      "global_rest_angle_deg": 116.79,
+      "confidence": 0.55
+    },
+    {
+      "id": "hand_near",
+      "parent": "forearm_near",
+      "start": "wrist_near",
+      "end": "hand_near_end",
+      "length_px": 84.31,
+      "global_rest_angle_deg": 125.14,
+      "confidence": 0.7
+    },
+    {
+      "id": "shoulder_far",
+      "parent": "chest",
+      "start": "clavicle_root",
+      "end": "shoulder_far",
+      "length_px": 115.62,
+      "global_rest_angle_deg": 18.27,
+      "confidence": 0.5
+    },
+    {
+      "id": "upper_arm_far",
+      "parent": "shoulder_far",
+      "start": "shoulder_far",
+      "end": "elbow_far",
+      "length_px": 95.8,
+      "global_rest_angle_deg": 80.56,
+      "confidence": 0.5
+    },
+    {
+      "id": "forearm_far",
+      "parent": "upper_arm_far",
+      "start": "elbow_far",
+      "end": "wrist_far",
+      "length_px": 76.6,
+      "global_rest_angle_deg": 57.74,
+      "confidence": 0.55
+    },
+    {
+      "id": "hand_far",
+      "parent": "forearm_far",
+      "start": "wrist_far",
+      "end": "hand_far_end",
+      "length_px": 77.02,
+      "global_rest_angle_deg": 45.17,
+      "confidence": 0.7
+    },
+    {
+      "id": "thigh_near",
+      "parent": "pelvis",
+      "start": "hip_near",
+      "end": "knee_near",
+      "length_px": 139.47,
+      "global_rest_angle_deg": 109.88,
+      "confidence": 0.55
+    },
+    {
+      "id": "shin_near",
+      "parent": "thigh_near",
+      "start": "knee_near",
+      "end": "ankle_near",
+      "length_px": 177.74,
+      "global_rest_angle_deg": 103.37,
+      "confidence": 0.6
+    },
+    {
+      "id": "foot_near",
+      "parent": "shin_near",
+      "start": "ankle_near",
+      "end": "ball_of_foot_near",
+      "length_px": 89.75,
+      "global_rest_angle_deg": 49.65,
+      "confidence": 0.5
+    },
+    {
+      "id": "toe_near",
+      "parent": "foot_near",
+      "start": "ball_of_foot_near",
+      "end": "toe_near_end",
+      "length_px": 52.0,
+      "global_rest_angle_deg": -0.38,
+      "confidence": 0.5
+    },
+    {
+      "id": "thigh_far",
+      "parent": "pelvis",
+      "start": "hip_far",
+      "end": "knee_far",
+      "length_px": 124.05,
+      "global_rest_angle_deg": 89.3,
+      "confidence": 0.55
+    },
+    {
+      "id": "shin_far",
+      "parent": "thigh_far",
+      "start": "knee_far",
+      "end": "ankle_far",
+      "length_px": 187.05,
+      "global_rest_angle_deg": 93.17,
+      "confidence": 0.6
+    },
+    {
+      "id": "foot_far",
+      "parent": "shin_far",
+      "start": "ankle_far",
+      "end": "ball_of_foot_far",
+      "length_px": 107.46,
+      "global_rest_angle_deg": 29.06,
+      "confidence": 0.5
+    },
+    {
+      "id": "toe_far",
+      "parent": "foot_far",
+      "start": "ball_of_foot_far",
+      "end": "toe_far_end",
+      "length_px": 60.4,
+      "global_rest_angle_deg": -0.67,
+      "confidence": 0.5
+    }
+  ],
+  "bone_axis_convention": {
+    "axis": "+X from start joint to end joint",
+    "bone_angle": 0.0,
+    "length": "explicit (autocalculate off)",
+    "scale": [
+      1,
+      1
+    ],
+    "note": "Node2D rotation carries the bone direction; Bone2D.bone_angle stays 0 so nothing is rotated twice"
+  },
+  "tests": [
+    {
+      "id": "S00",
+      "name": "Module 04 scenes load and build",
+      "godot_runtime": "PASS",
+      "details": {
+        "AutoSkeletonPreview.tscn": {
+          "loaded": true,
+          "rigged_characters": 1,
+          "valid_skeletons": 1
+        },
+        "RiggedBaseCharacter.tscn": {
+          "loaded": true,
+          "rigged_characters": 1,
+          "valid_skeletons": 1
+        },
+        "SkeletonMultiInstanceTest.tscn": {
+          "loaded": true,
+          "rigged_characters": 22,
+          "valid_skeletons": 22
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S01",
+      "name": "Skeleton definition validation",
+      "godot_runtime": "PASS",
+      "details": {
+        "character_definition_hash_matches": true,
+        "errors": [],
+        "negative_cases": {
+          "cycle_rejected": true,
+          "duplicate_rejected": true,
+          "missing_parent_rejected": true,
+          "nan_length_rejected": true,
+          "zero_length_rejected": true
+        }
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "S02",
+      "name": "Unique bone IDs",
+      "godot_runtime": "PASS",
+      "details": {
+        "bones": 22
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "S03",
+      "name": "Valid parent hierarchy",
+      "godot_runtime": "PASS",
+      "details": {
+        "skeleton_parent": "VisualRoot",
+        "wrong": []
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "S04",
+      "name": "No circular references",
+      "godot_runtime": "PASS",
+      "details": {
+        "bad": []
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "S05",
+      "name": "Skeleton2D bone count",
+      "godot_runtime": "PASS",
+      "details": {
+        "runtime_indices": {
+          "chest": 3,
+          "foot_far": 20,
+          "foot_near": 16,
+          "forearm_far": 12,
+          "forearm_near": 8,
+          "hand_far": 13,
+          "hand_near": 9,
+          "head": 5,
+          "neck": 4,
+          "pelvis": 1,
+          "root": 0,
+          "shin_far": 19,
+          "shin_near": 15,
+          "shoulder_far": 10,
+          "shoulder_near": 6,
+          "spine": 2,
+          "thigh_far": 18,
+          "thigh_near": 14,
+          "toe_far": 21,
+          "toe_near": 17,
+          "upper_arm_far": 11,
+          "upper_arm_near": 7
+        },
+        "skeleton2d_bone_count": 22,
+        "validate_skeleton": []
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S06",
+      "name": "Bone Registry lookup",
+      "godot_runtime": "PASS",
+      "details": {},
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S07",
+      "name": "Coordinate conversion",
+      "godot_runtime": "PASS",
+      "details": {
+        "joint_rest_vs_landmark_max_err": 9.28155932342634e-05,
+        "origin": "(662.7816, 1217.0)",
+        "source_to_character_max_err": 6.29135975032113e-05
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S08",
+      "name": "Local/global rest transform consistency",
+      "godot_runtime": "PASS",
+      "details": {
+        "bone_rest_err": 0.0,
+        "max_pos_err": 9.28155932342634e-05
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "S09",
+      "name": "Anatomical landmark consistency",
+      "godot_runtime": "PASS",
+      "details": {
+        "elbow_far_distinct": true,
+        "elbow_near_distinct": true,
+        "head_pivot_not_head_centre": true,
+        "hip_far_above_crotch": true,
+        "hip_far_below_waist": true,
+        "hip_near_above_crotch": true,
+        "hip_near_below_waist": true,
+        "hips_distinct": true,
+        "knee_far_between": true,
+        "knee_near_between": true,
+        "near_hip_not_test_pivot": true
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "S10",
+      "name": "Bone orientation",
+      "godot_runtime": "PASS",
+      "details": {
+        "bad_scale_or_angle": [],
+        "end_point_max_err": 9.28155932342634e-05
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "S11",
+      "name": "Bone length validity",
+      "godot_runtime": "PASS",
+      "details": {
+        "bad": [],
+        "lengths": {
+          "chest": 99.63,
+          "foot_far": 107.46,
+          "foot_near": 89.75,
+          "forearm_far": 76.6,
+          "forearm_near": 82.79,
+          "hand_far": 77.02,
+          "hand_near": 84.31,
+          "head": 207.74,
+          "neck": 22.39,
+          "pelvis": 55.66,
+          "root": 418.6,
+          "shin_far": 187.05,
+          "shin_near": 177.74,
+          "shoulder_far": 115.62,
+          "shoulder_near": 105.83,
+          "spine": 149.44,
+          "thigh_far": 124.05,
+          "thigh_near": 139.47,
+          "toe_far": 60.4,
+          "toe_near": 52.0,
+          "upper_arm_far": 95.8,
+          "upper_arm_near": 110.53
+        }
+      },
+      "python_validation": "PASS"
+    },
+    {
+      "id": "S12",
+      "name": "Forward kinematics root",
+      "godot_runtime": "PASS",
+      "details": {
+        "character_origin_unchanged": true,
+        "node_position_unchanged": true,
+        "root": {
+          "errors": [],
+          "moved_children": 21,
+          "ok": true,
+          "subtree_size": 22
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S13",
+      "name": "Forward kinematics pelvis",
+      "godot_runtime": "PASS",
+      "details": {
+        "pelvis": {
+          "errors": [],
+          "moved_children": 20,
+          "ok": true,
+          "subtree_size": 21
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S14",
+      "name": "Forward kinematics chest",
+      "godot_runtime": "PASS",
+      "details": {
+        "chest": {
+          "errors": [],
+          "moved_children": 10,
+          "ok": true,
+          "subtree_size": 11
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S15",
+      "name": "Forward kinematics arms",
+      "godot_runtime": "PASS",
+      "details": {
+        "shoulder_far": {
+          "errors": [],
+          "moved_children": 3,
+          "ok": true,
+          "subtree_size": 4
+        },
+        "shoulder_near": {
+          "errors": [],
+          "moved_children": 3,
+          "ok": true,
+          "subtree_size": 4
+        },
+        "upper_arm_far": {
+          "errors": [],
+          "moved_children": 2,
+          "ok": true,
+          "subtree_size": 3
+        },
+        "upper_arm_near": {
+          "errors": [],
+          "moved_children": 2,
+          "ok": true,
+          "subtree_size": 3
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S16",
+      "name": "Forward kinematics elbows",
+      "godot_runtime": "PASS",
+      "details": {
+        "forearm_far": {
+          "errors": [],
+          "moved_children": 1,
+          "ok": true,
+          "subtree_size": 2
+        },
+        "forearm_near": {
+          "errors": [],
+          "moved_children": 1,
+          "ok": true,
+          "subtree_size": 2
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S17",
+      "name": "Forward kinematics hips",
+      "godot_runtime": "PASS",
+      "details": {
+        "thigh_far": {
+          "errors": [],
+          "moved_children": 3,
+          "ok": true,
+          "subtree_size": 4
+        },
+        "thigh_near": {
+          "errors": [],
+          "moved_children": 3,
+          "ok": true,
+          "subtree_size": 4
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S18",
+      "name": "Forward kinematics knees",
+      "godot_runtime": "PASS",
+      "details": {
+        "shin_far": {
+          "errors": [],
+          "moved_children": 2,
+          "ok": true,
+          "subtree_size": 3
+        },
+        "shin_near": {
+          "errors": [],
+          "moved_children": 2,
+          "ok": true,
+          "subtree_size": 3
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S19",
+      "name": "Forward kinematics ankles",
+      "godot_runtime": "PASS",
+      "details": {
+        "foot_far": {
+          "errors": [],
+          "moved_children": 1,
+          "ok": true,
+          "subtree_size": 2
+        },
+        "foot_near": {
+          "errors": [],
+          "moved_children": 1,
+          "ok": true,
+          "subtree_size": 2
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S20",
+      "name": "Rest Pose reset",
+      "godot_runtime": "PASS",
+      "details": {
+        "cycles": 200,
+        "max_drift": 0.0
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S21",
+      "name": "Repeated pose application without drift",
+      "godot_runtime": "PASS",
+      "details": {
+        "P13_x100_max_px": 0.0,
+        "capture_apply_roundtrip_px": 0.0,
+        "head_delta_rad_ok": true,
+        "head_once_equals_100x": true
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S22",
+      "name": "Rigid attachment bind transform",
+      "godot_runtime": "PASS",
+      "details": {
+        "posed_bone_times_bind_max_err_px": 0.0,
+        "rest_position_max_err_px": 0.000152587890625,
+        "sprites_only_under_bones": true,
+        "wrong_parent_or_z": []
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S23",
+      "name": "Actual Godot Rest Pose rendering",
+      "godot_runtime": "PASS",
+      "details": {
+        "pixel_identical": true,
+        "changed_pixels_any_channel": 0,
+        "position": {
+          "best_shift_px": [
+            0,
+            0
+          ],
+          "mismatch_at_zero": 0,
+          "mismatch_at_best": 0,
+          "ok": true
+        },
+        "bounding_box": {
+          "godot": [
+            374,
+            50,
+            886,
+            1217
+          ],
+          "reference": [
+            374,
+            50,
+            886,
+            1217
+          ],
+          "diff": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "ground_contact": {
+          "godot": {
+            "lowest_row": 1216,
+            "contact_x_min": 509,
+            "contact_x_max": 584
+          },
+          "reference": {
+            "lowest_row": 1216,
+            "contact_x_min": 509,
+            "contact_x_max": 584
+          },
+          "lowest_row_diff": 0
+        },
+        "silhouette_iou": 1.0
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S24",
+      "name": "Rebuild skeleton without duplicate nodes",
+      "godot_runtime": "PASS",
+      "details": {
+        "full_rebuilds": 20,
+        "last_cycle": {
+          "bone2d": 22,
+          "rig_errors": 0,
+          "skeleton2d": 1,
+          "sprites": 10,
+          "validate": true
+        },
+        "old_bones_freed": "440/440",
+        "skeleton_only_rebuilds": 5
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S25",
+      "name": "22-instance pose independence",
+      "godot_runtime": "PASS",
+      "details": {
+        "A_head_changed": true,
+        "A_only_head": true,
+        "A_still_posed_after_rebuild_of_7": true,
+        "B_knee_changed": true,
+        "C_reset_did_not_reset_A_B": true,
+        "build_22_ms": 24.198,
+        "depth_sorter_distinct_bands": 22,
+        "distinct_skeleton2d": 22,
+        "others_at_rest": true,
+        "rebuilt_valid": true,
+        "skeleton_definition_shared": true,
+        "textures_shared": true
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S26",
+      "name": "CharacterDepthSorter regression",
+      "godot_runtime": "PASS",
+      "details": {
+        "A_naive": {
+          "renders": 1,
+          "overlap_px": 4071,
+          "violation_px": 1930,
+          "renders_with_violation": [
+            "A_naive"
+          ]
+        },
+        "A_sorted": {
+          "renders": 1,
+          "overlap_px": 4071,
+          "violation_px": 0,
+          "renders_with_violation": []
+        },
+        "B_naive": {
+          "renders": 1,
+          "overlap_px": 6608,
+          "violation_px": 2988,
+          "renders_with_violation": [
+            "B_naive"
+          ]
+        },
+        "B_sorted": {
+          "renders": 1,
+          "overlap_px": 6608,
+          "violation_px": 0,
+          "renders_with_violation": []
+        },
+        "C_naive": {
+          "renders": 24,
+          "overlap_px": 105943,
+          "violation_px": 42048,
+          "renders_with_violation": [
+            "case_C_naive_f00",
+            "case_C_naive_f01",
+            "case_C_naive_f02",
+            "case_C_naive_f03",
+            "case_C_naive_f04",
+            "case_C_naive_f05",
+            "case_C_naive_f06",
+            "case_C_naive_f07",
+            "case_C_naive_f08",
+            "case_C_naive_f09",
+            "case_C_naive_f10",
+            "case_C_naive_f11",
+            "case_C_naive_f12",
+            "case_C_naive_f14",
+            "case_C_naive_f15",
+            "case_C_naive_f16",
+            "case_C_naive_f17",
+            "case_C_naive_f18",
+            "case_C_naive_f19",
+            "case_C_naive_f20",
+            "case_C_naive_f21",
+            "case_C_naive_f22",
+            "case_C_naive_f23"
+          ]
+        },
+        "C_sorted": {
+          "renders": 24,
+          "overlap_px": 105943,
+          "violation_px": 0,
+          "renders_with_violation": []
+        },
+        "D_naive": {
+          "renders": 1,
+          "overlap_px": 4524,
+          "violation_px": 17,
+          "renders_with_violation": [
+            "D_naive"
+          ]
+        },
+        "D_sorted": {
+          "renders": 1,
+          "overlap_px": 4524,
+          "violation_px": 0,
+          "renders_with_violation": []
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S27",
+      "name": "GIF validation",
+      "godot_runtime": "PASS",
+      "details": {
+        "skeleton_head_tilt.gif": {
+          "n_frames": 48,
+          "distinct_frames": 25,
+          "frames_equal_to_first": 2,
+          "godot_distinct_pose_states": 43,
+          "passed": true,
+          "sha256": "7362c955622e9753c0a37d3775c9ef612d59ee8084c83e92c357c983f7a80b17"
+        },
+        "skeleton_arm_bend.gif": {
+          "n_frames": 48,
+          "distinct_frames": 48,
+          "frames_equal_to_first": 1,
+          "godot_distinct_pose_states": 48,
+          "passed": true,
+          "sha256": "23f5c8d498de272711d9c7c5ac630295e9a32fd382e915347d23561a762790cb"
+        },
+        "skeleton_leg_bend.gif": {
+          "n_frames": 48,
+          "distinct_frames": 48,
+          "frames_equal_to_first": 1,
+          "godot_distinct_pose_states": 48,
+          "passed": true,
+          "sha256": "fd2ef14d07f182802c4cfbb274f2e6f31c180c8d22c78c94fe3a466fdf5c5055"
+        },
+        "skeleton_full_pose_transition.gif": {
+          "n_frames": 48,
+          "distinct_frames": 48,
+          "frames_equal_to_first": 1,
+          "godot_distinct_pose_states": 48,
+          "passed": true,
+          "sha256": "3d035df6df32c5f975c7ba4270cee24ea61a40f21070ce38ad3e2cdd0b065f2f"
+        }
+      },
+      "python_validation": "N/A"
+    },
+    {
+      "id": "S28",
+      "name": "Module 03.1 regression",
+      "godot_runtime": "PASS",
+      "details": {
+        "T00": "PASS",
+        "T01": "PASS",
+        "T02": "PASS",
+        "T03": "PASS",
+        "T04": "PASS",
+        "T05": "PASS",
+        "T06": "PASS",
+        "T07": "PASS",
+        "T08": "PASS",
+        "T09": "PASS",
+        "T10": "PASS",
+        "T11": "PASS",
+        "T12": "PASS",
+        "T13": "N/A"
+      },
+      "python_validation": "N/A"
+    }
+  ],
+  "summary": {
+    "godot_pass": 29,
+    "godot_fail": 0,
+    "not_tested": 0
+  },
+  "anatomical_landmarks_quality": [
+    {
+      "id": "knee_near",
+      "source": [
+        537.5,
+        929.6
+      ],
+      "character": [
+        -125.28,
+        -287.4
+      ],
+      "related_bone": "shin_near",
+      "confidence": 0.65,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "leg centre (row run) at 0.3 of the visible skin band above the sock top",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "knee_far",
+      "source": [
+        713.5,
+        922.9
+      ],
+      "character": [
+        50.72,
+        -294.1
+      ],
+      "related_bone": "shin_far",
+      "confidence": 0.65,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "leg centre (row run) at 0.3 of the visible skin band above the sock top",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "ankle_near",
+      "source": [
+        496.39,
+        1102.52
+      ],
+      "character": [
+        -166.39,
+        -114.48
+      ],
+      "related_bone": "foot_near",
+      "confidence": 0.6,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "method": "sock centre just above the boot collar, continued along the knee->sock shin direction to collar + 0.18 x (collar->sole line)",
+      "test_pivot_difference_px": 8.5
+    },
+    {
+      "id": "heel_near",
+      "source": [
+        432.5,
+        1164.41
+      ],
+      "character": [
+        -230.28,
+        -52.59
+      ],
+      "related_bone": "foot_near",
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "rearmost boot pixel in the band above the sole line",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "toe_near_end",
+      "source": [
+        606.5,
+        1170.58
+      ],
+      "character": [
+        -56.28,
+        -46.42
+      ],
+      "related_bone": "toe_near",
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "foremost (+X, facing right) boot pixel in the band above the sole line",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "ball_of_foot_near",
+      "source": [
+        554.5,
+        1170.92
+      ],
+      "character": [
+        -108.28,
+        -46.08
+      ],
+      "related_bone": "toe_near",
+      "confidence": 0.5,
+      "confidence_label": "low",
+      "visibility": "inferred",
+      "method": "heel->toe 0.7 along the boot, 0.22 of collar->sole line above the sole line",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "sole_contact_near",
+      "source": [
+        543.55,
+        1217.0
+      ],
+      "character": [
+        -119.24,
+        0.0
+      ],
+      "related_bone": "foot_near",
+      "confidence": 0.9,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "centre of the lowest 4-row opaque band of the boot (cleats)",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "ankle_far",
+      "source": [
+        703.17,
+        1109.66
+      ],
+      "character": [
+        40.38,
+        -107.34
+      ],
+      "related_bone": "foot_far",
+      "confidence": 0.6,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "method": "sock centre just above the boot collar, continued along the knee->sock shin direction to collar + 0.18 x (collar->sole line)",
+      "test_pivot_difference_px": 31.8
+    },
+    {
+      "id": "heel_far",
+      "source": [
+        655.5,
+        1154.86
+      ],
+      "character": [
+        -7.28,
+        -62.14
+      ],
+      "related_bone": "foot_far",
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "rearmost boot pixel in the band above the sole line",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "toe_far_end",
+      "source": [
+        857.5,
+        1161.15
+      ],
+      "character": [
+        194.72,
+        -55.85
+      ],
+      "related_bone": "toe_far",
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "foremost (+X, facing right) boot pixel in the band above the sole line",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "ball_of_foot_far",
+      "source": [
+        797.1,
+        1161.86
+      ],
+      "character": [
+        134.32,
+        -55.14
+      ],
+      "related_bone": "toe_far",
+      "confidence": 0.5,
+      "confidence_label": "low",
+      "visibility": "inferred",
+      "method": "heel->toe 0.7 along the boot, 0.22 of collar->sole line above the sole line",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "sole_contact_far",
+      "source": [
+        787.71,
+        1207.0
+      ],
+      "character": [
+        124.93,
+        -10.0
+      ],
+      "related_bone": "foot_far",
+      "confidence": 0.9,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "centre of the lowest 4-row opaque band of the boot (cleats)",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "crotch",
+      "source": [
+        647.5,
+        864.0
+      ],
+      "character": [
+        -15.28,
+        -353.0
+      ],
+      "related_bone": "pelvis",
+      "confidence": 0.75,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "highest bottom edge of the shorts between the two legs (column scan)",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "hip_near",
+      "source": [
+        584.92,
+        798.44
+      ],
+      "character": [
+        -77.87,
+        -418.56
+      ],
+      "related_bone": "thigh_near",
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "method": "y = waist + 0.42 x (shorts hem - waist); x = 0.2 x thigh axis + 0.8 x shorts-tube centre",
+      "test_pivot_difference_px": 76.4
+    },
+    {
+      "id": "hip_far",
+      "source": [
+        711.97,
+        798.86
+      ],
+      "character": [
+        49.19,
+        -418.14
+      ],
+      "related_bone": "thigh_far",
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "method": "y = waist + 0.42 x (shorts hem - waist); x = 0.2 x thigh axis + 0.8 x shorts-tube centre",
+      "test_pivot_difference_px": 17.2
+    },
+    {
+      "id": "pelvis_centre",
+      "source": [
+        648.44,
+        798.65
+      ],
+      "character": [
+        -14.34,
+        -418.35
+      ],
+      "related_bone": "pelvis",
+      "confidence": 0.6,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "method": "midpoint of the two anatomical hips (inside the shorts)",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "neck_base",
+      "source": [
+        641.5,
+        494.0
+      ],
+      "character": [
+        -21.28,
+        -723.0
+      ],
+      "related_bone": "neck",
+      "confidence": 0.8,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "mean of the shirt collar (top edge of torso) across the visible neck columns",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "head_pivot",
+      "source": [
+        637.19,
+        472.03
+      ],
+      "character": [
+        -25.59,
+        -744.97
+      ],
+      "related_bone": "head",
+      "confidence": 0.7,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "jaw/neck contact centroid moved 0.2 of the way to the neck base (top of the cervical spine, NOT the head centre)",
+      "test_pivot_difference_px": 11.0
+    },
+    {
+      "id": "head_centre",
+      "source": [
+        635.8,
+        264.3
+      ],
+      "character": [
+        -26.99,
+        -952.7
+      ],
+      "related_bone": "head",
+      "confidence": 0.9,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "area centroid of the visible head",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "head_top",
+      "source": [
+        635.5,
+        50.0
+      ],
+      "character": [
+        -27.28,
+        -1167.0
+      ],
+      "related_bone": "head",
+      "confidence": 0.9,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "topmost head pixel",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "spine_base",
+      "source": [
+        647.5,
+        743.0
+      ],
+      "character": [
+        -15.28,
+        -474.0
+      ],
+      "related_bone": "spine",
+      "confidence": 0.7,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "torso centre at the shirt hem (waist line)",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "chest_centre",
+      "source": [
+        643.9,
+        593.6
+      ],
+      "character": [
+        -18.88,
+        -623.4
+      ],
+      "related_bone": "chest",
+      "confidence": 0.6,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "method": "waist->collar axis, 0.4 below the collar",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "abdomen",
+      "source": [
+        645.82,
+        673.28
+      ],
+      "character": [
+        -16.96,
+        -543.72
+      ],
+      "related_bone": "spine",
+      "confidence": 0.6,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "method": "waist->collar axis, 0.72 below the collar",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "clavicle_root",
+      "source": [
+        642.1,
+        518.9
+      ],
+      "character": [
+        -20.68,
+        -698.1
+      ],
+      "related_bone": "shoulder_near",
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "method": "sternal notch: just below the collar on the torso axis (start of both shoulder-control bones)",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "shoulder_near",
+      "source": [
+        541.56,
+        551.95
+      ],
+      "character": [
+        -121.22,
+        -665.05
+      ],
+      "related_bone": "upper_arm_near",
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "inferred",
+      "method": "inside the sleeve: cuff centre -> sleeve centroid extended x1.3",
+      "test_pivot_difference_px": 3.5
+    },
+    {
+      "id": "elbow_near",
+      "source": [
+        485.94,
+        647.46
+      ],
+      "character": [
+        -176.85,
+        -569.54
+      ],
+      "related_bone": "forearm_near",
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "max centreline turning angle within the arc-ratio window",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "wrist_near",
+      "source": [
+        448.62,
+        721.36
+      ],
+      "character": [
+        -214.17,
+        -495.64
+      ],
+      "related_bone": "hand_near",
+      "confidence": 0.75,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "narrowest skin cross-section between forearm and hand",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "hand_near_end",
+      "source": [
+        400.09,
+        790.31
+      ],
+      "character": [
+        -262.69,
+        -426.69
+      ],
+      "related_bone": "hand_near",
+      "confidence": 0.7,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "hand centreline at 0.7 of wrist->farthest fingertip",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "sleeve_cuff_near",
+      "source": [
+        507.38,
+        608.85
+      ],
+      "character": [
+        -155.4,
+        -608.15
+      ],
+      "related_bone": "upper_arm_near",
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "centroid of the skin/sleeve contact",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "shoulder_far",
+      "source": [
+        751.89,
+        555.14
+      ],
+      "character": [
+        89.11,
+        -661.86
+      ],
+      "related_bone": "upper_arm_far",
+      "confidence": 0.5,
+      "confidence_label": "low",
+      "visibility": "inferred",
+      "method": "inside the sleeve: cuff centre -> sleeve centroid extended x1.3 (partly hidden behind the torso)",
+      "test_pivot_difference_px": 16.4
+    },
+    {
+      "id": "elbow_far",
+      "source": [
+        767.6,
+        649.64
+      ],
+      "character": [
+        104.81,
+        -567.36
+      ],
+      "related_bone": "forearm_far",
+      "confidence": 0.55,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "max centreline turning angle within the arc-ratio window",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "wrist_far",
+      "source": [
+        808.48,
+        714.41
+      ],
+      "character": [
+        145.7,
+        -502.59
+      ],
+      "related_bone": "hand_far",
+      "confidence": 0.75,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "narrowest skin cross-section between forearm and hand",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "hand_far_end",
+      "source": [
+        862.78,
+        769.03
+      ],
+      "character": [
+        200.0,
+        -447.97
+      ],
+      "related_bone": "hand_far",
+      "confidence": 0.7,
+      "confidence_label": "medium",
+      "visibility": "visible",
+      "method": "hand centreline at 0.7 of wrist->farthest fingertip",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "sleeve_cuff_far",
+      "source": [
+        759.01,
+        620.71
+      ],
+      "character": [
+        96.23,
+        -596.29
+      ],
+      "related_bone": "upper_arm_far",
+      "confidence": 0.85,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "centroid of the skin/sleeve contact",
+      "test_pivot_difference_px": null
+    },
+    {
+      "id": "ground_origin",
+      "source": [
+        662.78,
+        1217.0
+      ],
+      "character": [
+        0.0,
+        0.0
+      ],
+      "related_bone": "root",
+      "confidence": 1.0,
+      "confidence_label": "high",
+      "visibility": "visible",
+      "method": "Character Origin from character_definition.json (unchanged)",
+      "test_pivot_difference_px": null
+    }
+  ],
+  "test_pivot_comparison": [
+    {
+      "landmark": "head_pivot",
+      "test_pivot_joint": "head_neck",
+      "anatomical_source": [
+        637.1941176470589,
+        472.0329411764706
+      ],
+      "test_pivot_source": [
+        636.8,
+        461.0
+      ],
+      "delta_source": [
+        0.39411764705891983,
+        11.032941176470615
+      ],
+      "distance_px": 11.039978248311183
+    },
+    {
+      "landmark": "shoulder_near",
+      "test_pivot_joint": "shoulder_near_torso",
+      "anatomical_source": [
+        541.5628752790228,
+        551.9502739496814
+      ],
+      "test_pivot_source": [
+        543.0,
+        548.8
+      ],
+      "delta_source": [
+        -1.437124720977181,
+        3.150273949681491
+      ],
+      "distance_px": 3.4625934531338736
+    },
+    {
+      "landmark": "shoulder_far",
+      "test_pivot_joint": "shoulder_far_torso",
+      "anatomical_source": [
+        751.8914972478078,
+        555.1383536635965
+      ],
+      "test_pivot_source": [
+        736.5,
+        560.7
+      ],
+      "delta_source": [
+        15.39149724780782,
+        -5.561646336403555
+      ],
+      "distance_px": 16.365515497548703
+    },
+    {
+      "landmark": "hip_near",
+      "test_pivot_joint": "pelvis_leg_near",
+      "anatomical_source": [
+        584.9153846153846,
+        798.44
+      ],
+      "test_pivot_source": [
+        570.1,
+        873.4
+      ],
+      "delta_source": [
+        14.815384615384573,
+        -74.95999999999992
+      ],
+      "distance_px": 76.41005968654757
+    },
+    {
+      "landmark": "hip_far",
+      "test_pivot_joint": "pelvis_leg_far",
+      "anatomical_source": [
+        711.974328358209,
+        798.86
+      ],
+      "test_pivot_source": [
+        708.9,
+        815.8
+      ],
+      "delta_source": [
+        3.0743283582090726,
+        -16.93999999999994
+      ],
+      "distance_px": 17.216709756921805
+    },
+    {
+      "landmark": "ankle_near",
+      "test_pivot_joint": "leg_near_boot_near",
+      "anatomical_source": [
+        496.39171779141105,
+        1102.52
+      ],
+      "test_pivot_source": [
+        503.5,
+        1097.9
+      ],
+      "delta_source": [
+        -7.108282208588946,
+        4.619999999999891
+      ],
+      "distance_px": 8.477740026501234
+    },
+    {
+      "landmark": "ankle_far",
+      "test_pivot_joint": "leg_far_boot_far",
+      "anatomical_source": [
+        703.1661971830986,
+        1109.66
+      ],
+      "test_pivot_source": [
+        704.8,
+        1077.9
+      ],
+      "delta_source": [
+        -1.6338028169013796,
+        31.75999999999999
+      ],
+      "distance_px": 31.80199540350439
+    }
+  ],
+  "joint_coverage_rigid": {
+    "head_pivot": {
+      "anatomical_max_gap_px": 1907,
+      "test_pivot_max_gap_px": 1820,
+      "distance_px": 11.0
+    },
+    "hip_near": {
+      "anatomical_max_gap_px": 3598,
+      "test_pivot_max_gap_px": 856,
+      "distance_px": 76.4
+    },
+    "hip_far": {
+      "anatomical_max_gap_px": 3411,
+      "test_pivot_max_gap_px": 2874,
+      "distance_px": 17.2
+    },
+    "shoulder_near": {
+      "anatomical_max_gap_px": 3457,
+      "test_pivot_max_gap_px": 3497,
+      "distance_px": 3.5
+    },
+    "shoulder_far": {
+      "anatomical_max_gap_px": 8241,
+      "test_pivot_max_gap_px": 8036,
+      "distance_px": 16.4
+    },
+    "ankle_near": {
+      "anatomical_max_gap_px": 1077,
+      "test_pivot_max_gap_px": 1157,
+      "distance_px": 8.5
+    },
+    "ankle_far": {
+      "anatomical_max_gap_px": 921,
+      "test_pivot_max_gap_px": 1453,
+      "distance_px": 31.8
+    }
+  },
+  "render_validation": {
+    "size_godot": [
+      1254,
+      1254
+    ],
+    "size_reference": [
+      1254,
+      1254
+    ],
+    "position": {
+      "best_shift_px": [
+        0,
+        0
+      ],
+      "mismatch_at_zero": 0,
+      "mismatch_at_best": 0,
+      "ok": true
+    },
+    "silhouette": {
+      "mismatch_px": 0,
+      "godot_only": 0,
+      "reference_only": 0,
+      "ok": true,
+      "iou": 1.0
+    },
+    "opaque": {
+      "pixels": 45978,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "mean_signed_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ok": true
+    },
+    "import": {
+      "global_bias_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ok": true,
+      "hint": "a global bias points to colour-space / lossy import, not placement"
+    },
+    "aa_edge": {
+      "pixels": 325302,
+      "alpha_mean_abs": 0.0,
+      "alpha_p99": 0.0,
+      "ok": true
+    },
+    "blending": {
+      "pixels": 7120,
+      "mae_vs_straight": 0.0,
+      "mae_vs_premultiplied": 9.743681611221268,
+      "godot_output_looks": "straight"
+    },
+    "visual_on_checker": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "p999": 0.0
+    },
+    "bounding_box": {
+      "godot": [
+        374,
+        50,
+        886,
+        1217
+      ],
+      "reference": [
+        374,
+        50,
+        886,
+        1217
+      ],
+      "diff": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ground_contact": {
+      "godot": {
+        "lowest_row": 1216,
+        "contact_x_min": 509,
+        "contact_x_max": 584
+      },
+      "reference": {
+        "lowest_row": 1216,
+        "contact_x_min": 509,
+        "contact_x_max": 584
+      },
+      "lowest_row_diff": 0
+    },
+    "global": {
+      "alpha_mae": 0.0,
+      "alpha_max": 0.0,
+      "rgb_mae_where_either_visible": 0.0,
+      "max_channel_diff": 0.0,
+      "note": "RGB over semi-transparent pixels is dominated by straight-vs-premultiplied storage; see 'blending'"
+    },
+    "status": "PASS",
+    "pixel_identical": true,
+    "changed_pixels_any_channel": 0,
+    "changed_pixels_gt1": 0,
+    "changed_opaque_pixels_gt2": 0,
+    "alpha_convention": "both Godot transparent-viewport renders (premultiplied RGB) -> compared directly",
+    "vs_python_composite": {
+      "status": "PASS",
+      "position": {
+        "best_shift_px": [
+          0,
+          0
+        ],
+        "mismatch_at_zero": 0,
+        "mismatch_at_best": 0,
+        "ok": true
+      },
+      "silhouette": {
+        "mismatch_px": 0,
+        "godot_only": 0,
+        "reference_only": 0,
+        "ok": true,
+        "iou": 1.0
+      },
+      "opaque": {
+        "pixels": 45978,
+        "max_abs": 1.0,
+        "mean_abs": 0.12803949715081125,
+        "mean_signed_rgb": [
+          -0.03584322937056853,
+          -0.06211666449171343,
+          -0.18667623646091608
+        ],
+        "ok": true
+      },
+      "aa_edge": {
+        "pixels": 325302,
+        "alpha_mean_abs": 0.0,
+        "alpha_p99": 0.0,
+        "ok": true
+      },
+      "bounding_box": {
+        "godot": [
+          374,
+          50,
+          886,
+          1217
+        ],
+        "reference": [
+          374,
+          50,
+          886,
+          1217
+        ],
+        "diff": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ground_contact": {
+        "godot": {
+          "lowest_row": 1216,
+          "contact_x_min": 509,
+          "contact_x_max": 584
+        },
+        "reference": {
+          "lowest_row": 1216,
+          "contact_x_min": 509,
+          "contact_x_max": 584
+        },
+        "lowest_row_diff": 0
+      }
+    },
+    "images": [
+      "skeleton_vs_module03_comparison.png",
+      "skeleton_idle_difference.png"
+    ]
+  },
+  "render_info": {
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "godot_version": "4.7.2-stable (official)",
+    "multi_instance": {
+      "build_22_ms": 25.871,
+      "instances": 22,
+      "size": "(1200, 560)"
+    },
+    "multi_instance_frame_ms": {
+      "frames": 120,
+      "median": 16.961,
+      "note": "measured on the adapter above (llvmpipe = software GL); NOT an Android/iOS number",
+      "p95": 24.963
+    },
+    "rendering_driver": "opengl3",
+    "rendering_method": "gl_compatibility",
+    "rest_render": {
+      "debug_children": 0,
+      "size": "(1254, 1254)",
+      "validate_assembly": true,
+      "validate_skeleton": true
+    }
+  },
+  "overlap_regression": {
+    "A_naive": {
+      "renders": 1,
+      "overlap_px": 4071,
+      "violation_px": 1930,
+      "renders_with_violation": [
+        "A_naive"
+      ]
+    },
+    "A_sorted": {
+      "renders": 1,
+      "overlap_px": 4071,
+      "violation_px": 0,
+      "renders_with_violation": []
+    },
+    "B_naive": {
+      "renders": 1,
+      "overlap_px": 6608,
+      "violation_px": 2988,
+      "renders_with_violation": [
+        "B_naive"
+      ]
+    },
+    "B_sorted": {
+      "renders": 1,
+      "overlap_px": 6608,
+      "violation_px": 0,
+      "renders_with_violation": []
+    },
+    "C_naive": {
+      "renders": 24,
+      "overlap_px": 105943,
+      "violation_px": 42048,
+      "renders_with_violation": [
+        "case_C_naive_f00",
+        "case_C_naive_f01",
+        "case_C_naive_f02",
+        "case_C_naive_f03",
+        "case_C_naive_f04",
+        "case_C_naive_f05",
+        "case_C_naive_f06",
+        "case_C_naive_f07",
+        "case_C_naive_f08",
+        "case_C_naive_f09",
+        "case_C_naive_f10",
+        "case_C_naive_f11",
+        "case_C_naive_f12",
+        "case_C_naive_f14",
+        "case_C_naive_f15",
+        "case_C_naive_f16",
+        "case_C_naive_f17",
+        "case_C_naive_f18",
+        "case_C_naive_f19",
+        "case_C_naive_f20",
+        "case_C_naive_f21",
+        "case_C_naive_f22",
+        "case_C_naive_f23"
+      ]
+    },
+    "C_sorted": {
+      "renders": 24,
+      "overlap_px": 105943,
+      "violation_px": 0,
+      "renders_with_violation": []
+    },
+    "D_naive": {
+      "renders": 1,
+      "overlap_px": 4524,
+      "violation_px": 17,
+      "renders_with_violation": [
+        "D_naive"
+      ]
+    },
+    "D_sorted": {
+      "renders": 1,
+      "overlap_px": 4524,
+      "violation_px": 0,
+      "renders_with_violation": []
+    }
+  },
+  "gif_validation": {
+    "status": "PASS",
+    "files": {
+      "skeleton_head_tilt.gif": {
+        "n_frames": 48,
+        "distinct_frames": 25,
+        "frames_equal_to_first": 2,
+        "godot_distinct_pose_states": 43,
+        "passed": true,
+        "sha256": "7362c955622e9753c0a37d3775c9ef612d59ee8084c83e92c357c983f7a80b17"
+      },
+      "skeleton_arm_bend.gif": {
+        "n_frames": 48,
+        "distinct_frames": 48,
+        "frames_equal_to_first": 1,
+        "godot_distinct_pose_states": 48,
+        "passed": true,
+        "sha256": "23f5c8d498de272711d9c7c5ac630295e9a32fd382e915347d23561a762790cb"
+      },
+      "skeleton_leg_bend.gif": {
+        "n_frames": 48,
+        "distinct_frames": 48,
+        "frames_equal_to_first": 1,
+        "godot_distinct_pose_states": 48,
+        "passed": true,
+        "sha256": "fd2ef14d07f182802c4cfbb274f2e6f31c180c8d22c78c94fe3a466fdf5c5055"
+      },
+      "skeleton_full_pose_transition.gif": {
+        "n_frames": 48,
+        "distinct_frames": 48,
+        "frames_equal_to_first": 1,
+        "godot_distinct_pose_states": 48,
+        "passed": true,
+        "sha256": "3d035df6df32c5f975c7ba4270cee24ea61a40f21070ce38ad3e2cdd0b065f2f"
+      }
+    },
+    "criterion": ">= 24 real frames, >= 12 distinct frames, not only rest pose; reopened with Pillow"
+  },
+  "module03_regression_manifest": {
+    "runner": "run_module03_verification.sh",
+    "started": "2026-11-30T11:50:32+07:00",
+    "finished": "2026-11-30T11:51:53+07:00",
+    "godot_executable": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64",
+    "godot_version": "4.7.2.stable.official.ed1daf0bf",
+    "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "vm",
+    "python": "3.13.18",
+    "steps": [
+      {
+        "name": "godot_import",
+        "command": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --audio-driver Dummy --path /home/claude/huyen_thoai_fc --import",
+        "exit_code": 0,
+        "log": "godot_import.log",
+        "error_lines_in_log_so_far": 0
+      },
+      {
+        "name": "godot_tests_T00_T11",
+        "command": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --audio-driver Dummy --path /home/claude/huyen_thoai_fc -s res://tests/character_assembly/run_assembly_tests.gd",
+        "exit_code": 0,
+        "log": "godot_runtime.log",
+        "error_lines_in_log_so_far": 0
+      },
+      {
+        "name": "godot_render_T12_gameplay_multi",
+        "command": "xvfb-run -a -s -screen 0 1920x1400x24 /opt/godot/Godot_v4.7.2-stable_linux.x86_64 --audio-driver Dummy --path /home/claude/huyen_thoai_fc --rendering-driver opengl3 -s res://tests/character_assembly/render_validation.gd",
+        "exit_code": 0,
+        "log": "godot_runtime.log",
+        "error_lines_in_log_so_far": 0
+      },
+      {
+        "name": "godot_overlap_TD09",
+        "command": "xvfb-run -a -s -screen 0 1920x1400x24 /opt/godot/Godot_v4.7.2-stable_linux.x86_64 --audio-driver Dummy --path /home/claude/huyen_thoai_fc --rendering-driver opengl3 -s res://tests/character_assembly/overlap_test.gd",
+        "exit_code": 0,
+        "log": "godot_runtime.log",
+        "error_lines_in_log_so_far": 0
+      },
+      {
+        "name": "python_definition",
+        "command": "/usr/local/bin/python3 tools/character_factory/character_assembly/validate_definition.py --definition assets/characters/base/metadata/character_definition.json --out tests/character_assembly/python_definition_report.json",
+        "exit_code": 0,
+        "log": "python_validation.log",
+        "error_lines_in_log_so_far": 0
+      },
+      {
+        "name": "python_gifs_T13",
+        "command": "/usr/local/bin/python3 tools/character_factory/character_assembly/validate_gifs.py --gifs assets/characters/base/debug/reconstruction_v2/gifs --out assets/characters/base/debug/reconstruction_v2/gifs/gif_validation_report.json",
+        "exit_code": 0,
+        "log": "python_validation.log",
+        "error_lines_in_log_so_far": 0
+      },
+      {
+        "name": "python_render_compare_T12",
+        "command": "/usr/local/bin/python3 tools/character_factory/character_assembly/validate_render.py --out-dir tests/character_assembly/results",
+        "exit_code": 0,
+        "log": "python_validation.log",
+        "error_lines_in_log_so_far": 0
+      },
+      {
+        "name": "python_overlap_compare",
+        "command": "/usr/local/bin/python3 tools/character_factory/character_assembly/validate_overlap.py",
+        "exit_code": 0,
+        "log": "python_validation.log",
+        "error_lines_in_log_so_far": 0
+      }
+    ]
+  },
+  "limitations": [
+    "Textures are rigid (Sprite2D per bone): forearm/shin/foot rotation does not bend the one-piece arm/leg texture (TD-14).",
+    "Hidden joints are inferred with confidence 0.5-0.6 (TD-13).",
+    "Frame times measured on llvmpipe (software GL) are not mobile numbers.",
+    "run_module04_verification.ps1/.bat not executed on Windows (TD-10)."
+  ],
+  "outputs": {
+    "tests/auto_skeleton/results/skeleton_idle_render.png": {
+      "exists": true,
+      "producer": "Godot",
+      "mtime": "2026-11-30T11:52:02"
+    },
+    "tests/auto_skeleton/results/skeleton_vs_module03_comparison.png": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:33"
+    },
+    "tests/auto_skeleton/results/skeleton_idle_difference.png": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:34"
+    },
+    "tests/auto_skeleton/results/skeleton_overlay.png": {
+      "exists": true,
+      "producer": "Godot",
+      "mtime": "2026-11-30T11:52:02"
+    },
+    "tests/auto_skeleton/results/skeleton_only.png": {
+      "exists": true,
+      "producer": "Godot",
+      "mtime": "2026-11-30T11:52:02"
+    },
+    "tests/auto_skeleton/results/skeleton_bone_ids.png": {
+      "exists": true,
+      "producer": "Godot",
+      "mtime": "2026-11-30T11:52:03"
+    },
+    "tests/auto_skeleton/results/bone_local_axes.png": {
+      "exists": true,
+      "producer": "Godot",
+      "mtime": "2026-11-30T11:52:03"
+    },
+    "tests/auto_skeleton/results/skeleton_joint_limits.png": {
+      "exists": true,
+      "producer": "Godot",
+      "mtime": "2026-11-30T11:52:03"
+    },
+    "tests/auto_skeleton/results/skeleton_landmarks_runtime.png": {
+      "exists": true,
+      "producer": "Godot",
+      "mtime": "2026-11-30T11:52:03"
+    },
+    "tests/auto_skeleton/results/skeleton_multi_instance_preview.png": {
+      "exists": true,
+      "producer": "Godot",
+      "mtime": "2026-11-30T11:52:03"
+    },
+    "tests/auto_skeleton/results/skeleton_pose_probe_sheet.png": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:34"
+    },
+    "tests/auto_skeleton/results/skeleton_overlay_pose_sheet.png": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:34"
+    },
+    "tests/auto_skeleton/results/rigid_attachment_probe_sheet.png": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:34"
+    },
+    "tests/auto_skeleton/results/skeleton_head_tilt.gif": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:34"
+    },
+    "tests/auto_skeleton/results/skeleton_arm_bend.gif": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:35"
+    },
+    "tests/auto_skeleton/results/skeleton_leg_bend.gif": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:35"
+    },
+    "tests/auto_skeleton/results/skeleton_full_pose_transition.gif": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:36"
+    },
+    "tests/auto_skeleton/results/character_overlap_test.png": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:37"
+    },
+    "tests/auto_skeleton/results/character_depth_sort_test.gif": {
+      "exists": true,
+      "producer": "Python layout of Godot renders",
+      "mtime": "2026-11-30T11:52:38"
+    },
+    "tests/auto_skeleton/results/godot_skeleton_runtime.log": {
+      "exists": true,
+      "producer": "log",
+      "mtime": "2026-11-30T11:52:32"
+    },
+    "tests/auto_skeleton/results/godot_skeleton_import.log": {
+      "exists": true,
+      "producer": "log",
+      "mtime": "2026-11-30T11:52:01"
+    },
+    "tests/auto_skeleton/results/skeleton_regression.log": {
+      "exists": true,
+      "producer": "log",
+      "mtime": "2026-11-30T11:51:53"
+    },
+    "assets/characters/base/debug/auto_skeleton/anatomical_landmarks_preview.png": {
+      "exists": true,
+      "producer": "Python (metadata visualisation on the source image)",
+      "mtime": "2026-11-30T11:51:53"
+    },
+    "assets/characters/base/debug/auto_skeleton/anatomical_vs_test_pivots.png": {
+      "exists": true,
+      "producer": "Python (metadata visualisation on the source image)",
+      "mtime": "2026-11-30T11:51:53"
+    },
+    "assets/characters/base/debug/auto_skeleton/bone_hierarchy_preview.png": {
+      "exists": true,
+      "producer": "Python (metadata visualisation on the source image)",
+      "mtime": "2026-11-30T11:51:53"
+    },
+    "assets/characters/base/debug/auto_skeleton/bone_influence_regions_preview.png": {
+      "exists": true,
+      "producer": "Python (metadata visualisation on the source image)",
+      "mtime": "2026-11-30T11:51:54"
+    },
+    "assets/characters/base/debug/auto_skeleton/joint_coverage_analysis.json": {
+      "exists": true,
+      "producer": "Python (metadata visualisation on the source image)",
+      "mtime": "2026-11-30T11:51:57"
+    }
+  },
+  "errors_and_warnings": [],
+  "status_legend": {
+    "PASS/FAIL": "executed and measured",
+    "NOT_TESTED": "not executed",
+    "NEEDS_REVIEW": "result exists, criterion unclear"
+  }
+}

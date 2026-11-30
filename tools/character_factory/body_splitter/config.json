@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "profile_name": "base_idle_34",
+  "profile_description": "Segmentation profile for the shared Chibi body base, 3/4 view facing right, idle pose. All coordinates are normalized to the source image size: x / width, y / height. Origin top-left, X right, Y down.",
+
+  "expected_source": {
+    "width": 1254,
+    "height": 1254,
+    "aspect_tolerance": 0.01,
+    "note": "Profile coordinates are normalized; a different resolution with the same framing still works. A different aspect ratio is rejected."
+  },
+
+  "analysis": {
+    "core_alpha_threshold": 32,
+    "fill_alpha_threshold": 128,
+    "stray_pixel_policy": "exclude",
+    "stray_pixel_max_alpha": 2,
+    "checkerboard_detection": true
+  },
+
+  "lineart": {
+    "luminance_threshold": 100,
+    "line_width_px_at_1254": 10,
+    "front_owner_bias_px_at_1254": 11,
+    "shared_stroke_max_cos": -0.35,
+    "shared_stroke_max_gap_px_at_1254": 13,
+    "max_stroke_reach_px_at_1254": 13,
+    "aa_fringe_to_front": {"enabled": true, "passes": 3, "window_px_at_1254": 11, "max_blend_residual": 16, "min_luminance_drop": 6, "max_overshoot": 1.4}
+  },
+
+  "parts": [
+    {"id": 1,  "name": "head",      "suggested_z_index": 8, "preview_color": [231, 76, 60],
+     "seeds": [[0.5024, 0.1595], [0.5582, 0.2791], [0.4147, 0.3030]]},
+    {"id": 2,  "name": "neck",      "suggested_z_index": 6, "preview_color": [241, 196, 15],
+     "seeds": [[0.5144, 0.3748]]},
+    {"id": 3,  "name": "torso",     "suggested_z_index": 7, "preview_color": [52, 152, 219],
+     "seeds": [[0.5104, 0.4944], [0.4785, 0.4466]]},
+    {"id": 4,  "name": "arm_near",  "suggested_z_index": 9, "preview_color": [46, 204, 113],
+     "seeds": [[0.3987, 0.4466], [0.3907, 0.5104], [0.3429, 0.6300]]},
+    {"id": 5,  "name": "arm_far",   "suggested_z_index": 0, "preview_color": [26, 120, 70],
+     "seeds": [[0.6061, 0.4545], [0.6220, 0.5104], [0.6515, 0.5805]]},
+    {"id": 6,  "name": "pelvis",    "suggested_z_index": 5, "preview_color": [155, 89, 182],
+     "seeds": [[0.4944, 0.6380], [0.5582, 0.6380], [0.4466, 0.6140]]},
+    {"id": 7,  "name": "leg_near",  "suggested_z_index": 3, "preview_color": [230, 126, 34],
+     "seeds": [[0.4306, 0.7297], [0.4067, 0.7974]]},
+    {"id": 8,  "name": "leg_far",   "suggested_z_index": 1, "preview_color": [160, 82, 20],
+     "seeds": [[0.5742, 0.7297], [0.5582, 0.7974]]},
+    {"id": 9,  "name": "boot_near", "suggested_z_index": 4, "preview_color": [26, 188, 156],
+     "seeds": [[0.4147, 0.9250]]},
+    {"id": 10, "name": "boot_far",  "suggested_z_index": 2, "preview_color": [20, 110, 100],
+     "seeds": [[0.6061, 0.9171]]}
+  ],
+
+  "seam_cuts": [
+    {
+      "name": "near_shoulder_seam",
+      "description": "Grey stitched seam between near sleeve and torso (no black lineart here). Runs from the shoulder outline down to the top of the black inner-sleeve line.",
+      "separates": ["arm_near", "torso"],
+      "thickness_px_at_1254": 3,
+      "snap_radius_px_at_1254": 3,
+      "points": [[0.4083, 0.3907], [0.4163, 0.4003], [0.4306, 0.4043], [0.4434, 0.4115],
+                 [0.4530, 0.4226], [0.4601, 0.4354], [0.4633, 0.4482], [0.4649, 0.4577]]
+    },
+    {
+      "name": "far_shoulder_seam",
+      "description": "Short seam between far sleeve and torso, from shoulder outline to the top of the black far-sleeve line.",
+      "separates": ["arm_far", "torso"],
+      "thickness_px_at_1254": 3,
+      "snap_radius_px_at_1254": 3,
+      "points": [[0.5877, 0.3955], [0.5829, 0.4035], [0.5789, 0.4115], [0.5781, 0.4195], [0.5797, 0.4274]]
+    }
+  ],
+
+  "joints": [
+    {"name": "head_neck",           "parts": ["head", "neck"]},
+    {"name": "neck_torso",          "parts": ["neck", "torso"]},
+    {"name": "shoulder_near_torso", "parts": ["arm_near", "torso"]},
+    {"name": "shoulder_far_torso",  "parts": ["arm_far", "torso"]},
+    {"name": "torso_pelvis",        "parts": ["torso", "pelvis"]},
+    {"name": "pelvis_leg_near",     "parts": ["pelvis", "leg_near"]},
+    {"name": "pelvis_leg_far",      "parts": ["pelvis", "leg_far"]},
+    {"name": "leg_near_boot_near",  "parts": ["leg_near", "boot_near"]},
+    {"name": "leg_far_boot_far",    "parts": ["leg_far", "boot_far"]}
+  ],
+
+  "joint_analysis": {
+    "suggested_overlap_px_at_1254": 14,
+    "max_polyline_points": 48
+  },
+
+  "anatomy_checks": {
+    "vertical_order": ["head", "neck", "torso", "pelvis", "leg_near", "boot_near"],
+    "vertical_order_far": ["torso", "pelvis", "leg_far", "boot_far"],
+    "near_left_of_far": [["arm_near", "arm_far"], ["leg_near", "leg_far"], ["boot_near", "boot_far"]],
+    "dominant_tone": {
+      "head": "skin", "neck": "skin", "torso": "white", "pelvis": "white", "boot_near": "white", "boot_far": "white"
+    },
+    "must_contain_tones": {
+      "arm_near": ["skin", "white"], "arm_far": ["skin", "white"],
+      "leg_near": ["skin", "white"], "leg_far": ["skin", "white"]
+    }
+  }
+}

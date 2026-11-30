@@ -1,0 +1,67 @@
+{
+  "generator": "tools/character_factory/auto_mesh/hip_reconstruction.py",
+  "generator_version": "05.1.0",
+  "modified_part_id": "leg_near",
+  "parent_texture_path": "res://assets/characters/base/parts_completed_v2/leg_near.png",
+  "parent_texture_sha256": "611db42370c3ae7859a404f33475e438dd1ab1f20e409e44eaf8ab55aa6ae665",
+  "new_texture_path": "res://assets/characters/base/parts_completed_v3/leg_near_v3.png",
+  "new_texture_sha256": "0c5d4e9aa177adfc1b38d52ddb1620bf91290ef63c1ec97c0089830cafc97ed6",
+  "old_texture_size": [
+    177,
+    324
+  ],
+  "new_texture_size": [
+    198,
+    397
+  ],
+  "old_source_offset": [
+    447.0,
+    823.0
+  ],
+  "new_source_offset": [
+    447.0,
+    750.0
+  ],
+  "v2_pixel_shift_in_new_texture": [
+    0,
+    73
+  ],
+  "added_pixels": 7820,
+  "transition_pixels_replaced": 45,
+  "transition_rule": "V2 pixels with alpha<128 inside the Module 02.1 reconstruction mask (not original-visible) within 2 px of the new region",
+  "reconstruction_mask": "res://assets/characters/base/reconstruction_masks_v3/leg_near/reconstruction_mask.png",
+  "hip_extension_mask": "res://assets/characters/base/reconstruction_masks_v3/leg_near/hip_extension_mask.png",
+  "parameters": {
+    "thigh_axis": "knee_near -> hip_near (anatomical, Module 04, unchanged)",
+    "edge_fit_sections": 30,
+    "left_edge_fit_v_of_u": [
+      0.13770856507230297,
+      -41.6553016289217
+    ],
+    "right_edge_fit_v_of_u": [
+      -0.007174638487207567,
+      60.82005946828125
+    ],
+    "width_at_hip_px": 102.47536109720295,
+    "cap_centre_source": [
+      593.9269854634508,
+      801.6977654788914
+    ],
+    "cap_radius_px": 51.237680548601475,
+    "tube_start_u": -59.50902398168584,
+    "clip": "pelvis alpha>0 eroded 3 px (added pixels stay under the shorts at rest)",
+    "aa_supersampling": 4,
+    "skin_rgb": [
+      251,
+      193,
+      159
+    ],
+    "skin_reference": "median of the opaque Module 02.1 hidden cap pixels",
+    "white_reference_fraction": 0.0
+  },
+  "hip_near_source": [
+    584.9153846153846,
+    798.44
+  ],
+  "hip_inside_new_alpha": true
+}

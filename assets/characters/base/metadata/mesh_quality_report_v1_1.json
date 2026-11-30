@@ -1,0 +1,234 @@
+{
+ "schema_version": "1.0.0",
+ "totals": {
+  "vertex_count": 1228,
+  "triangle_count": 1971,
+  "boundary_vertex_count": 471,
+  "internal_vertex_count": 757
+ },
+ "parts": {
+  "neck": {
+   "copied_from": "mesh_definition.json"
+  },
+  "torso": {
+   "copied_from": "mesh_definition.json"
+  },
+  "arm_near": {
+   "copied_from": "mesh_definition.json"
+  },
+  "arm_far": {
+   "copied_from": "mesh_definition.json"
+  },
+  "pelvis": {
+   "copied_from": "mesh_definition.json"
+  },
+  "leg_near": {
+   "vertices": 244,
+   "boundary": 87,
+   "internal": 157,
+   "triangles": 399,
+   "area_total": 47765.25,
+   "area_mean": 119.7124060150376,
+   "area_min": 17.5,
+   "area_max": 377.9816150698118,
+   "min_angle_deg": 17.10148732740089,
+   "min_angle_p05": 26.414872762792395,
+   "min_angle_median": 42.4985837422231,
+   "aspect_max": 4.828571428571428,
+   "aspect_p95": 3.080202993746654,
+   "quality_distribution_min_angle": {
+    "<10": 0,
+    "10-20": 4,
+    "20-30": 42,
+    ">=30": 353
+   },
+   "simplification": {
+    "dense_contour_points": 920,
+    "after_adaptive_rdp": 53,
+    "coverage_refinement_added": 0,
+    "cluster_vertices_removed": 7,
+    "coverage_violations_left": 0,
+    "boundary_after_densify": 87,
+    "boundary_points_added_by_segment_recovery": 0,
+    "seam_points_added_by_segment_recovery": 0
+   },
+   "coverage": {
+    "alpha_pixels": 44629,
+    "alpha_pixels_covered": 44629,
+    "alpha_coverage_ratio": 1.0,
+    "reconstruction_pixels": 18141,
+    "reconstruction_coverage_ratio": 1.0,
+    "mesh_area_px": 47765.25,
+    "triangle_area_sum_px": 47765.25,
+    "area_mismatch_px": 0.0,
+    "alpha_bbox_area_px": 78606,
+    "mesh_area_vs_texture_rect": 0.6076539958781773
+   }
+  },
+  "leg_far": {
+   "copied_from": "mesh_definition.json"
+  }
+ },
+ "analytic_bend_geometry_test": {
+  "arm_near": {
+   "0": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 16.422914173193252,
+    "area_ratio_min": 1.0
+   },
+   "15": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 16.422914173193252,
+    "area_ratio_min": 0.79588800056009
+   },
+   "30": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 16.422914173193252,
+    "area_ratio_min": 0.5874610172263203
+   },
+   "45": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 14.978991762958966,
+    "area_ratio_min": 0.3758611669177772
+   },
+   "60": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 8.43294341247304,
+    "area_ratio_min": 0.16223489412342265
+   },
+   "90": {
+    "inverted_triangles": 6,
+    "min_angle_deg": 1.1134189969547088,
+    "area_ratio_min": 0.02529052469834103
+   }
+  },
+  "arm_far": {
+   "0": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 16.93626614818586,
+    "area_ratio_min": 0.9999999999999996
+   },
+   "15": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 16.936266148185773,
+    "area_ratio_min": 0.7849138702938435
+   },
+   "30": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 16.936266148185926,
+    "area_ratio_min": 0.5806025624080942
+   },
+   "45": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 15.09772612030692,
+    "area_ratio_min": 0.3668343214687145
+   },
+   "60": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 6.916234806917685,
+    "area_ratio_min": 0.1515331081774255
+   },
+   "90": {
+    "inverted_triangles": 6,
+    "min_angle_deg": 1.064791551603923,
+    "area_ratio_min": 0.010962082029928719
+   }
+  },
+  "leg_near": {
+   "0": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 17.101499561020322,
+    "area_ratio_min": 0.9999999999999982
+   },
+   "15": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 16.932884726656702,
+    "area_ratio_min": 0.8249571521671915
+   },
+   "30": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 16.001199035686906,
+    "area_ratio_min": 0.6554836675303356
+   },
+   "45": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 15.467649636298743,
+    "area_ratio_min": 0.4776046273014411
+   },
+   "60": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 14.151571318407457,
+    "area_ratio_min": 0.2967937451811666
+   },
+   "90": {
+    "inverted_triangles": 1,
+    "min_angle_deg": 0.8321671780989323,
+    "area_ratio_min": 0.01621833300614048
+   }
+  },
+  "leg_far": {
+   "0": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 15.215648684859772,
+    "area_ratio_min": 0.9999999999999989
+   },
+   "15": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 15.215648684859772,
+    "area_ratio_min": 0.7748766446959248
+   },
+   "30": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 15.215648684859772,
+    "area_ratio_min": 0.5715163597794128
+   },
+   "45": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 14.074572206164671,
+    "area_ratio_min": 0.38534602080609065
+   },
+   "60": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 8.557256520623369,
+    "area_ratio_min": 0.2117238463673418
+   },
+   "90": {
+    "inverted_triangles": 6,
+    "min_angle_deg": 2.6758925104958826,
+    "area_ratio_min": 0.061401343816237894
+   }
+  },
+  "torso": {
+   "0": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 10.492568922066244,
+    "area_ratio_min": 0.9999999999999994
+   },
+   "15": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 9.685675924723766,
+    "area_ratio_min": 0.8022650504496399
+   },
+   "30": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 8.686558354978175,
+    "area_ratio_min": 0.6114771574001518
+   },
+   "45": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 7.445573085773928,
+    "area_ratio_min": 0.4209992030735811
+   },
+   "60": {
+    "inverted_triangles": 0,
+    "min_angle_deg": 5.903058953131782,
+    "area_ratio_min": 0.22432246583452906
+   },
+   "90": {
+    "inverted_triangles": 6,
+    "min_angle_deg": 1.5369536644325998,
+    "area_ratio_min": 0.02521402515936015
+   }
+  }
+ }
+}

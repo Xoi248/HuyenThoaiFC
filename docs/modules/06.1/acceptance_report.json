@@ -1,0 +1,997 @@
+{
+ "module": "06.1",
+ "generated": "2026-11-30T18:16:30+07:00",
+ "module_status": "FAIL",
+ "criteria": {
+  "A01": {
+   "criterion": "accepted input assets unchanged",
+   "status": "PASS",
+   "evidence": "input_manifest_verify.json",
+   "value": {
+    "checked": 220,
+    "changed": {}
+   }
+  },
+  "A02": {
+   "criterion": "rest pose pixel-identical to Module 06",
+   "status": "PASS",
+   "value": {
+    "changed_px": 0,
+    "max_channel_diff": 0,
+    "bbox": [
+     369,
+     47,
+     888,
+     1221
+    ],
+    "ground_row": 1221,
+    "ground_centre_x": 538.07,
+    "bbox_identical": true,
+    "ground_anchor_identical": true,
+    "status": "PASS"
+   },
+   "evidence": "rest_check.json, rest_pose_difference.png"
+  },
+  "A03": {
+   "criterion": "no triangle inversion in production range",
+   "status": "PASS",
+   "value": {
+    "sweeps_combos": 0,
+    "holdout_sets_godot_jobs": 0,
+    "holdout_sets_cpu": 0,
+    "motion_production_frames": 0
+   }
+  },
+  "A04": {
+   "criterion": "no degenerate triangle in production range",
+   "status": "PASS",
+   "value": {
+    "godot_jobs": 0,
+    "cpu_sets": 0
+   }
+  },
+  "A05": {
+   "criterion": "no invalid weights",
+   "status": "PASS",
+   "value": {
+    "non_negative": true,
+    "normalized": true,
+    "max_influences_le_4": true,
+    "finite": true,
+    "anchors_max_deviation": {
+     "neck": 0.0,
+     "torso": 0.0,
+     "arm_near": 0.0,
+     "arm_far": 0.0,
+     "pelvis": 0.0,
+     "leg_near": 0.0,
+     "leg_far": 0.0
+    },
+    "cross_leg_leakage": {
+     "pelvis_near_shorts_max_thigh_far_weight": 0.0,
+     "pelvis_far_shorts_max_thigh_near_weight": 0.0,
+     "arm_near_cross_side_weight_max": 0.0,
+     "arm_far_cross_side_weight_max": 0.0,
+     "leg_near_cross_side_weight_max": 0.0,
+     "leg_far_cross_side_weight_max": 0.0
+    },
+    "inseam_other_leg_max_disp_px": 0.0,
+    "godot_unorm16_exact": "PASS",
+    "production_inversions_training": 7,
+    "inversion_refine": {
+     "rounds": [
+      {
+       "energy_initial": 218263.53499914348,
+       "energy_final": 218105.67347093738,
+       "iterations": 200,
+       "evaluations": 215,
+       "converged": false,
+       "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+       "seconds": 183.4,
+       "variables": 1783,
+       "w_inversion": 1600.0,
+       "training_production_inversions_after": 0
+      }
+     ]
+    }
+   }
+  },
+  "A06": {
+   "criterion": "no cross-leg leakage",
+   "status": "PASS",
+   "value": {
+    "pelvis_near_shorts_max_thigh_far_weight": 0.0,
+    "pelvis_far_shorts_max_thigh_near_weight": 0.0,
+    "arm_near_cross_side_weight_max": 0.0,
+    "arm_far_cross_side_weight_max": 0.0,
+    "leg_near_cross_side_weight_max": 0.0,
+    "leg_far_cross_side_weight_max": 0.0
+   }
+  },
+  "A07": {
+   "criterion": "pelvis deformation not worse",
+   "status": "PASS",
+   "value": {
+    "hip_near": [
+     0,
+     0
+    ],
+    "hip_far": [
+     0,
+     0
+    ],
+    "waist": [
+     21,
+     21
+    ]
+   }
+  },
+  "A08": {
+   "criterion": "elbow_far +75/+90 clearly improved (numbers + images)",
+   "status": "NEEDS_REVIEW",
+   "value": [
+    {
+     "joint": "elbow_far",
+     "angle": 75,
+     "class": "PRODUCTION",
+     "m06_excess_px": 64,
+     "m06_1_excess_px": 34,
+     "m06_largest_px": 36,
+     "m06_1_largest_px": 32,
+     "m06_visible_px": 59,
+     "m06_1_visible_px": 35,
+     "improvement_excess_pct": 46.9,
+     "improvement_largest_pct": 11.1,
+     "inverted_m06": 0,
+     "inverted_m06_1": 0,
+     "target_80pct_met": false
+    },
+    {
+     "joint": "elbow_far",
+     "angle": 90,
+     "class": "PRODUCTION",
+     "m06_excess_px": 176,
+     "m06_1_excess_px": 1,
+     "m06_largest_px": 171,
+     "m06_1_largest_px": -1,
+     "m06_visible_px": 171,
+     "m06_1_visible_px": -3,
+     "improvement_excess_pct": 99.4,
+     "improvement_largest_pct": 100.0,
+     "inverted_m06": 0,
+     "inverted_m06_1": 0,
+     "target_80pct_met": true
+    }
+   ],
+   "note": "80 % target met only where target_80pct_met"
+  },
+  "A09": {
+   "criterion": "knee_far +60/+75 clearly improved",
+   "status": "NEEDS_REVIEW",
+   "value": [
+    {
+     "joint": "knee_far",
+     "angle": 60,
+     "class": "PRODUCTION",
+     "m06_excess_px": 60,
+     "m06_1_excess_px": 24,
+     "m06_largest_px": 55,
+     "m06_1_largest_px": 3,
+     "m06_visible_px": 59,
+     "m06_1_visible_px": 25,
+     "improvement_excess_pct": 60.0,
+     "improvement_largest_pct": 94.5,
+     "inverted_m06": 0,
+     "inverted_m06_1": 0,
+     "target_80pct_met": false
+    },
+    {
+     "joint": "knee_far",
+     "angle": 75,
+     "class": "PRODUCTION",
+     "m06_excess_px": 161,
+     "m06_1_excess_px": 14,
+     "m06_largest_px": 158,
+     "m06_1_largest_px": 9,
+     "m06_visible_px": 141,
+     "m06_1_visible_px": 1,
+     "improvement_excess_pct": 91.3,
+     "improvement_largest_pct": 94.3,
+     "inverted_m06": 0,
+     "inverted_m06_1": 0,
+     "target_80pct_met": true
+    }
+   ]
+  },
+  "A10": {
+   "criterion": "neck -5/-10 clearly improved",
+   "status": "FAIL",
+   "value": [
+    {
+     "joint": "neck",
+     "angle": -5,
+     "class": "PRODUCTION",
+     "m06_excess_px": 41,
+     "m06_1_excess_px": 42,
+     "m06_largest_px": 20,
+     "m06_1_largest_px": 20,
+     "m06_visible_px": 41,
+     "m06_1_visible_px": 42,
+     "improvement_excess_pct": -2.4,
+     "improvement_largest_pct": 0.0,
+     "inverted_m06": 0,
+     "inverted_m06_1": 0,
+     "target_80pct_met": false
+    },
+    {
+     "joint": "neck",
+     "angle": -10,
+     "class": "PRODUCTION",
+     "m06_excess_px": 98,
+     "m06_1_excess_px": 103,
+     "m06_largest_px": 95,
+     "m06_1_largest_px": 101,
+     "m06_visible_px": 98,
+     "m06_1_visible_px": 103,
+     "improvement_excess_pct": -5.1,
+     "improvement_largest_pct": -6.3,
+     "inverted_m06": 0,
+     "inverted_m06_1": 0,
+     "target_80pct_met": false
+    }
+   ],
+   "cause": "texture-limited: the exposed area under the chin has no neck texture (hidden by the rigid head at rest) -> TD-24"
+  },
+  "A11": {
+   "criterion": "no significant new outline breaks",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "m06": 4,
+    "v12_w2": 5
+   }
+  },
+  "A12": {
+   "criterion": "foot not separated from shin",
+   "status": "PASS",
+   "value": {
+    "ankle_visible_gap_sum": {
+     "m06": 53,
+     "v12_w2": 54
+    }
+   }
+  },
+  "A13": {
+   "criterion": "hidden hip reconstruction not exposed beyond tolerance",
+   "status": "PASS",
+   "value": {
+    "recon_visible_max": {
+     "m06": 0,
+     "v12_w2": 0
+    },
+    "td21_visible_max": {
+     "m06": 45,
+     "v12_w2": 51
+    }
+   },
+   "tolerance": "Module 06 accepted thresholds: recon_visible_px 0, td21_visible_excess_px 60 (06.1 value is absolute, i.e. stricter than excess)"
+  },
+  "A14": {
+   "criterion": "all earlier regressions keep their accepted state",
+   "status": "PASS",
+   "value": {
+    "status": "PASS",
+    "module06_summary_rerun": {
+     "PASS": [
+      "W00",
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W05",
+      "W06",
+      "W07",
+      "W08",
+      "W09",
+      "W10",
+      "W13",
+      "W15",
+      "W17",
+      "W18",
+      "W20",
+      "W21",
+      "W22",
+      "W24",
+      "W25",
+      "W26",
+      "W27",
+      "W28",
+      "W29"
+     ],
+     "FAIL": [],
+     "NEEDS_REVIEW": [
+      "W11",
+      "W12",
+      "W16",
+      "W19",
+      "W23"
+     ],
+     "NOT_TESTED": [],
+     "STRESS_WARNING": [
+      "W14"
+     ]
+    },
+    "module06_summary_accepted": {
+     "PASS": [
+      "W00",
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W05",
+      "W06",
+      "W07",
+      "W08",
+      "W09",
+      "W10",
+      "W13",
+      "W15",
+      "W17",
+      "W18",
+      "W20",
+      "W21",
+      "W22",
+      "W24",
+      "W25",
+      "W26",
+      "W27",
+      "W28",
+      "W29"
+     ],
+     "FAIL": [],
+     "NEEDS_REVIEW": [
+      "W11",
+      "W12",
+      "W16",
+      "W19",
+      "W23"
+     ],
+     "NOT_TESTED": [],
+     "STRESS_WARNING": [
+      "W14"
+     ]
+    },
+    "summary_identical": true,
+    "W22_rest_pixel_identical": "PASS",
+    "W29_module04_05_05_1": "PASS",
+    "module04_05_05_1_regression_check": {
+     "status": "PASS",
+     "runner_exit_codes": {
+      "regression_module04": 0,
+      "regression_module05": 0,
+      "regression_module05_1": 0
+     },
+     "module04": {
+      "godot_pass": 29,
+      "godot_fail": 0,
+      "not_tested": 0
+     },
+     "module05": {
+      "python_geometry": {
+       "PASS": 12,
+       "FAIL": 0,
+       "NOT_TESTED": 0
+      },
+      "godot_runtime": {
+       "PASS": 19,
+       "FAIL": 0,
+       "NOT_TESTED": 0
+      },
+      "godot_rendering": {
+       "PASS": 7,
+       "FAIL": 0,
+       "NOT_TESTED": 0
+      }
+     },
+     "module05_1": {
+      "module05_tests": {
+       "pass": 31,
+       "fail": [],
+       "not_tested": []
+      },
+      "c_tests": {
+       "pass": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+       ],
+       "fail": [],
+       "needs_review": [
+        "C07"
+       ],
+       "not_tested": []
+      },
+      "C07": "ACCEPTED_WITH_TOLERANCE by the user (runner keeps reporting NEEDS_REVIEW)"
+     },
+     "accepted_files_checked": 27,
+     "accepted_files_changed": {},
+     "td_pinning": "technical_debt.json pinned to the TD snapshot embedded in the accepted definitions before each old runner, restored afterwards (TD-23)"
+    },
+    "production_weights_v1_regenerated_identical": true,
+    "accepted_files_restored_byte_exact": true,
+    "C07": "ACCEPTED_WITH_TOLERANCE (05.1 runner still reports NEEDS_REVIEW by design)",
+    "runner_steps": {
+     "baseline_integrity": 0,
+     "python_weights": 0,
+     "python_render_jobs": 0,
+     "godot_import": 0,
+     "godot_weight_tests": 0,
+     "godot_render": 0,
+     "godot_overlap": 0,
+     "python_overlap": 0,
+     "godot_benchmark": 0,
+     "python_render_metrics": 0,
+     "python_previews": 0,
+     "regression_snapshot": 0,
+     "regression_pin_td_04": 0,
+     "regression_module04": 0,
+     "regression_pin_td_05": 0,
+     "regression_module05": 0,
+     "regression_pin_td_051": 0,
+     "regression_module05_1": 0,
+     "regression_restore_td": 0,
+     "regression_verify": 0,
+     "godot_reimport_after_regression": 0
+    },
+    "note": "the Module 06 runner regenerates weights v1 with a new timestamp and wipes its results folder; both are restored byte-exact afterwards so the accepted Module 06 production data is never replaced"
+   }
+  },
+  "A15": {
+   "criterion": "no serious defect in intermediate production motion frames",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "per_motion_visible_gap_sum": {
+     "elbow_near": {
+      "m06": 82,
+      "v12_w2": 112,
+      "inv": 0,
+      "stress_inv": 3
+     },
+     "elbow_far": {
+      "m06": 690,
+      "v12_w2": 224,
+      "inv": 0,
+      "stress_inv": 16
+     },
+     "knee_near": {
+      "m06": 512,
+      "v12_w2": 234,
+      "inv": 0,
+      "stress_inv": 6
+     },
+     "knee_far": {
+      "m06": 500,
+      "v12_w2": 188,
+      "inv": 0,
+      "stress_inv": 6
+     },
+     "neck": {
+      "m06": 551,
+      "v12_w2": 516,
+      "inv": 0,
+      "stress_inv": 0
+     },
+     "shoulder": {
+      "m06": 48,
+      "v12_w2": 38,
+      "inv": 0,
+      "stress_inv": 0
+     },
+     "hip": {
+      "m06": 0,
+      "v12_w2": 0,
+      "inv": 0,
+      "stress_inv": 0
+     },
+     "idle": {
+      "m06": 151,
+      "v12_w2": 214,
+      "inv": 0,
+      "stress_inv": 0
+     },
+     "run": {
+      "m06": 2798,
+      "v12_w2": 1729,
+      "inv": 0,
+      "stress_inv": 0
+     },
+     "sprint": {
+      "m06": 2112,
+      "v12_w2": 1501,
+      "inv": 0,
+      "stress_inv": 0
+     },
+     "pass": {
+      "m06": 564,
+      "v12_w2": 597,
+      "inv": 0,
+      "stress_inv": 0
+     },
+     "shoot": {
+      "m06": 802,
+      "v12_w2": 608,
+      "inv": 0,
+      "stress_inv": 0
+     },
+     "celebration": {
+      "m06": 2105,
+      "v12_w2": 2296,
+      "inv": 0,
+      "stress_inv": 0
+     }
+    },
+    "motions_worse_than_module06": [
+     "elbow_near",
+     "idle",
+     "pass",
+     "celebration"
+    ]
+   }
+  },
+  "A16": {
+   "criterion": "multi-character depth sorting: no wrong-order pixels",
+   "status": "PASS",
+   "value": {
+    "status": "PASS",
+    "sorted": {
+     "A_sorted": {
+      "renders": 1,
+      "overlap_px": 4071,
+      "violation_px": 0,
+      "renders_with_violation": []
+     },
+     "B_sorted": {
+      "renders": 1,
+      "overlap_px": 6608,
+      "violation_px": 0,
+      "renders_with_violation": []
+     },
+     "C_sorted": {
+      "renders": 24,
+      "overlap_px": 105943,
+      "violation_px": 0,
+      "renders_with_violation": []
+     },
+     "D_sorted": {
+      "renders": 1,
+      "overlap_px": 4524,
+      "violation_px": 0,
+      "renders_with_violation": []
+     }
+    },
+    "naive_reference": {
+     "A_naive": {
+      "renders": 1,
+      "overlap_px": 4071,
+      "violation_px": 1930,
+      "renders_with_violation": [
+       "A_naive"
+      ]
+     },
+     "B_naive": {
+      "renders": 1,
+      "overlap_px": 6608,
+      "violation_px": 2988,
+      "renders_with_violation": [
+       "B_naive"
+      ]
+     },
+     "C_naive": {
+      "renders": 24,
+      "overlap_px": 105943,
+      "violation_px": 42048,
+      "renders_with_violation": [
+       "case_C_naive_f00",
+       "case_C_naive_f01",
+       "case_C_naive_f02",
+       "case_C_naive_f03",
+       "case_C_naive_f04",
+       "case_C_naive_f05",
+       "case_C_naive_f06",
+       "case_C_naive_f07",
+       "case_C_naive_f08",
+       "case_C_naive_f09",
+       "case_C_naive_f10",
+       "case_C_naive_f11",
+       "case_C_naive_f12",
+       "case_C_naive_f14",
+       "case_C_naive_f15",
+       "case_C_naive_f16",
+       "case_C_naive_f17",
+       "case_C_naive_f18",
+       "case_C_naive_f19",
+       "case_C_naive_f20",
+       "case_C_naive_f21",
+       "case_C_naive_f22",
+       "case_C_naive_f23"
+      ]
+     },
+     "D_naive": {
+      "renders": 1,
+      "overlap_px": 4524,
+      "violation_px": 17,
+      "renders_with_violation": [
+       "D_naive"
+      ]
+     }
+    },
+    "source": "tests/deformation_refine/results/weighted_v2/overlap_validation.json"
+   }
+  },
+  "A17": {
+   "criterion": "CPU/GPU deformation consistency >= accepted",
+   "status": "PASS",
+   "value": {
+    "status": "PASS",
+    "poses": 56,
+    "max_vertex_error_px": 0.000276,
+    "limit_px": 0.01,
+    "module06_accepted_W21_px": 0.000292,
+    "per_pose": {
+     "rest": 0.000159,
+     "head_tilt_left": 0.000159,
+     "head_tilt_right": 0.000159,
+     "arm_raise_near": 0.000148,
+     "arm_raise_far": 0.000175,
+     "elbow_bend_near": 0.000204,
+     "elbow_bend_far": 0.000159,
+     "wrist_rotation": 0.000175,
+     "spine_lean_forward": 0.000151,
+     "spine_lean_back": 0.000169,
+     "waist_rotation": 0.000178,
+     "thigh_lift_near": 0.0002,
+     "thigh_lift_far": 0.000159,
+     "knee_bend_near": 0.000159,
+     "knee_bend_far": 0.000169,
+     "ankle_rotation": 0.000159,
+     "running_anticipation": 0.00015,
+     "running_stride_a": 0.00016,
+     "running_stride_b": 0.000226,
+     "passing_pose": 0.000166,
+     "shooting_backswing": 0.000181,
+     "shooting_contact": 0.000212,
+     "shooting_follow_through": 0.000172,
+     "ball_control_pose": 0.000173,
+     "landing_pose": 0.000198,
+     "celebration_pose": 0.000276,
+     "holdout_000": 0.000186,
+     "holdout_001": 0.000159,
+     "holdout_002": 0.000177,
+     "holdout_003": 0.000211,
+     "holdout_004": 0.000148,
+     "holdout_005": 0.00017,
+     "holdout_006": 0.000166,
+     "holdout_007": 0.000173,
+     "holdout_008": 0.000143,
+     "holdout_009": 0.000191,
+     "holdout_010": 0.000213,
+     "holdout_011": 0.000166,
+     "holdout_012": 0.000185,
+     "holdout_013": 0.000168,
+     "holdout_014": 0.000198,
+     "holdout_015": 0.000148,
+     "holdout_016": 0.000188,
+     "holdout_017": 0.000171,
+     "holdout_018": 0.00018,
+     "holdout_019": 0.000148,
+     "holdout_020": 0.000181,
+     "holdout_021": 0.000179,
+     "holdout_022": 0.000156,
+     "holdout_023": 0.000186,
+     "holdout_024": 0.000211,
+     "holdout_025": 0.000159,
+     "holdout_026": 0.00017,
+     "holdout_027": 0.000189,
+     "holdout_028": 0.000154,
+     "holdout_029": 0.000172
+    },
+    "method": "Godot (Bone2D globals x rest^-1 x bound Polygon2D v2 weights, float32) vs Python FK + LBS (float64), same 56 poses as Module 06 W21"
+   }
+  },
+  "A18": {
+   "criterion": "shoulder silhouette smoother",
+   "status": "PASS",
+   "value": {
+    "shoulder_near": [
+     6,
+     0
+    ],
+    "shoulder_far": [
+     16,
+     11
+    ]
+   }
+  },
+  "A19": {
+   "criterion": "neck/collar contour smoother",
+   "status": "FAIL",
+   "value": [
+    139,
+    145
+   ],
+   "cause": "TD-24"
+  },
+  "A20": {
+   "criterion": "inner elbow/knee crease more natural",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "elbow_near": [
+     22,
+     46
+    ],
+    "elbow_far": [
+     268,
+     115
+    ],
+    "knee_near": [
+     99,
+     43
+    ],
+    "knee_far": [
+     234,
+     36
+    ]
+   },
+   "note": "visual judgement needed (images + GIFs)"
+  },
+  "A21": {
+   "criterion": "stress range improved without hurting production",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "stress_inverted_sweeps": [
+     13,
+     15
+    ],
+    "stress_group_godot": {
+     "m06": {
+      "measurements": 66,
+      "visible_deformation_gap_sum_px": 1035,
+      "visible_deformation_gap_max_px": 168,
+      "m06_excess_sum_px": 1081,
+      "m06_largest_excess_max_px": 167,
+      "inverted_triangles": 12,
+      "poses_with_inversion": 11,
+      "outline_breaks_max": 9
+     },
+     "v12_w2": {
+      "measurements": 66,
+      "visible_deformation_gap_sum_px": 436,
+      "visible_deformation_gap_max_px": 106,
+      "m06_excess_sum_px": 432,
+      "m06_largest_excess_max_px": 104,
+      "inverted_triangles": 38,
+      "poses_with_inversion": 12,
+      "outline_breaks_max": 14
+     }
+    }
+   }
+  },
+  "A22": {
+   "criterion": "build/validation time improved by caching",
+   "status": "PASS",
+   "value": {
+    "v2_cold_build_ms": 24.01,
+    "v2_warm_build_ms_median": 8.71,
+    "validation_hits_misses": [
+     5,
+     1
+    ],
+    "weights_offline": {
+     "method_v1_on_mesh_v1_2": {
+      "cold_s": 528.9,
+      "warm_s": 10.9,
+      "note": "same cache key: mesh_definition_v1_2.json is byte-identical to the p3 candidate"
+     },
+     "v2": {
+      "cold_s": 748.8,
+      "warm_s": 196.8,
+      "note": "warm run reuses the cached main solve; inversion refine + metrics still run (not cached on purpose)"
+     }
+    }
+   }
+  },
+  "A23": {
+   "criterion": "TD and geometry hash separated in the new version",
+   "status": "PASS",
+   "value": {
+    "path": "res://assets/characters/base/metadata/technical_debt.json",
+    "embedded": false,
+    "note": "TD-23: technical debt is tracked separately; changing it never changes this definition"
+   }
+  },
+  "A24": {
+   "criterion": "no significant unexplained runtime regression",
+   "status": "PASS",
+   "value": {
+    "22_animated_frame_ms_median": {
+     "m06": 29.858,
+     "v12_w2": 33.452
+    },
+    "builds": {
+     "m06": {
+      "cold_build_ms": 53.95,
+      "validation_cache_hits": 5,
+      "validation_cache_misses": 1,
+      "variant": "m06",
+      "warm_build_ms_median": 11.84
+     },
+     "v12_w2": {
+      "cold_build_ms": 24.01,
+      "validation_cache_hits": 5,
+      "validation_cache_misses": 1,
+      "variant": "v12_w2",
+      "warm_build_ms_median": 8.71
+     },
+     "v12_w2_corrective": {
+      "cold_build_ms": 20.78,
+      "validation_cache_hits": 5,
+      "validation_cache_misses": 1,
+      "variant": "v12_w2_corrective",
+      "warm_build_ms_median": 7.4
+     }
+    }
+   },
+   "note": "llvmpipe only; +37 vertices (+3 %)"
+  }
+ },
+ "p0_summary": {
+  "PASS": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "A07",
+   "A12",
+   "A13",
+   "A14",
+   "A16",
+   "A17"
+  ],
+  "FAIL": [
+   "A10"
+  ],
+  "NEEDS_REVIEW": [
+   "A08",
+   "A09",
+   "A11",
+   "A15"
+  ],
+  "NOT_TESTED": []
+ },
+ "p1_summary": {
+  "PASS": [
+   "A18",
+   "A22",
+   "A23",
+   "A24"
+  ],
+  "FAIL": [
+   "A19"
+  ],
+  "NEEDS_REVIEW": [
+   "A20",
+   "A21"
+  ],
+  "NOT_TESTED": []
+ },
+ "gap_target_80pct": [
+  {
+   "joint": "elbow_far",
+   "angle": 75,
+   "class": "PRODUCTION",
+   "m06_excess_px": 64,
+   "m06_1_excess_px": 34,
+   "m06_largest_px": 36,
+   "m06_1_largest_px": 32,
+   "m06_visible_px": 59,
+   "m06_1_visible_px": 35,
+   "improvement_excess_pct": 46.9,
+   "improvement_largest_pct": 11.1,
+   "inverted_m06": 0,
+   "inverted_m06_1": 0,
+   "target_80pct_met": false
+  },
+  {
+   "joint": "elbow_far",
+   "angle": 90,
+   "class": "PRODUCTION",
+   "m06_excess_px": 176,
+   "m06_1_excess_px": 1,
+   "m06_largest_px": 171,
+   "m06_1_largest_px": -1,
+   "m06_visible_px": 171,
+   "m06_1_visible_px": -3,
+   "improvement_excess_pct": 99.4,
+   "improvement_largest_pct": 100.0,
+   "inverted_m06": 0,
+   "inverted_m06_1": 0,
+   "target_80pct_met": true
+  },
+  {
+   "joint": "knee_far",
+   "angle": 60,
+   "class": "PRODUCTION",
+   "m06_excess_px": 60,
+   "m06_1_excess_px": 24,
+   "m06_largest_px": 55,
+   "m06_1_largest_px": 3,
+   "m06_visible_px": 59,
+   "m06_1_visible_px": 25,
+   "improvement_excess_pct": 60.0,
+   "improvement_largest_pct": 94.5,
+   "inverted_m06": 0,
+   "inverted_m06_1": 0,
+   "target_80pct_met": false
+  },
+  {
+   "joint": "knee_far",
+   "angle": 75,
+   "class": "PRODUCTION",
+   "m06_excess_px": 161,
+   "m06_1_excess_px": 14,
+   "m06_largest_px": 158,
+   "m06_1_largest_px": 9,
+   "m06_visible_px": 141,
+   "m06_1_visible_px": 1,
+   "improvement_excess_pct": 91.3,
+   "improvement_largest_pct": 94.3,
+   "inverted_m06": 0,
+   "inverted_m06_1": 0,
+   "target_80pct_met": true
+  },
+  {
+   "joint": "neck",
+   "angle": -5,
+   "class": "PRODUCTION",
+   "m06_excess_px": 41,
+   "m06_1_excess_px": 42,
+   "m06_largest_px": 20,
+   "m06_1_largest_px": 20,
+   "m06_visible_px": 41,
+   "m06_1_visible_px": 42,
+   "improvement_excess_pct": -2.4,
+   "improvement_largest_pct": 0.0,
+   "inverted_m06": 0,
+   "inverted_m06_1": 0,
+   "target_80pct_met": false
+  },
+  {
+   "joint": "neck",
+   "angle": -10,
+   "class": "PRODUCTION",
+   "m06_excess_px": 98,
+   "m06_1_excess_px": 103,
+   "m06_largest_px": 95,
+   "m06_1_largest_px": 101,
+   "m06_visible_px": 98,
+   "m06_1_visible_px": 103,
+   "improvement_excess_pct": -5.1,
+   "improvement_largest_pct": -6.3,
+   "inverted_m06": 0,
+   "inverted_m06_1": 0,
+   "target_80pct_met": false
+  }
+ ],
+ "recommendation": "NEEDS_MODULE_06_2",
+ "recommendation_reason": "elbow_far 90 / knee_far 75 fixed, but elbow_far 75, knee_far 60 below the 80 % target and neck needs texture reconstruction (TD-24); no automatic acceptance",
+ "module07_started": false
+}

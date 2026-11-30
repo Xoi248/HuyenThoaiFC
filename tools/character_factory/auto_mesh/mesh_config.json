@@ -1,0 +1,528 @@
+{
+  "generator_version": "05.0.0",
+  "notes": "Per-part parameters (source px). pad = geometric padding of the alpha mask (never applied to the PNG). eps = RDP tolerance (body / near joints), edge = max boundary edge, spacing = interior vertex spacing. Joint rows: offsets along the bone axis in units of the joint half-width.",
+  "coverage_margin_px": 0.75,
+  "parts": {
+    "neck": {
+      "pad": 4,
+      "eps_body": 3.0,
+      "eps_joint": 2.0,
+      "edge_body": 22,
+      "edge_joint": 12,
+      "spacing_body": 22,
+      "spacing_joint": 12,
+      "rigid_bone": "neck",
+      "candidates": [
+        "neck",
+        "head",
+        "chest"
+      ],
+      "joints": [
+        {
+          "id": "head_neck",
+          "landmark": "head_pivot",
+          "axis_from": "neck_base",
+          "axis_to": "head_pivot",
+          "rows": [
+            -0.5,
+            0.0,
+            0.5
+          ],
+          "radius_k": 0.6,
+          "bones": [
+            "neck",
+            "head"
+          ]
+        },
+        {
+          "id": "neck_torso",
+          "landmark": "neck_base",
+          "axis_from": "neck_base",
+          "axis_to": "head_pivot",
+          "rows": [
+            -0.5,
+            0.0,
+            0.5
+          ],
+          "radius_k": 0.6,
+          "bones": [
+            "chest",
+            "neck"
+          ]
+        }
+      ]
+    },
+    "torso": {
+      "pad": 4,
+      "eps_body": 3.0,
+      "eps_joint": 2.0,
+      "edge_body": 40,
+      "edge_joint": 20,
+      "spacing_body": 40,
+      "spacing_joint": 22,
+      "rigid_bone": "chest",
+      "candidates": [
+        "pelvis",
+        "spine",
+        "chest",
+        "shoulder_near",
+        "shoulder_far",
+        "upper_arm_near",
+        "upper_arm_far"
+      ],
+      "joints": [
+        {
+          "id": "collar",
+          "landmark": "neck_base",
+          "axis_from": "spine_base",
+          "axis_to": "neck_base",
+          "rows": [
+            0.0,
+            0.18
+          ],
+          "radius_k": 0.35,
+          "bones": [
+            "chest",
+            "neck"
+          ]
+        },
+        {
+          "id": "shoulder_near",
+          "landmark": "shoulder_near",
+          "axis_from": "clavicle_root",
+          "axis_to": "shoulder_near",
+          "rows": [
+            -0.35,
+            0.0,
+            0.35
+          ],
+          "radius_k": 0.5,
+          "bones": [
+            "chest",
+            "shoulder_near",
+            "upper_arm_near"
+          ]
+        },
+        {
+          "id": "shoulder_far",
+          "landmark": "shoulder_far",
+          "axis_from": "clavicle_root",
+          "axis_to": "shoulder_far",
+          "rows": [
+            -0.35,
+            0.0,
+            0.35
+          ],
+          "radius_k": 0.5,
+          "bones": [
+            "chest",
+            "shoulder_far",
+            "upper_arm_far"
+          ]
+        },
+        {
+          "id": "chest",
+          "landmark": "chest_centre",
+          "axis_from": "spine_base",
+          "axis_to": "neck_base",
+          "rows": [
+            0.0
+          ],
+          "radius_k": 0.3,
+          "bones": [
+            "spine",
+            "chest"
+          ]
+        },
+        {
+          "id": "abdomen",
+          "landmark": "abdomen",
+          "axis_from": "spine_base",
+          "axis_to": "neck_base",
+          "rows": [
+            -0.15,
+            0.0,
+            0.15
+          ],
+          "radius_k": 0.35,
+          "bones": [
+            "spine",
+            "chest"
+          ]
+        },
+        {
+          "id": "waist",
+          "landmark": "spine_base",
+          "axis_from": "spine_base",
+          "axis_to": "neck_base",
+          "rows": [
+            0.0,
+            0.12,
+            0.24
+          ],
+          "radius_k": 0.35,
+          "bones": [
+            "pelvis",
+            "spine"
+          ]
+        }
+      ]
+    },
+    "arm_near": {
+      "pad": 4,
+      "eps_body": 3.0,
+      "eps_joint": 2.0,
+      "edge_body": 30,
+      "edge_joint": 14,
+      "spacing_body": 30,
+      "spacing_joint": 15,
+      "rigid_bone": "upper_arm_near",
+      "candidates": [
+        "shoulder_near",
+        "upper_arm_near",
+        "forearm_near",
+        "hand_near"
+      ],
+      "joints": [
+        {
+          "id": "shoulder_near",
+          "landmark": "shoulder_near",
+          "axis_from": "shoulder_near",
+          "axis_to": "elbow_near",
+          "rows": [
+            0.0,
+            0.4
+          ],
+          "radius_k": 0.5,
+          "bones": [
+            "shoulder_near",
+            "upper_arm_near"
+          ]
+        },
+        {
+          "id": "elbow_near",
+          "landmark": "elbow_near",
+          "axis_from": "shoulder_near",
+          "axis_to": "wrist_near",
+          "rows": [
+            -0.9,
+            -0.45,
+            0.0,
+            0.45,
+            0.9
+          ],
+          "radius_k": 0.9,
+          "bones": [
+            "upper_arm_near",
+            "forearm_near"
+          ]
+        },
+        {
+          "id": "wrist_near",
+          "landmark": "wrist_near",
+          "axis_from": "elbow_near",
+          "axis_to": "hand_near_end",
+          "rows": [
+            -0.4,
+            0.0,
+            0.4
+          ],
+          "radius_k": 0.5,
+          "bones": [
+            "forearm_near",
+            "hand_near"
+          ]
+        }
+      ]
+    },
+    "arm_far": {
+      "pad": 4,
+      "eps_body": 3.0,
+      "eps_joint": 2.0,
+      "edge_body": 28,
+      "edge_joint": 14,
+      "spacing_body": 28,
+      "spacing_joint": 15,
+      "rigid_bone": "upper_arm_far",
+      "candidates": [
+        "shoulder_far",
+        "upper_arm_far",
+        "forearm_far",
+        "hand_far"
+      ],
+      "joints": [
+        {
+          "id": "shoulder_far",
+          "landmark": "shoulder_far",
+          "axis_from": "shoulder_far",
+          "axis_to": "elbow_far",
+          "rows": [
+            0.0,
+            0.4
+          ],
+          "radius_k": 0.5,
+          "bones": [
+            "shoulder_far",
+            "upper_arm_far"
+          ]
+        },
+        {
+          "id": "elbow_far",
+          "landmark": "elbow_far",
+          "axis_from": "shoulder_far",
+          "axis_to": "wrist_far",
+          "rows": [
+            -0.9,
+            -0.45,
+            0.0,
+            0.45,
+            0.9
+          ],
+          "radius_k": 0.9,
+          "bones": [
+            "upper_arm_far",
+            "forearm_far"
+          ]
+        },
+        {
+          "id": "wrist_far",
+          "landmark": "wrist_far",
+          "axis_from": "elbow_far",
+          "axis_to": "hand_far_end",
+          "rows": [
+            -0.4,
+            0.0,
+            0.4
+          ],
+          "radius_k": 0.5,
+          "bones": [
+            "forearm_far",
+            "hand_far"
+          ]
+        }
+      ]
+    },
+    "pelvis": {
+      "pad": 4,
+      "eps_body": 3.0,
+      "eps_joint": 2.0,
+      "edge_body": 32,
+      "edge_joint": 16,
+      "spacing_body": 32,
+      "spacing_joint": 17,
+      "rigid_bone": "pelvis",
+      "candidates": [
+        "pelvis",
+        "spine",
+        "thigh_near",
+        "thigh_far"
+      ],
+      "joints": [
+        {
+          "id": "waist",
+          "landmark": "spine_base",
+          "axis_from": "pelvis_centre",
+          "axis_to": "spine_base",
+          "rows": [
+            0.0,
+            0.25
+          ],
+          "radius_k": 0.25,
+          "bones": [
+            "pelvis",
+            "spine"
+          ]
+        },
+        {
+          "id": "hip_near",
+          "landmark": "hip_near",
+          "axis_from": "hip_near",
+          "axis_to": "knee_near",
+          "rows": [
+            -0.3,
+            0.0,
+            0.3,
+            0.6
+          ],
+          "radius_k": 0.6,
+          "bones": [
+            "pelvis",
+            "thigh_near"
+          ]
+        },
+        {
+          "id": "hip_far",
+          "landmark": "hip_far",
+          "axis_from": "hip_far",
+          "axis_to": "knee_far",
+          "rows": [
+            -0.3,
+            0.0,
+            0.3,
+            0.6
+          ],
+          "radius_k": 0.6,
+          "bones": [
+            "pelvis",
+            "thigh_far"
+          ]
+        },
+        {
+          "id": "crotch",
+          "landmark": "crotch",
+          "axis_from": "pelvis_centre",
+          "axis_to": "crotch",
+          "rows": [
+            -0.3,
+            0.0
+          ],
+          "radius_k": 0.18,
+          "bones": [
+            "pelvis",
+            "thigh_near",
+            "thigh_far"
+          ]
+        }
+      ],
+      "seam": {
+        "from_landmark": "crotch",
+        "to_landmark": "pelvis_centre",
+        "note": "inseam constraint between the two shorts legs"
+      }
+    },
+    "leg_near": {
+      "pad": 4,
+      "eps_body": 3.0,
+      "eps_joint": 2.0,
+      "edge_body": 32,
+      "edge_joint": 15,
+      "spacing_body": 32,
+      "spacing_joint": 16,
+      "rigid_bone": "thigh_near",
+      "candidates": [
+        "thigh_near",
+        "shin_near",
+        "foot_near"
+      ],
+      "joints": [
+        {
+          "id": "hip_near",
+          "landmark": "hip_near",
+          "axis_from": "hip_near",
+          "axis_to": "knee_near",
+          "rows": [
+            0.3,
+            0.6
+          ],
+          "radius_k": 0.6,
+          "bones": [
+            "thigh_near"
+          ]
+        },
+        {
+          "id": "knee_near",
+          "landmark": "knee_near",
+          "axis_from": "hip_near",
+          "axis_to": "ankle_near",
+          "rows": [
+            -0.9,
+            -0.45,
+            0.0,
+            0.45,
+            0.9
+          ],
+          "radius_k": 0.9,
+          "bones": [
+            "thigh_near",
+            "shin_near"
+          ]
+        },
+        {
+          "id": "ankle_near",
+          "landmark": "ankle_near",
+          "axis_from": "knee_near",
+          "axis_to": "ankle_near",
+          "rows": [
+            -0.5,
+            -0.2
+          ],
+          "radius_k": 0.5,
+          "bones": [
+            "shin_near",
+            "foot_near"
+          ]
+        }
+      ]
+    },
+    "leg_far": {
+      "pad": 4,
+      "eps_body": 3.0,
+      "eps_joint": 2.0,
+      "edge_body": 32,
+      "edge_joint": 15,
+      "spacing_body": 32,
+      "spacing_joint": 16,
+      "rigid_bone": "thigh_far",
+      "candidates": [
+        "thigh_far",
+        "shin_far",
+        "foot_far"
+      ],
+      "joints": [
+        {
+          "id": "hip_far",
+          "landmark": "hip_far",
+          "axis_from": "hip_far",
+          "axis_to": "knee_far",
+          "rows": [
+            0.0,
+            0.3,
+            0.6
+          ],
+          "radius_k": 0.6,
+          "bones": [
+            "thigh_far"
+          ]
+        },
+        {
+          "id": "knee_far",
+          "landmark": "knee_far",
+          "axis_from": "hip_far",
+          "axis_to": "ankle_far",
+          "rows": [
+            -0.9,
+            -0.45,
+            0.0,
+            0.45,
+            0.9
+          ],
+          "radius_k": 0.9,
+          "bones": [
+            "thigh_far",
+            "shin_far"
+          ]
+        },
+        {
+          "id": "ankle_far",
+          "landmark": "ankle_far",
+          "axis_from": "knee_far",
+          "axis_to": "ankle_far",
+          "rows": [
+            -0.5,
+            -0.2
+          ],
+          "radius_k": 0.5,
+          "bones": [
+            "shin_far",
+            "foot_far"
+          ]
+        }
+      ]
+    }
+  },
+  "rigid_parts": {
+    "head": "head",
+    "boot_near": "foot_near",
+    "boot_far": "foot_far"
+  }
+}

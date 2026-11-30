@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/mesh/mesh_character.gd" id="1_mesh"]
+
+[node name="MeshBaseCharacterWeighted" type="Node2D"]
+script = ExtResource("1_mesh")
+definition_path = "res://assets/characters/base/metadata/character_definition_v3.json"
+build_on_ready = true
+skeleton_definition_path = "res://assets/characters/base/metadata/skeleton_definition.json"
+rig_on_build = true
+mesh_definition_path = "res://assets/characters/base/metadata/mesh_definition_v1_1.json"
+smoke_weights_path = "res://assets/characters/base/metadata/mesh_smoke_test_weights_v1_1.json"
+render_mode = "mesh_bound_production"
+skin_weights_path = "res://assets/characters/base/metadata/skin_weights_definition_v1.json"

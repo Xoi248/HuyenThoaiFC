@@ -1,0 +1,64 @@
+{
+ "rules": "Module 06.1I - Technical Debt update with history (idempotent: always starts from the Module 06 snapshot\ntests/deformation_refine/results/technical_debt_module06_snapshot.json).\nRules: statuses OPEN / PARTIALLY_RESOLVED / MITIGATED_AT_REST / RESOLVED / ACCEPTED_KEEP / ACCEPTED_WITH_TOLERANCE; every change\nkeeps a history entry {module, from, to, reason, evidence}; nothing is closed automatically by a metric; TD-08 untouched;\nTD-10 / TD-17 never closed on llvmpipe numbers; TD-06 = proposal / experimental only.\nWrites assets/characters/base/metadata/technical_debt.json + tests/deformation_refine/results/technical_debt_update.json",
+ "changes": [
+  {
+   "id": "TD-06",
+   "from": "OPEN",
+   "to": "OPEN",
+   "note": "06.1: not modified (texture integrity rule). Proposal only: restrict the Module 01 fringe transfer to <= 2 px around the front core line and re-run 01 -> 02 -> 02.1 as a NEW texture version (v4) after approval. Visibility at gameplay scale documented in images/gameplay_scale_comparison.png and textu"
+  },
+  {
+   "id": "TD-08",
+   "from": "OPEN",
+   "to": "OPEN",
+   "note": "06.1: untouched by rule (no alpha quantisation). Distinction kept in the 06.1 audit: AA / interior-alpha pixels are classified separately and never counted as deformation gaps."
+  },
+  {
+   "id": "TD-10",
+   "from": "PARTIALLY_RESOLVED",
+   "to": "PARTIALLY_RESOLVED",
+   "note": "06.1: Windows runners (run_module06_1_verification.ps1/.bat) written but NOT_TESTED (no Windows machine); llvmpipe results never close this item."
+  },
+  {
+   "id": "TD-17",
+   "from": "OPEN",
+   "to": "OPEN",
+   "note": "06.1 llvmpipe, 22 animated: Module 06 29.858 ms vs 06.1 33.452 ms median frame; still llvmpipe only (software GL) -> stays OPEN until measured on a real Android/iOS device."
+  },
+  {
+   "id": "TD-23",
+   "from": "OPEN",
+   "to": "PARTIALLY_RESOLVED",
+   "note": "new versioned definitions (mesh_definition_v1_2.json, skin_weights_definition_v2.json, corrective_shapes_definition_v1.json) store only technical_debt_ref + geometry_hashes (TD changes never change them). Accepted v1/v1_1 definitions must stay byte-identical, so the old generators still embed the TD"
+  },
+  {
+   "id": "TD-22",
+   "from": "OPEN",
+   "to": "PARTIALLY_RESOLVED",
+   "note": "mesh v1_2 (inner crease padding 3 px chosen by Godot renders among 1/2/3 px; 1 px cut alpha pixels -> rejected) + skin weights v2 (crease contact term). Production sum of positive excess (Module 06 metric): elbow_far 293 -> 132 px, knee_far 254 -> 51 px. Pockets at elbow_far 90 deg and knee_far 75 d"
+  },
+  {
+   "id": "TD-24",
+   "change": "added",
+   "status": "OPEN"
+  },
+  {
+   "id": "TD-25",
+   "change": "added",
+   "status": "OPEN"
+  },
+  {
+   "id": "TD-26",
+   "change": "added",
+   "status": "OPEN"
+  }
+ ],
+ "status_counts": {
+  "ACCEPTED_KEEP": 1,
+  "ACCEPTED_WITH_TOLERANCE": 0,
+  "MITIGATED_AT_REST": 1,
+  "OPEN": 12,
+  "PARTIALLY_RESOLVED": 4,
+  "RESOLVED": 8
+ }
+}

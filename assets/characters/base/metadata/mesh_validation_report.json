@@ -1,0 +1,1562 @@
+{
+  "module_version": "05",
+  "generated": "2026-11-30T11:50:29+07:00",
+  "godot_executed": true,
+  "godot_executable": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64",
+  "godot_version": "4.7.2-stable (official)",
+  "rendering_backend": {
+    "rendering_method": "gl_compatibility",
+    "rendering_driver": "opengl3",
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+  },
+  "operating_system": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "execution_started": "2026-11-30T11:47:47+07:00",
+  "execution_finished": "2026-11-30T11:50:29+07:00",
+  "commands": [
+    {
+      "name": "module04_regression",
+      "command": "env GODOT_PATH=/opt/godot/Godot_v4.7.2-stable_linux.x86_64 /home/claude/huyen_thoai_fc/run_module04_verification.sh",
+      "exit_code": 0,
+      "log": "mesh_regression.log"
+    },
+    {
+      "name": "baseline_copy",
+      "command": "cp /home/claude/huyen_thoai_fc/tests/auto_skeleton/results/skeleton_idle_render.png /home/claude/huyen_thoai_fc/tests/auto_mesh/results/baseline_module04/skeleton_idle_render.png",
+      "exit_code": 0,
+      "log": "python_mesh.log"
+    },
+    {
+      "name": "python_mesh_data",
+      "command": "/usr/local/bin/python3 tools/character_factory/auto_mesh/main.py --base assets/characters/base",
+      "exit_code": 0,
+      "log": "python_mesh.log"
+    },
+    {
+      "name": "godot_import",
+      "command": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --audio-driver Dummy --path /home/claude/huyen_thoai_fc --import",
+      "exit_code": 0,
+      "log": "godot_mesh_import.log"
+    },
+    {
+      "name": "godot_mesh_tests",
+      "command": "/opt/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --audio-driver Dummy --path /home/claude/huyen_thoai_fc -s res://tests/auto_mesh/run_mesh_tests.gd",
+      "exit_code": 0,
+      "log": "godot_mesh_runtime.log"
+    },
+    {
+      "name": "godot_render",
+      "command": "xvfb-run -a -s -screen 0 1920x1400x24 /opt/godot/Godot_v4.7.2-stable_linux.x86_64 --audio-driver Dummy --path /home/claude/huyen_thoai_fc --rendering-driver opengl3 -s res://tests/auto_mesh/render_validation.gd",
+      "exit_code": 0,
+      "log": "godot_mesh_runtime.log"
+    },
+    {
+      "name": "godot_deformation_smoke",
+      "command": "xvfb-run -a -s -screen 0 1920x1400x24 /opt/godot/Godot_v4.7.2-stable_linux.x86_64 --audio-driver Dummy --path /home/claude/huyen_thoai_fc --rendering-driver opengl3 -s res://tests/auto_mesh/deformation_smoke_test.gd",
+      "exit_code": 0,
+      "log": "godot_mesh_runtime.log"
+    },
+    {
+      "name": "godot_overlap_mesh",
+      "command": "xvfb-run -a -s -screen 0 1920x1400x24 /opt/godot/Godot_v4.7.2-stable_linux.x86_64 --audio-driver Dummy --path /home/claude/huyen_thoai_fc --rendering-driver opengl3 -s res://tests/character_assembly/overlap_test.gd -- --mesh",
+      "exit_code": 0,
+      "log": "godot_mesh_runtime.log"
+    },
+    {
+      "name": "python_render_compare",
+      "command": "/usr/local/bin/python3 tools/character_factory/auto_mesh/validate_mesh_render.py",
+      "exit_code": 0,
+      "log": "python_mesh.log"
+    },
+    {
+      "name": "python_pack_motion",
+      "command": "/usr/local/bin/python3 tools/character_factory/auto_mesh/pack_mesh_motion.py",
+      "exit_code": 0,
+      "log": "python_mesh.log"
+    },
+    {
+      "name": "python_overlap_compare",
+      "command": "/usr/local/bin/python3 tools/character_factory/character_assembly/validate_overlap.py --src tests/auto_mesh/results/overlap_mesh --out-dir tests/auto_mesh/results",
+      "exit_code": 0,
+      "log": "python_mesh.log"
+    },
+    {
+      "name": "collect_renders",
+      "command": "/usr/local/bin/python3 -c import shutil,sys;r=sys.argv[1];[shutil.copy(f\"{r}/render/{n}\",f\"{r}/{n}\") for n in (\"mesh_rest_render.png\",\"full_character_mesh_overlay.png\",\"mesh_gameplay_scale_preview.png\",\"mesh_multi_instance_preview.png\",\"full_character_mesh_overlay_P14_two_bone.png\")] /home/claude/huyen_thoai_fc/tests/auto_mesh/results",
+      "exit_code": 0,
+      "log": "python_mesh.log"
+    }
+  ],
+  "renderer_architecture": {
+    "deformable_polygon2d": [
+      "neck",
+      "torso",
+      "arm_near",
+      "arm_far",
+      "pelvis",
+      "leg_near",
+      "leg_far"
+    ],
+    "rigid_sprite2d": {
+      "head": "head",
+      "boot_near": "foot_near",
+      "boot_far": "foot_far"
+    },
+    "default_mode": "mesh_bound_single (TEMPORARY single-bone binding until Module 06)",
+    "modes": [
+      "rigid",
+      "mesh_rest",
+      "mesh_bound_single",
+      "mesh_smoke_two_bone"
+    ]
+  },
+  "triangulation_method": "conforming constrained Delaunay: scipy.spatial.Delaunay + constraint segment recovery by midpoint insertion; triangles classified after all outline edges exist",
+  "uv_convention": {
+    "space": "texture pixels",
+    "uv_equals_vertex": true,
+    "polygon2d_texture_offset": [
+      0,
+      0
+    ],
+    "polygon2d_texture_scale": [
+      1,
+      1
+    ],
+    "note": "Godot 4.7.2 Polygon2D.uv is in texture pixels (divided by texture size internally); verified by per-part render (M15/M23)"
+  },
+  "geometry_totals": {
+    "vertex_count": 1203,
+    "triangle_count": 1929,
+    "boundary_vertex_count": 463,
+    "internal_vertex_count": 740
+  },
+  "per_part": {
+    "neck": {
+      "vertices": 101,
+      "boundary": 43,
+      "internal": 58,
+      "triangles": 157,
+      "min_angle_deg": 18.87,
+      "min_angle_p05": 27.47,
+      "aspect_max": 4.56,
+      "area_mean_px": 72.2,
+      "area_min_px": 22.75,
+      "quality_distribution": {
+        "<10": 0,
+        "10-20": 2,
+        "20-30": 18,
+        ">=30": 137
+      },
+      "alpha_coverage_ratio": 1.0,
+      "reconstruction_coverage_ratio": 1.0
+    },
+    "torso": {
+      "vertices": 165,
+      "boundary": 66,
+      "internal": 99,
+      "triangles": 262,
+      "min_angle_deg": 10.49,
+      "min_angle_p05": 26.35,
+      "aspect_max": 6.33,
+      "area_mean_px": 226.0,
+      "area_min_px": 49.32,
+      "quality_distribution": {
+        "<10": 0,
+        "10-20": 8,
+        "20-30": 23,
+        ">=30": 231
+      },
+      "alpha_coverage_ratio": 1.0,
+      "reconstruction_coverage_ratio": 1.0
+    },
+    "arm_near": {
+      "vertices": 196,
+      "boundary": 75,
+      "internal": 121,
+      "triangles": 315,
+      "min_angle_deg": 16.42,
+      "min_angle_p05": 24.67,
+      "aspect_max": 5.04,
+      "area_mean_px": 122.1,
+      "area_min_px": 26.27,
+      "quality_distribution": {
+        "<10": 0,
+        "10-20": 6,
+        "20-30": 27,
+        ">=30": 282
+      },
+      "alpha_coverage_ratio": 1.0,
+      "reconstruction_coverage_ratio": 1.0
+    },
+    "arm_far": {
+      "vertices": 149,
+      "boundary": 65,
+      "internal": 84,
+      "triangles": 231,
+      "min_angle_deg": 16.94,
+      "min_angle_p05": 25.59,
+      "aspect_max": 4.29,
+      "area_mean_px": 130.9,
+      "area_min_px": 21.0,
+      "quality_distribution": {
+        "<10": 0,
+        "10-20": 1,
+        "20-30": 29,
+        ">=30": 201
+      },
+      "alpha_coverage_ratio": 1.0,
+      "reconstruction_coverage_ratio": 1.0
+    },
+    "pelvis": {
+      "vertices": 203,
+      "boundary": 68,
+      "internal": 135,
+      "triangles": 336,
+      "min_angle_deg": 21.1,
+      "min_angle_p05": 27.44,
+      "aspect_max": 4.45,
+      "area_mean_px": 150.3,
+      "area_min_px": 24.5,
+      "quality_distribution": {
+        "<10": 0,
+        "10-20": 0,
+        "20-30": 56,
+        ">=30": 280
+      },
+      "alpha_coverage_ratio": 1.0,
+      "reconstruction_coverage_ratio": 1.0
+    },
+    "leg_near": {
+      "vertices": 219,
+      "boundary": 79,
+      "internal": 140,
+      "triangles": 357,
+      "min_angle_deg": 21.22,
+      "min_angle_p05": 28.15,
+      "aspect_max": 3.67,
+      "area_mean_px": 110.6,
+      "area_min_px": 29.91,
+      "quality_distribution": {
+        "<10": 0,
+        "10-20": 0,
+        "20-30": 29,
+        ">=30": 328
+      },
+      "alpha_coverage_ratio": 1.0,
+      "reconstruction_coverage_ratio": 1.0
+    },
+    "leg_far": {
+      "vertices": 170,
+      "boundary": 67,
+      "internal": 103,
+      "triangles": 271,
+      "min_angle_deg": 15.22,
+      "min_angle_p05": 23.3,
+      "aspect_max": 4.05,
+      "area_mean_px": 142.9,
+      "area_min_px": 32.26,
+      "quality_distribution": {
+        "<10": 0,
+        "10-20": 5,
+        "20-30": 39,
+        ">=30": 227
+      },
+      "alpha_coverage_ratio": 1.0,
+      "reconstruction_coverage_ratio": 1.0
+    }
+  },
+  "tests": [
+    {
+      "id": "M00",
+      "name": "Module 05 scenes load and build",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "AutoMeshPreview.tscn": {
+          "loaded": true,
+          "mesh_characters": 1,
+          "valid": 1
+        },
+        "MeshBaseCharacter.tscn": {
+          "loaded": true,
+          "mesh_characters": 1,
+          "valid": 1
+        },
+        "MeshMultiInstanceTest.tscn": {
+          "loaded": true,
+          "mesh_characters": 22,
+          "valid": 22
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M01",
+      "name": "Mesh definition validation",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "errors": [],
+        "meshes": 7,
+        "negative_cases": {
+          "missing_key_rejected": true,
+          "out_of_range_index_rejected": true,
+          "uv_length_mismatch_rejected": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M02",
+      "name": "Texture hash consistency",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "mismatch": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M03",
+      "name": "Character origin consistency",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "character": "(662.7816, 1217.0)",
+        "character_definition_hash_matches": true,
+        "mesh": "(662.7816, 1217.0)",
+        "skeleton": "(662.7816, 1217.0)"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M04",
+      "name": "Skeleton definition consistency",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "skeleton_hash_matches": true,
+        "validate_skeleton": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M05",
+      "name": "Renderer count: 7 mesh, 3 rigid",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "rigid": [
+          "boot_far",
+          "boot_near",
+          "head"
+        ],
+        "validate_renderer": {
+          "errors": [],
+          "mesh_parts": 7,
+          "passed": true,
+          "rigid_parts": 3
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M06",
+      "name": "Contour validity",
+      "python_geometry": "PASS",
+      "godot_runtime": "N/A",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M07",
+      "name": "Boundary vertex validity",
+      "python_geometry": "PASS",
+      "godot_runtime": "N/A",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M08",
+      "name": "Internal vertex validity",
+      "python_geometry": "PASS",
+      "godot_runtime": "N/A",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M09",
+      "name": "Triangle index validity",
+      "python_geometry": "PASS",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "godot_details": {
+        "arm_far": {
+          "internal": 84,
+          "min_triangle_area": 21.0,
+          "triangles": 231,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 149
+        },
+        "arm_near": {
+          "internal": 121,
+          "min_triangle_area": 26.2692184448242,
+          "triangles": 315,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 196
+        },
+        "leg_far": {
+          "internal": 103,
+          "min_triangle_area": 32.2635650634766,
+          "triangles": 271,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 170
+        },
+        "leg_near": {
+          "internal": 140,
+          "min_triangle_area": 29.9068031311035,
+          "triangles": 357,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 219
+        },
+        "neck": {
+          "internal": 58,
+          "min_triangle_area": 22.75,
+          "triangles": 157,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 101
+        },
+        "pelvis": {
+          "internal": 135,
+          "min_triangle_area": 24.5,
+          "triangles": 336,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 203
+        },
+        "torso": {
+          "internal": 99,
+          "min_triangle_area": 49.3174819946289,
+          "triangles": 262,
+          "uv_minus_vertex_max": 0.0,
+          "vertices": 165
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M10",
+      "name": "No degenerate triangles",
+      "python_geometry": "PASS",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "godot_details": {},
+      "status": "PASS"
+    },
+    {
+      "id": "M11",
+      "name": "No duplicate triangles",
+      "python_geometry": "PASS",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "godot_details": {},
+      "status": "PASS"
+    },
+    {
+      "id": "M12",
+      "name": "Triangle winding consistency",
+      "python_geometry": "PASS",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "godot_details": {},
+      "status": "PASS"
+    },
+    {
+      "id": "M13",
+      "name": "Mesh coverage validation",
+      "python_geometry": "PASS",
+      "godot_runtime": "N/A",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M14",
+      "name": "UV array length",
+      "python_geometry": "PASS",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "godot_details": {},
+      "status": "PASS"
+    },
+    {
+      "id": "M15",
+      "name": "UV coordinate correctness",
+      "python_geometry": "PASS",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "godot_details": {},
+      "status": "PASS"
+    },
+    {
+      "id": "M16",
+      "name": "Joint region vertex density",
+      "python_geometry": "PASS",
+      "godot_runtime": "N/A",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "neck": "PASS",
+        "torso": "PASS",
+        "arm_near": "PASS",
+        "arm_far": "PASS",
+        "pelvis": "PASS",
+        "leg_near": "PASS",
+        "leg_far": "PASS"
+      },
+      "python_details": {
+        "neck": {
+          "head_neck": {
+            "vertices_in_radius": 62,
+            "rows": 3,
+            "radius_px": 54.3,
+            "inside_domain": true
+          },
+          "neck_torso": {
+            "vertices_in_radius": 63,
+            "rows": 1,
+            "radius_px": 55.2,
+            "inside_domain": true
+          }
+        },
+        "torso": {
+          "collar": {
+            "vertices_in_radius": 15,
+            "rows": 0,
+            "radius_px": 44.62,
+            "inside_domain": false
+          },
+          "shoulder_near": {
+            "vertices_in_radius": 76,
+            "rows": 2,
+            "radius_px": 133.75,
+            "inside_domain": true
+          },
+          "shoulder_far": {
+            "vertices_in_radius": 37,
+            "rows": 1,
+            "radius_px": 103.75,
+            "inside_domain": false
+          },
+          "chest": {
+            "vertices_in_radius": 24,
+            "rows": 1,
+            "radius_px": 61.35,
+            "inside_domain": true
+          },
+          "abdomen": {
+            "vertices_in_radius": 40,
+            "rows": 3,
+            "radius_px": 79.27,
+            "inside_domain": true
+          },
+          "waist": {
+            "vertices_in_radius": 9,
+            "rows": 1,
+            "radius_px": 38.5,
+            "inside_domain": true
+          }
+        },
+        "arm_near": {
+          "shoulder_near": {
+            "vertices_in_radius": 41,
+            "rows": 2,
+            "radius_px": 56.0,
+            "inside_domain": true
+          },
+          "elbow_near": {
+            "vertices_in_radius": 105,
+            "rows": 5,
+            "radius_px": 90.9,
+            "inside_domain": true
+          },
+          "wrist_near": {
+            "vertices_in_radius": 39,
+            "rows": 3,
+            "radius_px": 50.5,
+            "inside_domain": true
+          }
+        },
+        "arm_far": {
+          "shoulder_far": {
+            "vertices_in_radius": 26,
+            "rows": 2,
+            "radius_px": 42.75,
+            "inside_domain": true
+          },
+          "elbow_far": {
+            "vertices_in_radius": 68,
+            "rows": 5,
+            "radius_px": 76.05,
+            "inside_domain": true
+          },
+          "wrist_far": {
+            "vertices_in_radius": 30,
+            "rows": 3,
+            "radius_px": 46.0,
+            "inside_domain": true
+          }
+        },
+        "pelvis": {
+          "waist": {
+            "vertices_in_radius": 39,
+            "rows": 2,
+            "radius_px": 63.75,
+            "inside_domain": true
+          },
+          "hip_near": {
+            "vertices_in_radius": 89,
+            "rows": 4,
+            "radius_px": 92.4,
+            "inside_domain": true
+          },
+          "hip_far": {
+            "vertices_in_radius": 71,
+            "rows": 4,
+            "radius_px": 83.7,
+            "inside_domain": true
+          },
+          "crotch": {
+            "vertices_in_radius": 25,
+            "rows": 1,
+            "radius_px": 51.48,
+            "inside_domain": true
+          }
+        },
+        "leg_near": {
+          "hip_near": {
+            "vertices_in_radius": 0,
+            "rows": 0,
+            "radius_px": 22.2,
+            "inside_domain": false
+          },
+          "knee_near": {
+            "vertices_in_radius": 148,
+            "rows": 5,
+            "radius_px": 116.55,
+            "inside_domain": true
+          },
+          "ankle_near": {
+            "vertices_in_radius": 41,
+            "rows": 2,
+            "radius_px": 51.25,
+            "inside_domain": true
+          }
+        },
+        "leg_far": {
+          "hip_far": {
+            "vertices_in_radius": 24,
+            "rows": 3,
+            "radius_px": 46.5,
+            "inside_domain": true
+          },
+          "knee_far": {
+            "vertices_in_radius": 114,
+            "rows": 5,
+            "radius_px": 116.1,
+            "inside_domain": true
+          },
+          "ankle_far": {
+            "vertices_in_radius": 11,
+            "rows": 2,
+            "radius_px": 27.75,
+            "inside_domain": true
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M17",
+      "name": "Pelvis region topology",
+      "python_geometry": "PASS",
+      "godot_runtime": "N/A",
+      "godot_rendering": "N/A",
+      "python_parts": {
+        "pelvis": "PASS"
+      },
+      "python_details": {
+        "pelvis": {
+          "region_vertex_counts": {
+            "region:waist": 65,
+            "region:hip_near_deformation": 89,
+            "region:central_pelvis": 22,
+            "region:near_shorts_leg": 61,
+            "region:crotch_transition": 24,
+            "region:far_shorts_leg": 55,
+            "region:hip_far_deformation": 71
+          },
+          "seam_vertices": 5,
+          "triangles_crossing_inseam_below_seam_top": 0,
+          "near_far_orientation_ok": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M18",
+      "name": "Polygon2D actual runtime build",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "assembly": [],
+        "errors": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M19",
+      "name": "Skeleton binding smoke test",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "errors": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M20",
+      "name": "Single bone binding versus rigid renderer",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "PASS",
+      "godot_details": {
+        "cases": 16,
+        "max_px": 0.000215791864320636
+      },
+      "render_details": {
+        "neck": {
+          "identical": false,
+          "changed_px": 28,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 1,
+          "alpha_mae": 8.902930081474528e-06,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "torso": {
+          "identical": false,
+          "changed_px": 149,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 1,
+          "alpha_mae": 2.225732520368632e-05,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "arm_near": {
+          "identical": false,
+          "changed_px": 70,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 1,
+          "alpha_mae": 1.3354395122211792e-05,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "arm_far": {
+          "identical": false,
+          "changed_px": 48,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 1,
+          "alpha_mae": 7.631082926978168e-06,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "pelvis": {
+          "identical": false,
+          "changed_px": 92,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 1,
+          "alpha_mae": 1.2718471544963613e-05,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "leg_near": {
+          "identical": false,
+          "changed_px": 50,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 1,
+          "alpha_mae": 5.7233121952336254e-06,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "leg_far": {
+          "identical": false,
+          "changed_px": 47,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 1,
+          "alpha_mae": 8.902930081474528e-06,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M21",
+      "name": "Arm two-bone deformation smoke test",
+      "python_geometry": "N/A",
+      "godot_runtime": "N/A",
+      "godot_rendering": "PASS",
+      "render_details": {
+        "status": "PASS",
+        "gpu_matches_cpu_skinning": true,
+        "texture_bends": true,
+        "no_duplication_or_loss_up_to_60deg": true,
+        "inverted_triangles_by_angle": {
+          "0": 0,
+          "15": 0,
+          "30": 0,
+          "45": 0,
+          "60": 0,
+          "90": 6
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M22",
+      "name": "Leg two-bone deformation smoke test",
+      "python_geometry": "N/A",
+      "godot_runtime": "N/A",
+      "godot_rendering": "PASS",
+      "render_details": {
+        "status": "PASS",
+        "gpu_matches_cpu_skinning": true,
+        "texture_bends": true,
+        "no_duplication_or_loss_up_to_60deg": true,
+        "inverted_triangles_by_angle": {
+          "0": 0,
+          "15": 0,
+          "30": 0,
+          "45": 0,
+          "60": 0,
+          "90": 5
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M23",
+      "name": "Per-part Rest Pose rendering",
+      "python_geometry": "N/A",
+      "godot_runtime": "N/A",
+      "godot_rendering": "PASS",
+      "render_details": {
+        "neck": {
+          "identical": true,
+          "changed_px": 0,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 0,
+          "alpha_mae": 0.0,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "torso": {
+          "identical": true,
+          "changed_px": 0,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 0,
+          "alpha_mae": 0.0,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "arm_near": {
+          "identical": true,
+          "changed_px": 0,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 0,
+          "alpha_mae": 0.0,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "arm_far": {
+          "identical": true,
+          "changed_px": 0,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 0,
+          "alpha_mae": 0.0,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "pelvis": {
+          "identical": true,
+          "changed_px": 0,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 0,
+          "alpha_mae": 0.0,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "leg_near": {
+          "identical": true,
+          "changed_px": 0,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 0,
+          "alpha_mae": 0.0,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        },
+        "leg_far": {
+          "identical": true,
+          "changed_px": 0,
+          "changed_px_gt2": 0,
+          "max_channel_diff": 0,
+          "alpha_mae": 0.0,
+          "missing_px_vs_reference": 0,
+          "extra_px_vs_reference": 0,
+          "silhouette_iou": 1.0,
+          "status": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M24",
+      "name": "Full character Rest Pose rendering",
+      "python_geometry": "N/A",
+      "godot_runtime": "N/A",
+      "godot_rendering": "PASS",
+      "render_details": {
+        "identical": true,
+        "changed_px": 0,
+        "changed_px_gt2": 0,
+        "max_channel_diff": 0,
+        "alpha_mae": 0.0,
+        "missing_px_vs_reference": 0,
+        "extra_px_vs_reference": 0,
+        "silhouette_iou": 1.0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M25",
+      "name": "Rest Pose reset",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "max_vertex_drift_px": 9.6505056717433e-05
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M26",
+      "name": "Renderer rebuild without duplicates",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "bone2d": 22,
+        "polygon2d": 7,
+        "render_roots": 1,
+        "renderer_valid": true,
+        "skeleton2d": 1,
+        "sprite2d": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M27",
+      "name": "22-instance independence",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "A_arm_bent": true,
+        "A_leg_untouched": true,
+        "B_leg_bent": true,
+        "build_22_ms": 82.643,
+        "distinct_polygon2d": 154,
+        "distinct_skeletons": 22,
+        "mesh_definition_shared": true,
+        "mutation_isolated": true,
+        "others_unchanged": true,
+        "scene_nodes": 968,
+        "scene_triangles": 42438,
+        "scene_vertices": 26466,
+        "textures_shared": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M28",
+      "name": "CharacterDepthSorter regression",
+      "python_geometry": "N/A",
+      "godot_runtime": "N/A",
+      "godot_rendering": "PASS",
+      "render_details": {
+        "A_naive": {
+          "renders": 1,
+          "overlap_px": 4071,
+          "violation_px": 1930,
+          "renders_with_violation": [
+            "A_naive"
+          ]
+        },
+        "A_sorted": {
+          "renders": 1,
+          "overlap_px": 4071,
+          "violation_px": 0,
+          "renders_with_violation": []
+        },
+        "B_naive": {
+          "renders": 1,
+          "overlap_px": 6608,
+          "violation_px": 2988,
+          "renders_with_violation": [
+            "B_naive"
+          ]
+        },
+        "B_sorted": {
+          "renders": 1,
+          "overlap_px": 6608,
+          "violation_px": 0,
+          "renders_with_violation": []
+        },
+        "C_naive": {
+          "renders": 24,
+          "overlap_px": 105943,
+          "violation_px": 42048,
+          "renders_with_violation": [
+            "case_C_naive_f00",
+            "case_C_naive_f01",
+            "case_C_naive_f02",
+            "case_C_naive_f03",
+            "case_C_naive_f04",
+            "case_C_naive_f05",
+            "case_C_naive_f06",
+            "case_C_naive_f07",
+            "case_C_naive_f08",
+            "case_C_naive_f09",
+            "case_C_naive_f10",
+            "case_C_naive_f11",
+            "case_C_naive_f12",
+            "case_C_naive_f14",
+            "case_C_naive_f15",
+            "case_C_naive_f16",
+            "case_C_naive_f17",
+            "case_C_naive_f18",
+            "case_C_naive_f19",
+            "case_C_naive_f20",
+            "case_C_naive_f21",
+            "case_C_naive_f22",
+            "case_C_naive_f23"
+          ]
+        },
+        "C_sorted": {
+          "renders": 24,
+          "overlap_px": 105943,
+          "violation_px": 0,
+          "renders_with_violation": []
+        },
+        "D_naive": {
+          "renders": 1,
+          "overlap_px": 4524,
+          "violation_px": 17,
+          "renders_with_violation": [
+            "D_naive"
+          ]
+        },
+        "D_sorted": {
+          "renders": 1,
+          "overlap_px": 4524,
+          "violation_px": 0,
+          "renders_with_violation": []
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M29",
+      "name": "GIF validation",
+      "python_geometry": "N/A",
+      "godot_runtime": "N/A",
+      "godot_rendering": "PASS",
+      "render_details": {
+        "mesh_arm_near_test.gif": {
+          "n_frames": 48,
+          "distinct_frames": 48,
+          "frame_duration_ms": 60,
+          "total_duration_ms": 2880,
+          "size": [
+            1396,
+            460
+          ],
+          "passed": true,
+          "sha256": "3e2583db559289b62113ff92cc31b599c497e04505b61f65dee5e868b2a50f07"
+        },
+        "mesh_leg_near_test.gif": {
+          "n_frames": 48,
+          "distinct_frames": 48,
+          "frame_duration_ms": 60,
+          "total_duration_ms": 2880,
+          "size": [
+            1396,
+            460
+          ],
+          "passed": true,
+          "sha256": "6ab8a077f15a9869719a175008c105975e6824df445735cc052eac83ff7dac77"
+        },
+        "mesh_torso_test.gif": {
+          "n_frames": 48,
+          "distinct_frames": 25,
+          "frame_duration_ms": 60,
+          "total_duration_ms": 2880,
+          "size": [
+            1396,
+            460
+          ],
+          "passed": true,
+          "sha256": "72a7fa0563085dee41a724e5e5d89200d7b73d62be40a9c2656129e0e18c20c5"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "M30",
+      "name": "Module 04 regression",
+      "python_geometry": "N/A",
+      "godot_runtime": "PASS",
+      "godot_rendering": "N/A",
+      "godot_details": {
+        "godot_pass": 29,
+        "godot_fail": 0,
+        "not_tested": 0
+      },
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "python_geometry": {
+      "PASS": 12,
+      "FAIL": 0,
+      "NOT_TESTED": 0
+    },
+    "godot_runtime": {
+      "PASS": 19,
+      "FAIL": 0,
+      "NOT_TESTED": 0
+    },
+    "godot_rendering": {
+      "PASS": 7,
+      "FAIL": 0,
+      "NOT_TESTED": 0
+    }
+  },
+  "overall": {
+    "PASS": 31,
+    "FAIL": 0,
+    "NOT_TESTED": 0
+  },
+  "anatomical_joint_coverage": {
+    "head_neck": {
+      "status": "OK",
+      "issue_classes": [],
+      "deficit": null
+    },
+    "neck_torso": {
+      "status": "OK",
+      "issue_classes": [],
+      "deficit": null
+    },
+    "shoulder_near": {
+      "status": "OK",
+      "issue_classes": [],
+      "deficit": null
+    },
+    "shoulder_far": {
+      "status": "OK",
+      "issue_classes": [],
+      "deficit": null
+    },
+    "waist": {
+      "status": "OK",
+      "issue_classes": [],
+      "deficit": null
+    },
+    "hip_near": {
+      "status": "TEXTURE_COVERAGE_DEFICIT",
+      "issue_classes": [
+        "C_texture_coverage",
+        "A_topology_no_joint_rows"
+      ],
+      "deficit": {
+        "distance_joint_to_child_texture_px": 27.5,
+        "missing_strip_length_px": 34.8,
+        "child_width_px": 29.0,
+        "estimated_missing_area_px": 1007,
+        "region_needed_source": [
+          [
+            589.2023849492037,
+            829.2315837224693
+          ],
+          [
+            561.9297810598708,
+            819.3723202055759
+          ],
+          [
+            573.7438985499415,
+            786.6922172692201
+          ],
+          [
+            601.0165024392744,
+            796.5514807861135
+          ]
+        ],
+        "proposal": "extend the hidden part of leg_near (inside pelvis) toward the anatomical joint as a NEW versioned reconstruction (keep V2 baseline), or let pelvis's mesh cover the seam with leg_near's bone influence (Module 06)"
+      }
+    },
+    "hip_far": {
+      "status": "OK",
+      "issue_classes": [],
+      "deficit": null
+    },
+    "ankle_near": {
+      "status": "OK",
+      "issue_classes": [],
+      "deficit": null
+    },
+    "ankle_far": {
+      "status": "OK",
+      "issue_classes": [],
+      "deficit": null
+    }
+  },
+  "analytic_bend_geometry_test": {
+    "arm_near": {
+      "0": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 16.422914173193252,
+        "area_ratio_min": 1.0
+      },
+      "15": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 16.422914173193252,
+        "area_ratio_min": 0.79588800056009
+      },
+      "30": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 16.422914173193252,
+        "area_ratio_min": 0.5874610172263203
+      },
+      "45": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 14.978991762958966,
+        "area_ratio_min": 0.3758611669177772
+      },
+      "60": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 8.43294341247304,
+        "area_ratio_min": 0.16223489412342265
+      },
+      "90": {
+        "inverted_triangles": 6,
+        "min_angle_deg": 1.1134189969547088,
+        "area_ratio_min": 0.02529052469834103
+      }
+    },
+    "arm_far": {
+      "0": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 16.93626614818586,
+        "area_ratio_min": 0.9999999999999996
+      },
+      "15": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 16.936266148185773,
+        "area_ratio_min": 0.7849138702938435
+      },
+      "30": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 16.936266148185926,
+        "area_ratio_min": 0.5806025624080942
+      },
+      "45": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 15.09772612030692,
+        "area_ratio_min": 0.3668343214687145
+      },
+      "60": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 6.916234806917685,
+        "area_ratio_min": 0.1515331081774255
+      },
+      "90": {
+        "inverted_triangles": 6,
+        "min_angle_deg": 1.064791551603923,
+        "area_ratio_min": 0.010962082029928719
+      }
+    },
+    "leg_near": {
+      "0": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 21.216928657328392,
+        "area_ratio_min": 0.9999999999999989
+      },
+      "15": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 20.150719100855966,
+        "area_ratio_min": 0.8210231211526722
+      },
+      "30": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 15.685330297407694,
+        "area_ratio_min": 0.6405636496338722
+      },
+      "45": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 11.211424291321014,
+        "area_ratio_min": 0.45893248083125177
+      },
+      "60": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 6.737277297374318,
+        "area_ratio_min": 0.2764413231482297
+      },
+      "90": {
+        "inverted_triangles": 2,
+        "min_angle_deg": 0.8321671780989323,
+        "area_ratio_min": 0.01621833300614048
+      }
+    },
+    "leg_far": {
+      "0": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 15.215648684859772,
+        "area_ratio_min": 0.9999999999999989
+      },
+      "15": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 15.215648684859772,
+        "area_ratio_min": 0.7748766446959248
+      },
+      "30": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 15.215648684859772,
+        "area_ratio_min": 0.5715163597794128
+      },
+      "45": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 14.074572206164671,
+        "area_ratio_min": 0.38534602080609065
+      },
+      "60": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 8.557256520623369,
+        "area_ratio_min": 0.2117238463673418
+      },
+      "90": {
+        "inverted_triangles": 6,
+        "min_angle_deg": 2.6758925104958826,
+        "area_ratio_min": 0.061401343816237894
+      }
+    },
+    "torso": {
+      "0": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 10.492568922066244,
+        "area_ratio_min": 0.9999999999999994
+      },
+      "15": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 9.685675924723766,
+        "area_ratio_min": 0.8022650504496399
+      },
+      "30": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 8.686558354978175,
+        "area_ratio_min": 0.6114771574001518
+      },
+      "45": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 7.445573085773928,
+        "area_ratio_min": 0.4209992030735811
+      },
+      "60": {
+        "inverted_triangles": 0,
+        "min_angle_deg": 5.903058953131782,
+        "area_ratio_min": 0.22432246583452906
+      },
+      "90": {
+        "inverted_triangles": 6,
+        "min_angle_deg": 1.5369536644325998,
+        "area_ratio_min": 0.02521402515936015
+      }
+    }
+  },
+  "multi_instance": {
+    "multi_rigid": {
+      "build_ms": 34.882,
+      "draw_calls_2d": 221,
+      "frame_ms_median": 16.089,
+      "frame_ms_p95": 22.936,
+      "instances": 22,
+      "mesh_vertices": 0,
+      "nodes": 946,
+      "video_mem_bytes": 28125135
+    },
+    "multi_mesh": {
+      "build_ms": 77.295,
+      "draw_calls_2d": 221,
+      "frame_ms_median": 32.704,
+      "frame_ms_p95": 43.808,
+      "instances": 22,
+      "mesh_vertices": 26466,
+      "nodes": 968,
+      "video_mem_bytes": 29544267
+    }
+  },
+  "visual_quality_review": {
+    "status": "NEEDS_REVIEW (by the user)",
+    "observations_from_godot_renders": [
+      "Rest pose: pixel-identical to Module 04 (M24) and per part (M23).",
+      "Arm (elbow) bends smoothly up to ~60 deg with smoke weights; at 90 deg 6 triangles invert on the inner elbow (TD-16).",
+      "Leg (knee): sock/skin bend with the boot staying attached; the knee outline becomes angular beyond ~75 deg (TD-19).",
+      "Torso lean (spine/chest) bends the shirt; neck/arms follow rigidly because their weights are single-bone in smoke mode."
+    ]
+  },
+  "limitations_for_module06": [
+    "production weights for all 7 meshes",
+    "pelvis cross-influence above the inseam (TD-18)",
+    "near-hip texture deficit (TD-12)",
+    "90 deg inner-joint inversions with naive weights (TD-16)",
+    "knee shape at deep flexion (TD-19)",
+    "performance on a real device (TD-17)"
+  ],
+  "errors_and_warnings": [],
+  "status_legend": {
+    "PASS/FAIL": "executed and measured",
+    "NOT_TESTED": "not executed",
+    "N/A": "not part of this validation category"
+  }
+}

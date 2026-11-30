@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0.0",
+  "units": "degrees, delta relative to rest pose (Bone2D local rotation)",
+  "soft_limits": "preview/editor clamp (optional API clamp_to_soft_limits); NOT applied automatically at runtime",
+  "stress_limits": "upper bound used by stress tests only; hard limits will be decided with the Animation Library",
+  "rotation_sign": "Godot 2D: +Y down, positive rotation = clockwise on screen",
+  "bones": {
+    "root": {
+      "type": "unlimited",
+      "note": "root carries translation/placement only"
+    },
+    "pelvis": {
+      "type": "sym",
+      "label": "pelvis tilt",
+      "soft_deg": [
+        -20,
+        20
+      ],
+      "stress_deg": [
+        -30,
+        30
+      ],
+      "positive_anatomical_motion": "tilt forward",
+      "anatomical_motion_sign": 1,
+      "meaning": "rotation delta +x deg = tilt forward for this bone in the 3/4 right-facing view"
+    },
+    "spine": {
+      "type": "sym",
+      "label": "spine bend",
+      "soft_deg": [
+        -15,
+        15
+      ],
+      "stress_deg": [
+        -25,
+        25
+      ],
+      "positive_anatomical_motion": "lean forward",
+      "anatomical_motion_sign": 1,
+      "meaning": "rotation delta +x deg = lean forward for this bone in the 3/4 right-facing view"
+    },
+    "chest": {
+      "type": "sym",
+      "label": "chest tilt",
+      "soft_deg": [
+        -20,
+        20
+      ],
+      "stress_deg": [
+        -30,
+        30
+      ],
+      "positive_anatomical_motion": "lean forward",
+      "anatomical_motion_sign": 1,
+      "meaning": "rotation delta +x deg = lean forward for this bone in the 3/4 right-facing view"
+    },
+    "neck": {
+      "type": "sym",
+      "label": "neck tilt",
+      "soft_deg": [
+        -10,
+        10
+      ],
+      "stress_deg": [
+        -15,
+        15
+      ],
+      "positive_anatomical_motion": "nod forward",
+      "anatomical_motion_sign": 1,
+      "meaning": "rotation delta +x deg = nod forward for this bone in the 3/4 right-facing view"
+    },
+    "head": {
+      "type": "sym",
+      "label": "head tilt",
+      "soft_deg": [
+        -15,
+        15
+      ],
+      "stress_deg": [
+        -25,
+        25
+      ],
+      "positive_anatomical_motion": "tilt forward (toward facing direction)",
+      "anatomical_motion_sign": 1,
+      "meaning": "rotation delta +x deg = tilt forward (toward facing direction) for this bone in the 3/4 right-facing view"
+    },
+    "shoulder_near": {
+      "type": "sym",
+      "label": "shoulder control",
+      "soft_deg": [
+        -15,
+        15
+      ],
+      "stress_deg": [
+        -20,
+        20
+      ],
+      "positive_anatomical_motion": "shrug up",
+      "anatomical_motion_sign": 1,
+      "meaning": "rotation delta +x deg = shrug up for this bone in the 3/4 right-facing view"
+    },
+    "upper_arm_near": {
+      "type": "sym",
+      "label": "upper arm swing",
+      "soft_deg": [
+        -30,
+        30
+      ],
+      "stress_deg": [
+        -45,
+        45
+      ],
+      "positive_anatomical_motion": "arm raise forward",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = arm raise forward for this bone in the 3/4 right-facing view"
+    },
+    "forearm_near": {
+      "type": "flex",
+      "label": "elbow flexion",
+      "soft_deg": [
+        -90,
+        5
+      ],
+      "stress_deg": [
+        -120,
+        5
+      ],
+      "positive_anatomical_motion": "elbow flexion (hand forward/up)",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = elbow flexion (hand forward/up) for this bone in the 3/4 right-facing view"
+    },
+    "hand_near": {
+      "type": "sym",
+      "label": "wrist",
+      "soft_deg": [
+        -20,
+        20
+      ],
+      "stress_deg": [
+        -30,
+        30
+      ],
+      "positive_anatomical_motion": "wrist up",
+      "anatomical_motion_sign": 1,
+      "meaning": "rotation delta +x deg = wrist up for this bone in the 3/4 right-facing view"
+    },
+    "shoulder_far": {
+      "type": "sym",
+      "label": "shoulder control",
+      "soft_deg": [
+        -15,
+        15
+      ],
+      "stress_deg": [
+        -20,
+        20
+      ],
+      "positive_anatomical_motion": "shrug up",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = shrug up for this bone in the 3/4 right-facing view"
+    },
+    "upper_arm_far": {
+      "type": "sym",
+      "label": "upper arm swing",
+      "soft_deg": [
+        -30,
+        30
+      ],
+      "stress_deg": [
+        -45,
+        45
+      ],
+      "positive_anatomical_motion": "arm raise forward",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = arm raise forward for this bone in the 3/4 right-facing view"
+    },
+    "forearm_far": {
+      "type": "flex",
+      "label": "elbow flexion",
+      "soft_deg": [
+        -90,
+        5
+      ],
+      "stress_deg": [
+        -120,
+        5
+      ],
+      "positive_anatomical_motion": "elbow flexion (hand forward/up)",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = elbow flexion (hand forward/up) for this bone in the 3/4 right-facing view"
+    },
+    "hand_far": {
+      "type": "sym",
+      "label": "wrist",
+      "soft_deg": [
+        -20,
+        20
+      ],
+      "stress_deg": [
+        -30,
+        30
+      ],
+      "positive_anatomical_motion": "wrist up",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = wrist up for this bone in the 3/4 right-facing view"
+    },
+    "thigh_near": {
+      "type": "sym",
+      "label": "hip swing",
+      "soft_deg": [
+        -30,
+        30
+      ],
+      "stress_deg": [
+        -60,
+        60
+      ],
+      "positive_anatomical_motion": "thigh lift / hip flexion (knee forward/up)",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = thigh lift / hip flexion (knee forward/up) for this bone in the 3/4 right-facing view"
+    },
+    "shin_near": {
+      "type": "flex",
+      "label": "knee flexion",
+      "soft_deg": [
+        -5,
+        100
+      ],
+      "stress_deg": [
+        -5,
+        130
+      ],
+      "positive_anatomical_motion": "knee flexion (foot backward/up)",
+      "anatomical_motion_sign": 1,
+      "meaning": "rotation delta +x deg = knee flexion (foot backward/up) for this bone in the 3/4 right-facing view"
+    },
+    "foot_near": {
+      "type": "sym",
+      "label": "ankle",
+      "soft_deg": [
+        -20,
+        20
+      ],
+      "stress_deg": [
+        -30,
+        30
+      ],
+      "positive_anatomical_motion": "dorsiflexion (toes up)",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = dorsiflexion (toes up) for this bone in the 3/4 right-facing view"
+    },
+    "toe_near": {
+      "type": "sym",
+      "label": "toe",
+      "soft_deg": [
+        -15,
+        15
+      ],
+      "stress_deg": [
+        -25,
+        25
+      ],
+      "positive_anatomical_motion": "toe up",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = toe up for this bone in the 3/4 right-facing view"
+    },
+    "thigh_far": {
+      "type": "sym",
+      "label": "hip swing",
+      "soft_deg": [
+        -30,
+        30
+      ],
+      "stress_deg": [
+        -60,
+        60
+      ],
+      "positive_anatomical_motion": "thigh lift / hip flexion (knee forward/up)",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = thigh lift / hip flexion (knee forward/up) for this bone in the 3/4 right-facing view"
+    },
+    "shin_far": {
+      "type": "flex",
+      "label": "knee flexion",
+      "soft_deg": [
+        -5,
+        100
+      ],
+      "stress_deg": [
+        -5,
+        130
+      ],
+      "positive_anatomical_motion": "knee flexion (foot backward/up)",
+      "anatomical_motion_sign": 1,
+      "meaning": "rotation delta +x deg = knee flexion (foot backward/up) for this bone in the 3/4 right-facing view"
+    },
+    "foot_far": {
+      "type": "sym",
+      "label": "ankle",
+      "soft_deg": [
+        -20,
+        20
+      ],
+      "stress_deg": [
+        -30,
+        30
+      ],
+      "positive_anatomical_motion": "dorsiflexion (toes up)",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = dorsiflexion (toes up) for this bone in the 3/4 right-facing view"
+    },
+    "toe_far": {
+      "type": "sym",
+      "label": "toe",
+      "soft_deg": [
+        -15,
+        15
+      ],
+      "stress_deg": [
+        -25,
+        25
+      ],
+      "positive_anatomical_motion": "toe up",
+      "anatomical_motion_sign": -1,
+      "meaning": "rotation delta -x deg = toe up for this bone in the 3/4 right-facing view"
+    }
+  }
+}

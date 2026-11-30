@@ -1,0 +1,47 @@
+{
+ "hard_constraints": {
+  "non_negative": true,
+  "normalized": true,
+  "max_influences_le_4": true,
+  "finite": true,
+  "anchors_max_deviation": {
+   "neck": 0.0,
+   "torso": 0.0,
+   "arm_near": 0.0,
+   "arm_far": 0.0,
+   "pelvis": 0.0,
+   "leg_near": 0.0,
+   "leg_far": 0.0
+  },
+  "cross_leg_leakage": {
+   "pelvis_near_shorts_max_thigh_far_weight": 0.0,
+   "pelvis_far_shorts_max_thigh_near_weight": 0.0,
+   "arm_near_cross_side_weight_max": 0.0,
+   "arm_far_cross_side_weight_max": 0.0,
+   "leg_near_cross_side_weight_max": 0.0,
+   "leg_far_cross_side_weight_max": 0.0
+  },
+  "inseam_other_leg_max_disp_px": 0.0,
+  "godot_unorm16_exact": "PASS",
+  "production_inversions_training": 7,
+  "inversion_refine": {
+   "rounds": [
+    {
+     "energy_initial": 218263.53499914348,
+     "energy_final": 218105.67347093738,
+     "iterations": 200,
+     "evaluations": 215,
+     "converged": false,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "seconds": 183.4,
+     "variables": 1783,
+     "w_inversion": 1600.0,
+     "training_production_inversions_after": 0
+    }
+   ]
+  }
+ },
+ "joint_limits": "skeleton_definition.json joint_limits unchanged (soft_deg production, stress_deg stress); no test angle reduced",
+ "skeleton": "22 Bone2D unchanged (D09)",
+ "rigid_parts": "head, boot_near, boot_far stay Sprite2D (D10)"
+}

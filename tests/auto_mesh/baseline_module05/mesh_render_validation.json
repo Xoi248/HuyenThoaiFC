@@ -1,0 +1,688 @@
+{
+ "M24": {
+  "status": "PASS",
+  "metrics": {
+   "size_godot": [
+    1254,
+    1254
+   ],
+   "size_reference": [
+    1254,
+    1254
+   ],
+   "position": {
+    "best_shift_px": [
+     0,
+     0
+    ],
+    "mismatch_at_zero": 0,
+    "mismatch_at_best": 0,
+    "ok": true
+   },
+   "silhouette": {
+    "mismatch_px": 0,
+    "godot_only": 0,
+    "reference_only": 0,
+    "ok": true,
+    "iou": 1.0
+   },
+   "opaque": {
+    "pixels": 45978,
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "mean_signed_rgb": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ok": true
+   },
+   "import": {
+    "global_bias_rgb": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ok": true,
+    "hint": "a global bias points to colour-space / lossy import, not placement"
+   },
+   "aa_edge": {
+    "pixels": 325302,
+    "alpha_mean_abs": 0.0,
+    "alpha_p99": 0.0,
+    "ok": true
+   },
+   "blending": {
+    "pixels": 7120,
+    "mae_vs_straight": 0.0,
+    "mae_vs_premultiplied": 9.743681611221268,
+    "godot_output_looks": "straight"
+   },
+   "visual_on_checker": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "p999": 0.0
+   },
+   "bounding_box": {
+    "godot": [
+     374,
+     50,
+     886,
+     1217
+    ],
+    "reference": [
+     374,
+     50,
+     886,
+     1217
+    ],
+    "diff": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "ground_contact": {
+    "godot": {
+     "lowest_row": 1216,
+     "contact_x_min": 509,
+     "contact_x_max": 584
+    },
+    "reference": {
+     "lowest_row": 1216,
+     "contact_x_min": 509,
+     "contact_x_max": 584
+    },
+    "lowest_row_diff": 0
+   },
+   "global": {
+    "alpha_mae": 0.0,
+    "alpha_max": 0.0,
+    "rgb_mae_where_either_visible": 0.0,
+    "max_channel_diff": 0.0,
+    "note": "RGB over semi-transparent pixels is dominated by straight-vs-premultiplied storage; see 'blending'"
+   },
+   "status": "PASS",
+   "pair": {
+    "identical": true,
+    "changed_px": 0,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 0,
+    "alpha_mae": 0.0,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0
+   },
+   "static_mode_identical_to_bound_mode": true
+  }
+ },
+ "M23": {
+  "status": "PASS",
+  "parts": {
+   "neck": {
+    "identical": true,
+    "changed_px": 0,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 0,
+    "alpha_mae": 0.0,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "torso": {
+    "identical": true,
+    "changed_px": 0,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 0,
+    "alpha_mae": 0.0,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "arm_near": {
+    "identical": true,
+    "changed_px": 0,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 0,
+    "alpha_mae": 0.0,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "arm_far": {
+    "identical": true,
+    "changed_px": 0,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 0,
+    "alpha_mae": 0.0,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "pelvis": {
+    "identical": true,
+    "changed_px": 0,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 0,
+    "alpha_mae": 0.0,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "leg_near": {
+    "identical": true,
+    "changed_px": 0,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 0,
+    "alpha_mae": 0.0,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "leg_far": {
+    "identical": true,
+    "changed_px": 0,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 0,
+    "alpha_mae": 0.0,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   }
+  }
+ },
+ "M20": {
+  "status": "PASS",
+  "note": "rotated rigid bone; mesh bound 100% to the same bone vs the rigid Sprite2D. Rotated sampling of a Polygon2D and a Sprite2D are not bit-identical; tolerance IoU >= 0.995",
+  "parts": {
+   "neck": {
+    "identical": false,
+    "changed_px": 28,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 1,
+    "alpha_mae": 8.902930081474528e-06,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "torso": {
+    "identical": false,
+    "changed_px": 149,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 1,
+    "alpha_mae": 2.225732520368632e-05,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "arm_near": {
+    "identical": false,
+    "changed_px": 70,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 1,
+    "alpha_mae": 1.3354395122211792e-05,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "arm_far": {
+    "identical": false,
+    "changed_px": 48,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 1,
+    "alpha_mae": 7.631082926978168e-06,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "pelvis": {
+    "identical": false,
+    "changed_px": 92,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 1,
+    "alpha_mae": 1.2718471544963613e-05,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "leg_near": {
+    "identical": false,
+    "changed_px": 50,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 1,
+    "alpha_mae": 5.7233121952336254e-06,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   },
+   "leg_far": {
+    "identical": false,
+    "changed_px": 47,
+    "changed_px_gt2": 0,
+    "max_channel_diff": 1,
+    "alpha_mae": 8.902930081474528e-06,
+    "missing_px_vs_reference": 0,
+    "extra_px_vs_reference": 0,
+    "silhouette_iou": 1.0,
+    "status": "PASS"
+   }
+  }
+ },
+ "M21": {
+  "status": "PASS",
+  "gpu_matches_cpu_skinning": true,
+  "texture_bends": true,
+  "no_duplication_or_loss_up_to_60deg": true,
+  "inverted_triangles_by_angle": {
+   "0": 0,
+   "15": 0,
+   "30": 0,
+   "45": 0,
+   "60": 0,
+   "90": 6
+  },
+  "cases": {
+   "arm_near_00": {
+    "angle": 0,
+    "gpu_vs_cpu_geometry_iou": 0.9978962678232864,
+    "gpu_only_px": 44,
+    "cpu_only_px": 37,
+    "texture_px": 34993,
+    "texture_px_ratio_vs_rest": 1.0,
+    "changed_px_vs_rest": 0,
+    "inverted_triangles": 0,
+    "end_joint_viewport": [
+     448.615478515625,
+     721.361511230469
+    ]
+   },
+   "arm_near_15": {
+    "angle": 15,
+    "gpu_vs_cpu_geometry_iou": 0.9992192176560915,
+    "gpu_only_px": 17,
+    "cpu_only_px": 13,
+    "texture_px": 35325,
+    "texture_px_ratio_vs_rest": 1.009487611808076,
+    "changed_px_vs_rest": 16260,
+    "inverted_triangles": 0,
+    "end_joint_viewport": [
+     469.014953613281,
+     728.502624511719
+    ]
+   },
+   "arm_near_30": {
+    "angle": 30,
+    "gpu_vs_cpu_geometry_iou": 0.9991903679908067,
+    "gpu_only_px": 17,
+    "cpu_only_px": 14,
+    "texture_px": 35215,
+    "texture_px_ratio_vs_rest": 1.0063441259680508,
+    "changed_px_vs_rest": 24424,
+    "inverted_triangles": 0,
+    "end_joint_viewport": [
+     490.567596435547,
+     730.12060546875
+    ]
+   },
+   "arm_near_45": {
+    "angle": 45,
+    "gpu_vs_cpu_geometry_iou": 0.9992117294655526,
+    "gpu_only_px": 17,
+    "cpu_only_px": 13,
+    "texture_px": 35010,
+    "texture_px_ratio_vs_rest": 1.000485811448004,
+    "changed_px_vs_rest": 29836,
+    "inverted_triangles": 0,
+    "end_joint_viewport": [
+     511.804626464844,
+     726.105224609375
+    ]
+   },
+   "arm_near_60": {
+    "angle": 60,
+    "gpu_vs_cpu_geometry_iou": 0.9992064751626726,
+    "gpu_only_px": 17,
+    "cpu_only_px": 13,
+    "texture_px": 34775,
+    "texture_px_ratio_vs_rest": 0.9937701826079501,
+    "changed_px_vs_rest": 32004,
+    "inverted_triangles": 0,
+    "end_joint_viewport": [
+     531.278747558594,
+     716.730163574219
+    ]
+   },
+   "arm_near_90": {
+    "angle": 90,
+    "gpu_vs_cpu_geometry_iou": 0.9991543686407158,
+    "gpu_only_px": 18,
+    "cpu_only_px": 13,
+    "texture_px": 33875,
+    "texture_px_ratio_vs_rest": 0.9680507530077445,
+    "changed_px_vs_rest": 33314,
+    "inverted_triangles": 6,
+    "end_joint_viewport": [
+     559.840393066406,
+     684.778076171875
+    ]
+   }
+  }
+ },
+ "M22": {
+  "status": "PASS",
+  "gpu_matches_cpu_skinning": true,
+  "texture_bends": true,
+  "no_duplication_or_loss_up_to_60deg": true,
+  "inverted_triangles_by_angle": {
+   "0": 0,
+   "15": 0,
+   "30": 0,
+   "45": 0,
+   "60": 0,
+   "90": 5
+  },
+  "cases": {
+   "leg_near_00": {
+    "angle": 0,
+    "gpu_vs_cpu_geometry_iou": 0.9983028092306913,
+    "gpu_only_px": 45,
+    "cpu_only_px": 22,
+    "texture_px": 36809,
+    "texture_px_ratio_vs_rest": 1.0,
+    "changed_px_vs_rest": 0,
+    "inverted_triangles": 0,
+    "end_joint_viewport": [
+     496.391693115234,
+     1102.51989746094
+    ]
+   },
+   "leg_near_15": {
+    "angle": 15,
+    "gpu_vs_cpu_geometry_iou": 0.9998736224850875,
+    "gpu_only_px": 3,
+    "cpu_only_px": 2,
+    "texture_px": 37282,
+    "texture_px_ratio_vs_rest": 1.0128501181776195,
+    "changed_px_vs_rest": 19776,
+    "inverted_triangles": 0,
+    "end_joint_viewport": [
+     453.037445068359,
+     1085.98815917969
+    ]
+   },
+   "leg_near_30": {
+    "angle": 30,
+    "gpu_vs_cpu_geometry_iou": 0.9998987264855559,
+    "gpu_only_px": 3,
+    "cpu_only_px": 1,
+    "texture_px": 37233,
+    "texture_px_ratio_vs_rest": 1.0115189220027712,
+    "changed_px_vs_rest": 29422,
+    "inverted_triangles": 0,
+    "end_joint_viewport": [
+     415.439208984375,
+     1058.798828125
+    ]
+   },
+   "leg_near_45": {
+    "angle": 45,
+    "gpu_vs_cpu_geometry_iou": 0.9998980969607418,
+    "gpu_only_px": 4,
+    "cpu_only_px": 0,
+    "texture_px": 37043,
+    "texture_px_ratio_vs_rest": 1.0063571409166236,
+    "changed_px_vs_rest": 34156,
+    "inverted_triangles": 0,
+    "end_joint_viewport": [
+     386.1591796875,
+     1022.80487060547
+    ]
+   },
+   "leg_near_60": {
+    "angle": 60,
+    "gpu_vs_cpu_geometry_iou": 0.9999229564190144,
+    "gpu_only_px": 3,
+    "cpu_only_px": 0,
+    "texture_px": 36721,
+    "texture_px_ratio_vs_rest": 0.9976092803390475,
+    "changed_px_vs_rest": 37212,
+    "inverted_triangles": 0,
+    "end_joint_viewport": [
+     367.192779541016,
+     980.459106445312
+    ]
+   },
+   "leg_near_90": {
+    "angle": 90,
+    "gpu_vs_cpu_geometry_iou": 0.9999200511672529,
+    "gpu_only_px": 3,
+    "cpu_only_px": 0,
+    "texture_px": 35481,
+    "texture_px_ratio_vs_rest": 0.963921866934717,
+    "changed_px_vs_rest": 40678,
+    "inverted_triangles": 5,
+    "end_joint_viewport": [
+     364.580047607422,
+     888.49169921875
+    ]
+   }
+  }
+ },
+ "far_side_smoke": {
+  "arm_far": {
+   "status": "PASS",
+   "gpu_matches_cpu_skinning": true,
+   "texture_bends": true,
+   "no_duplication_or_loss_up_to_60deg": true,
+   "inverted_triangles_by_angle": {
+    "0": 0,
+    "15": 0,
+    "30": 0,
+    "45": 0,
+    "60": 0,
+    "90": 5
+   },
+   "cases": {
+    "arm_far_00": {
+     "angle": 0,
+     "gpu_vs_cpu_geometry_iou": 0.9991403821992991,
+     "gpu_only_px": 11,
+     "cpu_only_px": 15,
+     "texture_px": 27408,
+     "texture_px_ratio_vs_rest": 1.0,
+     "changed_px_vs_rest": 0,
+     "inverted_triangles": 0,
+     "end_joint_viewport": [
+      808.483764648438,
+      714.414306640625
+     ]
+    },
+    "arm_far_15": {
+     "angle": 15,
+     "gpu_vs_cpu_geometry_iou": 0.9998674706778875,
+     "gpu_only_px": 4,
+     "cpu_only_px": 0,
+     "texture_px": 27630,
+     "texture_px_ratio_vs_rest": 1.0080998248686515,
+     "changed_px_vs_rest": 14893,
+     "inverted_triangles": 0,
+     "end_joint_viewport": [
+      823.854248046875,
+      701.624877929688
+     ]
+    },
+    "arm_far_30": {
+     "angle": 30,
+     "gpu_vs_cpu_geometry_iou": 0.9998003460668176,
+     "gpu_only_px": 5,
+     "cpu_only_px": 1,
+     "texture_px": 27520,
+     "texture_px_ratio_vs_rest": 1.0040863981319323,
+     "changed_px_vs_rest": 21013,
+     "inverted_triangles": 0,
+     "end_joint_viewport": [
+      835.390869140625,
+      685.293029785156
+     ]
+    },
+    "arm_far_45": {
+     "angle": 45,
+     "gpu_vs_cpu_geometry_iou": 0.9998660774072586,
+     "gpu_only_px": 4,
+     "cpu_only_px": 0,
+     "texture_px": 27373,
+     "texture_px_ratio_vs_rest": 0.9987230005837712,
+     "changed_px_vs_rest": 23974,
+     "inverted_triangles": 0,
+     "end_joint_viewport": [
+      842.307373046875,
+      666.53173828125
+     ]
+    },
+    "arm_far_60": {
+     "angle": 60,
+     "gpu_vs_cpu_geometry_iou": 0.9998313545601727,
+     "gpu_only_px": 5,
+     "cpu_only_px": 0,
+     "texture_px": 27188,
+     "texture_px_ratio_vs_rest": 0.9919731465265615,
+     "changed_px_vs_rest": 25182,
+     "inverted_triangles": 0,
+     "end_joint_viewport": [
+      844.132446289062,
+      646.619689941406
+     ]
+    },
+    "arm_far_90": {
+     "angle": 90,
+     "gpu_vs_cpu_geometry_iou": 0.99979197725618,
+     "gpu_only_px": 6,
+     "cpu_only_px": 0,
+     "texture_px": 26557,
+     "texture_px_ratio_vs_rest": 0.968950671336836,
+     "changed_px_vs_rest": 26416,
+     "inverted_triangles": 5,
+     "end_joint_viewport": [
+      832.3662109375,
+      608.7568359375
+     ]
+    }
+   }
+  },
+  "leg_far": {
+   "status": "PASS",
+   "gpu_matches_cpu_skinning": true,
+   "texture_bends": true,
+   "no_duplication_or_loss_up_to_60deg": true,
+   "inverted_triangles_by_angle": {
+    "0": 0,
+    "15": 0,
+    "30": 0,
+    "45": 0,
+    "60": 0,
+    "90": 5
+   },
+   "cases": {
+    "leg_far_00": {
+     "angle": 0,
+     "gpu_vs_cpu_geometry_iou": 0.9979613955408753,
+     "gpu_only_px": 69,
+     "cpu_only_px": 10,
+     "texture_px": 35983,
+     "texture_px_ratio_vs_rest": 1.0,
+     "changed_px_vs_rest": 0,
+     "inverted_triangles": 0,
+     "end_joint_viewport": [
+      703.166259765625,
+      1109.65991210938
+     ]
+    },
+    "leg_far_15": {
+     "angle": 15,
+     "gpu_vs_cpu_geometry_iou": 0.9995863388401975,
+     "gpu_only_px": 14,
+     "cpu_only_px": 2,
+     "texture_px": 36332,
+     "texture_px_ratio_vs_rest": 1.0096990245393658,
+     "changed_px_vs_rest": 17278,
+     "inverted_triangles": 0,
+     "end_joint_viewport": [
+      655.181335449219,
+      1100.62170410156
+     ]
+    },
+    "leg_far_30": {
+     "angle": 30,
+     "gpu_vs_cpu_geometry_iou": 0.9995840266222962,
+     "gpu_only_px": 14,
+     "cpu_only_px": 2,
+     "texture_px": 36161,
+     "texture_px_ratio_vs_rest": 1.0049467804240892,
+     "changed_px_vs_rest": 24758,
+     "inverted_triangles": 0,
+     "end_joint_viewport": [
+      611.170776367188,
+      1079.47192382812
+     ]
+    },
+    "leg_far_45": {
+     "angle": 45,
+     "gpu_vs_cpu_geometry_iou": 0.9995543788828016,
+     "gpu_only_px": 15,
+     "cpu_only_px": 2,
+     "texture_px": 35851,
+     "texture_px_ratio_vs_rest": 0.9963316010338216,
+     "changed_px_vs_rest": 29209,
+     "inverted_triangles": 0,
+     "end_joint_viewport": [
+      574.133728027344,
+      1047.65209960938
+     ]
+    },
+    "leg_far_60": {
+     "angle": 60,
+     "gpu_vs_cpu_geometry_iou": 0.9995754954763737,
+     "gpu_only_px": 14,
+     "cpu_only_px": 2,
+     "texture_px": 35433,
+     "texture_px_ratio_vs_rest": 0.9847150043075897,
+     "changed_px_vs_rest": 31876,
+     "inverted_triangles": 0,
+     "end_joint_viewport": [
+      546.594299316406,
+      1007.33062744141
+     ]
+    },
+    "leg_far_90": {
+     "angle": 90,
+     "gpu_vs_cpu_geometry_iou": 0.9994730419347682,
+     "gpu_only_px": 17,
+     "cpu_only_px": 2,
+     "texture_px": 33967,
+     "texture_px_ratio_vs_rest": 0.9439735430620015,
+     "changed_px_vs_rest": 34891,
+     "inverted_triangles": 5,
+     "end_joint_viewport": [
+      526.740112304688,
+      912.566223144531
+     ]
+    }
+   }
+  }
+ },
+ "status": "PASS"
+}

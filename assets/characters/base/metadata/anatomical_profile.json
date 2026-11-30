@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "base_idle_34",
+  "body_base_id": "base_idle_34",
+  "config": {
+    "profile_id": "base_idle_34",
+    "description": "Anatomical profile for the chibi 3/4 right-facing body base. Ratios are proportions measured between VISIBLE landmarks (clothing edges, skin bands, contours); they only place joints that are hidden inside sleeves, shorts or boots.",
+    "colour_classes": {
+      "alpha_min": 128,
+      "skin": {
+        "r_min": 170,
+        "r_minus_b_min": 50,
+        "lum_min": 110
+      },
+      "cloth": {
+        "lum_min": 150,
+        "abs_r_minus_b_max": 30
+      },
+      "line": {
+        "lum_max": 90
+      }
+    },
+    "torso": {
+      "chest_centre_ratio": 0.4,
+      "abdomen_ratio": 0.72,
+      "clavicle_root_ratio": 0.1,
+      "head_pivot_ratio_in_visible_neck": 0.2
+    },
+    "hips": {
+      "hip_height_ratio_waist_to_hem": 0.42,
+      "hip_x_weight_thigh_axis": 0.2,
+      "note": "hip height = waist + ratio * (that leg's shorts hem - waist); x = 0.2 x extrapolated thigh axis + 0.8 x shorts-tube centre (the visible thigh skin band is only ~70 px tall, so its axis is unreliable when extrapolated ~130 px up)"
+    },
+    "knees": {
+      "knee_ratio_above_sock_top_in_skin_band": 0.3
+    },
+    "ankles": {
+      "ankle_ratio_collar_to_sole": 0.18
+    },
+    "feet": {
+      "ball_ratio_heel_to_toe": 0.7,
+      "ball_height_ratio_above_sole": 0.22,
+      "sole_band_ratio": 0.35
+    },
+    "arms": {
+      "shoulder_extension_from_cuff_through_sleeve_centroid": 1.3,
+      "elbow_arc_ratio_shoulder_to_wrist": 0.5,
+      "elbow_curvature_window": 0.12,
+      "elbow_curvature_min_deg": 6.0,
+      "wrist_search_range_cuff_to_tip": [
+        0.25,
+        0.85
+      ],
+      "hand_end_ratio_wrist_to_tip": 0.7,
+      "elbow_exclude_near_cuff_ratio": 0.2,
+      "elbow_exclude_near_wrist_ratio": 0.2
+    }
+  },
+  "measurements": {
+    "leg_near": {
+      "skin_hem_y": 875.0,
+      "sock_top_y": 953.0,
+      "skin_centre_x": 548.5
+    },
+    "leg_far": {
+      "skin_hem_y": 876.0,
+      "sock_top_y": 943.0,
+      "skin_centre_x": 713.5
+    },
+    "boot_near": {
+      "top": 1079.0,
+      "sole_line": 1196.0,
+      "lowest_row_incl_cleats": 1217.0,
+      "collar_y": 1082.0
+    },
+    "boot_far": {
+      "top": 1057.0,
+      "sole_line": 1181.0,
+      "lowest_row_incl_cleats": 1207.0,
+      "collar_y": 1094.0
+    },
+    "pelvis": {
+      "waist_y": 743.0,
+      "crotch": [
+        647.5,
+        864.0
+      ],
+      "pelvis_centre_col": 638.5
+    },
+    "arm_near": {
+      "cuff_centre": [
+        507.37841191066997,
+        608.8498759305211
+      ],
+      "tip": [
+        408.5,
+        832.5
+      ],
+      "sleeve_centroid": [
+        533.6741529632491,
+        565.0809513298752
+      ],
+      "wrist_width": 57.0,
+      "width_profile_min_max": [
+        1.0,
+        95.0
+      ],
+      "elbow_turn_deg": 6.664783408687676
+    },
+    "arm_far": {
+      "cuff_centre": [
+        759.0128205128206,
+        620.7051282051282
+      ],
+      "tip": [
+        871.5,
+        801.5
+      ],
+      "sleeve_centroid": [
+        753.5348795397339,
+        570.2691477885653
+      ],
+      "wrist_width": 49.5,
+      "width_profile_min_max": [
+        8.5,
+        69.5
+      ],
+      "elbow_turn_deg": 18.537627869956292
+    }
+  },
+  "note": "Visible clothing/skin landmarks are measured; hidden joints use the ratios in config between those measurements."
+}

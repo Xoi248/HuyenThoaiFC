@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/skeleton/skeleton_multi_instance_test.gd" id="1_smi"]
+
+[node name="SkeletonMultiInstanceTest" type="Node2D"]
+script = ExtResource("1_smi")
+gameplay_height = 96.0
+instance_count = 22
+animate = true

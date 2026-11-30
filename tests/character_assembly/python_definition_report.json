@@ -1,0 +1,106 @@
+{
+  "definition": "assets/characters/base/metadata/character_definition.json",
+  "results": [
+    {
+      "id": "T01",
+      "test": "Definition validation",
+      "status": "PASS",
+      "details": {
+        "missing": [],
+        "part_missing": {},
+        "duplicates": [],
+        "ids": [
+          "head",
+          "neck",
+          "torso",
+          "arm_near",
+          "arm_far",
+          "pelvis",
+          "leg_near",
+          "leg_far",
+          "boot_near",
+          "boot_far"
+        ],
+        "non_res_paths": []
+      }
+    },
+    {
+      "id": "T02",
+      "test": "Texture existence (10 PNG)",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": "T03",
+      "test": "Texture dimensions match metadata (RGBA)",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": "T04",
+      "test": "Coordinate conversion round trip (no early rounding)",
+      "status": "PASS",
+      "details": {
+        "max_abs_error": 2.2737367544323206e-13
+      }
+    },
+    {
+      "id": "T05",
+      "test": "Assembly position (reference assembly from definition == composite V2)",
+      "status": "PASS",
+      "details": {
+        "pixels_different": 0,
+        "max_abs": 0
+      }
+    },
+    {
+      "id": "T06",
+      "test": "Layer order (unique z, matches composite order)",
+      "status": "PASS",
+      "details": {
+        "layer_order": [
+          "arm_far",
+          "leg_far",
+          "boot_far",
+          "leg_near",
+          "boot_near",
+          "pelvis",
+          "neck",
+          "torso",
+          "head",
+          "arm_near"
+        ],
+        "by_z": [
+          "arm_far",
+          "leg_far",
+          "boot_far",
+          "leg_near",
+          "boot_near",
+          "pelvis",
+          "neck",
+          "torso",
+          "head",
+          "arm_near"
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "test": "Gameplay scaling (uniform, silhouette height above ground = target)",
+      "status": "PASS",
+      "details": {
+        "max_error_px": 0.0
+      }
+    },
+    {
+      "id": "T-origin",
+      "test": "Character origin between the feet on the ground line",
+      "status": "PASS",
+      "details": [
+        662.7815868764646,
+        1217.0
+      ]
+    }
+  ],
+  "passed": true
+}

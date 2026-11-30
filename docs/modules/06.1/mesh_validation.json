@@ -1,0 +1,302 @@
+{
+ "padding_selection": {
+  "candidates": [
+   {
+    "pad": 1,
+    "python_tests": "76/78",
+    "python_fails": [
+     "M13/arm_near",
+     "M13/leg_near"
+    ],
+    "vertices": 1841,
+    "triangles": 2600,
+    "weights_exist": false,
+    "status": "DISQUALIFIED: mesh tests M13/arm_near, M13/leg_near (alpha pixels not covered)"
+   },
+   {
+    "pad": 2,
+    "python_tests": "78/78",
+    "python_fails": [],
+    "vertices": 1246,
+    "triangles": 2014,
+    "weights_exist": true,
+    "score_focus_visible_deformation_gap_px": 893,
+    "focus_m06_excess_px": 1021,
+    "production_inverted": 0,
+    "stress_inverted": 25,
+    "hip_visible_deformation_gap_px": 0,
+    "recon_visible_max": 0,
+    "all_joints_visible_deformation_gap_px": 1103,
+    "status": "OK"
+   },
+   {
+    "pad": 3,
+    "python_tests": "78/78",
+    "python_fails": [],
+    "vertices": 1265,
+    "triangles": 2034,
+    "weights_exist": true,
+    "score_focus_visible_deformation_gap_px": 850,
+    "focus_m06_excess_px": 992,
+    "production_inverted": 0,
+    "stress_inverted": 26,
+    "hip_visible_deformation_gap_px": 0,
+    "recon_visible_max": 0,
+    "all_joints_visible_deformation_gap_px": 1087,
+    "status": "OK"
+   }
+  ],
+  "module06_baseline": {
+   "score_focus_visible_deformation_gap_px": 1118,
+   "focus_m06_excess_px": 1301,
+   "production_inverted": 0,
+   "stress_inverted": 13,
+   "hip_visible_deformation_gap_px": 0,
+   "recon_visible_max": 0,
+   "all_joints_visible_deformation_gap_px": 1310
+  },
+  "chosen_inner_pad_px": 3,
+  "rule": "lowest focus score (elbow/knee/neck visible deformation gap, production) among non-disqualified; tie-break vertex count",
+  "promoted": {
+   "file": "mesh_definition_v1_2.json",
+   "byte_identical_to_candidate": true,
+   "sha256": "88fe26e3ce9edda924d791c3afc4b38e7e63ac061f395b40c82d13b8e28ab26b"
+  }
+ },
+ "python_tests_v1_2": "78/78",
+ "godot_mesh_tests_v1_2": {
+  "fail_count": 0,
+  "tests": 18
+ },
+ "godot_mesh_tests_v1_2_weighted_v2": {
+  "fail_count": 0,
+  "tests": 18
+ },
+ "totals_v1_1": {
+  "vertex_count": 1228,
+  "triangle_count": 1971,
+  "boundary_vertex_count": 471,
+  "internal_vertex_count": 757
+ },
+ "totals_v1_2": {
+  "vertex_count": 1265,
+  "triangle_count": 2034,
+  "boundary_vertex_count": 482,
+  "internal_vertex_count": 783
+ },
+ "per_mesh": {
+  "neck": {
+   "v1_1": [
+    101,
+    157
+   ],
+   "v1_2": [
+    109,
+    175
+   ],
+   "changed": true
+  },
+  "torso": {
+   "v1_1": [
+    165,
+    262
+   ],
+   "v1_2": [
+    165,
+    262
+   ],
+   "changed": false
+  },
+  "arm_near": {
+   "v1_1": [
+    196,
+    315
+   ],
+   "v1_2": [
+    202,
+    317
+   ],
+   "changed": true
+  },
+  "arm_far": {
+   "v1_1": [
+    149,
+    231
+   ],
+   "v1_2": [
+    158,
+    248
+   ],
+   "changed": true
+  },
+  "pelvis": {
+   "v1_1": [
+    203,
+    336
+   ],
+   "v1_2": [
+    203,
+    336
+   ],
+   "changed": false
+  },
+  "leg_near": {
+   "v1_1": [
+    244,
+    399
+   ],
+   "v1_2": [
+    243,
+    397
+   ],
+   "changed": true
+  },
+  "leg_far": {
+   "v1_1": [
+    170,
+    271
+   ],
+   "v1_2": [
+    185,
+    299
+   ],
+   "changed": true
+  }
+ },
+ "adaptive_padding": {
+  "inner_pad_px": 3.0,
+  "base_pad_px": 4,
+  "zones": {
+   "arm_near": [
+    {
+     "joint": "elbow_near",
+     "centre": [
+      116.936,
+      152.457
+     ],
+     "axis": [
+      -0.477246,
+      0.87877
+     ],
+     "inner": [
+      0.892639,
+      0.450772
+     ],
+     "pad": 3.0,
+     "half_length": 55.55,
+     "ramp": 35.35,
+     "lateral_soft": 12.12,
+     "joint_width_px": 101.0,
+     "flex_sign": -1
+    }
+   ],
+   "arm_far": [
+    {
+     "joint": "elbow_far",
+     "centre": [
+      84.596,
+      150.644
+     ],
+     "axis": [
+      0.355907,
+      0.934521
+     ],
+     "inner": [
+      0.845606,
+      -0.533808
+     ],
+     "pad": 3.0,
+     "half_length": 46.48,
+     "ramp": 29.57,
+     "lateral_soft": 10.14,
+     "joint_width_px": 84.5,
+     "flex_sign": -1
+    }
+   ],
+   "leg_near": [
+    {
+     "joint": "knee_near",
+     "centre": [
+      90.5,
+      179.6
+     ],
+     "axis": [
+      -0.28609,
+      0.958203
+     ],
+     "inner": [
+      -0.972886,
+      -0.231284
+     ],
+     "pad": 3.0,
+     "half_length": 71.23,
+     "ramp": 45.32,
+     "lateral_soft": 15.54,
+     "joint_width_px": 129.5,
+     "flex_sign": 1
+    }
+   ],
+   "leg_far": [
+    {
+     "joint": "knee_far",
+     "centre": [
+      73.5,
+      139.9
+     ],
+     "axis": [
+      -0.021487,
+      0.999769
+     ],
+     "inner": [
+      -0.998473,
+      -0.055247
+     ],
+     "pad": 3.0,
+     "half_length": 70.95,
+     "ramp": 45.15,
+     "lateral_soft": 15.48,
+     "joint_width_px": 129.0,
+     "flex_sign": 1
+    }
+   ],
+   "neck": [
+    {
+     "joint": "neck_all",
+     "centre": [
+      53.347,
+      79.016
+     ],
+     "axis": [
+      -0.192355,
+      -0.981325
+     ],
+     "inner": null,
+     "pad": 3.0,
+     "half_length": 400.0,
+     "ramp": 1.0,
+     "lateral_soft": 1.0,
+     "note": "whole neck mesh (head tilts both ways)"
+    }
+   ]
+  },
+  "profile": {
+   "base_pad_px": 4,
+   "candidates_inner_pad_px": [
+    1,
+    2,
+    3
+   ],
+   "half_length_k": 0.55,
+   "ramp_k": 0.35,
+   "lateral_soft_k": 0.12,
+   "note": "zone = inner crease side within half_length (x joint width) along the bisector axis, smooth ramp back to 4 px; outer side 4 px"
+  },
+  "override_config": "tests/deformation_refine/results/mesh_override_v1_2_p3.json"
+ },
+ "technical_debt_ref": {
+  "path": "res://assets/characters/base/metadata/technical_debt.json",
+  "embedded": false,
+  "note": "TD-23: technical debt is tracked separately; changing it never changes this definition"
+ },
+ "geometry_hash": "b4dc1bf0e1362ac23e20a13baa4d062cf1fc4b05d299da03e8ba9f25377b27df"
+}

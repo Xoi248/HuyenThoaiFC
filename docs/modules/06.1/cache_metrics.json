@@ -1,0 +1,98 @@
+{
+ "improved": true,
+ "offline": {
+  "weight_optimisation_cache": {
+   "dir": "tests/deformation_refine/cache/weight_opt (regenerable, not shipped)",
+   "key": "sha256(config without inversion_refine, mesh, skeleton, landmarks, character definition, smoke weights, optimizer source files)",
+   "timings": {
+    "method_v1_on_mesh_v1_2": {
+     "cold_s": 528.9,
+     "warm_s": 10.9,
+     "note": "same cache key: mesh_definition_v1_2.json is byte-identical to the p3 candidate"
+    },
+    "v2": {
+     "cold_s": 748.8,
+     "warm_s": 196.8,
+     "note": "warm run reuses the cached main solve; inversion refine + metrics still run (not cached on purpose)"
+    }
+   }
+  },
+  "render_cache": {
+   "key": "sha256(job json, variant cdef/mdef/weights/smoke/corrective sha256, Godot --version, refine_render.gd sha256, masks)",
+   "runs": {
+    "main": {
+     "jobs": 648,
+     "cache_hits": 486,
+     "cache_misses": 162,
+     "godot_version": "4.7.2.stable.official.ed1daf0bf",
+     "use_cache": true
+    },
+    "holdout": {
+     "jobs": 2674,
+     "cache_hits": 1337,
+     "cache_misses": 1337,
+     "godot_version": "4.7.2.stable.official.ed1daf0bf",
+     "use_cache": true
+    },
+    "motion": {
+     "jobs": 3730,
+     "cache_hits": 1865,
+     "cache_misses": 1865,
+     "godot_version": "4.7.2.stable.official.ed1daf0bf",
+     "use_cache": true
+    }
+   }
+  }
+ },
+ "runtime": {
+  "skin_weight_validation_cache": {
+   "key": "weights path + sha256(weights, mesh, skeleton) + bone ids",
+   "builds": {
+    "m06": {
+     "cold_build_ms": 53.95,
+     "validation_cache_hits": 5,
+     "validation_cache_misses": 1,
+     "variant": "m06",
+     "warm_build_ms_median": 11.84
+    },
+    "v12_w2": {
+     "cold_build_ms": 24.01,
+     "validation_cache_hits": 5,
+     "validation_cache_misses": 1,
+     "variant": "v12_w2",
+     "warm_build_ms_median": 8.71
+    },
+    "v12_w2_corrective": {
+     "cold_build_ms": 20.78,
+     "validation_cache_hits": 5,
+     "validation_cache_misses": 1,
+     "variant": "v12_w2_corrective",
+     "warm_build_ms_median": 7.4
+    }
+   }
+  },
+  "corrective_definition_cache": "path + sha256",
+  "corrective_pose_cache": "polygon rewritten only when a driving joint angle changes (D07)"
+ },
+ "godot_version": "4.7.2-stable (official)",
+ "summary": {
+  "v2_cold_build_ms": 24.01,
+  "v2_warm_build_ms_median": 8.71,
+  "validation_hits_misses": [
+   5,
+   1
+  ],
+  "weights_offline": {
+   "method_v1_on_mesh_v1_2": {
+    "cold_s": 528.9,
+    "warm_s": 10.9,
+    "note": "same cache key: mesh_definition_v1_2.json is byte-identical to the p3 candidate"
+   },
+   "v2": {
+    "cold_s": 748.8,
+    "warm_s": 196.8,
+    "note": "warm run reuses the cached main solve; inversion refine + metrics still run (not cached on purpose)"
+   }
+  }
+ }
+}

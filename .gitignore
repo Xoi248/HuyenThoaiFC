@@ -1,0 +1,65 @@
+# ============ Huyền Thoại FC – .gitignore (Godot 4 + Python) ============
+# --- Godot ---
+.godot/
+*.translation
+export_presets.cfg.local
+android/build/
+*.apk
+*.aab
+*.ipa
+*.pck
+# engine binaries
+Godot_v*
+*.x86_64
+*.exe
+*.app/
+tools/godot/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# --- secrets / credentials (never commit) ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.keystore
+credentials*.json
+client_secret*.json
+token*.json
+service_account*.json
+.claude/settings.local.json
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+*~
+.vscode/
+.idea/
+
+# --- regenerable test outputs (renders, GIFs, logs) -> Google Drive review zips ---
+tests/**/results/
+tests/**/results_*/
+tests/deformation_refine/cache/
+tests/deformation_refine/regression_backup/
+tests/deformation_refine/jobs/
+assets/characters/base/debug/
+
+# --- review packages, large images, archives -> Google Drive ---
+review/
+*.zip
+*.gif
+
+# --- large regenerable validation reports (20-26 MB each, rebuilt by every weight run) ---
+assets/characters/base/metadata/weights_python_validation*.json

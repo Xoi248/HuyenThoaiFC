@@ -1,0 +1,300 @@
+{
+  "generated_at": "2026-11-28T13:35:44+00:00",
+  "objective": {
+    "weights": {
+      "gap": 1.0,
+      "stress_gap": 0.3,
+      "protrusion": 3.0,
+      "area": 0.02,
+      "pivot_dev": 200.0
+    },
+    "strategy": "coordinate local search: pivot grid (default cap) -> cap grid at best pivot -> pivot refine (+-0.05 W)",
+    "default_cap": {
+      "kr": 0.9,
+      "kd": 0.9,
+      "cs": 0.15
+    }
+  },
+  "joints": {
+    "head_neck": {
+      "best": {
+        "stage": "refine",
+        "along": -0.15000000000000002,
+        "lateral": 0.05,
+        "kr": 0.9,
+        "kd": 0.9,
+        "cs": 0.15,
+        "pivot": [
+          636.8,
+          461.0
+        ],
+        "J": 97.8,
+        "gap": 18,
+        "stress_gap": 0,
+        "protrusion": 0,
+        "area": 3740,
+        "pivot_dev": 0.158
+      },
+      "geometry": {
+        "joint": "head_neck",
+        "boundary_centroid": [
+          631.0,
+          463.5
+        ],
+        "limb_width_px": 90.0,
+        "axis_into_occluder": [
+          -0.9304,
+          -0.3666
+        ],
+        "lateral": [
+          0.3666,
+          -0.9304
+        ],
+        "prior_pivot": [
+          622.6,
+          460.2
+        ]
+      }
+    },
+    "shoulder_near_torso": {
+      "best": {
+        "stage": "refine",
+        "along": 0.05,
+        "lateral": -0.06999999999999999,
+        "kr": 0.75,
+        "kd": 0.6,
+        "cs": 0.0,
+        "pivot": [
+          543.0,
+          548.8
+        ],
+        "J": 162.9,
+        "gap": 0,
+        "stress_gap": 12,
+        "protrusion": 0,
+        "area": 7891,
+        "pivot_dev": 0.086
+      },
+      "geometry": {
+        "joint": "shoulder_near_torso",
+        "boundary_centroid": [
+          555.2,
+          528.1
+        ],
+        "limb_width_px": 113.5,
+        "axis_into_occluder": [
+          -0.7636,
+          0.6457
+        ],
+        "lateral": [
+          0.8817,
+          0.4717
+        ],
+        "prior_pivot": [
+          542.2,
+          539.1
+        ]
+      }
+    },
+    "shoulder_far_torso": {
+      "best": {
+        "stage": "refine",
+        "along": -0.15,
+        "lateral": -0.05,
+        "kr": 0.8,
+        "kd": 1.2,
+        "cs": 0.0,
+        "pivot": [
+          736.5,
+          560.7
+        ],
+        "J": 184.48,
+        "gap": 6,
+        "stress_gap": 139,
+        "protrusion": 0,
+        "area": 6589,
+        "pivot_dev": 0.158
+      },
+      "geometry": {
+        "joint": "shoulder_far_torso",
+        "boundary_centroid": [
+          743.6,
+          615.6
+        ],
+        "limb_width_px": 99.9,
+        "axis_into_occluder": [
+          -0.4062,
+          -0.9138
+        ],
+        "lateral": [
+          0.9247,
+          -0.3808
+        ],
+        "prior_pivot": [
+          735.0,
+          545.0
+        ]
+      }
+    },
+    "pelvis_leg_near": {
+      "best": {
+        "stage": "cap",
+        "along": -0.2,
+        "lateral": 0.12,
+        "kr": 0.9,
+        "kd": 0.6,
+        "cs": 0.15,
+        "pivot": [
+          570.1,
+          873.4
+        ],
+        "J": 132.36,
+        "gap": 12,
+        "stress_gap": 0,
+        "protrusion": 0,
+        "area": 5474,
+        "pivot_dev": 0.233
+      },
+      "geometry": {
+        "joint": "pelvis_leg_near",
+        "boundary_centroid": [
+          554.5,
+          876.8
+        ],
+        "limb_width_px": 110.5,
+        "axis_into_occluder": [
+          0.3652,
+          -0.9309
+        ],
+        "lateral": [
+          0.9309,
+          0.3652
+        ],
+        "prior_pivot": [
+          565.8,
+          848.0
+        ]
+      }
+    },
+    "pelvis_leg_far": {
+      "best": {
+        "stage": "refine",
+        "along": 0.25,
+        "lateral": -0.06999999999999999,
+        "kr": 0.75,
+        "kd": 0.6,
+        "cs": 0.0,
+        "pivot": [
+          708.9,
+          815.8
+        ],
+        "J": 249.98,
+        "gap": 60,
+        "stress_gap": 0,
+        "protrusion": 0,
+        "area": 8825,
+        "pivot_dev": 0.26
+      },
+      "geometry": {
+        "joint": "pelvis_leg_far",
+        "boundary_centroid": [
+          715.3,
+          874.3
+        ],
+        "limb_width_px": 110.0,
+        "axis_into_occluder": [
+          0.0219,
+          -0.9998
+        ],
+        "lateral": [
+          0.9998,
+          0.0219
+        ],
+        "prior_pivot": [
+          716.0,
+          843.5
+        ]
+      }
+    },
+    "leg_near_boot_near": {
+      "best": {
+        "stage": "refine",
+        "along": -0.15000000000000002,
+        "lateral": -0.12,
+        "kr": 1.0,
+        "kd": 0.6,
+        "cs": 0.15,
+        "pivot": [
+          503.5,
+          1097.9
+        ],
+        "J": 120.32,
+        "gap": 16,
+        "stress_gap": 0,
+        "protrusion": 0,
+        "area": 4847,
+        "pivot_dev": 0.192
+      },
+      "geometry": {
+        "joint": "leg_near_boot_near",
+        "boundary_centroid": [
+          494.0,
+          1088.6
+        ],
+        "limb_width_px": 102.5,
+        "axis_into_occluder": [
+          -0.3705,
+          0.9288
+        ],
+        "lateral": [
+          -0.9288,
+          -0.3705
+        ],
+        "prior_pivot": [
+          486.4,
+          1107.6
+        ]
+      }
+    },
+    "leg_far_boot_far": {
+      "best": {
+        "stage": "cap",
+        "along": -0.2,
+        "lateral": 0.12,
+        "kr": 0.75,
+        "kd": 0.6,
+        "cs": 0.15,
+        "pivot": [
+          704.8,
+          1077.9
+        ],
+        "J": 69.0,
+        "gap": 6,
+        "stress_gap": 0,
+        "protrusion": 0,
+        "area": 2606,
+        "pivot_dev": 0.233
+      },
+      "geometry": {
+        "joint": "leg_far_boot_far",
+        "boundary_centroid": [
+          715.4,
+          1077.9
+        ],
+        "limb_width_px": 88.5,
+        "axis_into_occluder": [
+          -0.001,
+          1.0
+        ],
+        "lateral": [
+          -1.0,
+          -0.001
+        ],
+        "prior_pivot": [
+          715.4,
+          1095.6
+        ]
+      }
+    }
+  }
+}

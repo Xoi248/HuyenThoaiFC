@@ -1,0 +1,1508 @@
+{
+  "schema_version": "2.1.0",
+  "version": "module02.1_v2",
+  "overall_status": "NEEDS_REVIEW",
+  "status_counts": {
+    "PASS": 15,
+    "NEEDS_REVIEW": 3,
+    "FAIL": 0
+  },
+  "gap_metric": "gap_metrics v2 (joint core ROI, open cut edges, between-parts test); v1 re-measured with the same metric",
+  "joints": {
+    "head_neck": {
+      "reconstructed_part": "neck",
+      "occluders": [
+        "head"
+      ],
+      "moving_in_probe": [
+        "head"
+      ],
+      "pivot_v1": [
+        631.0,
+        449.8
+      ],
+      "pivot_prior": [
+        622.6,
+        460.2
+      ],
+      "pivot_v2": [
+        636.8,
+        461.0
+      ],
+      "method_v1": "tube",
+      "method_v2": "joint_cap_v2 (ellipse kr=0.9, kd=0.9, cs=0.15) + cel fill + exposure lineart",
+      "new_pixels_part_v1": 7439,
+      "new_pixels_part_v2": 7466,
+      "new_pixels_joint_region_v2": 3740,
+      "outline_pixels_v2": 599,
+      "tested_values_deg": [
+        -15,
+        -10,
+        -5,
+        5,
+        10,
+        15
+      ],
+      "stress_values_deg": [],
+      "max_gap_v1_at_v1_pivot": 10,
+      "max_gap_v1_at_v2_pivot": 4,
+      "max_gap_v2": 7,
+      "sum_gap_v1": 28,
+      "sum_gap_v2": 26,
+      "max_stress_gap_v1": null,
+      "max_stress_gap_v2": null,
+      "status": "PASS",
+      "cases": [
+        {
+          "value": -15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 4,
+            "aa": 1
+          },
+          "v1_at_v2_pivot": {
+            "gap": 4,
+            "aa": 1
+          },
+          "v2_at_v2_pivot": {
+            "gap": 3,
+            "aa": 0
+          }
+        },
+        {
+          "value": -10,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 8,
+            "aa": 1
+          },
+          "v1_at_v2_pivot": {
+            "gap": 4,
+            "aa": 1
+          },
+          "v2_at_v2_pivot": {
+            "gap": 4,
+            "aa": 0
+          }
+        },
+        {
+          "value": -5,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 10,
+            "aa": 1
+          },
+          "v1_at_v2_pivot": {
+            "gap": 4,
+            "aa": 1
+          },
+          "v2_at_v2_pivot": {
+            "gap": 4,
+            "aa": 0
+          }
+        },
+        {
+          "value": 5,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 4,
+            "aa": 4
+          }
+        },
+        {
+          "value": 10,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 3,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 7,
+            "aa": 2
+          }
+        },
+        {
+          "value": 15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 3,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 4,
+            "aa": 0
+          }
+        }
+      ]
+    },
+    "shoulder_near_torso": {
+      "reconstructed_part": "torso",
+      "occluders": [
+        "arm_near"
+      ],
+      "moving_in_probe": [
+        "arm_near"
+      ],
+      "pivot_v1": [
+        544.3,
+        539.1
+      ],
+      "pivot_prior": [
+        542.2,
+        539.1
+      ],
+      "pivot_v2": [
+        543.0,
+        548.8
+      ],
+      "method_v1": "tube",
+      "method_v2": "joint_cap_v2 (ellipse kr=0.75, kd=0.6, cs=0.0) + cel fill + exposure lineart",
+      "new_pixels_part_v1": 7652,
+      "new_pixels_part_v2": 7882,
+      "new_pixels_joint_region_v2": 7882,
+      "outline_pixels_v2": 1472,
+      "tested_values_deg": [
+        -30,
+        -15,
+        15,
+        30,
+        -45,
+        45
+      ],
+      "stress_values_deg": [
+        -45,
+        45
+      ],
+      "max_gap_v1_at_v1_pivot": 0,
+      "max_gap_v1_at_v2_pivot": 0,
+      "max_gap_v2": 3,
+      "sum_gap_v1": 0,
+      "sum_gap_v2": 3,
+      "max_stress_gap_v1": 111,
+      "max_stress_gap_v2": 19,
+      "status": "PASS",
+      "cases": [
+        {
+          "value": -30,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 2
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 3
+          }
+        },
+        {
+          "value": -15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 3,
+            "aa": 0
+          }
+        },
+        {
+          "value": 15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          }
+        },
+        {
+          "value": 30,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          }
+        },
+        {
+          "value": -45,
+          "stress": true,
+          "v1_at_v1_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          }
+        },
+        {
+          "value": 45,
+          "stress": true,
+          "v1_at_v1_pivot": {
+            "gap": 111,
+            "aa": 5
+          },
+          "v1_at_v2_pivot": {
+            "gap": 12,
+            "aa": 3
+          },
+          "v2_at_v2_pivot": {
+            "gap": 19,
+            "aa": 5
+          }
+        }
+      ]
+    },
+    "shoulder_far_torso": {
+      "reconstructed_part": "arm_far",
+      "occluders": [
+        "torso"
+      ],
+      "moving_in_probe": [
+        "arm_far"
+      ],
+      "pivot_v1": [
+        721.0,
+        539.2
+      ],
+      "pivot_prior": [
+        735.0,
+        545.0
+      ],
+      "pivot_v2": [
+        736.5,
+        560.7
+      ],
+      "method_v1": "far_arm",
+      "method_v2": "joint_cap_v2 (ellipse kr=0.8, kd=1.2, cs=0.0) + cel fill + exposure lineart",
+      "new_pixels_part_v1": 9302,
+      "new_pixels_part_v2": 6588,
+      "new_pixels_joint_region_v2": 6588,
+      "outline_pixels_v2": 2131,
+      "tested_values_deg": [
+        -30,
+        -15,
+        15,
+        30,
+        -45,
+        45
+      ],
+      "stress_values_deg": [
+        -45,
+        45
+      ],
+      "max_gap_v1_at_v1_pivot": 31,
+      "max_gap_v1_at_v2_pivot": 4,
+      "max_gap_v2": 15,
+      "sum_gap_v1": 35,
+      "sum_gap_v2": 28,
+      "max_stress_gap_v1": 13,
+      "max_stress_gap_v2": 101,
+      "status": "PASS",
+      "cases": [
+        {
+          "value": -30,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 4,
+            "aa": 3
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          }
+        },
+        {
+          "value": -15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 0,
+            "aa": 3
+          },
+          "v1_at_v2_pivot": {
+            "gap": 3,
+            "aa": 2
+          },
+          "v2_at_v2_pivot": {
+            "gap": 3,
+            "aa": 4
+          }
+        },
+        {
+          "value": 15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 31,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 4,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 15,
+            "aa": 7
+          }
+        },
+        {
+          "value": 30,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 10,
+            "aa": 13
+          }
+        },
+        {
+          "value": -45,
+          "stress": true,
+          "v1_at_v1_pivot": {
+            "gap": 13,
+            "aa": 4
+          },
+          "v1_at_v2_pivot": {
+            "gap": 101,
+            "aa": 1
+          },
+          "v2_at_v2_pivot": {
+            "gap": 101,
+            "aa": 0
+          }
+        },
+        {
+          "value": 45,
+          "stress": true,
+          "v1_at_v1_pivot": {
+            "gap": 5,
+            "aa": 1
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 45,
+            "aa": 14
+          }
+        }
+      ]
+    },
+    "pelvis_leg_near": {
+      "reconstructed_part": "leg_near",
+      "occluders": [
+        "pelvis"
+      ],
+      "moving_in_probe": [
+        "leg_near",
+        "boot_near"
+      ],
+      "pivot_v1": [
+        554.5,
+        841.9
+      ],
+      "pivot_prior": [
+        565.8,
+        848.0
+      ],
+      "pivot_v2": [
+        570.1,
+        873.4
+      ],
+      "method_v1": "tube",
+      "method_v2": "joint_cap_v2 (ellipse kr=0.9, kd=0.6, cs=0.15) + cel fill + exposure lineart",
+      "new_pixels_part_v1": 10945,
+      "new_pixels_part_v2": 10321,
+      "new_pixels_joint_region_v2": 5475,
+      "outline_pixels_v2": 1244,
+      "tested_values_deg": [
+        -30,
+        -15,
+        15,
+        30
+      ],
+      "stress_values_deg": [],
+      "max_gap_v1_at_v1_pivot": 14,
+      "max_gap_v1_at_v2_pivot": 8,
+      "max_gap_v2": 11,
+      "sum_gap_v1": 23,
+      "sum_gap_v2": 15,
+      "max_stress_gap_v1": null,
+      "max_stress_gap_v2": null,
+      "status": "PASS",
+      "cases": [
+        {
+          "value": -30,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 8,
+            "aa": 1
+          },
+          "v2_at_v2_pivot": {
+            "gap": 11,
+            "aa": 4
+          }
+        },
+        {
+          "value": -15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 14,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 1
+          }
+        },
+        {
+          "value": 15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 3,
+            "aa": 14
+          },
+          "v1_at_v2_pivot": {
+            "gap": 4,
+            "aa": 12
+          },
+          "v2_at_v2_pivot": {
+            "gap": 4,
+            "aa": 12
+          }
+        },
+        {
+          "value": 30,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 6,
+            "aa": 10
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          }
+        }
+      ]
+    },
+    "pelvis_leg_far": {
+      "reconstructed_part": "leg_far",
+      "occluders": [
+        "pelvis"
+      ],
+      "moving_in_probe": [
+        "leg_far",
+        "boot_far"
+      ],
+      "pivot_v1": [
+        715.3,
+        840.8
+      ],
+      "pivot_prior": [
+        716.0,
+        843.5
+      ],
+      "pivot_v2": [
+        708.9,
+        815.8
+      ],
+      "method_v1": "tube",
+      "method_v2": "joint_cap_v2 (ellipse kr=0.75, kd=0.6, cs=0.0) + cel fill + exposure lineart",
+      "new_pixels_part_v1": 9890,
+      "new_pixels_part_v2": 11432,
+      "new_pixels_joint_region_v2": 8827,
+      "outline_pixels_v2": 1079,
+      "tested_values_deg": [
+        -30,
+        -15,
+        15,
+        30
+      ],
+      "stress_values_deg": [],
+      "max_gap_v1_at_v1_pivot": 129,
+      "max_gap_v1_at_v2_pivot": 85,
+      "max_gap_v2": 72,
+      "sum_gap_v1": 236,
+      "sum_gap_v2": 84,
+      "max_stress_gap_v1": null,
+      "max_stress_gap_v2": null,
+      "status": "NEEDS_REVIEW",
+      "cases": [
+        {
+          "value": -30,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 11,
+            "aa": 2
+          },
+          "v1_at_v2_pivot": {
+            "gap": 6,
+            "aa": 1
+          },
+          "v2_at_v2_pivot": {
+            "gap": 3,
+            "aa": 1
+          }
+        },
+        {
+          "value": -15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 129,
+            "aa": 1
+          },
+          "v1_at_v2_pivot": {
+            "gap": 85,
+            "aa": 2
+          },
+          "v2_at_v2_pivot": {
+            "gap": 72,
+            "aa": 0
+          }
+        },
+        {
+          "value": 15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 96,
+            "aa": 8
+          },
+          "v1_at_v2_pivot": {
+            "gap": 6,
+            "aa": 3
+          },
+          "v2_at_v2_pivot": {
+            "gap": 9,
+            "aa": 3
+          }
+        },
+        {
+          "value": 30,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          }
+        }
+      ]
+    },
+    "leg_near_boot_near": {
+      "reconstructed_part": "leg_near",
+      "occluders": [
+        "boot_near"
+      ],
+      "moving_in_probe": [
+        "boot_near"
+      ],
+      "pivot_v1": [
+        494.0,
+        1107.5
+      ],
+      "pivot_prior": [
+        486.4,
+        1107.6
+      ],
+      "pivot_v2": [
+        503.5,
+        1097.9
+      ],
+      "method_v1": "tube",
+      "method_v2": "joint_cap_v2 (ellipse kr=1.0, kd=0.6, cs=0.15) + cel fill + exposure lineart",
+      "new_pixels_part_v1": 10945,
+      "new_pixels_part_v2": 10321,
+      "new_pixels_joint_region_v2": 4846,
+      "outline_pixels_v2": 744,
+      "tested_values_deg": [
+        -20,
+        -15,
+        -10,
+        10,
+        15,
+        20
+      ],
+      "stress_values_deg": [],
+      "max_gap_v1_at_v1_pivot": 36,
+      "max_gap_v1_at_v2_pivot": 27,
+      "max_gap_v2": 16,
+      "sum_gap_v1": 155,
+      "sum_gap_v2": 37,
+      "max_stress_gap_v1": null,
+      "max_stress_gap_v2": null,
+      "status": "PASS",
+      "cases": [
+        {
+          "value": -20,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 20,
+            "aa": 5
+          },
+          "v1_at_v2_pivot": {
+            "gap": 8,
+            "aa": 1
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 2
+          }
+        },
+        {
+          "value": -15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 28,
+            "aa": 7
+          },
+          "v1_at_v2_pivot": {
+            "gap": 8,
+            "aa": 1
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 3
+          }
+        },
+        {
+          "value": -10,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 19,
+            "aa": 2
+          },
+          "v1_at_v2_pivot": {
+            "gap": 8,
+            "aa": 1
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 1
+          }
+        },
+        {
+          "value": 10,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 20,
+            "aa": 2
+          },
+          "v1_at_v2_pivot": {
+            "gap": 23,
+            "aa": 2
+          },
+          "v2_at_v2_pivot": {
+            "gap": 16,
+            "aa": 4
+          }
+        },
+        {
+          "value": 15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 32,
+            "aa": 1
+          },
+          "v1_at_v2_pivot": {
+            "gap": 18,
+            "aa": 2
+          },
+          "v2_at_v2_pivot": {
+            "gap": 11,
+            "aa": 2
+          }
+        },
+        {
+          "value": 20,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 36,
+            "aa": 2
+          },
+          "v1_at_v2_pivot": {
+            "gap": 27,
+            "aa": 4
+          },
+          "v2_at_v2_pivot": {
+            "gap": 10,
+            "aa": 0
+          }
+        }
+      ]
+    },
+    "leg_far_boot_far": {
+      "reconstructed_part": "leg_far",
+      "occluders": [
+        "boot_far"
+      ],
+      "moving_in_probe": [
+        "boot_far"
+      ],
+      "pivot_v1": [
+        715.4,
+        1098.4
+      ],
+      "pivot_prior": [
+        715.4,
+        1095.6
+      ],
+      "pivot_v2": [
+        704.8,
+        1077.9
+      ],
+      "method_v1": "tube",
+      "method_v2": "joint_cap_v2 (ellipse kr=0.75, kd=0.6, cs=0.15) + cel fill + exposure lineart",
+      "new_pixels_part_v1": 9890,
+      "new_pixels_part_v2": 11432,
+      "new_pixels_joint_region_v2": 2605,
+      "outline_pixels_v2": 785,
+      "tested_values_deg": [
+        -20,
+        -15,
+        -10,
+        10,
+        15,
+        20
+      ],
+      "stress_values_deg": [],
+      "max_gap_v1_at_v1_pivot": 171,
+      "max_gap_v1_at_v2_pivot": 44,
+      "max_gap_v2": 7,
+      "sum_gap_v1": 433,
+      "sum_gap_v2": 15,
+      "max_stress_gap_v1": null,
+      "max_stress_gap_v2": null,
+      "status": "PASS",
+      "cases": [
+        {
+          "value": -20,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 171,
+            "aa": 21
+          },
+          "v1_at_v2_pivot": {
+            "gap": 44,
+            "aa": 9
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 4
+          }
+        },
+        {
+          "value": -15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 95,
+            "aa": 17
+          },
+          "v1_at_v2_pivot": {
+            "gap": 38,
+            "aa": 11
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 3
+          }
+        },
+        {
+          "value": -10,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 58,
+            "aa": 19
+          },
+          "v1_at_v2_pivot": {
+            "gap": 23,
+            "aa": 9
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 4
+          }
+        },
+        {
+          "value": 10,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 3,
+            "aa": 10
+          },
+          "v1_at_v2_pivot": {
+            "gap": 5,
+            "aa": 9
+          },
+          "v2_at_v2_pivot": {
+            "gap": 3,
+            "aa": 3
+          }
+        },
+        {
+          "value": 15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 34,
+            "aa": 14
+          },
+          "v1_at_v2_pivot": {
+            "gap": 3,
+            "aa": 8
+          },
+          "v2_at_v2_pivot": {
+            "gap": 7,
+            "aa": 3
+          }
+        },
+        {
+          "value": 20,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 72,
+            "aa": 17
+          },
+          "v1_at_v2_pivot": {
+            "gap": 3,
+            "aa": 6
+          },
+          "v2_at_v2_pivot": {
+            "gap": 5,
+            "aa": 3
+          }
+        }
+      ]
+    }
+  },
+  "upper_body_bounce": {
+    "probe": "upper_body_bounce",
+    "group": "upper_body",
+    "moving_parts": [
+      "head",
+      "neck",
+      "torso",
+      "arm_near",
+      "arm_far"
+    ],
+    "debug": false,
+    "pivot_v1": null,
+    "pivot_v2": null,
+    "values": [
+      -0.012,
+      -0.006,
+      0.006,
+      0.012
+    ],
+    "stress_values": [],
+    "cases": [
+      {
+        "value": -0.012,
+        "stress": false,
+        "v1_at_v1_pivot": {
+          "gap": 52,
+          "aa": 21
+        },
+        "v1_at_v2_pivot": {
+          "gap": 52,
+          "aa": 21
+        },
+        "v2_at_v2_pivot": {
+          "gap": 52,
+          "aa": 16
+        }
+      },
+      {
+        "value": -0.006,
+        "stress": false,
+        "v1_at_v1_pivot": {
+          "gap": 21,
+          "aa": 19
+        },
+        "v1_at_v2_pivot": {
+          "gap": 21,
+          "aa": 19
+        },
+        "v2_at_v2_pivot": {
+          "gap": 24,
+          "aa": 18
+        }
+      },
+      {
+        "value": 0.006,
+        "stress": false,
+        "v1_at_v1_pivot": {
+          "gap": 0,
+          "aa": 15
+        },
+        "v1_at_v2_pivot": {
+          "gap": 0,
+          "aa": 15
+        },
+        "v2_at_v2_pivot": {
+          "gap": 0,
+          "aa": 15
+        }
+      },
+      {
+        "value": 0.012,
+        "stress": false,
+        "v1_at_v1_pivot": {
+          "gap": 0,
+          "aa": 10
+        },
+        "v1_at_v2_pivot": {
+          "gap": 0,
+          "aa": 10
+        },
+        "v2_at_v2_pivot": {
+          "gap": 0,
+          "aa": 10
+        }
+      }
+    ],
+    "max_gap_v1_at_v1_pivot": 52,
+    "sum_gap_v1_at_v1_pivot": 73,
+    "max_gap_v1_at_v2_pivot": 52,
+    "sum_gap_v1_at_v2_pivot": 73,
+    "max_gap_v2_at_v2_pivot": 52,
+    "sum_gap_v2_at_v2_pivot": 76,
+    "max_stress_gap_v1": null,
+    "max_stress_gap_v2": null,
+    "status": "NEEDS_REVIEW",
+    "max_completed_gap_pixels": 52,
+    "max_raw_gap_pixels": 52
+  },
+  "debug_probes": [
+    {
+      "probe": "leg_near_only",
+      "group": "leg_near_only",
+      "moving_parts": [
+        "leg_near"
+      ],
+      "debug": true,
+      "pivot_v1": [
+        554.5,
+        841.9
+      ],
+      "pivot_v2": [
+        570.1,
+        873.4
+      ],
+      "values": [
+        -15,
+        15
+      ],
+      "stress_values": [],
+      "cases": [
+        {
+          "value": -15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 14,
+            "aa": 0
+          },
+          "v1_at_v2_pivot": {
+            "gap": 0,
+            "aa": 0
+          },
+          "v2_at_v2_pivot": {
+            "gap": 0,
+            "aa": 1
+          }
+        },
+        {
+          "value": 15,
+          "stress": false,
+          "v1_at_v1_pivot": {
+            "gap": 3,
+            "aa": 14
+          },
+          "v1_at_v2_pivot": {
+            "gap": 4,
+            "aa": 12
+          },
+          "v2_at_v2_pivot": {
+            "gap": 4,
+            "aa": 12
+          }
+        }
+      ],
+      "max_gap_v1_at_v1_pivot": 14,
+      "sum_gap_v1_at_v1_pivot": 17,
+      "max_gap_v1_at_v2_pivot": 4,
+      "sum_gap_v1_at_v2_pivot": 4,
+      "max_gap_v2_at_v2_pivot": 4,
+      "sum_gap_v2_at_v2_pivot": 4,
+      "max_stress_gap_v1": null,
+      "max_stress_gap_v2": null,
+      "status": "INFO",
+      "max_completed_gap_pixels": 4,
+      "max_raw_gap_pixels": 14
+    }
+  ],
+  "idle": {
+    "v2": {
+      "opaque": {
+        "pixels": 354774,
+        "changed": 52019,
+        "max_rgb": 3,
+        "max_alpha": 5
+      },
+      "anti_aliased": {
+        "pixels": 23927,
+        "changed": 34,
+        "max_rgb": 1,
+        "max_alpha": 9
+      },
+      "bbox_source": [
+        369,
+        47,
+        889,
+        1222
+      ],
+      "bbox_composite": [
+        369,
+        47,
+        889,
+        1222
+      ],
+      "lineart_pixels_source": 47962,
+      "lineart_pixels_composite": 47944,
+      "lineart_xor": 18,
+      "ground_contact": {
+        "boot_near": {
+          "source_lowest_row": 1216,
+          "composite_lowest_row": 1216,
+          "x_range": [
+            425,
+            610
+          ]
+        },
+        "boot_far": {
+          "source_lowest_row": 1206,
+          "composite_lowest_row": 1206,
+          "x_range": [
+            648,
+            860
+          ]
+        }
+      },
+      "ground_contact_unchanged": true,
+      "visible_pixels": 378701,
+      "pixels_different": 52053,
+      "pixels_different_ratio": 0.137451,
+      "max_channel_difference": 9,
+      "mean_channel_difference_on_changed": 0.527,
+      "rgb_max_difference": 3,
+      "alpha_max_difference": 9,
+      "explained_pixels": 52053,
+      "unexplained_pixels": 0,
+      "unexplained_bbox": null,
+      "explanation": "Every differing pixel is a reconstructed pixel lying under an original front-part pixel whose source alpha is 240-254 (the base image is never fully opaque inside). The front pixel lets 0.4-6% of the layer below through and the stacked alpha rises to 255; RGB moves by at most a few levels. Not visible; disappears if the source interior alpha were 255.",
+      "silhouette_added_pixels": 0,
+      "silhouette_lost_pixels": 0
+    },
+    "v1": {
+      "opaque": {
+        "pixels": 354774,
+        "changed": 51832,
+        "max_rgb": 4,
+        "max_alpha": 5
+      },
+      "anti_aliased": {
+        "pixels": 23927,
+        "changed": 69,
+        "max_rgb": 6,
+        "max_alpha": 13
+      },
+      "bbox_source": [
+        369,
+        47,
+        889,
+        1222
+      ],
+      "bbox_composite": [
+        369,
+        47,
+        889,
+        1222
+      ],
+      "lineart_pixels_source": 47962,
+      "lineart_pixels_composite": 47948,
+      "lineart_xor": 14,
+      "ground_contact": {
+        "boot_near": {
+          "source_lowest_row": 1216,
+          "composite_lowest_row": 1216,
+          "x_range": [
+            425,
+            610
+          ]
+        },
+        "boot_far": {
+          "source_lowest_row": 1206,
+          "composite_lowest_row": 1206,
+          "x_range": [
+            648,
+            860
+          ]
+        }
+      },
+      "ground_contact_unchanged": true
+    }
+  },
+  "apply_info": {
+    "head": {
+      "v1_new": 0,
+      "v2_new": 0,
+      "kept_from_v1": 0
+    },
+    "neck": {
+      "v1_new": 7439,
+      "v2_new": 7466,
+      "kept_from_v1": 0
+    },
+    "torso": {
+      "v1_new": 7652,
+      "v2_new": 7882,
+      "kept_from_v1": 0
+    },
+    "arm_near": {
+      "v1_new": 0,
+      "v2_new": 0,
+      "kept_from_v1": 0
+    },
+    "arm_far": {
+      "v1_new": 9302,
+      "v2_new": 6588,
+      "kept_from_v1": 0
+    },
+    "pelvis": {
+      "v1_new": 9114,
+      "v2_new": 9114,
+      "kept_from_v1": 0
+    },
+    "leg_near": {
+      "v1_new": 10945,
+      "v2_new": 10321,
+      "kept_from_v1": 0
+    },
+    "leg_far": {
+      "v1_new": 9890,
+      "v2_new": 11432,
+      "kept_from_v1": 0
+    },
+    "boot_near": {
+      "v1_new": 0,
+      "v2_new": 0,
+      "kept_from_v1": 0
+    },
+    "boot_far": {
+      "v1_new": 0,
+      "v2_new": 0,
+      "kept_from_v1": 0
+    }
+  },
+  "checks": [
+    {
+      "id": 1,
+      "check": "10 completed textures exist",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": 2,
+      "check": "All completed PNGs are RGBA with real transparency",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": 3,
+      "check": "Original visible pixels (parts_raw) preserved bit-exact",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": 4,
+      "check": "Every added pixel is recorded in the reconstruction mask",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": 5,
+      "check": "Source offsets exact (mode A protected restore == source)",
+      "status": "PASS",
+      "details": {
+        "mode_a_changed_pixels": 0,
+        "offset_errors": null
+      }
+    },
+    {
+      "id": 6,
+      "check": "No added background: new pixels only under declared occluders (alpha>=occluder_min_alpha)",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": 7,
+      "check": "No stray pixels: each completed part is one 8-connected piece (arms, legs+socks continuous)",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": 8,
+      "check": "No significant joint gaps in motion probe (<= 60 px per case)",
+      "status": "NEEDS_REVIEW",
+      "details": {
+        "per_probe_max_gap": {
+          "head_tilt": {
+            "completed": 7,
+            "baseline": 10,
+            "status": "PASS"
+          },
+          "arm_near_swing": {
+            "completed": 3,
+            "baseline": 0,
+            "status": "PASS"
+          },
+          "arm_far_swing": {
+            "completed": 15,
+            "baseline": 31,
+            "status": "PASS"
+          },
+          "leg_near_swing": {
+            "completed": 11,
+            "baseline": 14,
+            "status": "PASS"
+          },
+          "leg_far_swing": {
+            "completed": 72,
+            "baseline": 129,
+            "status": "NEEDS_REVIEW"
+          },
+          "ankle_near": {
+            "completed": 16,
+            "baseline": 36,
+            "status": "PASS"
+          },
+          "ankle_far": {
+            "completed": 7,
+            "baseline": 171,
+            "status": "PASS"
+          },
+          "upper_body_bounce": {
+            "completed": 52,
+            "baseline": 52,
+            "status": "NEEDS_REVIEW"
+          }
+        },
+        "above_threshold": {
+          "leg_far_swing": {
+            "completed": 72,
+            "baseline": 129,
+            "status": "NEEDS_REVIEW"
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "check": "No artificial dark outline drawn along cut boundaries",
+      "status": "PASS",
+      "details": {
+        "violations": null,
+        "intentional_exterior_contours": {
+          "neck": {
+            "policy": "continue_existing_outlines+synthesized_side_contour",
+            "new_contour_pixels_next_to_cut": 19
+          },
+          "arm_far": {
+            "policy": "new_exterior_contour",
+            "new_contour_pixels_next_to_cut": 34
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "check": "No hand-to-shorts or head-to-shoulder bridging",
+      "status": "PASS",
+      "details": {
+        "bridges": null,
+        "head_new_pixels": 0
+      }
+    },
+    {
+      "id": 11,
+      "check": "Idle actual layer composite == source except explained sub-visible differences",
+      "status": "PASS",
+      "details": {
+        "visible_pixels": 378701,
+        "pixels_different": 52053,
+        "pixels_different_ratio": 0.137451,
+        "max_channel_difference": 9,
+        "mean_channel_difference_on_changed": 0.527,
+        "rgb_max_difference": 3,
+        "alpha_max_difference": 9,
+        "explained_pixels": 52053,
+        "unexplained_pixels": 0,
+        "unexplained_bbox": null,
+        "explanation": "Every differing pixel is a reconstructed pixel lying under an original front-part pixel whose source alpha is 240-254 (the base image is never fully opaque inside). The front pixel lets 0.4-6% of the layer below through and the stacked alpha rises to 255; RGB moves by at most a few levels. Not visible; disappears if the source interior alpha were 255.",
+        "silhouette_added_pixels": 0,
+        "silhouette_lost_pixels": 0,
+        "rgb_bound": "<= 255 - occluder_min_alpha = 15 (max bleed of a 240-alpha front pixel)"
+      }
+    },
+    {
+      "id": 12,
+      "check": "Neck has overlap under head and inside shirt",
+      "status": "PASS",
+      "details": {
+        "neck_up": 45.0,
+        "neck_down": 35.5
+      }
+    },
+    {
+      "id": 13,
+      "check": "Far arm hidden area completed (sleeve + upper arm behind torso)",
+      "status": "NEEDS_REVIEW",
+      "details": {
+        "new_pixels": 9291,
+        "hidden_width_px_range": [
+          0.0,
+          62.0
+        ],
+        "why_review": "shape behind the torso is inferred (no source evidence in the image); needs a human look in motion"
+      }
+    },
+    {
+      "id": 14,
+      "check": "Sock bottom no longer notched along the boot collar",
+      "status": "PASS",
+      "details": {
+        "leg_near": {
+          "cut_pixels": 190,
+          "notch_pixels_between_sock_contours": 0,
+          "notch_locations": []
+        },
+        "leg_far": {
+          "cut_pixels": 207,
+          "notch_pixels_between_sock_contours": 0,
+          "notch_locations": []
+        }
+      }
+    },
+    {
+      "id": 15,
+      "check": "Metadata sufficient for Module 03 assembly",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": 16,
+      "check": "All previews generated",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": 17,
+      "check": "Source image and Module 01 outputs untouched",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "id": 18,
+      "check": "Visual quality of reconstructed regions",
+      "status": "NEEDS_REVIEW",
+      "details": "Automated checks cannot judge style; see debug/reconstruction/before_after.png and motion_probe_sheet.png"
+    }
+  ],
+  "previews": {
+    "completed_parts_sheet_v2.png": "debug/reconstruction_v2/completed_parts_sheet_v2.png",
+    "reconstruction_mask_preview_v2.png": "debug/reconstruction_v2/reconstruction_mask_preview_v2.png",
+    "before_after_v2.png": "debug/reconstruction_v2/before_after_v2.png",
+    "idle_assembly_composite_v2.png": "debug/reconstruction_v2/idle_assembly_composite_v2.png",
+    "idle_difference_v2.png": "debug/reconstruction_v2/idle_difference_v2.png",
+    "motion_probe_sheet_v2.png": "debug/reconstruction_v2/motion_probe_sheet_v2.png",
+    "motion_comparison_v1_v2.png": "debug/reconstruction_v2/motion_comparison_v1_v2.png",
+    "joint_pivot_preview.png": "debug/reconstruction_v2/joint_pivot_preview.png",
+    "gameplay_scale_preview.png": "debug/reconstruction_v2/gameplay_scale_preview.png",
+    "head_tilt_test.gif": "debug/reconstruction_v2/gifs/head_tilt_test.gif",
+    "arm_near_swing_test.gif": "debug/reconstruction_v2/gifs/arm_near_swing_test.gif",
+    "arm_far_swing_test.gif": "debug/reconstruction_v2/gifs/arm_far_swing_test.gif",
+    "leg_near_swing_test.gif": "debug/reconstruction_v2/gifs/leg_near_swing_test.gif",
+    "leg_far_swing_test.gif": "debug/reconstruction_v2/gifs/leg_far_swing_test.gif",
+    "ankle_test.gif": "debug/reconstruction_v2/gifs/ankle_test.gif",
+    "upper_body_bounce_test.gif": "debug/reconstruction_v2/gifs/upper_body_bounce_test.gif"
+  }
+}

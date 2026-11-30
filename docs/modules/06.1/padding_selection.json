@@ -1,0 +1,64 @@
+{
+ "candidates": [
+  {
+   "pad": 1,
+   "python_tests": "76/78",
+   "python_fails": [
+    "M13/arm_near",
+    "M13/leg_near"
+   ],
+   "vertices": 1841,
+   "triangles": 2600,
+   "weights_exist": false,
+   "status": "DISQUALIFIED: mesh tests M13/arm_near, M13/leg_near (alpha pixels not covered)"
+  },
+  {
+   "pad": 2,
+   "python_tests": "78/78",
+   "python_fails": [],
+   "vertices": 1246,
+   "triangles": 2014,
+   "weights_exist": true,
+   "score_focus_visible_deformation_gap_px": 893,
+   "focus_m06_excess_px": 1021,
+   "production_inverted": 0,
+   "stress_inverted": 25,
+   "hip_visible_deformation_gap_px": 0,
+   "recon_visible_max": 0,
+   "all_joints_visible_deformation_gap_px": 1103,
+   "status": "OK"
+  },
+  {
+   "pad": 3,
+   "python_tests": "78/78",
+   "python_fails": [],
+   "vertices": 1265,
+   "triangles": 2034,
+   "weights_exist": true,
+   "score_focus_visible_deformation_gap_px": 850,
+   "focus_m06_excess_px": 992,
+   "production_inverted": 0,
+   "stress_inverted": 26,
+   "hip_visible_deformation_gap_px": 0,
+   "recon_visible_max": 0,
+   "all_joints_visible_deformation_gap_px": 1087,
+   "status": "OK"
+  }
+ ],
+ "module06_baseline": {
+  "score_focus_visible_deformation_gap_px": 1118,
+  "focus_m06_excess_px": 1301,
+  "production_inverted": 0,
+  "stress_inverted": 13,
+  "hip_visible_deformation_gap_px": 0,
+  "recon_visible_max": 0,
+  "all_joints_visible_deformation_gap_px": 1310
+ },
+ "chosen_inner_pad_px": 3,
+ "rule": "lowest focus score (elbow/knee/neck visible deformation gap, production) among non-disqualified; tie-break vertex count",
+ "promoted": {
+  "file": "mesh_definition_v1_2.json",
+  "byte_identical_to_candidate": true,
+  "sha256": "88fe26e3ce9edda924d791c3afc4b38e7e63ac061f395b40c82d13b8e28ab26b"
+ }
+}
