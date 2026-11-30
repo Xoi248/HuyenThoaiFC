@@ -23,7 +23,7 @@ textures (Modules 01–02.1) → skeleton (03/03.1) → assembly (04) → mesh (
 ## Reproduce the project
 
 ```bash
-git clone git@github.com:<owner>/HuyenThoaiFC.git && cd HuyenThoaiFC
+git clone https://github.com/Xoi248/HuyenThoaiFC.git && cd HuyenThoaiFC
 python3 -m pip install numpy scipy pillow
 # Godot 4.7.2: put the binary on PATH, or
 export GODOT_PATH=/path/to/Godot_v4.7.2-stable_<platform>

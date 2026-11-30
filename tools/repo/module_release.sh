@@ -3,9 +3,16 @@
 #   tools/repo/module_release.sh commit <id> "<summary>" [review_zip]   -> module commit + release.json (SHA) commit
 #   tools/repo/module_release.sh tag <id> ["<acceptance note>"]          -> annotated tag module-<id>-accepted (only after user acceptance)
 #   tools/repo/module_release.sh artifact <id> <file> <drive_link>       -> record a Drive artefact (name, size, sha256, link) in artifacts.json
+#   tools/repo/module_release.sh push                                    -> push main + tags (ONLY when the project owner says "push")
+# Rule (owner, 2026-11-30): nothing is pushed to GitHub unless the owner explicitly asks; commit/tag stay local until then.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
-CMD="${1:?commit|tag|artifact}"; ID="${2:?module id, e.g. 06.2}"
+CMD="${1:?commit|tag|artifact|push}"
+if [ "$CMD" = "push" ]; then
+  git -c push.negotiate=true push origin main && git push origin --tags
+  git ls-remote origin | head -20; exit 0
+fi
+ID="${2:?module id, e.g. 06.2}"
 DOC="docs/modules/$ID"; mkdir -p "$DOC"
 PY="$(command -v python3 || command -v python)"
 
@@ -35,7 +42,7 @@ json.dump({"module": mid, "commit_sha": sha, "summary": summ, "committed": datet
 EOF
   git add "$DOC/release.json"; git commit -q -m "docs($ID): record release $SHA"
   echo "MODULE_COMMIT_SHA=$SHA"
-  git remote get-url origin >/dev/null 2>&1 && git push -q origin HEAD || echo "(no remote push)"
+  echo "(local only - push when the owner says: tools/repo/module_release.sh push)"
   ;;
 tag)
   NOTE="${3:-accepted by user}"
@@ -45,8 +52,7 @@ tag)
   git tag -a "$TAG" "$SHA" -m "Module $ID accepted: $NOTE"
   "$PY" -c 'import json,sys;p=sys.argv[1];d=json.load(open(p));d["accepted_tag"]=sys.argv[2];json.dump(d,open(p,"w"),indent=2)' "$DOC/release.json" "$TAG"
   git add "$DOC/release.json"; git commit -q -m "docs($ID): accepted, tag $TAG"
-  git remote get-url origin >/dev/null 2>&1 && { git push -q origin HEAD; git push -q origin "$TAG"; } || echo "(no remote push)"
-  echo "TAG=$TAG -> $SHA"
+  echo "TAG=$TAG -> $SHA (local only - push when the owner says)"
   ;;
 artifact)
   F="${3:?file}"; LINK="${4:?drive link or id}"

@@ -1,5 +1,9 @@
 # Versioning, release and rollback – Huyền Thoại FC
 
+## Push rule
+Remote: `https://github.com/Xoi248/HuyenThoaiFC` (private). Commits and tags are made locally after every module;
+**nothing is pushed until the project owner explicitly says "push"** (`tools/repo/module_release.sh push`). No force-push, ever.
+
 ## Branches
 - `main` – only accepted or review-ready module states; never force-pushed.
 - `module/<id>` (e.g. `module/06.2`) – work branch of one module; merged into `main` (fast-forward or merge commit) when the module is delivered for review.
