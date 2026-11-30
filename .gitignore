@@ -71,3 +71,8 @@ review/**/*.import
 # --- large regenerable validation reports (20-26 MB each, rebuilt by every weight run) ---
 assets/characters/base/metadata/weights_python_validation*.json
 /review/module05_1/
+# Module 06.2+: review images/GIFs are tracked in Git (release upload is not available from the automation session)
+!review/module06_2/images/
+!review/module06_2/images/*.png
+!review/module06_2/gifs/
+!review/module06_2/gifs/*.gif
