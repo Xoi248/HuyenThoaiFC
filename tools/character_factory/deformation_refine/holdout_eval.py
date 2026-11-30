@@ -46,7 +46,8 @@ def main() -> int:
     import subprocess
     subprocess.run([sys.executable, str(HERE / "deformation_audit.py"), "--jobs", str(jp), "--render", str(rdir), "--out", str(adir)], check=True)
     audit = json.loads((adir / "audit.json").read_text())["jobs"]
-    pyval = {"m06": json.loads((MD / "weights_python_validation.json").read_text()), a.final: json.loads((MD / a.pyval).read_text())}
+    from pinned import module06_pyval
+    pyval = {"m06": module06_pyval(), a.final: json.loads((MD / a.pyval).read_text())}
     out = {"generated_by": "holdout_eval.py", "render_seconds": round(secs, 1), "render_cache": cache, "variants": variants,
            "sets": {k: {"pose_count": len(ps[v]), "source": f"pose_sets_v2.json[{v}]"} for k, v in SETS.items()},
            "seeds": {"holdout_m06": "Module 06 holdout seed (unchanged)", "holdout_v2": json.loads((ROOT / "tools/character_factory/auto_weights/weight_config_v2.json").read_text())["holdout_v2"]},

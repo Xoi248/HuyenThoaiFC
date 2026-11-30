@@ -43,7 +43,9 @@ def main() -> int:
     mt = j(RES / "mesh_tests_v1_2/godot_mesh_test_results.json", {})
     mtw = j(RES / "weighted_v2/godot_mesh_test_results.json", {})
     pyv2 = j(MD / "weights_python_validation_v2.json")
-    pyv1 = j(MD / "weights_python_validation.json")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from pinned import module06_pyval
+    pyv1 = module06_pyval()
     pad = j(RES / "padding_selection.json")
     inp = j(RES / "input_manifest_verify.json", {})
     tdu = j(RES / "technical_debt_update.json", {})

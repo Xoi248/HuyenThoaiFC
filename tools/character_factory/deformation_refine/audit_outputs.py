@@ -56,7 +56,8 @@ def label(im, text):
 def main() -> int:
     a = json.loads((RES / "audit/audit.json").read_text())["jobs"]
     jm = json.loads((RES / "audit/joint_metrics.json").read_text())
-    m6 = json.loads((ROOT / "tests/auto_weights/results/render_metrics.json").read_text())["seam"]
+    from pinned import evidence
+    m6 = json.loads(evidence("tests/auto_weights/results/render_metrics.json").read_text())["seam"]
     jobs = {j["name"]: j for j in json.loads((ROOT / "tests/deformation_refine/jobs/audit_jobs.json").read_text())["jobs"]}
     keys = [("elbow_near", "+75"), ("elbow_near", "+90"), ("elbow_far", "+75"), ("elbow_far", "+90"), ("knee_near", "+60"), ("knee_far", "+60"),
             ("knee_far", "+75"), ("neck", "-5"), ("neck", "-10"), ("shoulder_near", "+30"), ("shoulder_far", "+30"), ("hip_near", "+30")]
@@ -71,7 +72,7 @@ def main() -> int:
                                "cpu": n["cpu"], "class": n["class"]}
     reproduced = all(abs(v["difference_px"][0]) <= 5 and abs(v["difference_px"][1]) <= 5 for v in repro.values() if v["difference_px"])
     # rest pose of Module 06 re-rendered by the 06.1 renderer must equal the accepted Module 06 rest render
-    r0 = rgba(ROOT / "tests/auto_weights/results/render/rest_optimized_1254.png")
+    r0 = rgba(evidence("tests/auto_weights/results/render/rest_optimized_1254.png"))
     r1 = rgba(RES / "audit_render/rest__m06__tex.png")
     dd = np.abs(r0 - r1).max(axis=2)
     audit = {"module": "06.1A baseline audit (accepted Module 06 rig: mesh v1_1 + skin_weights_definition_v1)",

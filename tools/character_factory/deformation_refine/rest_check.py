@@ -19,7 +19,8 @@ sys.path.insert(0, str(HERE))
 from compare_variants import RES, render  # noqa: E402
 from jobs_06_1 import write  # noqa: E402
 
-REF = ROOT / "tests/auto_weights/results/render/rest_optimized_1254.png"
+from pinned import evidence  # noqa: E402
+REF = evidence("tests/auto_weights/results/render/rest_optimized_1254.png")
 
 
 def rgba(p):

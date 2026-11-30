@@ -1,0 +1,98 @@
+{
+ "criterion": ">= 48 frames, >= 24 distinct, duration > 0, reopened with Pillow",
+ "source": "Godot renders (tests/auto_weights/weighted_render.gd)",
+ "files": {
+  "weighted_elbow_test.gif": {
+   "motion": "elbow_bend_near",
+   "n_frames": 48,
+   "distinct_frames": 25,
+   "frame_duration_ms": 70,
+   "total_ms": 3360,
+   "size": [
+    766,
+    520
+   ],
+   "passed": true,
+   "sha256": "43d113d6525b12114ee8e44358ecff177bcaa25b7d2affcdff0321c8cda6b532"
+  },
+  "weighted_knee_test.gif": {
+   "motion": "knee_bend_near",
+   "n_frames": 48,
+   "distinct_frames": 25,
+   "frame_duration_ms": 70,
+   "total_ms": 3360,
+   "size": [
+    766,
+    520
+   ],
+   "passed": true,
+   "sha256": "5740dbeeb9262356b4e45303ad36cd0aff9b0bb428c4ad724a4d1082f7b04e2d"
+  },
+  "weighted_hip_test.gif": {
+   "motion": "hip_swing_near",
+   "n_frames": 48,
+   "distinct_frames": 25,
+   "frame_duration_ms": 70,
+   "total_ms": 3360,
+   "size": [
+    766,
+    520
+   ],
+   "passed": true,
+   "sha256": "54a0352b8e9839150f7657983d2b2f63846b6a55825e1fa9d0f5cc3a6495d0ab"
+  },
+  "weighted_shoulder_test.gif": {
+   "motion": "shoulder_swing",
+   "n_frames": 48,
+   "distinct_frames": 48,
+   "frame_duration_ms": 70,
+   "total_ms": 3360,
+   "size": [
+    766,
+    520
+   ],
+   "passed": true,
+   "sha256": "67011089ea5442c45367735fc0269384970f6ab1eba01fa322f9a44b7d99bc0b"
+  },
+  "weighted_torso_test.gif": {
+   "motion": "spine_lean",
+   "n_frames": 48,
+   "distinct_frames": 25,
+   "frame_duration_ms": 70,
+   "total_ms": 3360,
+   "size": [
+    766,
+    520
+   ],
+   "passed": true,
+   "sha256": "1211b2db9593a1de8e56c05dcc704b772aac5316626fae0e26ec449d4834aeb4"
+  },
+  "weighted_run_probe.gif": {
+   "motion": "run",
+   "n_frames": 48,
+   "distinct_frames": 48,
+   "frame_duration_ms": 70,
+   "total_ms": 3360,
+   "size": [
+    766,
+    520
+   ],
+   "passed": true,
+   "sha256": "8f2895e27fbb59dd57ab3b98f096ad991a823fa9cd774dc8419110de244597a6"
+  },
+  "weighted_shoot_probe.gif": {
+   "motion": "shoot",
+   "n_frames": 48,
+   "distinct_frames": 48,
+   "frame_duration_ms": 70,
+   "total_ms": 3360,
+   "size": [
+    766,
+    520
+   ],
+   "passed": true,
+   "sha256": "d1402813b4694b48d3a6e1a3af70c08785d94e50d662fa2c9de22c11c41d1fca"
+  }
+ },
+ "status": "PASS"
+}

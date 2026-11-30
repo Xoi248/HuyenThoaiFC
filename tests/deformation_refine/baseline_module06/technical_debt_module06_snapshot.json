@@ -1,0 +1,318 @@
+[
+ {
+  "id": "TD-01",
+  "area": "far_shoulder",
+  "module_to_resolve": "06",
+  "severity": "medium",
+  "issue": "Far shoulder opens a gap at large rotations (stress +-45 deg).",
+  "evidence": {
+   "max_stress_gap_v1_px": 13,
+   "max_stress_gap_v2_px": 101,
+   "metric": "gap_metrics v2"
+  },
+  "proposal": "Anatomical shoulder joint + mesh weights on the sleeve cap; do not grow the reconstruction further.",
+  "module04_notes": [
+   "Module 04 rigid sweep +-30 deg about the anatomical far shoulder: up to 8241 gap px in the 60 px band around the shoulder seam (test pivot 8036). Still open for Module 05/06 mesh."
+  ],
+  "status": "OPEN",
+  "module05_notes": [
+   "Mesh: arm_far has shoulder rows; far shoulder joint inside arm_far texture (coverage OK, overlap 1191 px). Rigid gaps remain until torso/arm weights blend (Module 06)."
+  ]
+ },
+ {
+  "id": "TD-02",
+  "area": "near_shoulder",
+  "module_to_resolve": "06",
+  "severity": "low",
+  "issue": "Torso side outline under the near arm is slightly kinked when the arm is raised (+45 deg).",
+  "proposal": "Deform the torso side contour with the arm bone instead of rigid overlap.",
+  "module04_notes": [
+   "Unchanged by Module 04 (contour issue of the texture, not of the skeleton). Kept for mesh contour work."
+  ],
+  "status": "OPEN",
+  "module05_notes": [
+   "Near-shoulder contour preserved by the mesh (100% alpha coverage, per-part render pixel-identical). Deformation quality depends on Module 06 weights."
+  ]
+ },
+ {
+  "id": "TD-03",
+  "area": "far_hip",
+  "module_to_resolve": "06",
+  "severity": "medium",
+  "issue": "Far hip still shows gaps at some angles.",
+  "evidence": {
+   "max_gap_v1_px": 129,
+   "max_gap_v2_px": 72,
+   "status": "NEEDS_REVIEW"
+  },
+  "proposal": "Weight the far shorts leg (reconstruction_masks_v2/pelvis/deform_regions/far_shorts_leg.png) to the far thigh bone.",
+  "module04_notes": [
+   "Anatomical far hip (inside the shorts) rigid sweep: 3411 gap px vs 2874 with the test pivot. Needs shorts mesh + thigh influence."
+  ],
+  "status": "OPEN",
+  "module05_notes": [
+   "Far hip inside leg_far texture; pelvis has a separate far-shorts-leg region + hip_far deformation region. Needs thigh_far/pelvis weights (Module 06)."
+  ]
+ },
+ {
+  "id": "TD-04",
+  "area": "waist",
+  "module_to_resolve": "06",
+  "severity": "low",
+  "issue": "Upper-body bounce can reveal the waistband area.",
+  "evidence": {
+   "max_gap_v1_px": 52,
+   "max_gap_v2_px": 52,
+   "status": "NEEDS_REVIEW"
+  },
+  "proposal": "Pelvis waist region weighted to the spine root; limit bounce amplitude in animation.",
+  "module04_notes": [
+   "Unchanged; waist/spine deformation needs mesh (spine bone exists: spine_base -> chest_centre)."
+  ],
+  "status": "OPEN",
+  "module05_notes": [
+   "Waist vertex rows exist in torso (waist/abdomen rows) and pelvis (waist rows); waist compression needs pelvis/spine weights (Module 06)."
+  ]
+ },
+ {
+  "id": "TD-05",
+  "area": "pivots",
+  "module_to_resolve": "04",
+  "severity": "high",
+  "issue": "Module 02.1 test pivots were optimised for overlap coverage, not anatomy. E.g. the near-hip test pivot sits close to the lower edge of the shorts, not at a plausible hip joint.",
+  "proposal": "Module 04 derives anatomical joints from pelvis structure and limb lengths; joint_hints keep test pivots for debugging only.",
+  "status": "RESOLVED",
+  "resolution": "Module 04 builds 35 anatomical landmarks independently of the Module 02.1 test pivots (stored separately: anatomical_landmarks.json vs character_definition.joint_hints) and a 22-bone Skeleton2D from them. Near hip moved 76.4 px up into the shorts (585.0, 798.4) vs test pivot (570.1, 873.4). Verified in Godot 4.7.2: S00-S25 PASS (hierarchy, rest transforms, FK, reset, idempotent poses, 22 instances), pose probes P00-P14 rendered.",
+  "remaining": "hidden joints (hips, shoulders, ankles, ball of foot) are INFERRED with confidence 0.5-0.6 -> TD-13"
+ },
+ {
+  "id": "TD-06",
+  "area": "module01_far_arm_edge",
+  "module_to_resolve": "01 re-run (needs user approval)",
+  "severity": "medium",
+  "issue": "Ragged half-stroke along the far upper arm / elbow underside, visible when the far arm swings out >= 20 deg. Cause: Module 01 aa_fringe_to_front pass leaked into the far arm's own outline where two outlines merge.",
+  "proposal": "Restrict the fringe transfer to <= 2 px around the front core line and never take pixels lying on the back part's own outline; re-run Module 01 -> 02 -> 02.1 (changes parts_raw, needs explicit approval).",
+  "module04_notes": [
+   "Not touched (Module 01 not re-run). Not a skeleton issue."
+  ],
+  "status": "OPEN",
+  "module05_notes": [
+   "NOT resolved: the mesh covers the existing far-arm pixels only, it cannot restore missing lineart."
+  ]
+ },
+ {
+  "id": "TD-07",
+  "area": "incidental_head_torso",
+  "module_to_resolve": "05",
+  "severity": "low",
+  "issue": "Small specks at the chin / back-collar corner when the head tilts (incidental head-torso contact, intentionally not bridged).",
+  "proposal": "Head bone limits + neck mesh.",
+  "module04_notes": [
+   "Rechecked with the anatomical head pivot (11 px from the test pivot): rigid +-30 deg sweep gap 1907 px vs 1820 (same order). Head is meant to stay rigid on the head bone; remaining contact artifacts go to the neck mesh."
+  ],
+  "status": "MITIGATED_AT_REST",
+  "module05_notes": [
+   "Head-neck: the neck texture reaches the anatomical head pivot (overlap 2034 px in radius); neck mesh has head_neck/neck_torso rows. Kept open for head-tilt animation review."
+  ]
+ },
+ {
+  "id": "TD-08",
+  "area": "rendering",
+  "module_to_resolve": "03 follow-up",
+  "severity": "medium",
+  "issue": "Source interior alpha is 240-254, not 255: stacked layers let 0.4-6% of underlying reconstructed pixels through (max 3-6 RGB levels in the Python composite).",
+  "proposal": "Accept, or quantise interior alpha to 255 in an export step (would modify texture copies, never the source).",
+  "module04_notes": [
+   "Textures untouched in Module 04."
+  ],
+  "status": "OPEN",
+  "module05_notes": [
+   "Mesh rendering keeps the PNG alpha exactly (per-part renders pixel-identical to Sprite2D, M23). The interior alpha 240-254 in the PNGs is unchanged (not fixed, by design)."
+  ],
+  "module05_1_notes": [
+   "Cause of the 05.1 C07 deviation: new hidden skin under pelvis alpha 253/254 shifts the rest render by <=2/255 (7865 px, silhouette identical)."
+  ],
+  "module06_notes": "pelvis alpha 253/254 unchanged (not touched in Module 06)"
+ },
+ {
+  "id": "TD-09",
+  "area": "multi_character_layering",
+  "module_to_resolve": "03.1",
+  "severity": "medium",
+  "issue": "z_index per part is relative to the character root; overlapping characters must have root z spaced by >= 10 (or use CanvasGroup) or their parts interleave.",
+  "proposal": "Use CanvasGroup per character or y-sort with z bands in the match scene.",
+  "status": "RESOLVED",
+  "resolution": "scripts/characters/character_depth_sorter.gd: characters ranked by ground Y every frame, rank r -> z_index r*16 (parts keep 0..9, DebugRoot 10); equal Y -> stable child order. Used by CharacterMultiInstanceTest and render_validation. Max characters with band 16: 256 (z max 4096).",
+  "verification": "Godot 4.7.2 overlap_test.gd (ID pass) + validate_overlap.py: with CharacterDepthSorter 0 wrong-order px in A/B/C(24 frames)/D; baseline without sorter: A 1930 px, B 2988 px, C 42048 px in 23/24 frames, D 17 px -> the test detects the bug and the sorter fixes it.",
+  "alternatives_rejected": "y_sort alone (z dominates Y-sort, still interleaves); CanvasGroup per character (22 off-screen passes + extra AA-rim compositing, kept as fallback for whole-character fades)",
+  "module04_notes": [
+   "Regression with RiggedCharacter (Sprite2D re-parented under Bone2D): overlap A-D 0 wrong-order px with CharacterDepthSorter, identical baseline numbers without it; effective z = character z + layer index verified in S22."
+  ],
+  "module05_notes": [
+   "Regression with MeshCharacter (Polygon2D parts): A-D 0 wrong-order px with the sorter, identical baselines (M28)."
+  ]
+ },
+ {
+  "id": "TD-10",
+  "area": "godot_runtime_verification",
+  "module_to_resolve": "03.1",
+  "severity": "high",
+  "status": "PARTIALLY_RESOLVED",
+  "issue": "Godot runtime verified on Linux (Godot 4.7.2 official, gl_compatibility/opengl3, Mesa llvmpipe under Xvfb): T00-T12 + overlap PASS via run_module03_verification.sh. Remaining: run_module03_verification.ps1/.bat not executed on real Windows; frame times measured on llvmpipe (software GL) are not device numbers.",
+  "proposal": "Run run_module03_verification.bat once on the Windows dev machine; measure FPS on a real Android/iOS device in a later module.",
+  "module04_notes": [
+   "Module 04 runner run_module04_verification.ps1/.bat written but not executed on Windows (no Windows/PowerShell in the build environment); .sh executed on Linux."
+  ],
+  "module05_notes": [
+   "Module 05 runner .ps1/.bat written, not executed on Windows; .sh executed on Linux."
+  ]
+ },
+ {
+  "id": "TD-11",
+  "area": "texture_import",
+  "module_to_resolve": "03.1 (decision) / 05",
+  "severity": "low",
+  "status": "ACCEPTED_KEEP",
+  "issue": "Import option process/fix_alpha_border=true recolours rim pixels with alpha < 20 to the nearest opaque colour (dark lineart). Godot render vs Python composite: alpha identical, position/silhouette/bbox/ground contact identical, opaque max diff 1; 982 rim px (all alpha < 20) differ in RGB, max 15/255 on a checker background, p99.9 = 1. Control run with fix_alpha_border=false (temporary copy of the project) gives max diff 1 everywhere -> cause confirmed.",
+  "proposal": "Keep true (prevents light halos when mipmapped/downscaled to 64-128 px on mobile). Revisit only if exact pixel parity with the Python composite is required.",
+  "module04_notes": [
+   "Kept fix_alpha_border=true (no change). Rigged rest render is pixel-identical to the Module 03.1 Godot render."
+  ],
+  "decision": "Keep fix_alpha_border=true (Module 04 spec). Revisit only if a real artifact appears in mesh or gameplay.",
+  "module05_notes": [
+   "Unchanged; mesh rest render is pixel-identical to Module 04 with the same import settings."
+  ]
+ },
+ {
+  "id": "TD-12",
+  "area": "near_hip_texture_coverage",
+  "module_to_resolve": "06 / reconstruction v3 (needs approval)",
+  "severity": "high",
+  "status": "RESOLVED",
+  "issue": "With the anatomical near hip, a RIGID +-30 deg rotation of leg_near (+boot) leaves up to 3598 transparent px in the 60 px band around the pelvis/leg seam, vs 856 with the Module 02.1 test pivot (which was optimised for this metric, not anatomy). The leg texture's hidden top (inside the shorts) does not reach the anatomical hip.",
+  "proposal": "Module 05: mesh the shorts/pelvis with thigh_near/thigh_far influence and/or extend the leg_near reconstruction upward inside the pelvis. Do NOT move the hip down to reduce gaps.",
+  "evidence": "assets/characters/base/debug/auto_skeleton/joint_coverage_analysis.json",
+  "module05_notes": [
+   "Confirmed by Module 05 coverage analysis: anatomical near hip is 27.5 px outside leg_near, ~1007 px of thigh texture missing (preview anatomical_joint_coverage.png). Mesh NOT stretched to reach it. Options: pelvis near-shorts region weighted to thigh_near (Module 06) and/or a versioned reconstruction extending leg_near upward (V2 kept)."
+  ],
+  "module05_1_notes": [
+   "leg_near_v3 (versioned, V2 kept) extends the hidden thigh to cover the anatomical hip: hip inside alpha, coverage OK, 4 hip joint rows (mesh v1.1).",
+   "Godot hip probes 0..+-60 deg: seam gap stays at the rest value (art cracks), 0 visible reconstructed px in REST/SOFT; group B (TEMPORARY weights) 0 visible.",
+   "Rest render differs from Module 05 by <=2/255 under the pelvis only (TD-08) -> C07 NEEDS_REVIEW; close as RESOLVED after approval.",
+   "Note: the Module 04 rigid-rotation indicator stays 3598 px because it counts the area the leg vacates below the hem, not a seam."
+  ],
+  "module06_notes": "closed by the user's acceptance of Module 05.1 (C07 ACCEPTED_WITH_TOLERANCE: 7865 px, max 2/255, all under the pelvis, TD-08)"
+ },
+ {
+  "id": "TD-13",
+  "area": "inferred_landmarks",
+  "module_to_resolve": "05/06",
+  "severity": "medium",
+  "status": "OPEN",
+  "issue": "Hips, shoulders, ankles, balls of foot, chest centre, clavicle root are inferred inside clothing (confidence 0.5-0.6) with base_idle_34-specific ratios (anatomical_config.json). A new body base needs its own profile/validation.",
+  "proposal": "Re-evaluate with mesh deformation previews in Module 05; adjust only the ratios in anatomical_config.json (data), re-run main.py."
+ },
+ {
+  "id": "TD-14",
+  "area": "rigid_attachment_limits",
+  "module_to_resolve": "06",
+  "severity": "expected",
+  "status": "PARTIALLY_RESOLVED",
+  "issue": "Rigid preview: each one-piece arm/leg texture follows only upper_arm/thigh. Rotating forearm/shin/foot moves child bones and the boot sprite, but the arm/leg texture does not bend; boots separate from legs at knee bend (P09/P10/P13/P14).",
+  "proposal": "Module 05 replaces the Sprite2D under each bone with a skinned Polygon2D using part_bone_mapping.json candidates.",
+  "module05_notes": [
+   "Mesh parts bend for real (M21/M22: texture bends, GPU == CPU skinning IoU >= 0.997, no inversion up to 60 deg) with TEMPORARY two-bone weights; boots stay attached to the sock at knee bend. Production weights -> Module 06."
+  ]
+ },
+ {
+  "id": "TD-15",
+  "area": "legacy_groups",
+  "module_to_resolve": "05",
+  "severity": "low",
+  "status": "OPEN",
+  "issue": "In RiggedCharacter the Module 03 groups (UpperBodyGroup, NearLegGroup...) stay in the tree but are empty; set_group_transform() on a rigged character has no visible effect (pose via BonePoseController instead).",
+  "proposal": "Remove or alias the groups to bones when the mesh renderer replaces the Sprite2D parts."
+ },
+ {
+  "id": "TD-16",
+  "area": "stress_inversions",
+  "module_to_resolve": "06",
+  "severity": "medium",
+  "status": "RESOLVED",
+  "issue": "With the TEMPORARY smoke weights, 90 deg bends invert triangles on the inner side of the joint: arm_near 6, leg_near 5 (0 up to 60 deg). Rest pose has 0 inverted/degenerate triangles.",
+  "proposal": "Module 06: wider/curved weight falloff on the flexion side, optional extra rows if still needed; do not tune topology for the smoke weights.",
+  "module06_notes": "production elbow (<=90) / knee (<=100): 0 inverted triangles with production weights (05.1 temporary: elbow/knee inversions). Stress 105/120 deg: 13 inverted triangles over all stress sweeps (STRESS_WARNING). Remaining: a crease pocket at 90 deg (see W11/W12)."
+ },
+ {
+  "id": "TD-17",
+  "area": "mesh_performance",
+  "module_to_resolve": "device test",
+  "severity": "medium",
+  "status": "OPEN",
+  "issue": "22 animated characters on llvmpipe (software GL): mesh 31.2 ms vs rigid 16.9 ms median frame time; build 149 ms vs 53 ms; 26,466 mesh vertices in the scene. Not a mobile number.",
+  "proposal": "Measure on a real Android/iOS device; if needed add a gameplay LOD mesh (fewer interior vertices) for 64-128 px characters.",
+  "module06_notes": "needs a real-device benchmark; llvmpipe numbers in module06 report are relative only"
+ },
+ {
+  "id": "TD-18",
+  "area": "one_piece_shorts",
+  "module_to_resolve": "06",
+  "severity": "medium",
+  "status": "RESOLVED",
+  "issue": "Pelvis stays one texture: the inseam constraint separates the two shorts legs only below the pelvis centre; above it both thighs will influence the same waist/central vertices. Large opposite leg swings (sprint, kick) may shear the central region.",
+  "proposal": "Module 06 region-restricted weights (near/far shorts leg labels). Fallback if insufficient: separate shorts-leg layers or a corrective mesh (not implemented now).",
+  "module06_notes": "pelvis cross-influence: inseam-gated thigh fields; W15 independence numbers"
+ },
+ {
+  "id": "TD-19",
+  "area": "knee_shape",
+  "module_to_resolve": "06",
+  "severity": "low",
+  "status": "RESOLVED",
+  "issue": "At 75-90 deg knee flexion with smoke weights the knee outline is angular (single-texture leg, no crease art).",
+  "proposal": "Module 06 weights; corrective shape/sprite swap only if still needed.",
+  "module06_notes": "deep knee flexion up to the production limit 100 deg without inversion; 105-120 deg is stress range (joint_limits)"
+ },
+ {
+  "id": "TD-20",
+  "area": "hip_temporary_weights",
+  "module_to_resolve": "06",
+  "severity": "low",
+  "status": "RESOLVED",
+  "issue": "Group B TEMPORARY hip weights at STRESS angles (45-60 deg): up to 5 inverted triangles per part and a small crotch notch; seam gap and visible reconstruction stay 0/rest",
+  "proposal": "Module 06 auto weight painting; keep a continuous field shared by pelvis and leg_near.",
+  "evidence": "tests/auto_mesh/results_v1_1/hip_deformation_metrics.json",
+  "module06_notes": "hip inversions / crotch notch with production weights: see W14"
+ },
+ {
+  "id": "TD-21",
+  "area": "leg_near_v3_hidden_outline",
+  "module_to_resolve": "06 (check)",
+  "severity": "low",
+  "status": "RESOLVED",
+  "issue": "The V2 hidden cap of leg_near keeps its drawn dark outline (V2 pixels may not be changed); it now sits inside leg_near_v3 under the shorts. Not visible in any 05.1 pose; could show if Module 06 weights open the shorts far beyond 60 deg",
+  "proposal": "Check with Module 06 weights; only if visible, a v4 reconstruction (needs approval).",
+  "evidence": "review/module05_1/hip_near_reconstruction_comparison.png",
+  "module06_notes": "old V2 cap outline inside leg_near_v3: max 50 px visible in the tested hip sweeps / production poses (15 already at rest), all on the shorts hem where it merges with the hem outline; reconstructed hip skin visible max 0 px"
+ },
+ {
+  "id": "TD-23",
+  "area": "definition_generators",
+  "module_to_resolve": "Character Factory maintenance (needs approval: changes accepted definition files)",
+  "severity": "medium",
+  "issue": "auto_skeleton/main.py and auto_mesh/main.py embed the mutable technical_debt.json into skeleton_definition.json / mesh_definition*.json: re-running the old generators after any TD update changes the accepted definition hashes (breaks skin weight / mesh hash links)",
+  "status": "OPEN",
+  "proposal": "store only a TD reference (path + sha) in definitions in the next versioned definitions; until then the Module 06 regression pins technical_debt.json to the embedded snapshot while the old runners run",
+  "evidence": "tools/character_factory/auto_weights/regression_check.py pin-td"
+ },
+ {
+  "id": "TD-22",
+  "area": "elbow_knee_crease_pocket",
+  "module_to_resolve": "after user review (mesh padding at creases)",
+  "severity": "low",
+  "issue": "at 75-90 deg elbow / knee flexion a small transparent pocket stays at the inner crease: the 4 px transparent mesh padding (Module 05 pad) cannot collapse without inverting triangles",
+  "status": "OPEN",
+  "proposal": "versioned mesh v1_2 with crease-aware padding (pad 1 px on the inner elbow/knee boundary) or allow inversion only of fully transparent pad triangles - both need approval",
+  "evidence": "review/module06/elbow_deformation_comparison.png, knee_deformation_comparison.png"
+ }
+]

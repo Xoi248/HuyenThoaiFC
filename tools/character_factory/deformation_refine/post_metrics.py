@@ -101,7 +101,7 @@ def cache() -> dict:
 
 
 def texture_integrity() -> dict:
-    man = json.loads((RES / "input_manifest.json").read_text())
+    man = json.loads((ROOT / "tests/deformation_refine/baseline_module06/input_manifest.json").read_text())
     import hashlib
     files = {k: v for k, v in man["files"].items() if k.endswith(".png")}
     changed = [k for k, v in files.items() if not (ROOT / k).exists() or hashlib.sha256((ROOT / k).read_bytes()).hexdigest() != (v["sha256"] if isinstance(v, dict) else v)]

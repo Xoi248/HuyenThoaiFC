@@ -55,7 +55,7 @@ def collect() -> dict:
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     mode = sys.argv[1] if len(sys.argv) > 1 else "snapshot"
-    mp = OUT / "input_manifest.json"
+    mp = ROOT / "tests/deformation_refine/baseline_module06/input_manifest.json"   # pinned in Git
     if mode == "snapshot":
         if mp.exists() and "--force" not in sys.argv:
             print("manifest exists (kept: it is the 06.1 start snapshot); use --force to retake")
@@ -66,6 +66,18 @@ def main() -> int:
         return 0
     snap = json.loads(mp.read_text())["files"]
     now = collect()
+    # fresh clone: test results / large reports are not in Git -> use the pinned Module 06 baseline copies (same content)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from pinned import evidence, module06_pyval_bytes
+    for k in snap:
+        if k in now:
+            continue
+        if k.endswith("metadata/weights_python_validation.json"):
+            b = module06_pyval_bytes()
+            now[k] = {"group": snap[k]["group"], "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b), "resolved": "pinned gz"}
+        elif k.startswith("tests/auto_weights/results/") and evidence(k).exists():
+            q = evidence(k)
+            now[k] = {"group": snap[k]["group"], "sha256": sha(q), "bytes": q.stat().st_size, "resolved": str(q.relative_to(ROOT))}
     changed = {k: v["group"] for k, v in snap.items() if k in now and now[k]["sha256"] != v["sha256"]}
     missing = [k for k in snap if k not in now]
     allowed = {k: g for k, g in changed.items() if any(k.endswith(m) for m in MUTABLE)}

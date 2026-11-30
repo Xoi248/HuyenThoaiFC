@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 MD = ROOT / "assets/characters/base/metadata"
 RES = ROOT / "tests/deformation_refine/results"
-SNAP = RES / "technical_debt_module06_snapshot.json"
+SNAP = ROOT / "tests/deformation_refine/baseline_module06/technical_debt_module06_snapshot.json"
 ALLOWED = {"OPEN", "PARTIALLY_RESOLVED", "MITIGATED_AT_REST", "RESOLVED", "ACCEPTED_KEEP", "ACCEPTED_WITH_TOLERANCE"}
 
 
