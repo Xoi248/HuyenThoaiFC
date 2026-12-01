@@ -35,7 +35,7 @@ def spec_from_m07() -> dict:
                        {"name": "acceleration", "from": 0.32, "to": 0.392857}, {"name": "contact", "from": 0.392857, "to": 0.41},
                        {"name": "follow_through", "from": 0.41, "to": 0.75}, {"name": "recovery", "from": 0.75, "to": 1.0}],
             "events": [{"id": "ball_contact", "t": 0.392857, "bone": "foot_near", "socket": "instep_near", "payload": {"contact_type": "shot", "contact_side": "near"}},
-                       {"id": "animation_peak", "t": 0.571429}, {"id": "animation_finished", "t": 1.0}],
+                       {"id": "animation_peak", "t": 0.571429}],
             "ball": {"t": 0.392857, "socket": "instep_near", "contact_type": "shot", "suggested_direction": [1.0, -0.1]},
             "transition_profile": "action", "solver": {"lock_fps": 120, "ramp_s": 0.04, "root_x_comp": True}}
 

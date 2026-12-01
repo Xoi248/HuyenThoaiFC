@@ -71,6 +71,11 @@ func _run() -> void:
 			c.position = Vector2(float(cd["x"]), float(cd["y"]))
 			if cd.has("modulate"):
 				c.modulate = Color(float(cd["modulate"][0]), float(cd["modulate"][1]), float(cd["modulate"][2]))
+			if cd.has("visible_parts"):           # Module 08E: render only the joined parts of a joint (Module 06 seam-gap method)
+				var keep: Array = cd["visible_parts"]
+				for n: Node in c.find_children("*", "", true, false):
+					if n is Polygon2D or n is Sprite2D:
+						(n as CanvasItem).visible = String(n.name) in keep
 			var p := AnimPlayer.new()
 			p.auto_process = false
 			vp.add_child(p)

@@ -163,7 +163,7 @@ def _solve_roll(rig, side, rot, pos, anchor, extra):
 ROLLS = [0.0] + [float(x) for x in range(3, 46, 3)] + [float(-x) for x in range(3, 31, 3)]
 
 
-def _solve_side(rig, side, rot, pos, target, foot_tilt=0.0, ref=None, deep=True):
+def _solve_side(rig, side, rot, pos, target, foot_tilt=0.0, ref=None, deep=True, hold=False):
     """stance foot: flat when possible (sole on its ground line, ankle at the lock target). When the flat foot is out of reach or
     out of the foot's range, the foot ROLLS about its toe (heel off) or heel (toes up) by the smallest angle that makes the leg
     reach - the pivot keeps its locked position, so the contact does not slide. -> (rot updates, residual px, status)"""
@@ -185,11 +185,21 @@ def _solve_side(rig, side, rot, pos, target, foot_tilt=0.0, ref=None, deep=True)
         # temporal coherence: several rolls reach (leg near its limits) - prefer the solution closest to the authored leg pose
         # (the authored keys are smooth in time, so the choice cannot flip between branches from one sample to the next)
         cands = [(far_from_authored(best[1]) + 0.2 * best[0][2], best)]
+        near_bad = []
         for extra in ROLLS:
             upd, err, reach, actual = _solve_roll(rig, side, rot, pos, target, extra + foot_tilt)
             if err <= 0.5:
                 cands.append((far_from_authored(upd) + 0.2 * abs(extra), ((False, 0.0, abs(extra)), upd, err, reach, actual)))
-        best = min(cands, key=lambda q: q[0])[1]
+            elif hold and ref and err < 6.0:
+                near_bad.append((far_from_authored(upd) + 0.2 * abs(extra), ((True, round(err, 2), abs(extra)), upd, err, reach, actual)))
+        best = min(cands, key=lambda q: q[0])
+        if hold and ref and best[0] > 25.0 and near_bad:
+            # every exact solution would flip the leg to the other IK branch (> 25 deg jump between samples): keep the branch of the
+            # previous sample and accept a small residual (< 6 px, reported as LIMIT_REACHED) instead of a visible snap
+            nb = min(near_bad, key=lambda q: q[0])
+            if nb[0] < 12.0:
+                best = nb
+        best = best[1]
     _, upd, err, reach, actual = best
     ex = None
     for e in ROLLS:
@@ -269,15 +279,16 @@ def foot_lock(clip: dict, spec: dict, rig: A.Rig) -> dict:
                 el = _elapsed(c["b"], c["a"], d)            # release: hold the take-off spot
             tgt = (c["x0"] - v * el, c["y0"])
             if s not in locks or w > locks[s][1]:
-                locks[s] = (tgt, w, c.get("tilt", 0.0))
+                locks[s] = (tgt, w, c.get("tilt", 0.0), el)
         if locks:
             log["locked_samples"] += 1
 
             def solve_all(rpos, deep=True):
                 p = dict(pos, root=tuple(rpos))
                 out, worst, sts = {}, 0.0, {}
-                for s, (tgt, w, tilt) in locks.items():
-                    upd, err, st = _solve_side(rig, s, dict(rot, **out), p, tgt, tilt, ref, deep)
+                for s, (tgt, w, tilt, el_) in locks.items():
+                    # branch hold only well inside a stance (never at acquisition, where the leg legitimately changes pose fast)
+                    upd, err, st = _solve_side(rig, s, dict(rot, **out), p, tgt, tilt, ref, deep, hold=w >= 1.0 and el_ > 1.5 * ramp)
                     out.update(upd)
                     worst = max(worst, err * (1.0 if w >= 1.0 else 0.0))
                     sts[s] = (st, err, w)
@@ -288,7 +299,7 @@ def foot_lock(clip: dict, spec: dict, rig: A.Rig) -> dict:
                 p0 = dict(pos, root=tuple(root))
                 g = rig.joint_positions(rot, p0)
                 need = []
-                for s_, (tgt, w, _) in locks.items():
+                for s_, (tgt, w, _, _el) in locks.items():
                     if w < 1.0:
                         continue
                     hip = g[LEG[s_][0]]["start"]
@@ -370,17 +381,38 @@ def foot_lock(clip: dict, spec: dict, rig: A.Rig) -> dict:
                 log.setdefault("swing_unresolved", []).append({"t": t, "side": s, "penetration_px": round(pen[s], 3)})
         return {b: round(float(rot.get(b, 0.0)), 5) for s in LEG for b in LEG[s]}, [round(root[0], 4), round(root[1], 4)]
 
+    def lock_weight(t):
+        w = 0.0
+        for c in cons:
+            if _in(t, c["a"], c["b"], d, loop):
+                return 1.0
+            pre = c["a"] - t if c["a"] >= t else (c["a"] + d - t if loop else 1e9)
+            post = t - c["b"] if t >= c["b"] else (t + d - c["b"] if loop else 1e9)
+            w = max(w, 1.0 if pre < ramp or post < ramp else 0.0)
+        return w
+    order = list(times)
+    if loop:
+        # solve the cycle in time order starting where NO foot is locked (flight / both swinging): every stance is then solved
+        # from acquisition to release with one coherent IK branch, and the seam falls on authored (free) motion
+        free = [t for t in times[:-1] if lock_weight(t) == 0.0]
+        if free:
+            k = times.index(free[len(free) // 2])
+            order = times[k:-1] + times[:k]
+            log["loop_solve_start_s"] = times[k]
+        else:
+            log["loop_solve_start_s"] = None          # no free sample: fall back to a second pass seeded with the last solution
     samples = {}
     prev = None
-    for t in times:                         # in time order: each sample is solved next to the previous solution (no branch flips)
+    for t in order:                         # in time order: each sample is solved next to the previous solution (no branch flips)
         samples[t] = solve_t(t, prev)
         prev = samples[t][0]
-    if loop:                                # loop: the first sample must continue the LAST one (same branch across the seam) -> 2nd pass
-        log["loop_second_pass"] = True
-        prev = samples[times[-2]][0] if len(times) > 1 else None
-        for t in times:
-            samples[t] = solve_t(t, prev)
-            prev = samples[t][0]
+    if loop:
+        if log.get("loop_solve_start_s") is None:
+            prev = samples[order[-1]][0]
+            for t in order:
+                samples[t] = solve_t(t, prev)
+                prev = samples[t][0]
+        samples[times[-1]] = samples[times[0]]     # t = d is the same instant as t = 0
 
     def write_tracks():
         ts = sorted(samples)
@@ -410,7 +442,11 @@ def foot_lock(clip: dict, spec: dict, rig: A.Rig) -> dict:
         for tm in add:
             if tm not in samples:
                 left = max(x for x in samples if x < tm)
+                right = min(x for x in samples if x > tm)
                 samples[tm] = solve_t(tm, samples[left][0])
+                # keep the branch of BOTH neighbours: if the left-seeded solution disagrees with the right neighbour, re-seed from it
+                if max(abs(samples[tm][0][b] - samples[right][0][b]) for b in samples[tm][0]) > 25.0 and max(abs(samples[left][0][b] - samples[right][0][b]) for b in samples[tm][0]) < 25.0:
+                    samples[tm] = solve_t(tm, samples[right][0])
         log["refined_samples"] += len(add)
         write_tracks()
     return log

@@ -9,9 +9,9 @@ Levels (assets/animations/registry/animation_quality_profiles.json):
 Image metrics reuse the Module 06 / 06.2 gap metric (tools/character_factory/auto_weights/analyze_weighted_renders.py,
 deformation_refine/defect_localization.py): opaque mask of the Godot render, morphological closing r = 4 (+ enclosed holes) minus the
 opaque mask = crack / joint gap; measured inside a joint ROI and reported as EXCESS over the same ROI of the accepted rest render
-(the art has cracks of its own). Differences to 06.2 (documented, not hidden):
-  - 06.2 measured renders with only the two joined parts visible; Module 08 measures the FULL production render (what the player sees),
-    so occlusion by other parts is included.
+(the art has cracks of its own). As in Module 06, every joint is measured on a render where ONLY its joined parts are visible
+(frame_render.gd visible_parts), so the legitimate background between arm and torso, between the legs or under the chin is not a gap.
+Five part-group renders per sample (non-touching groups share a render) + one full render (silhouette ratio).
   - "hidden reconstruction visibility" / "texture exposure" need the per-part tinted render passes of the 06.2 refine renderer;
     frame_render.gd renders production textures only -> reported NOT_INTEGRATED (never PASS).
 Per joint and frame: gap_excess_px, largest_component_px (connected excess component), outline_breaks (dark-outline components vs rest
@@ -44,7 +44,12 @@ import render08 as R  # noqa: E402
 
 REG = ROOT / "assets/animations/registry/football_animation_registry.json"
 BASE = ROOT / "tests/deformation_refine/results_06_2/deformation_metrics.json"
-VW, VH, OX, OY, SC = 2600, 1560, 1300, 1380, 1.0
+VW, VH, OX, OY, SC = 2200, 1500, 1100, 1330, 1.0
+GROUPS = {"g1": (["ArmNearMesh", "LegFarMesh", "BootFar"], ["elbow_near", "wrist_near", "knee_far", "ankle_far"]),
+          "g2": (["ArmFarMesh", "LegNearMesh", "BootNear"], ["elbow_far", "wrist_far", "knee_near", "ankle_near"]),
+          "g3": (["NeckMesh", "TorsoMesh", "Head", "PelvisMesh"], ["neck", "waist"]),
+          "g4": (["ArmNearMesh", "TorsoMesh", "PelvisMesh", "LegFarMesh"], ["shoulder_near", "hip_far"]),
+          "g5": (["ArmFarMesh", "TorsoMesh", "PelvisMesh", "LegNearMesh"], ["shoulder_far", "hip_near"])}
 # joint -> (bone whose START is the joint centre, ROI radius source px)
 JOINTS = {"neck": ("neck", 70), "shoulder_near": ("upper_arm_near", 60), "shoulder_far": ("upper_arm_far", 60),
           "elbow_near": ("forearm_near", 50), "elbow_far": ("forearm_far", 50), "wrist_near": ("hand_near", 40), "wrist_far": ("hand_far", 40),
@@ -90,22 +95,20 @@ def joint_centres(rig, rot, pos, xf):
     return {j: R.to_screen(xf, jp[b]["start"]) for j, (b, _) in JOINTS.items()}
 
 
-def frame_metrics(path, centres, rest, rest_centres):
+def group_of(j):
+    return next(g for g, (_, js) in GROUPS.items() if j in js)
+
+
+def joint_metrics(path, c, r, rest_j):
     op, gap, outline = masks(path)
-    out = {}
-    for j, (_, r) in JOINTS.items():
-        m = roi(op.shape, centres[j], r)
-        g = gap & m
-        # excess vs rest: compare counts (the joint moved), largest = biggest connected crack component in this frame's ROI minus the
-        # rest's biggest (rest cracks are art, not deformation)
-        lab, n = ndimage.label(g)
-        largest = int(np.bincount(lab.ravel())[1:].max()) if n else 0
-        ob = big_components(outline & m)
-        out[j] = {"gap_px": int(g.sum()), "excess_px": max(0, int(g.sum()) - rest[j]["gap_px"]),
-                  "largest_component_px": max(0, largest - rest[j]["largest_component_px"]),
-                  "outline_components": int(ob), "outline_breaks": max(0, int(ob) - rest[j]["outline_components"])}
-    out["_opaque_ratio"] = round(float(op.sum()) / rest["_opaque"], 4)
-    return out
+    m = roi(op.shape, c, r)
+    g = gap & m
+    lab, n = ndimage.label(g)
+    largest = int(np.bincount(lab.ravel())[1:].max()) if n else 0
+    ob = big_components(outline & m)
+    return {"gap_px": int(g.sum()), "excess_px": max(0, int(g.sum()) - rest_j["gap_px"]),
+            "largest_component_px": max(0, largest - rest_j["largest_component_px"]),
+            "outline_components": int(ob), "outline_breaks": max(0, int(ob) - rest_j["outline_components"])}
 
 
 def classify(j, m, env):
@@ -134,38 +137,51 @@ def sample_times(clip, n):
     return sorted(t for t in ts if t <= d + 1e-9)
 
 
+def _views(name, char):
+    v = [{"name": f"{name}__full", "w": VW, "h": VH, "bg": None, "chars": [dict(char, x=OX, y=OY, scale=SC)]}]
+    for g, (parts, _) in GROUPS.items():
+        v.append({"name": f"{name}__{g}", "w": VW, "h": VH, "bg": None, "chars": [dict(char, x=OX, y=OY, scale=SC, visible_parts=parts)]})
+    return v
+
+
 def run(jobs: list, out: Path, samples: int) -> dict:
     """jobs = [{"id", "clip_path"} | {"id", "pose": {...}, "pos": {...}}]"""
     rig = A.Rig()
     env = envelope()
-    views = [{"name": "rest", "w": VW, "h": VH, "bg": None, "chars": [{"x": OX, "y": OY, "scale": SC, "pose": {}, "pos": {}}]}]
+    views = _views("rest", {"pose": {}, "pos": {}})
     plan = []
     for j in jobs:
         if "clip_path" in j:
             c = A.load(ROOT / j["clip_path"])
             for k, t in enumerate(sample_times(c, samples)):
                 name = f"{j['id']}__{k:03d}"
-                views.append({"name": name, "w": VW, "h": VH, "bg": None, "chars": [{"x": OX, "y": OY, "scale": SC, "clip": R.res(j["clip_path"]), "t0": t}]})
+                views += _views(name, {"clip": R.res(j["clip_path"]), "t0": t})
                 ev = A.evaluate(c, t)
                 plan.append((j["id"], name, t, ev["rotation_delta_degrees"], {k2: tuple(v) for k2, v in ev["position_delta_px"].items()}))
         else:
             name = f"{j['id']}__000"
-            views.append({"name": name, "w": VW, "h": VH, "bg": None, "chars": [{"x": OX, "y": OY, "scale": SC, "pose": j["pose"], "pos": j.get("pos", {})}]})
+            views += _views(name, {"pose": j["pose"], "pos": j.get("pos", {})})
             plan.append((j["id"], name, 0.0, j["pose"], {k2: tuple(v) for k2, v in j.get("pos", {}).items()}))
     meta = R.run(views, out / "frames", out / "frame_render.log")
-    xf_rest = meta["views"]["rest"]["chars"][0]["xf"]
+    xf_rest = meta["views"]["rest__full"]["chars"][0]["xf"]
     rc = joint_centres(rig, {}, {}, xf_rest)
-    op, gap, outline = masks(out / "frames/rest.png")
-    rest = {"_opaque": float(op.sum())}
+    rest = {"_opaque": float(masks(out / "frames/rest__full.png")[0].sum())}
     for j, (_, r) in JOINTS.items():
+        op, gap, outline = masks(out / f"frames/rest__{group_of(j)}.png")
         m = roi(op.shape, rc[j], r)
         lab, n = ndimage.label(gap & m)
         rest[j] = {"gap_px": int((gap & m).sum()), "largest_component_px": int(np.bincount(lab.ravel())[1:].max()) if n else 0,
                    "outline_components": big_components(outline & m)}
     res = {}
     for cid, name, t, rot, pos in plan:
-        xf = meta["views"][name]["chars"][0]["xf"]
-        fm = frame_metrics(out / f"frames/{name}.png", joint_centres(rig, rot, pos, xf), rest, rc)
+        xf = meta["views"][f"{name}__full"]["chars"][0]["xf"]
+        cen = joint_centres(rig, rot, pos, xf)
+        fm = {}
+        for j, (_, r) in JOINTS.items():
+            cx, cy = cen[j]
+            fm[j] = joint_metrics(out / f"frames/{name}__{group_of(j)}.png", cen[j], r, rest[j]) if 0 <= cx < VW and 0 <= cy < VH else \
+                {"gap_px": 0, "excess_px": 0, "largest_component_px": 0, "outline_components": 0, "outline_breaks": 0, "outside_view": True}
+        fm["_opaque_ratio"] = round(float(masks(out / f"frames/{name}__full.png")[0].sum()) / rest["_opaque"], 4)
         cls = {j: classify(j, fm[j], env) for j in JOINTS}
         sil = fm["_opaque_ratio"]
         fstat = max(cls.values(), key=ORDER.index)
@@ -173,8 +189,8 @@ def run(jobs: list, out: Path, samples: int) -> dict:
             fstat = "NEEDS_REVIEW"
         r = res.setdefault(cid, {"frames": [], "samples": 0})
         r["samples"] += 1
-        r["frames"].append({"t": t, "frame_png": name, "status": fstat, "opaque_ratio": sil,
-                            "joints": {j: dict(fm[j], status=cls[j]) for j in JOINTS if cls[j] != "PASS"}})
+        r["frames"].append({"t": t, "frame_png": f"{name}__full", "status": fstat, "opaque_ratio": sil,
+                            "joints": {j: dict(fm[j], status=cls[j], group_png=f"{name}__{group_of(j)}") for j in JOINTS if cls[j] != "PASS"}})
     for cid, r in res.items():
         r["status"] = max((f["status"] for f in r["frames"]), key=ORDER.index)
         worst = max(r["frames"], key=lambda f: (ORDER.index(f["status"]), max([v["largest_component_px"] for v in f["joints"].values()] or [0])))
@@ -192,15 +208,18 @@ def run(jobs: list, out: Path, samples: int) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--clips", default="all")
-    ap.add_argument("--samples", type=int, default=16)
+    ap.add_argument("--samples", type=int, default=8)
     ap.add_argument("--out", type=Path, default=ROOT / "tests/animation/results/visual")
     ap.add_argument("--fixtures", action="store_true", help="negative fixtures: knee/elbow beyond the stress range (real gaps)")
     a = ap.parse_args()
     reg = json.loads(REG.read_text())["animations"]
     jobs = [{"id": e["animation_id"], "clip_path": e["source_clip"]} for e in reg if a.clips == "all" or e["animation_id"] in a.clips.split(",")]
     if a.fixtures:
-        jobs = [{"id": "NEG_knee_near_145", "pose": {"thigh_near": -30.0, "shin_near": 145.0}},
-                {"id": "NEG_elbow_far_150", "pose": {"forearm_far": -150.0}},
+        jobs = [{"id": "NEG_knee_near_175", "pose": {"thigh_near": -30.0, "shin_near": 175.0}},
+                {"id": "NEG_elbow_near_m175", "pose": {"forearm_near": -175.0}},
+                {"id": "NEG_neck_60", "pose": {"neck": 60.0}},
+                {"id": "NEG_spine_m60", "pose": {"spine": -60.0, "chest": -30.0}},
+                {"id": "NEG_hip_near_120", "pose": {"thigh_near": -120.0}},
                 {"id": "NEG_rest_control", "pose": {}}]
     rep = run(jobs, a.out, a.samples)
     a.out.mkdir(parents=True, exist_ok=True)

@@ -249,7 +249,7 @@ class EventSink extends Node:
 		got.append({"event_id": String(id), "time_seconds": float(t)})
 
 
-func cmd_export(path: String, out_res: String) -> Dictionary:
+func cmd_export(path: String, out_res: String, bake_fps: int = 120) -> Dictionary:
 	var clip := _load(path)
 	if clip == null:
 		return {"status": "FAIL", "error": "cannot read %s" % path}
@@ -266,7 +266,7 @@ func cmd_export(path: String, out_res: String) -> Dictionary:
 	if out_res == "":
 		out_res = "res://assets/animations/runtime/%s.tres" % clip.animation_id
 	DirAccess.make_dir_recursive_absolute(_abs(out_res).get_base_dir())
-	var anim := AnimExporter.to_animation(clip, b)
+	var anim := AnimExporter.to_animation(clip, b, bake_fps)
 	var err := ResourceSaver.save(anim, out_res)
 	var loaded := ResourceLoader.load(out_res, "", ResourceLoader.CACHE_MODE_IGNORE) as Animation
 	var sink := EventSink.new()
@@ -321,8 +321,8 @@ func cmd_export(path: String, out_res: String) -> Dictionary:
 	if not ok:
 		exit_code = 1
 	return {"status": "PASS" if ok else "FAIL", "clip": path, "resource": out_res, "events_match": events_match, "save_error": err, "tracks": anim.get_track_count(),
-		"bake_fps": 120, "samples": n + 1, "max_rotation_diff_deg": max_rot, "max_bone_end_diff_px": max_px, "worst": worst,
-		"tolerance": {"deg": 0.5, "px": 2.0, "reason": "baked linear 120 Hz + key-adjacent samples; smooth segments are curves between samples"},
+		"bake_fps": bake_fps, "samples": n + 1, "max_rotation_diff_deg": max_rot, "max_bone_end_diff_px": max_px, "worst": worst,
+		"tolerance": {"deg": 0.5, "px": 2.0, "reason": "baked linear %d Hz + key-adjacent samples; smooth segments are curves between samples" % bake_fps},
 		"events_animplayer": ev_a, "events_exported": ev_b,
 		"events_note": "AnimationPlayer method tracks follow Godot's own dispatch rules (looping wrap included); compare counts per pass"}
 
@@ -396,7 +396,7 @@ func cmd_batch(manifest_path: String) -> Dictionary:
 		elif c == "evaluate":
 			r = await cmd_evaluate(clip)
 		elif c == "export":
-			r = await cmd_export(clip, _res(String(j.get("resource", ""))))
+			r = await cmd_export(clip, _res(String(j.get("resource", ""))), int(j.get("bake_fps", 120)))
 		if j.has("out"):
 			_write(String(j["out"]), r)
 		var st := String(r.get("status", "FAIL"))
