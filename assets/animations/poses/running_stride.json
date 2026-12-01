@@ -1,0 +1,23 @@
+{
+ "schema": "huyen_thoai_fc.animation_pose",
+ "schema_version": 1,
+ "pose_id": "running_stride",
+ "description": "Module 06 production pose (stride A) (anatomical source values converted to raw deltas)",
+ "rig_family_id": "base_idle_34",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "partial": false,
+ "rotation_delta_degrees": {
+  "pelvis": 5.0,
+  "spine": 8.0,
+  "thigh_near": -30.0,
+  "shin_near": 85.0,
+  "foot_near": -10.0,
+  "thigh_far": 28.0,
+  "shin_far": 35.0,
+  "upper_arm_near": 28.0,
+  "forearm_near": -80.0,
+  "upper_arm_far": -28.0,
+  "forearm_far": -75.0
+ },
+ "position_delta_px": {}
+}

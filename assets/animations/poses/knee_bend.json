@@ -1,0 +1,16 @@
+{
+ "schema": "huyen_thoai_fc.animation_pose",
+ "schema_version": 1,
+ "pose_id": "knee_bend",
+ "description": "knee flexion (near at the production limit) (anatomical source values converted to raw deltas)",
+ "rig_family_id": "base_idle_34",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "partial": false,
+ "rotation_delta_degrees": {
+  "thigh_near": -25.0,
+  "shin_near": 100.0,
+  "thigh_far": -10.0,
+  "shin_far": 60.0
+ },
+ "position_delta_px": {}
+}
