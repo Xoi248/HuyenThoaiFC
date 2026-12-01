@@ -75,6 +75,16 @@ func sample(ch: RiggedCharacter) -> Dictionary:
 	return out
 
 
+## Module 08.2: deepest penetration (px, >= 0) of a POSE (no character node needed): rig globals x boot outline per side
+func pose_penetration(rig: AnimRig, rot_deg: Dictionary, pos_px: Dictionary) -> float:
+	var g := rig.globals(rot_deg, pos_px)
+	var pen := 0.0
+	for s: String in SIDES:
+		var sd: Dictionary = sides[s]
+		pen = maxf(pen, _max_y(g[String(sd["bone"])], sd["outline"]) - float(sd["ground_y"]))
+	return maxf(pen, 0.0)
+
+
 ## world (character-space) position of a named contact point (heel, sole, toe, toe_tip, foot_pivot, ball_of_foot)
 func point(ch: RiggedCharacter, side: String, name: String) -> Vector2:
 	var sd: Dictionary = sides[side]
