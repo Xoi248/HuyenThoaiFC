@@ -95,6 +95,33 @@ def semantic_equal(rel: str, old: bytes, new: bytes) -> tuple:
     return False, "no normalization rule (raw bytes must match)"
 
 
+def residual(rel: str, old: bytes, new: bytes) -> list:
+    """Full list of differing leaf paths AFTER normalization (no truncation of the evidence)."""
+    if not (rel in NORMALIZED and rel.endswith(".json")) or any(k.startswith("<") for k in NORMALIZED[rel]):
+        return []
+    keys = [k for k in NORMALIZED[rel] if not k.startswith("<")]
+    try:
+        a, b = _drop(json.loads(old), keys), _drop(json.loads(new), keys)
+    except Exception:
+        return ["<not JSON>"]
+    out = []
+
+    def walk(x, y, p):
+        if isinstance(x, dict) and isinstance(y, dict):
+            for k in sorted(set(x) | set(y)):
+                walk(x.get(k, "<absent>"), y.get(k, "<absent>"), f"{p}.{k}" if p else k)
+        elif isinstance(x, list) and isinstance(y, list) and len(x) == len(y):
+            for i, (u, v) in enumerate(zip(x, y)):
+                walk(u, v, f"{p}[{i}]")
+        else:
+            sx = json.dumps(x).replace(str(CL), "<ROOT>").replace(str(ROOT), "<ROOT>")
+            sy = json.dumps(y).replace(str(CL), "<ROOT>").replace(str(ROOT), "<ROOT>")
+            if sx != sy:
+                out.append({"path": p, "head": sx[:200], "rerun": sy[:200]})
+    walk(a, b, "")
+    return out
+
+
 def main() -> int:
     t0 = time.time()
     before = snapshot()
@@ -103,6 +130,12 @@ def main() -> int:
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     subprocess.run(["git", "clone", "-q", "--local", "--no-checkout", str(ROOT), str(CL)], check=True)
     subprocess.run(["git", "checkout", "-q", "--detach", head], cwd=CL, check=True)
+    # environment restoration (08.2 finding): the historical byte check regression_06_2.py resolves its baseline with
+    # `git merge-base HEAD main`; a `git clone --local` has only origin/main, so the script crashed before writing its report
+    # (08.1: accepted_outputs_check = null). The local ref `main` is recreated at the SAME commit as in the real repository.
+    main_sha = subprocess.run(["git", "rev-parse", "--verify", "-q", "main"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if main_sha:
+        subprocess.run(["git", "branch", "-f", "main", main_sha], cwd=CL, check=True, capture_output=True)
     deps = {}
     for d in DEPENDENCIES:
         if (ROOT / d).exists():
@@ -133,9 +166,13 @@ def main() -> int:
         new = (CL / f).read_bytes()
         eq, why = semantic_equal(f, old, new)
         d = subprocess.run(["git", "diff", "-U0", "--", f], cwd=CL, capture_output=True, text=True).stdout
+        keep = Path("/tmp/m082_regen") / f
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        keep.write_bytes(new)
         sem[f] = {"raw_sha256_head": hashlib.sha256(old).hexdigest(), "raw_sha256_rerun": hashlib.sha256(new).hexdigest(), "raw_identical": False,
                   "semantic_identical": eq, "normalization": why,
-                  "diff_lines": [ln for ln in d.splitlines() if ln.startswith(("+", "-")) and not ln.startswith(("+++", "---"))][:16]}
+                  "diff_lines": [ln for ln in d.splitlines() if ln.startswith(("+", "-")) and not ln.startswith(("+++", "---"))][:16],
+                  "residual_after_normalization": residual(f, old, new)}
     shutil.rmtree(CL, ignore_errors=True)
     after = snapshot()
     changed_repo = sorted(f for f in set(before) | set(after) if before.get(f) != after.get(f))
