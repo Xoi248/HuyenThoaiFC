@@ -86,6 +86,17 @@ func pose_penetration(rig: AnimRig, rot_deg: Dictionary, pos_px: Dictionary) -> 
 
 
 ## world (character-space) position of a named contact point (heel, sole, toe, toe_tip, foot_pivot, ball_of_foot)
+## Module 08.3: per-side penetration of a pose given as rest-relative deltas (no character needed) - bridge ground IK
+func side_penetration(rig: AnimRig, rot_deg: Dictionary, pos_px: Dictionary, g: Dictionary = {}) -> Dictionary:
+	if g.is_empty():
+		g = rig.globals(rot_deg, pos_px)
+	var out := {}
+	for s: String in SIDES:
+		var sd: Dictionary = sides[s]
+		out[s] = maxf(0.0, _max_y(g[String(sd["bone"])], sd["outline"]) - float(sd["ground_y"]))
+	return out
+
+
 func point(ch: RiggedCharacter, side: String, name: String) -> Vector2:
 	var sd: Dictionary = sides[side]
 	return ch.get_registry().character_transform(String(sd["bone"])) * (sd["named"][name] as Vector2)
