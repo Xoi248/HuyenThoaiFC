@@ -1,0 +1,103 @@
+class_name FootballAnimLibrary
+extends RefCounted
+## Module 08 runtime entry point for the Football Animation Library.
+## Reads the ONE registry (assets/animations/registry/football_animation_registry.json), the action mapping and the transition
+## profiles; clips come from the shared immutable AnimClipLibrary cache (parsed + validated + compiled once per process).
+## Presentation only: gameplay asks for an ACTION id (or an animation id); this class never decides outcomes, positions or timing
+## of the match - it only chooses the clip and HOW the switch looks (blend, ground policy, phase match).
+
+const REGISTRY := "res://assets/animations/registry/football_animation_registry.json"
+static var _default: FootballAnimLibrary = null
+
+var registry := {}
+var entries := {}            # animation_id -> registry entry
+var action_map := {}         # ACTION_ID -> animation_id
+var profiles: Array = []
+var default_profile := {}
+var errors: Array[String] = []
+
+
+static func get_default() -> FootballAnimLibrary:
+	if _default == null:
+		_default = FootballAnimLibrary.new()
+		_default.load_registry(REGISTRY)
+	return _default
+
+
+static func _json(path: String) -> Variant:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return null
+	return JSON.parse_string(f.get_as_text())
+
+
+func load_registry(path: String) -> bool:
+	var r: Variant = _json(path)
+	if not r is Dictionary:
+		errors.append("registry unreadable: " + path)
+		return false
+	registry = r
+	for e: Variant in registry.get("animations", []):
+		entries[String((e as Dictionary)["animation_id"])] = e
+	var m: Variant = _json("res://" + String(registry.get("action_mapping", "")))
+	if m is Dictionary:
+		action_map = (m as Dictionary).get("mapping", {})
+	var tp: Variant = _json("res://" + String(registry.get("transition_profiles", "")))
+	if tp is Dictionary:
+		profiles = (tp as Dictionary).get("profiles", [])
+		default_profile = (tp as Dictionary).get("default", {})
+	var rig := AnimRig.get_default()
+	if String(registry.get("rig_signature", "")) != rig.signature:
+		errors.append("registry rig_signature does not match the accepted rig")
+	return errors.is_empty()
+
+
+func ids() -> Array:
+	return entries.keys()
+
+
+func clip(animation_id: String) -> AnimClip:
+	if not entries.has(animation_id):
+		return null
+	return AnimClipLibrary.get_clip("res://" + String(entries[animation_id]["source_clip"]))
+
+
+func clip_for_action(action_id: String) -> AnimClip:
+	return clip(String(action_map.get(action_id, "")))
+
+
+static func _tok_match(tokens: String, c: AnimClip) -> bool:
+	if c == null:
+		return false
+	var tp := String((c.data.get("metadata", {}) as Dictionary).get("transition_profile", ""))
+	for t: String in tokens.split("|"):
+		if t == "*" or t == c.animation_id or t == tp:
+			return true
+	return false
+
+
+## transition profile for from -> to (first matching profile; default otherwise)
+func profile_for(from_clip: AnimClip, to_clip: AnimClip) -> Dictionary:
+	for p: Variant in profiles:
+		var pd: Dictionary = p
+		if (from_clip == null or _tok_match(String(pd["from"]), from_clip)) and _tok_match(String(pd["to"]), to_clip):
+			return pd
+	return default_profile
+
+
+## start `animation_id` on `player` with the matching transition profile. Returns the profile used.
+func play(player: AnimPlayer, animation_id: String, force := false) -> Dictionary:
+	var c := clip(animation_id)
+	if c == null:
+		return {"error": "unknown animation " + animation_id}
+	if not force and player.clip != null and not bool(player.can_interrupt(false)["allowed"]):
+		return {"error": "interrupt refused by clip policy (pass force=true when the match simulation requires it)", "phase": player.can_interrupt(false)["phase"]}
+	var p := profile_for(player.clip if player.state != AnimPlayer.State.STOPPED else null, c)
+	var prof := {"blend_seconds": float(p.get("blend_seconds", 0.15)) if player.clip != null else 0.0,
+		"ground_aware": String(p.get("ground_policy", "ground_aware")) == "ground_aware", "phase_match": bool(p.get("phase_match", false))}
+	player.play_with_profile(c, prof)
+	return p
+
+
+func play_action(player: AnimPlayer, action_id: String, force := false) -> Dictionary:
+	return play(player, String(action_map.get(action_id, "")), force)
