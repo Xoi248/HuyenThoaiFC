@@ -81,6 +81,10 @@ def main() -> int:
     ap.add_argument("--pyval-out", default="weights_python_validation.json")
     ap.add_argument("--pose-sets-out", default="tests/auto_weights/pose_sets.json")
     ap.add_argument("--weight-set-id", default=None, help="override weight_set_id (e.g. Module 06 method applied to mesh v1_2)")
+    ap.add_argument("--character-definition", default="character_definition_v3.json")
+    ap.add_argument("--optimize-parts", default=None, help="Module 06.2 local optimisation: comma list of parts to optimise; every other part is FROZEN")
+    ap.add_argument("--freeze-from", default=None, help="weights file (metadata/) giving the frozen parts' weights")
+    ap.add_argument("--freeze-map", default="", help="per-part override of --freeze-from, e.g. arm_near=skin_weights_definition_v1.json")
     ap.add_argument("--no-cache", action="store_true", help="Module 06.1J: ignore the weight optimisation cache (independent verification)")
     a = ap.parse_args()
     msuf = a.mesh[len("mesh_definition"):-len(".json")]
@@ -90,7 +94,7 @@ def main() -> int:
     cfg = json.loads(a.config.read_text())
     if a.weight_set_id:
         cfg["weight_set_id"] = a.weight_set_id
-    inputs = {k: md / v for k, v in {"character_definition": "character_definition_v3.json", "skeleton_definition": "skeleton_definition.json",
+    inputs = {k: md / v for k, v in {"character_definition": a.character_definition, "skeleton_definition": "skeleton_definition.json",
                                       "anatomical_landmarks": "anatomical_landmarks.json", "mesh_definition": a.mesh,
                                       "mesh_joint_regions": f"mesh_joint_regions{msuf}.json", "mesh_quality_report": f"mesh_quality_report{msuf}.json",
                                       "mesh_coverage_report": f"mesh_coverage_report{msuf}.json", "module05_1_report": "module05_1_validation_report.json",
@@ -126,6 +130,28 @@ def main() -> int:
         init[pid] = r
         cand_doc[pid] = {"candidate_bone_ids": bones, "module05_candidate_bone_ids": mdef["meshes"][pid]["candidate_bone_ids"],
                          "isolation": forbidden_report(pid, bones), "local_bones": pc.get("local_bones", {})}
+
+    # Module 06.2: local optimisation - frozen parts keep their selected weights EXACTLY (all vertices anchored, support = W > 0)
+    frozen_src = {}
+    if a.optimize_parts:
+        opt_parts = set(a.optimize_parts.split(","))
+        fmap = dict(kv.split("=") for kv in a.freeze_map.split(",") if kv)
+        for pid in init:
+            if pid in opt_parts:
+                continue
+            fpath = base / "metadata" / fmap.get(pid, a.freeze_from)
+            dense = json.loads(fpath.read_text())["meshes"][pid]["dense_weights"]
+            n = geoms[pid].V.shape[0]
+            assert all(len(v) == n for v in dense.values()), f"frozen weights of {pid} do not match the mesh vertex count"
+            bl = list(init[pid]["bones"]) + [b for b in dense if b not in init[pid]["bones"]]
+            Wf = np.zeros((n, len(bl)))
+            for b, v in dense.items():
+                Wf[:, bl.index(b)] = np.array(v, float)
+            Wf /= Wf.sum(1, keepdims=True)
+            init[pid].update(bones=bl, W0=Wf, W_field=Wf, allowed=Wf > 0, anchors=np.ones(n, bool), cap=np.ones_like(Wf))
+            cand_doc[pid]["frozen_from"] = fpath.name
+            frozen_src[pid] = {"file": fpath.name, "sha256": sha(fpath)}
+        print("local optimisation: optimise", sorted(opt_parts), "frozen", {p: v["file"] for p, v in frozen_src.items()})
     pairs = build_pairs(geoms, joints, cfg["seam_coordination"])
     # Module 06.1 optional terms: boundary curvature near joints, joint cross-section volume
     curv, volume = {}, {}
@@ -189,31 +215,39 @@ def main() -> int:
                 pa_ids = np.nonzero(sel & (side <= 0))[0]
                 if not len(ch_ids) or not len(pa_ids):
                     continue
-                ang = sk.anat({child: cc["bend_deg"]})[child]
-                R = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]])
-                bent = (B[ch_ids] - o) @ R.T + o
-                D = np.linalg.norm(bent[:, None] - B[pa_ids][None], axis=2)
-                pairs_j = {}
-                for k, ci in enumerate(ch_ids):
-                    m = int(np.argmin(D[k]))
-                    if D[k, m] <= cc["max_pair_k"] * W:
-                        pairs_j[(int(ci), int(pa_ids[m]))] = float(D[k, m])
-                if not pairs_j:
-                    continue
-                ia = np.array([k[0] for k in pairs_j]); ib = np.array([k[1] for k in pairs_j])
-                contact_doc.setdefault(pid, []).append({"joint": jid, "child_bone": child, "pairs": [[int(x), int(y)] for x, y in zip(ia, ib)],
-                                                        "bent_rest_distance_px": [round(pairs_j[k], 2) for k in pairs_j]})
-                sign = sk.sign.get(child, 1)
-                act = []
-                for p in train:
-                    flex = np.degrees(float(p["raw"].get(child, 0.0))) * sign
-                    t = np.clip((flex - cc["act_deg"][0]) / (cc["act_deg"][1] - cc["act_deg"][0]), 0, 1)
-                    act.append(t * t * (3 - 2 * t))
-                act = np.repeat(np.array(act)[:, None], len(ia), 1)
-                if pid in contact_pairs:
-                    ia0, ib0, act0 = contact_pairs[pid]
-                    ia, ib, act = np.r_[ia0, ia], np.r_[ib0, ib], np.c_[act0, act]
-                contact_pairs[pid] = (ia, ib, act)
+                bands = cc.get("bands") or [{"bend_deg": cc["bend_deg"], "act_deg": cc["act_deg"]}]   # 06.2: per-angle-band pair sets
+                for band in bands:
+                    ang = sk.anat({child: band["bend_deg"]})[child]
+                    R = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]])
+                    bent = (B[ch_ids] - o) @ R.T + o
+                    D = np.linalg.norm(bent[:, None] - B[pa_ids][None], axis=2)
+                    pairs_j = {}
+                    for k, ci in enumerate(ch_ids):
+                        m = int(np.argmin(D[k]))
+                        if D[k, m] <= cc["max_pair_k"] * W:
+                            pairs_j[(int(ci), int(pa_ids[m]))] = float(D[k, m])
+                    if not pairs_j:
+                        continue
+                    ia = np.array([k[0] for k in pairs_j]); ib = np.array([k[1] for k in pairs_j])
+                    contact_doc.setdefault(pid, []).append({"joint": jid, "child_bone": child, "pairs": [[int(x), int(y)] for x, y in zip(ia, ib)],
+                                                            "bent_rest_distance_px": [round(pairs_j[k], 2) for k in pairs_j]})
+                    sign = sk.sign.get(child, 1)
+                    act = []
+                    for p in train:
+                        flex = np.degrees(float(p["raw"].get(child, 0.0))) * sign
+                        if "window" in band:      # rise w0->w1, fall w2->w3 (smoothstep)
+                            w0, w1, w2, w3 = band["window"]
+                            u = np.clip((flex - w0) / (w1 - w0), 0, 1)
+                            d_ = np.clip((w3 - flex) / (w3 - w2), 0, 1)
+                            act.append((u * u * (3 - 2 * u)) * (d_ * d_ * (3 - 2 * d_)))
+                        else:
+                            t = np.clip((flex - band["act_deg"][0]) / (band["act_deg"][1] - band["act_deg"][0]), 0, 1)
+                            act.append(t * t * (3 - 2 * t))
+                    act = np.repeat(np.array(act)[:, None], len(ia), 1)
+                    if pid in contact_pairs:
+                        ia0, ib0, act0 = contact_pairs[pid]
+                        ia, ib, act = np.r_[ia0, ia], np.r_[ib0, ib], np.c_[act0, act]
+                    contact_pairs[pid] = (ia, ib, act)
         print("crease contact pairs", {p: len(v[0]) for p, v in contact_pairs.items()})
     sweeps = P.sweeps()
     hold = P.holdout(cfg["holdout"]["seed"], cfg["holdout"]["count"], cfg["holdout"]["active_bones_min"], cfg["holdout"]["active_bones_max"])
@@ -236,7 +270,8 @@ def main() -> int:
                                      "seam_weight_coordinator.py", "pose_library.py", "kinematics.py", "weight_constraint_solver.py", "bone_candidate_resolver.py")]
     ckey = hashlib.sha256(json.dumps({"config": sha(a.config) if "inversion_refine" not in cfg else hashlib.sha256(json.dumps({k: v for k, v in json.loads(a.config.read_text()).items() if k != "inversion_refine"}, sort_keys=True).encode()).hexdigest(), "mesh": hashes["mesh_definition"], "skeleton": hashes["skeleton_definition"],
                                       "landmarks": hashes["anatomical_landmarks"], "cdef": hashes["character_definition"], "smoke": hashes["smoke_weights_v1_1"],
-                                      "code": [sha(f) for f in code_files]}, sort_keys=True).encode()).hexdigest()
+                                      "code": [sha(f) for f in code_files],
+                                      **({"optimize_parts": a.optimize_parts, "frozen": frozen_src} if a.optimize_parts else {})}, sort_keys=True).encode()).hexdigest()
     cdir = project / "tests/deformation_refine/cache/weight_opt"
     cfile = cdir / f"{ckey}.pkl"
     cache_info = {"key": ckey, "hit": False, "used": not a.no_cache}
@@ -268,7 +303,8 @@ def main() -> int:
         rounds = []
         for rnd in range(rcfg["max_rounds"] if rcfg else 1):
             oc = dict(cfg["optimizer"], **({"w_inversion": cfg["optimizer"]["w_inversion"] * rcfg["inversion_boost"] ** (rnd + 1)} if rcfg else {}))
-            prob2 = Problem(geoms, bones, {p: {"W0": init[p]["W0"], "allowed": allowed_final[p], "anchors": allowed_final[p].sum(1) == 1, "cap": init[p]["cap"]} for p in init},
+            prob2 = Problem(geoms, bones, {p: {"W0": init[p]["W0"], "allowed": allowed_final[p],
+                                               "anchors": (allowed_final[p].sum(1) == 1) | (p in frozen_src), "cap": init[p]["cap"]} for p in init},
                             train, sk, pairs, oc, rigid_pairs, curv, volume, contact_pairs)
             r2 = prob2.solve(W_prod, max_iter=rcfg["max_iter"] if rcfg else 150)
             for pid in r2["W"]:
@@ -284,7 +320,8 @@ def main() -> int:
         W_prod[pid] = quantize_u16(W_prod[pid])
         init[pid]["W0"] = quantize_u16(init[pid]["W0"])
     opt_doc = {k: v for k, v in opt.items() if k != "W"}
-    opt_doc.update({"training_production_inversions_before_prune": inv_opt, "after_prune": inv_pruned, "refine_after_prune": refine, "cache": cache_info})
+    opt_doc.update({"local_optimisation": {"optimized": a.optimize_parts, "frozen": frozen_src} if a.optimize_parts else None,
+                    "training_production_inversions_before_prune": inv_opt, "after_prune": inv_pruned, "refine_after_prune": refine, "cache": cache_info})
 
     # 5 validity
     val = {}

@@ -1,0 +1,1018 @@
+{
+ "schema_version": "1.0.0",
+ "source": "06.2D per-part hybrid v13_pre",
+ "parts": {
+  "neck": [
+   {
+    "joint_id": "head_neck",
+    "part_id": "neck",
+    "landmark_id": "head_pivot",
+    "anatomical_source": [
+     637.1941176470589,
+     472.0329411764706
+    ],
+    "centre_texture_local": [
+     63.194117647058874,
+     68.03294117647062
+    ],
+    "related_bone_ids": [
+     "neck",
+     "head"
+    ],
+    "bone_direction": [
+     -0.19235491896523524,
+     -0.98132542265544
+    ],
+    "cross_section_direction": [
+     0.98132542265544,
+     -0.19235491896523524
+    ],
+    "joint_width_px": 93.5,
+    "deformation_radius_px": 56.1,
+    "row_offsets_px": [
+     -23.38,
+     -11.69,
+     0.0,
+     11.69,
+     23.38
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     63.194117647058874,
+     68.03294117647062
+    ],
+    "recommended_spacing_px": 12,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "neck_torso",
+    "part_id": "neck",
+    "landmark_id": "neck_base",
+    "anatomical_source": [
+     641.5,
+     494.0
+    ],
+    "centre_texture_local": [
+     67.5,
+     90.0
+    ],
+    "related_bone_ids": [
+     "chest",
+     "neck"
+    ],
+    "bone_direction": [
+     -0.19235491896523524,
+     -0.98132542265544
+    ],
+    "cross_section_direction": [
+     0.98132542265544,
+     -0.19235491896523524
+    ],
+    "joint_width_px": 106.0,
+    "deformation_radius_px": 63.6,
+    "row_offsets_px": [
+     -26.5,
+     -13.25,
+     0.0,
+     13.25,
+     26.5
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     67.5,
+     90.0
+    ],
+    "recommended_spacing_px": 12,
+    "width_measured_in": "part domain"
+   }
+  ],
+  "torso": [
+   {
+    "joint_id": "collar",
+    "part_id": "torso",
+    "landmark_id": "neck_base",
+    "anatomical_source": [
+     641.5,
+     494.0
+    ],
+    "centre_texture_local": [
+     148.5,
+     36.0
+    ],
+    "related_bone_ids": [
+     "chest",
+     "neck"
+    ],
+    "bone_direction": [
+     -0.024089392975120055,
+     -0.9997098084674824
+    ],
+    "cross_section_direction": [
+     0.9997098084674824,
+     -0.024089392975120055
+    ],
+    "joint_width_px": 127.5,
+    "deformation_radius_px": 44.62,
+    "row_offsets_px": [
+     0.0,
+     11.47
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": false,
+    "distance_to_texture_px": 2.0,
+    "width_probe_texture_local": [
+     148.54817878595023,
+     37.999419616934965
+    ],
+    "recommended_spacing_px": 22,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "shoulder_near",
+    "part_id": "torso",
+    "landmark_id": "shoulder_near",
+    "anatomical_source": [
+     541.5628752790228,
+     551.9502739496814
+    ],
+    "centre_texture_local": [
+     48.56287527902282,
+     93.95027394968145
+    ],
+    "related_bone_ids": [
+     "chest",
+     "shoulder_near",
+     "upper_arm_near"
+    ],
+    "bone_direction": [
+     -0.9499850897894079,
+     0.3122952596146963
+    ],
+    "cross_section_direction": [
+     -0.3122952596146963,
+     -0.9499850897894079
+    ],
+    "joint_width_px": 267.5,
+    "deformation_radius_px": 133.75,
+    "row_offsets_px": [
+     -46.81,
+     0.0,
+     46.81
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     48.56287527902282,
+     93.95027394968145
+    ],
+    "recommended_spacing_px": 22,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "shoulder_far",
+    "part_id": "torso",
+    "landmark_id": "shoulder_far",
+    "anatomical_source": [
+     751.8914972478078,
+     555.1383536635965
+    ],
+    "centre_texture_local": [
+     258.8914972478078,
+     97.13835366359649
+    ],
+    "related_bone_ids": [
+     "chest",
+     "shoulder_far",
+     "upper_arm_far"
+    ],
+    "bone_direction": [
+     0.9496102191605891,
+     0.31343329699599237
+    ],
+    "cross_section_direction": [
+     -0.31343329699599237,
+     0.9496102191605891
+    ],
+    "joint_width_px": 207.5,
+    "deformation_radius_px": 103.75,
+    "row_offsets_px": [
+     -36.31,
+     0.0,
+     36.31
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": false,
+    "distance_to_texture_px": 14.0,
+    "width_probe_texture_local": [
+     245.59695417955956,
+     92.7502875056526
+    ],
+    "recommended_spacing_px": 22,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "chest",
+    "part_id": "torso",
+    "landmark_id": "chest_centre",
+    "anatomical_source": [
+     643.9,
+     593.6
+    ],
+    "centre_texture_local": [
+     150.89999999999998,
+     135.60000000000002
+    ],
+    "related_bone_ids": [
+     "spine",
+     "chest"
+    ],
+    "bone_direction": [
+     -0.024089392975120055,
+     -0.9997098084674824
+    ],
+    "cross_section_direction": [
+     0.9997098084674824,
+     -0.024089392975120055
+    ],
+    "joint_width_px": 204.5,
+    "deformation_radius_px": 61.35,
+    "row_offsets_px": [
+     0.0
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     150.89999999999998,
+     135.60000000000002
+    ],
+    "recommended_spacing_px": 22,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "abdomen",
+    "part_id": "torso",
+    "landmark_id": "abdomen",
+    "anatomical_source": [
+     645.82,
+     673.28
+    ],
+    "centre_texture_local": [
+     152.82000000000005,
+     215.27999999999997
+    ],
+    "related_bone_ids": [
+     "spine",
+     "chest"
+    ],
+    "bone_direction": [
+     -0.024089392975120055,
+     -0.9997098084674824
+    ],
+    "cross_section_direction": [
+     0.9997098084674824,
+     -0.024089392975120055
+    ],
+    "joint_width_px": 226.5,
+    "deformation_radius_px": 79.27,
+    "row_offsets_px": [
+     -16.99,
+     0.0,
+     16.99
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     152.82000000000005,
+     215.27999999999997
+    ],
+    "recommended_spacing_px": 22,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "waist",
+    "part_id": "torso",
+    "landmark_id": "spine_base",
+    "anatomical_source": [
+     647.5,
+     743.0
+    ],
+    "centre_texture_local": [
+     154.5,
+     285.0
+    ],
+    "related_bone_ids": [
+     "pelvis",
+     "spine"
+    ],
+    "bone_direction": [
+     -0.024089392975120055,
+     -0.9997098084674824
+    ],
+    "cross_section_direction": [
+     0.9997098084674824,
+     -0.024089392975120055
+    ],
+    "joint_width_px": 110.0,
+    "deformation_radius_px": 38.5,
+    "row_offsets_px": [
+     0.0,
+     6.6,
+     13.2
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     154.5,
+     285.0
+    ],
+    "recommended_spacing_px": 22,
+    "width_measured_in": "part domain"
+   }
+  ],
+  "arm_near": [
+   {
+    "joint_id": "shoulder_near",
+    "part_id": "arm_near",
+    "landmark_id": "shoulder_near",
+    "anatomical_source": [
+     541.5628752790228,
+     551.9502739496814
+    ],
+    "centre_texture_local": [
+     172.56287527902282,
+     56.950273949681446
+    ],
+    "related_bone_ids": [
+     "shoulder_near",
+     "upper_arm_near"
+    ],
+    "bone_direction": [
+     -0.5032925805083466,
+     0.8641160676698759
+    ],
+    "cross_section_direction": [
+     -0.8641160676698759,
+     -0.5032925805083466
+    ],
+    "joint_width_px": 112.0,
+    "deformation_radius_px": 56.0,
+    "row_offsets_px": [
+     0.0,
+     22.4
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     172.56287527902282,
+     56.950273949681446
+    ],
+    "recommended_spacing_px": 15,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "elbow_near",
+    "part_id": "arm_near",
+    "landmark_id": "elbow_near",
+    "anatomical_source": [
+     485.93611877969056,
+     647.4572930177592
+    ],
+    "centre_texture_local": [
+     116.93611877969056,
+     152.45729301775918
+    ],
+    "related_bone_ids": [
+     "upper_arm_near",
+     "forearm_near"
+    ],
+    "bone_direction": [
+     -0.4810100460839599,
+     0.8767150823193969
+    ],
+    "cross_section_direction": [
+     -0.8767150823193969,
+     -0.4810100460839599
+    ],
+    "joint_width_px": 101.0,
+    "deformation_radius_px": 90.9,
+    "row_offsets_px": [
+     -45.45,
+     -22.73,
+     0.0,
+     22.73,
+     45.45
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     116.93611877969056,
+     152.45729301775918
+    ],
+    "recommended_spacing_px": 15,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "wrist_near",
+    "part_id": "arm_near",
+    "landmark_id": "wrist_near",
+    "anatomical_source": [
+     448.6153546774903,
+     721.3614823828057
+    ],
+    "centre_texture_local": [
+     79.6153546774903,
+     226.36148238280566
+    ],
+    "related_bone_ids": [
+     "forearm_near",
+     "hand_near"
+    ],
+    "bone_direction": [
+     -0.5150797124351837,
+     0.8571422809765532
+    ],
+    "cross_section_direction": [
+     -0.8571422809765532,
+     -0.5150797124351837
+    ],
+    "joint_width_px": 101.0,
+    "deformation_radius_px": 50.5,
+    "row_offsets_px": [
+     -20.2,
+     0.0,
+     20.2
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     79.6153546774903,
+     226.36148238280566
+    ],
+    "recommended_spacing_px": 15,
+    "width_measured_in": "part domain"
+   }
+  ],
+  "arm_far": [
+   {
+    "joint_id": "shoulder_far",
+    "part_id": "arm_far",
+    "landmark_id": "shoulder_far",
+    "anatomical_source": [
+     751.8914972478078,
+     555.1383536635965
+    ],
+    "centre_texture_local": [
+     68.89149724780782,
+     56.13835366359649
+    ],
+    "related_bone_ids": [
+     "shoulder_far",
+     "upper_arm_far"
+    ],
+    "bone_direction": [
+     0.16392872300098885,
+     0.9864721860119854
+    ],
+    "cross_section_direction": [
+     -0.9864721860119854,
+     0.16392872300098885
+    ],
+    "joint_width_px": 85.5,
+    "deformation_radius_px": 42.75,
+    "row_offsets_px": [
+     0.0,
+     17.1
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     68.89149724780782,
+     56.13835366359649
+    ],
+    "recommended_spacing_px": 15,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "elbow_far",
+    "part_id": "arm_far",
+    "landmark_id": "elbow_far",
+    "anatomical_source": [
+     767.5961882489344,
+     649.6443107583187
+    ],
+    "centre_texture_local": [
+     84.59618824893437,
+     150.64431075831874
+    ],
+    "related_bone_ids": [
+     "upper_arm_far",
+     "forearm_far"
+    ],
+    "bone_direction": [
+     0.3348037463407353,
+     0.9422878814015432
+    ],
+    "cross_section_direction": [
+     -0.9422878814015432,
+     0.3348037463407353
+    ],
+    "joint_width_px": 82.0,
+    "deformation_radius_px": 73.8,
+    "row_offsets_px": [
+     -36.9,
+     -24.6,
+     -12.3,
+     0.0,
+     12.3,
+     24.6,
+     36.9
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     84.59618824893437,
+     150.64431075831874
+    ],
+    "recommended_spacing_px": 15,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "wrist_far",
+    "part_id": "arm_far",
+    "landmark_id": "wrist_far",
+    "anatomical_source": [
+     808.4837385567943,
+     714.4142988991041
+    ],
+    "centre_texture_local": [
+     125.48373855679426,
+     215.4142988991041
+    ],
+    "related_bone_ids": [
+     "forearm_far",
+     "hand_far"
+    ],
+    "bone_direction": [
+     0.6233974343027177,
+     0.7819051342105312
+    ],
+    "cross_section_direction": [
+     -0.7819051342105312,
+     0.6233974343027177
+    ],
+    "joint_width_px": 92.0,
+    "deformation_radius_px": 46.0,
+    "row_offsets_px": [
+     -18.4,
+     0.0,
+     18.4
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     125.48373855679426,
+     215.4142988991041
+    ],
+    "recommended_spacing_px": 15,
+    "width_measured_in": "part domain"
+   }
+  ],
+  "pelvis": [
+   {
+    "joint_id": "waist",
+    "part_id": "pelvis",
+    "landmark_id": "spine_base",
+    "anatomical_source": [
+     647.5,
+     743.0
+    ],
+    "centre_texture_local": [
+     163.5,
+     48.0
+    ],
+    "related_bone_ids": [
+     "pelvis",
+     "spine"
+    ],
+    "bone_direction": [
+     -0.01697610653628996,
+     -0.9998558955203838
+    ],
+    "cross_section_direction": [
+     0.9998558955203838,
+     -0.01697610653628996
+    ],
+    "joint_width_px": 255.0,
+    "deformation_radius_px": 63.75,
+    "row_offsets_px": [
+     0.0,
+     31.88
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     163.5,
+     48.0
+    ],
+    "recommended_spacing_px": 17,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "hip_near",
+    "part_id": "pelvis",
+    "landmark_id": "hip_near",
+    "anatomical_source": [
+     584.9153846153846,
+     798.44
+    ],
+    "centre_texture_local": [
+     100.9153846153846,
+     103.44000000000005
+    ],
+    "related_bone_ids": [
+     "pelvis",
+     "thigh_near"
+    ],
+    "bone_direction": [
+     -0.3399746040308102,
+     0.9404346168735463
+    ],
+    "cross_section_direction": [
+     -0.9404346168735463,
+     -0.3399746040308102
+    ],
+    "joint_width_px": 154.0,
+    "deformation_radius_px": 92.4,
+    "row_offsets_px": [
+     -23.1,
+     0.0,
+     23.1,
+     46.2
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     100.9153846153846,
+     103.44000000000005
+    ],
+    "recommended_spacing_px": 17,
+    "width_measured_in": "own shorts tube (cut at inseam)"
+   },
+   {
+    "joint_id": "hip_far",
+    "part_id": "pelvis",
+    "landmark_id": "hip_far",
+    "anatomical_source": [
+     711.974328358209,
+     798.86
+    ],
+    "centre_texture_local": [
+     227.97432835820905,
+     103.86000000000001
+    ],
+    "related_bone_ids": [
+     "pelvis",
+     "thigh_far"
+    ],
+    "bone_direction": [
+     0.012298905583137773,
+     0.9999243656004474
+    ],
+    "cross_section_direction": [
+     -0.9999243656004474,
+     0.012298905583137773
+    ],
+    "joint_width_px": 139.5,
+    "deformation_radius_px": 83.7,
+    "row_offsets_px": [
+     -20.93,
+     0.0,
+     20.93,
+     41.85
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     227.97432835820905,
+     103.86000000000001
+    ],
+    "recommended_spacing_px": 17,
+    "width_measured_in": "own shorts tube (cut at inseam)"
+   },
+   {
+    "joint_id": "crotch",
+    "part_id": "pelvis",
+    "landmark_id": "crotch",
+    "anatomical_source": [
+     647.5,
+     864.0
+    ],
+    "centre_texture_local": [
+     163.5,
+     169.0
+    ],
+    "related_bone_ids": [
+     "pelvis",
+     "thigh_near",
+     "thigh_far"
+    ],
+    "bone_direction": [
+     -0.014456889722263437,
+     0.9998954937089967
+    ],
+    "cross_section_direction": [
+     -0.9998954937089967,
+     -0.014456889722263437
+    ],
+    "joint_width_px": 286.0,
+    "deformation_radius_px": 51.48,
+    "row_offsets_px": [
+     -42.9,
+     0.0
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     163.5,
+     169.0
+    ],
+    "recommended_spacing_px": 17,
+    "width_measured_in": "part domain"
+   }
+  ],
+  "leg_near": [
+   {
+    "joint_id": "hip_near",
+    "part_id": "leg_near",
+    "landmark_id": "hip_near",
+    "anatomical_source": [
+     584.9153846153846,
+     798.44
+    ],
+    "centre_texture_local": [
+     137.9153846153846,
+     48.440000000000055
+    ],
+    "related_bone_ids": [
+     "pelvis",
+     "thigh_near"
+    ],
+    "bone_direction": [
+     -0.3399746040308102,
+     0.9404346168735463
+    ],
+    "cross_section_direction": [
+     -0.9404346168735463,
+     -0.3399746040308102
+    ],
+    "joint_width_px": 109.0,
+    "deformation_radius_px": 65.4,
+    "row_offsets_px": [
+     -24.53,
+     0.0,
+     24.53,
+     49.05
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     137.9153846153846,
+     48.440000000000055
+    ],
+    "recommended_spacing_px": 16,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "knee_near",
+    "part_id": "leg_near",
+    "landmark_id": "knee_near",
+    "anatomical_source": [
+     537.5,
+     929.6
+    ],
+    "centre_texture_local": [
+     90.5,
+     179.60000000000002
+    ],
+    "related_bone_ids": [
+     "thigh_near",
+     "shin_near"
+    ],
+    "bone_direction": [
+     -0.279515938591286,
+     0.9601410521758938
+    ],
+    "cross_section_direction": [
+     -0.9601410521758938,
+     -0.279515938591286
+    ],
+    "joint_width_px": 129.0,
+    "deformation_radius_px": 116.1,
+    "row_offsets_px": [
+     -58.05,
+     -38.7,
+     -19.35,
+     0.0,
+     19.35,
+     38.7,
+     58.05
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     90.5,
+     179.60000000000002
+    ],
+    "recommended_spacing_px": 16,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "ankle_near",
+    "part_id": "leg_near",
+    "landmark_id": "ankle_near",
+    "anatomical_source": [
+     496.39171779141105,
+     1102.52
+    ],
+    "centre_texture_local": [
+     49.391717791411054,
+     352.52
+    ],
+    "related_bone_ids": [
+     "shin_near",
+     "foot_near"
+    ],
+    "bone_direction": [
+     -0.2312842978934981,
+     0.9728862079132953
+    ],
+    "cross_section_direction": [
+     -0.9728862079132953,
+     -0.2312842978934981
+    ],
+    "joint_width_px": 102.5,
+    "deformation_radius_px": 51.25,
+    "row_offsets_px": [
+     -25.62,
+     -10.25
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     49.391717791411054,
+     352.52
+    ],
+    "recommended_spacing_px": 16,
+    "width_measured_in": "part domain"
+   }
+  ],
+  "leg_far": [
+   {
+    "joint_id": "hip_far",
+    "part_id": "leg_far",
+    "landmark_id": "hip_far",
+    "anatomical_source": [
+     711.974328358209,
+     798.86
+    ],
+    "centre_texture_local": [
+     71.97432835820905,
+     15.860000000000014
+    ],
+    "related_bone_ids": [
+     "thigh_far"
+    ],
+    "bone_direction": [
+     0.012298905583137773,
+     0.9999243656004474
+    ],
+    "cross_section_direction": [
+     -0.9999243656004474,
+     0.012298905583137773
+    ],
+    "joint_width_px": 77.5,
+    "deformation_radius_px": 46.5,
+    "row_offsets_px": [
+     0.0,
+     11.62,
+     23.25
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     71.97432835820905,
+     15.860000000000014
+    ],
+    "recommended_spacing_px": 16,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "knee_far",
+    "part_id": "leg_far",
+    "landmark_id": "knee_far",
+    "anatomical_source": [
+     713.5,
+     922.9
+    ],
+    "centre_texture_local": [
+     73.5,
+     139.89999999999998
+    ],
+    "related_bone_ids": [
+     "thigh_far",
+     "shin_far"
+    ],
+    "bone_direction": [
+     -0.02832881630288692,
+     0.9995986585459573
+    ],
+    "cross_section_direction": [
+     -0.9995986585459573,
+     -0.02832881630288692
+    ],
+    "joint_width_px": 127.0,
+    "deformation_radius_px": 114.3,
+    "row_offsets_px": [
+     -57.15,
+     -38.1,
+     -19.05,
+     0.0,
+     19.05,
+     38.1,
+     57.15
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     73.5,
+     139.89999999999998
+    ],
+    "recommended_spacing_px": 16,
+    "width_measured_in": "part domain"
+   },
+   {
+    "joint_id": "ankle_far",
+    "part_id": "leg_far",
+    "landmark_id": "ankle_far",
+    "anatomical_source": [
+     703.1661971830986,
+     1109.66
+    ],
+    "centre_texture_local": [
+     63.166197183098575,
+     326.6600000000001
+    ],
+    "related_bone_ids": [
+     "shin_far",
+     "foot_far"
+    ],
+    "bone_direction": [
+     -0.05524748292893792,
+     0.9984726914793497
+    ],
+    "cross_section_direction": [
+     -0.9984726914793497,
+     -0.05524748292893792
+    ],
+    "joint_width_px": 55.5,
+    "deformation_radius_px": 27.75,
+    "row_offsets_px": [
+     -13.88,
+     -5.55
+    ],
+    "inside_texture": true,
+    "inside_mesh_domain": true,
+    "distance_to_texture_px": 0.0,
+    "width_probe_texture_local": [
+     63.166197183098575,
+     326.6600000000001
+    ],
+    "recommended_spacing_px": 16,
+    "width_measured_in": "part domain"
+   }
+  ]
+ }
+}

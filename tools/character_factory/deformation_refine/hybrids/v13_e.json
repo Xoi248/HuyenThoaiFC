@@ -1,0 +1,5 @@
+{"name": "v13_e", "cdef": "character_definition_v4.json", "default": {"mesh": "mesh_definition_v1_2.json", "weights": "skin_weights_definition_v2.json"},
+ "parts": {"neck": {"mesh": "mesh_definition_v1_3_neck.json", "weights": "skin_weights_definition_v3_neck_b.json"},
+           "arm_near": {"mesh": "mesh_definition_v1_1.json", "weights": "skin_weights_definition_v1.json"},
+           "arm_far": {"mesh": "mesh_definition_v13_pre2.json", "weights": "skin_weights_definition_v3_limbs_e.json"},
+           "leg_far": {"mesh": "mesh_definition_v13_pre2.json", "weights": "skin_weights_definition_v3_limbs_e.json"}}}

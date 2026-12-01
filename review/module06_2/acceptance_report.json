@@ -1,0 +1,1602 @@
+{
+ "module": "06.2",
+ "module_status": "IMPLEMENTED_AWAITING_REVIEW (NOT APPROVED)",
+ "final_candidate": {
+  "mesh": "mesh_definition_v1_3.json",
+  "weights": "skin_weights_definition_v3.json",
+  "character_definition": "character_definition_v4.json"
+ },
+ "criteria_A": {
+  "A01": {
+   "criterion": "accepted input assets unchanged",
+   "status": "PASS",
+   "value": {
+    "input_manifest": {
+     "checked": 220,
+     "changed": {}
+    },
+    "assets_vs_06_2_baseline": {
+     "files_checked": 370,
+     "identical": 369,
+     "changed": [
+      "assets/characters/base/metadata/technical_debt.json"
+     ],
+     "status": "PASS"
+    }
+   }
+  },
+  "A02": {
+   "criterion": "rest pose pixel-identical to Module 06",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "changed_px": 1178,
+    "max_channel_diff": 3,
+    "bbox": [
+     369,
+     47,
+     888,
+     1221
+    ],
+    "ground_row": 1221,
+    "ground_centre_x": 538.07,
+    "bbox_identical": true,
+    "ground_anchor_identical": true,
+    "status": "BLOCKED_NEEDS_REVIEW"
+   },
+   "note": "B02: differences come from neck_v3 pixels under head/torso interior alpha 253-254 (TD-08); NOT auto-accepted"
+  },
+  "A03": {
+   "criterion": "no triangle inversion in production range",
+   "status": "PASS",
+   "value": {
+    "sweeps_combos_godot": 0,
+    "holdout_sets_cpu_production": 0,
+    "motion_production_frames": 0
+   }
+  },
+  "A04": {
+   "criterion": "no degenerate triangle in production range",
+   "status": "PASS",
+   "value": {
+    "godot_jobs": 0,
+    "cpu_sets": 0
+   }
+  },
+  "A05": {
+   "criterion": "no invalid weights (final Godot arrays)",
+   "status": "PASS",
+   "value": {
+    "fails": [],
+    "evidence": "weight_validation.json"
+   }
+  },
+  "A06": {
+   "criterion": "no cross-leg / cross-side leakage",
+   "status": "PASS",
+   "value": {
+    "neck": {},
+    "torso": {},
+    "arm_near": {},
+    "arm_far": {},
+    "pelvis": {},
+    "leg_near": {},
+    "leg_far": {}
+   }
+  },
+  "A07": {
+   "criterion": "pelvis deformation not worse",
+   "status": "PASS",
+   "value": {
+    "hip_near": [
+     0,
+     0,
+     0
+    ],
+    "hip_far": [
+     0,
+     0,
+     0
+    ],
+    "waist": [
+     21,
+     21,
+     21
+    ]
+   }
+  },
+  "A08": {
+   "criterion": "elbow_far +75 target / +90 kept / +45..60 not worse than Module 06",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "+75": {
+     "id": "B04a",
+     "joint": "elbow_far",
+     "angle": 75,
+     "excess_max": 12,
+     "largest_max": 7,
+     "rule": "06.2E",
+     "module06": {
+      "excess_px": 64,
+      "largest_px": 36,
+      "visible_px": 59,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 2
+     },
+     "module06_1": {
+      "excess_px": 34,
+      "largest_px": 32,
+      "visible_px": 35,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "module06_2": {
+      "excess_px": 10,
+      "largest_px": 7,
+      "visible_px": 10,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 2
+     },
+     "met": true
+    },
+    "+90": {
+     "id": "B04b",
+     "joint": "elbow_far",
+     "angle": 90,
+     "excess_max": 3,
+     "largest_max": 2,
+     "rule": "keep the 06.1 result (+2 px measurement noise)",
+     "module06": {
+      "excess_px": 176,
+      "largest_px": 171,
+      "visible_px": 171,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 1
+     },
+     "module06_1": {
+      "excess_px": 1,
+      "largest_px": -1,
+      "visible_px": -3,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "module06_2": {
+      "excess_px": 2,
+      "largest_px": 0,
+      "visible_px": -3,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 1
+     },
+     "met": true
+    },
+    "+45/+60": {
+     "45": {
+      "m06": [
+       13,
+       2
+      ],
+      "v12_w2": [
+       37,
+       27
+      ],
+      "v13": [
+       38,
+       30
+      ]
+     },
+     "60": {
+      "m06": [
+       24,
+       7
+      ],
+      "v12_w2": [
+       37,
+       32
+      ],
+      "v13": [
+       39,
+       34
+      ]
+     }
+    }
+   }
+  },
+  "A09": {
+   "criterion": "knee_far +60 target / +75 kept",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "+60": {
+     "id": "B06a",
+     "joint": "knee_far",
+     "angle": 60,
+     "excess_max": 12,
+     "largest_max": 3,
+     "rule": "06.2G",
+     "module06": {
+      "excess_px": 60,
+      "largest_px": 55,
+      "visible_px": 59,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "module06_1": {
+      "excess_px": 24,
+      "largest_px": 3,
+      "visible_px": 25,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "module06_2": {
+      "excess_px": 24,
+      "largest_px": 3,
+      "visible_px": 25,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "met": false
+    },
+    "+75": {
+     "id": "B06b",
+     "joint": "knee_far",
+     "angle": 75,
+     "excess_max": 14,
+     "largest_max": 9,
+     "rule": "06.2G keep",
+     "module06": {
+      "excess_px": 161,
+      "largest_px": 158,
+      "visible_px": 141,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "module06_1": {
+      "excess_px": 14,
+      "largest_px": 9,
+      "visible_px": 1,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 1
+     },
+     "module06_2": {
+      "excess_px": 14,
+      "largest_px": 9,
+      "visible_px": 1,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 1
+     },
+     "met": true
+    }
+   }
+  },
+  "A10": {
+   "criterion": "neck -5/-10 targets (<=8/4, <=19/19, >= 80 %)",
+   "status": "FAIL",
+   "value": {
+    "-5": {
+     "id": "B03a",
+     "joint": "neck",
+     "angle": -5,
+     "excess_max": 8,
+     "largest_max": 4,
+     "rule": "and >= 80 % reduction vs Module 06",
+     "module06": {
+      "excess_px": 41,
+      "largest_px": 20,
+      "visible_px": 41,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 4
+     },
+     "module06_1": {
+      "excess_px": 42,
+      "largest_px": 20,
+      "visible_px": 42,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 4
+     },
+     "module06_2": {
+      "excess_px": 21,
+      "largest_px": 18,
+      "visible_px": 21,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 4
+     },
+     "met": false
+    },
+    "-10": {
+     "id": "B03b",
+     "joint": "neck",
+     "angle": -10,
+     "excess_max": 19,
+     "largest_max": 19,
+     "rule": "and >= 80 % reduction vs Module 06",
+     "module06": {
+      "excess_px": 98,
+      "largest_px": 95,
+      "visible_px": 98,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 2
+     },
+     "module06_1": {
+      "excess_px": 103,
+      "largest_px": 101,
+      "visible_px": 103,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 2
+     },
+     "module06_2": {
+      "excess_px": 48,
+      "largest_px": 46,
+      "visible_px": 48,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 2
+     },
+     "met": false
+    }
+   }
+  },
+  "A11": {
+   "criterion": "no significant new outline breaks",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "max_per_job": {
+     "m06": 4,
+     "v12_w2": 5,
+     "v13": 5
+    },
+    "worst": {
+     "m06": [
+      [
+       "elbow_far@+60",
+       4
+      ],
+      [
+       "neck@-5",
+       4
+      ]
+     ],
+     "v12_w2": [
+      [
+       "knee_far@+90",
+       5
+      ],
+      [
+       "hip_knee_ankle_far",
+       5
+      ],
+      [
+       "neck@-5",
+       4
+      ],
+      [
+       "shoulder_elbow_far_back",
+       4
+      ]
+     ],
+     "v13": [
+      [
+       "knee_far@+90",
+       5
+      ],
+      [
+       "hip_knee_ankle_far",
+       5
+      ],
+      [
+       "elbow_far@+45",
+       4
+      ],
+      [
+       "neck@-5",
+       4
+      ],
+      [
+       "shoulder_elbow_far_back",
+       4
+      ]
+     ]
+    }
+   }
+  },
+  "A12": {
+   "criterion": "foot not separated from shin",
+   "status": "PASS",
+   "value": {
+    "ankle_visible_gap_sum": {
+     "m06": 53,
+     "v12_w2": 54,
+     "v13": 54
+    }
+   }
+  },
+  "A13": {
+   "criterion": "hidden hip reconstruction not exposed beyond tolerance",
+   "status": "PASS",
+   "value": {
+    "recon_visible_max": {
+     "m06": 0,
+     "v12_w2": 0,
+     "v13": 0
+    },
+    "td21_visible_max": {
+     "m06": 45,
+     "v12_w2": 51,
+     "v13": 51
+    }
+   }
+  },
+  "A14": {
+   "criterion": "all earlier regressions keep their accepted state",
+   "status": "PASS",
+   "value": {
+    "module04_06": "PASS",
+    "module06_1_runtime_fails": 0,
+    "assets_unchanged": "PASS"
+   }
+  },
+  "A15": {
+   "criterion": "no serious defect in intermediate production motion frames",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "four_06_1_regressions": {
+     "elbow_near": {
+      "module06_reported": 82,
+      "module06_1_reported": 112,
+      "m06_24f": 82,
+      "m06_1_24f": 112,
+      "m06_2_24f": 82,
+      "resolved": true
+     },
+     "idle": {
+      "module06_reported": 151,
+      "module06_1_reported": 214,
+      "m06_24f": 151,
+      "m06_1_24f": 214,
+      "m06_2_24f": 169,
+      "resolved": false
+     },
+     "pass": {
+      "module06_reported": 564,
+      "module06_1_reported": 597,
+      "m06_24f": 564,
+      "m06_1_24f": 597,
+      "m06_2_24f": 568,
+      "resolved": true
+     },
+     "celebration": {
+      "module06_reported": 2105,
+      "module06_1_reported": 2296,
+      "m06_24f": 2105,
+      "m06_1_24f": 2296,
+      "m06_2_24f": 1496,
+      "resolved": true
+     }
+    },
+    "improvements_kept": {
+     "elbow_far": {
+      "m06_24f": 690,
+      "m06_1_24f": 224,
+      "m06_2_24f": 268,
+      "kept": false
+     },
+     "knee_near": {
+      "m06_24f": 512,
+      "m06_1_24f": 234,
+      "m06_2_24f": 234,
+      "kept": true
+     },
+     "knee_far": {
+      "m06_24f": 500,
+      "m06_1_24f": 188,
+      "m06_2_24f": 188,
+      "kept": true
+     },
+     "neck": {
+      "m06_24f": 551,
+      "m06_1_24f": 516,
+      "m06_2_24f": 515,
+      "kept": true
+     },
+     "shoulder": {
+      "m06_24f": 48,
+      "m06_1_24f": 38,
+      "m06_2_24f": 44,
+      "kept": true
+     },
+     "hip": {
+      "m06_24f": 0,
+      "m06_1_24f": 0,
+      "m06_2_24f": 0,
+      "kept": true
+     },
+     "run": {
+      "m06_24f": 2798,
+      "m06_1_24f": 1729,
+      "m06_2_24f": 1050,
+      "kept": true
+     },
+     "sprint": {
+      "m06_24f": 2112,
+      "m06_1_24f": 1501,
+      "m06_2_24f": 921,
+      "kept": true
+     },
+     "shoot": {
+      "m06_24f": 802,
+      "m06_1_24f": 608,
+      "m06_2_24f": 766,
+      "kept": false
+     }
+    },
+    "worse_than_m06_24f": {
+     "idle": [
+      151,
+      169
+     ]
+    }
+   }
+  },
+  "A16": {
+   "criterion": "multi-character depth sorting: no wrong-order pixels",
+   "status": "PASS",
+   "value": {
+    "status": "PASS",
+    "criterion": "sorted mode: 0 interleaving pixels in every overlap render of A-D",
+    "summary": {
+     "A_naive": {
+      "renders": 1,
+      "overlap_px": 4071,
+      "violation_px": 1930,
+      "renders_with_violation": [
+       "A_naive"
+      ]
+     },
+     "A_sorted": {
+      "renders": 1,
+      "overlap_px": 4071,
+      "violation_px": 0,
+      "renders_with_violation": []
+     },
+     "B_naive": {
+      "renders": 1,
+      "overlap_px": 6608,
+      "violation_px": 2988,
+      "renders_with_violation": [
+       "B_naive"
+      ]
+     },
+     "B_sorted": {
+      "renders": 1,
+      "overlap_px": 6608,
+      "violation_px": 0,
+      "renders_with_violation": []
+     },
+     "C_naive": {
+      "renders": 24,
+      "overlap_px": 105943,
+      "violation_px": 42048,
+      "renders_with_violation": [
+       "case_C_naive_f00",
+       "case_C_naive_f01",
+       "case_C_naive_f02",
+       "case_C_naive_f03",
+       "case_C_naive_f04",
+       "case_C_naive_f05",
+       "case_C_naive_f06",
+       "case_C_naive_f07",
+       "case_C_naive_f08",
+       "case_C_naive_f09",
+       "case_C_naive_f10",
+       "case_C_naive_f11",
+       "case_C_naive_f12",
+       "case_C_naive_f14",
+       "case_C_naive_f15",
+       "case_C_naive_f16",
+       "case_C_naive_f17",
+       "case_C_naive_f18",
+       "case_C_naive_f19",
+       "case_C_naive_f20",
+       "case_C_naive_f21",
+       "case_C_naive_f22",
+       "case_C_naive_f23"
+      ]
+     },
+     "C_sorted": {
+      "renders": 24,
+      "overlap_px": 105943,
+      "violation_px": 0,
+      "renders_with_violation": []
+     },
+     "D_naive": {
+      "renders": 1,
+      "overlap_px": 4524,
+      "violation_px": 17,
+      "renders_with_violation": [
+       "D_naive"
+      ]
+     },
+     "D_sorted": {
+      "renders": 1,
+      "overlap_px": 4524,
+      "violation_px": 0,
+      "renders_with_violation": []
+     }
+    }
+   }
+  },
+  "A17": {
+   "criterion": "CPU/GPU deformation consistency >= accepted",
+   "status": "PASS",
+   "value": {
+    "status": "PASS",
+    "poses": 56,
+    "max_vertex_error_px": 0.000292,
+    "limit_px": 0.01
+   }
+  },
+  "A18": {
+   "criterion": "shoulder silhouette not worse than Module 06",
+   "status": "PASS",
+   "value": {
+    "shoulder_near": [
+     6,
+     0,
+     6
+    ],
+    "shoulder_far": [
+     16,
+     11,
+     20
+    ]
+   }
+  },
+  "A19": {
+   "criterion": "neck/collar contour smoother",
+   "status": "NEEDS_REVIEW",
+   "value": [
+    139,
+    145,
+    69
+   ]
+  },
+  "A20": {
+   "criterion": "inner elbow/knee crease more natural",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "elbow_near": [
+     22,
+     46,
+     22
+    ],
+    "elbow_far": [
+     268,
+     115,
+     92
+    ],
+    "knee_near": [
+     99,
+     43,
+     43
+    ],
+    "knee_far": [
+     234,
+     36,
+     36
+    ]
+   },
+   "note": "visual judgement (images + GIFs)"
+  },
+  "A21": {
+   "criterion": "stress range improved without hurting production",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "stress_group_cpu": {
+     "m06": 12,
+     "v12_w2": 37,
+     "v13": 40
+    },
+    "sweeps_godot": {
+     "m06": 13,
+     "v12_w2": 15,
+     "v13": 20
+    },
+    "holdout_stress_v3_cpu": {
+     "m06": 7,
+     "v12_w2": 31,
+     "v13": 30
+    }
+   }
+  },
+  "A22": {
+   "criterion": "build/validation caching effective",
+   "status": "PASS",
+   "value": {
+    "m06": {
+     "cold_build_ms": 45.61,
+     "validation_cache_hits": 5,
+     "validation_cache_misses": 1,
+     "variant": "m06",
+     "warm_build_ms_median": 7.78
+    },
+    "v12_w2": {
+     "cold_build_ms": 33.42,
+     "validation_cache_hits": 5,
+     "validation_cache_misses": 1,
+     "variant": "v12_w2",
+     "warm_build_ms_median": 11.29
+    },
+    "v13": {
+     "cold_build_ms": 34.46,
+     "validation_cache_hits": 5,
+     "validation_cache_misses": 1,
+     "variant": "v13",
+     "warm_build_ms_median": 12.07
+    }
+   }
+  },
+  "A23": {
+   "criterion": "TD and geometry hash separated in the new version",
+   "status": "PASS",
+   "value": {
+    "path": "res://assets/characters/base/metadata/technical_debt.json",
+    "embedded": false,
+    "note": "TD-23: technical debt is tracked separately; changing it never changes this definition"
+   }
+  },
+  "A24": {
+   "criterion": "no significant unexplained runtime regression",
+   "status": "PASS",
+   "value": {
+    "22_animated_frame_ms_median": {
+     "m06": 41.277,
+     "v12_w2": 39.576,
+     "v13": 39.195
+    },
+    "22_combined_frame_ms_median": {
+     "m06": 39.455,
+     "v12_w2": 40.565,
+     "v13": 39.603
+    }
+   }
+  }
+ },
+ "criteria_B": {
+  "B01": {
+   "criterion": "asset integrity (nothing accepted overwritten)",
+   "status": "PASS",
+   "value": {
+    "input_manifest": {
+     "checked": 220,
+     "changed": {}
+    },
+    "assets_vs_06_2_baseline": {
+     "files_checked": 370,
+     "identical": 369,
+     "changed": [
+      "assets/characters/base/metadata/technical_debt.json"
+     ],
+     "status": "PASS"
+    }
+   }
+  },
+  "B02": {
+   "criterion": "rest pose pixel-identical to 06.1",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "changed_px": 1178,
+    "max_channel_diff": 3,
+    "bbox": [
+     369,
+     47,
+     888,
+     1221
+    ],
+    "ground_row": 1221,
+    "ground_centre_x": 538.07,
+    "bbox_identical": true,
+    "ground_anchor_identical": true,
+    "status": "BLOCKED_NEEDS_REVIEW"
+   },
+   "note": "diff caused by neck reconstruction under interior alpha (TD-08) -> NEEDS_REVIEW, tolerance not applied"
+  },
+  "B03": {
+   "criterion": "neck coverage targets",
+   "status": "FAIL",
+   "value": {
+    "-5": {
+     "id": "B03a",
+     "joint": "neck",
+     "angle": -5,
+     "excess_max": 8,
+     "largest_max": 4,
+     "rule": "and >= 80 % reduction vs Module 06",
+     "module06": {
+      "excess_px": 41,
+      "largest_px": 20,
+      "visible_px": 41,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 4
+     },
+     "module06_1": {
+      "excess_px": 42,
+      "largest_px": 20,
+      "visible_px": 42,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 4
+     },
+     "module06_2": {
+      "excess_px": 21,
+      "largest_px": 18,
+      "visible_px": 21,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 4
+     },
+     "met": false
+    },
+    "-10": {
+     "id": "B03b",
+     "joint": "neck",
+     "angle": -10,
+     "excess_max": 19,
+     "largest_max": 19,
+     "rule": "and >= 80 % reduction vs Module 06",
+     "module06": {
+      "excess_px": 98,
+      "largest_px": 95,
+      "visible_px": 98,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 2
+     },
+     "module06_1": {
+      "excess_px": 103,
+      "largest_px": 101,
+      "visible_px": 103,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 2
+     },
+     "module06_2": {
+      "excess_px": 48,
+      "largest_px": 46,
+      "visible_px": 48,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 2
+     },
+     "met": false
+    }
+   }
+  },
+  "B04": {
+   "criterion": "elbow_far",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "+75": {
+     "id": "B04a",
+     "joint": "elbow_far",
+     "angle": 75,
+     "excess_max": 12,
+     "largest_max": 7,
+     "rule": "06.2E",
+     "module06": {
+      "excess_px": 64,
+      "largest_px": 36,
+      "visible_px": 59,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 2
+     },
+     "module06_1": {
+      "excess_px": 34,
+      "largest_px": 32,
+      "visible_px": 35,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "module06_2": {
+      "excess_px": 10,
+      "largest_px": 7,
+      "visible_px": 10,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 2
+     },
+     "met": true
+    },
+    "+90": {
+     "id": "B04b",
+     "joint": "elbow_far",
+     "angle": 90,
+     "excess_max": 3,
+     "largest_max": 2,
+     "rule": "keep the 06.1 result (+2 px measurement noise)",
+     "module06": {
+      "excess_px": 176,
+      "largest_px": 171,
+      "visible_px": 171,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 1
+     },
+     "module06_1": {
+      "excess_px": 1,
+      "largest_px": -1,
+      "visible_px": -3,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "module06_2": {
+      "excess_px": 2,
+      "largest_px": 0,
+      "visible_px": -3,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 1
+     },
+     "met": true
+    },
+    "+45/+60": {
+     "45": {
+      "m06": [
+       13,
+       2
+      ],
+      "v12_w2": [
+       37,
+       27
+      ],
+      "v13": [
+       38,
+       30
+      ]
+     },
+     "60": {
+      "m06": [
+       24,
+       7
+      ],
+      "v12_w2": [
+       37,
+       32
+      ],
+      "v13": [
+       39,
+       34
+      ]
+     }
+    }
+   }
+  },
+  "B05": {
+   "criterion": "elbow_near: no new significant error, motion not worse than Module 06",
+   "status": "PASS",
+   "value": {
+    "motion_24f": {
+     "m06": 82,
+     "v12_w2": 112,
+     "v13": 82
+    },
+    "+90": {
+     "m06": [
+      2,
+      19
+     ],
+     "v12_w2": [
+      71,
+      84
+     ],
+     "v13": [
+      2,
+      19
+     ]
+    }
+   }
+  },
+  "B06": {
+   "criterion": "knee_far",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "+60": {
+     "id": "B06a",
+     "joint": "knee_far",
+     "angle": 60,
+     "excess_max": 12,
+     "largest_max": 3,
+     "rule": "06.2G",
+     "module06": {
+      "excess_px": 60,
+      "largest_px": 55,
+      "visible_px": 59,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "module06_1": {
+      "excess_px": 24,
+      "largest_px": 3,
+      "visible_px": 25,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "module06_2": {
+      "excess_px": 24,
+      "largest_px": 3,
+      "visible_px": 25,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "met": false
+    },
+    "+75": {
+     "id": "B06b",
+     "joint": "knee_far",
+     "angle": 75,
+     "excess_max": 14,
+     "largest_max": 9,
+     "rule": "06.2G keep",
+     "module06": {
+      "excess_px": 161,
+      "largest_px": 158,
+      "visible_px": 141,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 0
+     },
+     "module06_1": {
+      "excess_px": 14,
+      "largest_px": 9,
+      "visible_px": 1,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 1
+     },
+     "module06_2": {
+      "excess_px": 14,
+      "largest_px": 9,
+      "visible_px": 1,
+      "inverted": 0,
+      "degenerate": 0,
+      "outline_breaks": 1
+     },
+     "met": true
+    }
+   }
+  },
+  "B07": {
+   "criterion": "hip and pelvis not regressed",
+   "status": "PASS",
+   "value": {
+    "hip_near": [
+     0,
+     0,
+     0
+    ],
+    "hip_far": [
+     0,
+     0,
+     0
+    ],
+    "waist": [
+     21,
+     21,
+     21
+    ]
+   }
+  },
+  "B08": {
+   "criterion": "production geometry (no inversion / degeneration)",
+   "status": "PASS",
+   "value": {
+    "A03": {
+     "sweeps_combos_godot": 0,
+     "holdout_sets_cpu_production": 0,
+     "motion_production_frames": 0
+    },
+    "A04": {
+     "godot_jobs": 0,
+     "cpu_sets": 0
+    }
+   }
+  },
+  "B09": {
+   "criterion": "all hard weight constraints (incl. upper_arm->torso cap 0.35)",
+   "status": "PASS",
+   "value": {
+    "v13": [],
+    "hard_cap_pass": {
+     "torso": {
+      "caps": {
+       "upper_arm_near": 0.35,
+       "upper_arm_far": 0.35
+      },
+      "vertices_changed": 5,
+      "max_weight_before": {
+       "upper_arm_near": 0.35544365606164646,
+       "upper_arm_far": 0.35342946517128254
+      },
+      "max_weight_after": {
+       "upper_arm_near": 0.3499961852445258,
+       "upper_arm_far": 0.3499961852445258
+      },
+      "max_abs_change": 0.005447470817120622
+     }
+    },
+    "historical": {
+     "m06": [
+      "torso: cap exceeded {'upper_arm_near': {'cap': 0.35, 'max_weight': 0.353933, 'vertices_over': 1}, 'upper_arm_far': {'cap': 0.35, 'max_weight': 0.373281, 'vertices_over': 1}}"
+     ],
+     "v12_w2": [
+      "torso: cap exceeded {'upper_arm_near': {'cap': 0.35, 'max_weight': 0.355444, 'vertices_over': 4}, 'upper_arm_far': {'cap': 0.35, 'max_weight': 0.353429, 'vertices_over': 1}}"
+     ]
+    }
+   }
+  },
+  "B10": {
+   "criterion": "continuous motion: 4 regressions removed or NEEDS_REVIEW",
+   "status": "NEEDS_REVIEW",
+   "value": {
+    "four": {
+     "elbow_near": {
+      "module06_reported": 82,
+      "module06_1_reported": 112,
+      "m06_24f": 82,
+      "m06_1_24f": 112,
+      "m06_2_24f": 82,
+      "resolved": true
+     },
+     "idle": {
+      "module06_reported": 151,
+      "module06_1_reported": 214,
+      "m06_24f": 151,
+      "m06_1_24f": 214,
+      "m06_2_24f": 169,
+      "resolved": false
+     },
+     "pass": {
+      "module06_reported": 564,
+      "module06_1_reported": 597,
+      "m06_24f": 564,
+      "m06_1_24f": 597,
+      "m06_2_24f": 568,
+      "resolved": true
+     },
+     "celebration": {
+      "module06_reported": 2105,
+      "module06_1_reported": 2296,
+      "m06_24f": 2105,
+      "m06_1_24f": 2296,
+      "m06_2_24f": 1496,
+      "resolved": true
+     }
+    },
+    "keep": {
+     "elbow_far": {
+      "m06_24f": 690,
+      "m06_1_24f": 224,
+      "m06_2_24f": 268,
+      "kept": false
+     },
+     "knee_near": {
+      "m06_24f": 512,
+      "m06_1_24f": 234,
+      "m06_2_24f": 234,
+      "kept": true
+     },
+     "knee_far": {
+      "m06_24f": 500,
+      "m06_1_24f": 188,
+      "m06_2_24f": 188,
+      "kept": true
+     },
+     "neck": {
+      "m06_24f": 551,
+      "m06_1_24f": 516,
+      "m06_2_24f": 515,
+      "kept": true
+     },
+     "shoulder": {
+      "m06_24f": 48,
+      "m06_1_24f": 38,
+      "m06_2_24f": 44,
+      "kept": true
+     },
+     "hip": {
+      "m06_24f": 0,
+      "m06_1_24f": 0,
+      "m06_2_24f": 0,
+      "kept": true
+     },
+     "run": {
+      "m06_24f": 2798,
+      "m06_1_24f": 1729,
+      "m06_2_24f": 1050,
+      "kept": true
+     },
+     "sprint": {
+      "m06_24f": 2112,
+      "m06_1_24f": 1501,
+      "m06_2_24f": 921,
+      "kept": true
+     },
+     "shoot": {
+      "m06_24f": 802,
+      "m06_1_24f": 608,
+      "m06_2_24f": 766,
+      "kept": false
+     }
+    }
+   }
+  },
+  "B11": {
+   "criterion": "visual quality 96-256 px (+64 px check)",
+   "status": "NEEDS_REVIEW",
+   "value": "review/module06_2/images/gameplay_scale_comparison.png (owner visual judgement)"
+  },
+  "B12": {
+   "criterion": "no significant unexplained runtime regression",
+   "status": "PASS",
+   "value": {
+    "22_animated_frame_ms_median": {
+     "m06": 41.277,
+     "v12_w2": 39.576,
+     "v13": 39.195
+    },
+    "22_combined_frame_ms_median": {
+     "m06": 39.455,
+     "v12_w2": 40.565,
+     "v13": 39.603
+    }
+   }
+  },
+  "B13": {
+   "criterion": "22 characters independent",
+   "status": "PASS",
+   "value": {
+    "D08": {
+     "details": {},
+     "id": "D08",
+     "name": "22 instances independent (v2)",
+     "status": "PASS"
+    },
+    "M27": {
+     "details": {
+      "A_arm_bent": true,
+      "A_leg_untouched": true,
+      "B_leg_bent": true,
+      "build_22_ms": 217.552,
+      "distinct_polygon2d": 154,
+      "distinct_skeletons": 22,
+      "mesh_definition_shared": true,
+      "mutation_isolated": true,
+      "others_unchanged": true,
+      "scene_nodes": 968,
+      "scene_triangles": 45386,
+      "scene_vertices": 28226,
+      "textures_shared": true
+     },
+     "id": "M27",
+     "name": "22-instance independence",
+     "status": "PASS"
+    }
+   }
+  },
+  "B14": {
+   "criterion": "earlier modules keep their accepted state",
+   "status": "PASS",
+   "value": {
+    "module04_06": "PASS",
+    "module06_1_runtime_fails": 0,
+    "assets_unchanged": "PASS"
+   }
+  },
+  "B15": {
+   "criterion": "traceability (version, hash, provenance of every changed texture/mesh/weights/code)",
+   "status": "PASS",
+   "value": "hash_manifest.json + provenance blocks"
+  }
+ },
+ "p0_summary": {
+  "PASS": [
+   "A01",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "A07",
+   "A12",
+   "A13",
+   "A14",
+   "A16",
+   "A17"
+  ],
+  "FAIL": [
+   "A10"
+  ],
+  "NEEDS_REVIEW": [
+   "A02",
+   "A08",
+   "A09",
+   "A11",
+   "A15"
+  ],
+  "NOT_TESTED": []
+ },
+ "p1_summary": {
+  "PASS": [
+   "A18",
+   "A22",
+   "A23",
+   "A24"
+  ],
+  "FAIL": [],
+  "NEEDS_REVIEW": [
+   "A19",
+   "A20",
+   "A21"
+  ],
+  "NOT_TESTED": []
+ },
+ "b_summary": {
+  "PASS": [
+   "B01",
+   "B05",
+   "B07",
+   "B08",
+   "B09",
+   "B12",
+   "B13",
+   "B14",
+   "B15"
+  ],
+  "FAIL": [
+   "B03"
+  ],
+  "NEEDS_REVIEW": [
+   "B02",
+   "B04",
+   "B06",
+   "B10",
+   "B11"
+  ],
+  "NOT_TESTED": []
+ },
+ "targets_06_2": [
+  {
+   "id": "B03a",
+   "joint": "neck",
+   "angle": -5,
+   "excess_max": 8,
+   "largest_max": 4,
+   "rule": "and >= 80 % reduction vs Module 06",
+   "module06": {
+    "excess_px": 41,
+    "largest_px": 20,
+    "visible_px": 41,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 4
+   },
+   "module06_1": {
+    "excess_px": 42,
+    "largest_px": 20,
+    "visible_px": 42,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 4
+   },
+   "module06_2": {
+    "excess_px": 21,
+    "largest_px": 18,
+    "visible_px": 21,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 4
+   },
+   "met": false
+  },
+  {
+   "id": "B03b",
+   "joint": "neck",
+   "angle": -10,
+   "excess_max": 19,
+   "largest_max": 19,
+   "rule": "and >= 80 % reduction vs Module 06",
+   "module06": {
+    "excess_px": 98,
+    "largest_px": 95,
+    "visible_px": 98,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 2
+   },
+   "module06_1": {
+    "excess_px": 103,
+    "largest_px": 101,
+    "visible_px": 103,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 2
+   },
+   "module06_2": {
+    "excess_px": 48,
+    "largest_px": 46,
+    "visible_px": 48,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 2
+   },
+   "met": false
+  },
+  {
+   "id": "B04a",
+   "joint": "elbow_far",
+   "angle": 75,
+   "excess_max": 12,
+   "largest_max": 7,
+   "rule": "06.2E",
+   "module06": {
+    "excess_px": 64,
+    "largest_px": 36,
+    "visible_px": 59,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 2
+   },
+   "module06_1": {
+    "excess_px": 34,
+    "largest_px": 32,
+    "visible_px": 35,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 0
+   },
+   "module06_2": {
+    "excess_px": 10,
+    "largest_px": 7,
+    "visible_px": 10,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 2
+   },
+   "met": true
+  },
+  {
+   "id": "B04b",
+   "joint": "elbow_far",
+   "angle": 90,
+   "excess_max": 3,
+   "largest_max": 2,
+   "rule": "keep the 06.1 result (+2 px measurement noise)",
+   "module06": {
+    "excess_px": 176,
+    "largest_px": 171,
+    "visible_px": 171,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 1
+   },
+   "module06_1": {
+    "excess_px": 1,
+    "largest_px": -1,
+    "visible_px": -3,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 0
+   },
+   "module06_2": {
+    "excess_px": 2,
+    "largest_px": 0,
+    "visible_px": -3,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 1
+   },
+   "met": true
+  },
+  {
+   "id": "B06a",
+   "joint": "knee_far",
+   "angle": 60,
+   "excess_max": 12,
+   "largest_max": 3,
+   "rule": "06.2G",
+   "module06": {
+    "excess_px": 60,
+    "largest_px": 55,
+    "visible_px": 59,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 0
+   },
+   "module06_1": {
+    "excess_px": 24,
+    "largest_px": 3,
+    "visible_px": 25,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 0
+   },
+   "module06_2": {
+    "excess_px": 24,
+    "largest_px": 3,
+    "visible_px": 25,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 0
+   },
+   "met": false
+  },
+  {
+   "id": "B06b",
+   "joint": "knee_far",
+   "angle": 75,
+   "excess_max": 14,
+   "largest_max": 9,
+   "rule": "06.2G keep",
+   "module06": {
+    "excess_px": 161,
+    "largest_px": 158,
+    "visible_px": 141,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 0
+   },
+   "module06_1": {
+    "excess_px": 14,
+    "largest_px": 9,
+    "visible_px": 1,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 1
+   },
+   "module06_2": {
+    "excess_px": 14,
+    "largest_px": 9,
+    "visible_px": 1,
+    "inverted": 0,
+    "degenerate": 0,
+    "outline_breaks": 1
+   },
+   "met": true
+  }
+ ],
+ "recommendation": "READY_WITH_ACCEPTANCE_REQUIRED",
+ "recommendation_alternatives_considered": [
+  "NEEDS_VISUAL_REVIEW",
+  "BLOCKED_BY_TEXTURE"
+ ],
+ "recommendation_reason": "P0 neck targets (A10/B03) not met after 3 method groups; the remainder needs pixels that are visible at rest, i.e. an owner decision (accept the reduced wedge / accept a visible rest change / limit neck extension in animation). Rest pose differs by <= 3 levels (TD-08). Owner acceptance required; Module 07 not started.",
+ "remaining_issues": [
+  "P0 A10/B03 neck: -10 48/46 px (target 19/19), -5 21/18 (target 8/4); Module 06 98/95 and 41/20",
+  "B02 rest pose: 1178 px differ by <= 3 levels (neck_v3 under TD-08 alpha); bbox/ground identical",
+  "A08 elbow_far +45/+60 worse than Module 06: {45: {'m06': [13, 2], 'v12_w2': [37, 27], 'v13': [38, 30]}, 60: {'m06': [24, 7], 'v12_w2': [37, 32], 'v13': [39, 34]}}",
+  "A09/B06 knee_far +60: 24/3 px (target 12/3)",
+  "A15 motions above Module 06 (24f sampling): {'idle': [151, 169]}",
+  "A21 stress inversions (beyond production): {'m06': 12, 'v12_w2': 37, 'v13': 40}",
+  "A11 outline breaks per job max: {'m06': 4, 'v12_w2': 5, 'v13': 5}"
+ ],
+ "module07_started": false
+}

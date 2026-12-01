@@ -115,18 +115,21 @@ def build_jobs(sk, variants: list, n: int) -> tuple:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default="v12_w2")
+    ap.add_argument("--variants", default=None, help="Module 06.2: explicit comma list, e.g. m06,v12_w2,v13_final")
+    ap.add_argument("--out-dir", type=Path, default=None, help="Module 06.2: results folder (default 06.1 results)")
     ap.add_argument("--extra", type=Path, default=None)
     ap.add_argument("--frames", type=int, default=24)
     ap.add_argument("--no-cache", action="store_true")
     a = ap.parse_args()
     sk = Skeleton(MD / "skeleton_definition.json")
-    variants = ["m06", a.final]
+    variants = a.variants.split(",") if a.variants else ["m06", a.final]
     extra = json.loads(a.extra.read_text()) if a.extra else {}
+    OUT = a.out_dir or RES
     jobs, crowd, meta = build_jobs(sk, variants, a.frames)
-    jp = ROOT / "tests/deformation_refine/jobs/motion_jobs.json"
+    jp = ROOT / ("tests/deformation_refine/jobs/motion_jobs.json" if a.out_dir is None else "tests/deformation_refine/jobs/motion_jobs_06_2.json")
     write(jp, [v for v in variants if v not in extra], jobs, crowd=crowd, extra_variants=extra)
-    rdir, adir = RES / "motion_render", RES / "motion_audit"
-    secs, cache = render(jp, rdir, RES / "godot_motion_render.log", use_cache=not a.no_cache)
+    rdir, adir = OUT / "motion_render", OUT / "motion_audit"
+    secs, cache = render(jp, rdir, OUT / "godot_motion_render.log", use_cache=not a.no_cache)
     subprocess.run([sys.executable, str(HERE / "deformation_audit.py"), "--jobs", str(jp), "--render", str(rdir), "--out", str(adir)], check=True)
     audit = json.loads((adir / "audit.json").read_text())["jobs"]
     res = {"render_seconds": round(secs, 1), "render_cache": cache, "variants": variants, "motions": {}}
@@ -141,15 +144,20 @@ def main() -> int:
                            "m06_excess_px": int(sum(max(0, x.get("m06_excess_px", 0)) for x in fx)), "inverted": int(sum(x["cpu"]["inverted"] for x in fx)),
                            "outline_breaks_max": int(max([x.get("outline_breaks_vs_rest", 0) for x in fx] or [0]))})
             prod = [f for f in fr if f["class"] == "PRODUCTION"]
+            prod24 = [f for f in prod if f["frame"] % 2 == 0] if m["frames"] == 48 else prod
             per[v] = {"frames": fr, "production_frames": len(prod), "stress_frames": len(fr) - len(prod),
+                      "production_visible_gap_sum_px_24f_equivalent": sum(f["visible_deformation_gap_px"] for f in prod24),
+                      "frames_with_gap_gt5": sum(1 for f in prod if f["visible_deformation_gap_px"] > 5),
+                      "worst_frame": max(prod, key=lambda f: f["visible_deformation_gap_px"])["frame"] if prod else None,
                       "production_visible_gap_sum_px": sum(f["visible_deformation_gap_px"] for f in prod),
                       "production_visible_gap_max_px": max([f["visible_deformation_gap_px"] for f in prod] or [0]),
                       "production_inverted": sum(f["inverted"] for f in prod), "stress_inverted": sum(f["inverted"] for f in fr if f["class"] == "STRESS"),
                       "frame_to_frame_jump_max_px": max([abs(fr[i]["visible_deformation_gap_px"] - fr[i - 1]["visible_deformation_gap_px"]) for i in range(1, len(fr))] or [0])}
         res["motions"][mn] = {"anat_deg_frames": m["anat_deg"], "focus_joints": m["focus"], **per}
-    (RES / "motion_metrics.json").write_text(json.dumps(res, indent=1))
+    res["sampling"] = {"frames": a.frames, "note": "t = i/frames; with 48 frames the even frames are exactly the 06.1 24-frame sampling -> *_24f_equivalent sums compare 1:1 with 06.1"}
+    (OUT / "motion_metrics.json").write_text(json.dumps(res, indent=1))
     for mn in meta:
-        print(f"{mn:12}", {v: (res['motions'][mn][v]['production_visible_gap_sum_px'], res['motions'][mn][v]['production_inverted'], res['motions'][mn][v]['stress_inverted']) for v in variants})
+        print(f"{mn:12}", {v: (res['motions'][mn][v]['production_visible_gap_sum_px_24f_equivalent'], res['motions'][mn][v]['production_visible_gap_sum_px'], res['motions'][mn][v]['production_inverted'], res['motions'][mn][v]['stress_inverted']) for v in variants})
     return 0
 
 

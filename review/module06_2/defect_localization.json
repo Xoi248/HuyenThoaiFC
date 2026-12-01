@@ -1,0 +1,2397 @@
+{
+ "method": "Module 06.2A - reproduce and localize every open defect of Module 06.1 on the SAME Godot renders / metric / sampling.\nFor each defect (joint, pose, variant) : bone rotations, ROI, Module 06 gap mask (closing r=4), largest component, outline\nbreaks vs rest, texture coverage split (part gap = no triangle | exposed padding = triangle with transparent texture), triangles\nand vertices of the deformed meshes under the gap pixels (CPU FK+LBS of the same weights), their bone influences, layer order.\nCause classes (evidence-based, several may apply):\n  A texture coverage     exposed padding dominates OR the gap lies where the part texture has no pixels but neighbours occlude at rest\n  B missing lineart      outline break count above rest with the break pixels on an outline stroke\n  C mesh topology        part gap at the rest-texture notch / crease (rest notch exists, mesh boundary does not close)\n  D skin weight          the gap changes by > 30 % between two weight sets on the SAME mesh (v12_w1 vs v12_w2)\n  E LBS limitation       inverted / degenerate triangles or edge stretch > 2 at the defect\n  F layering / occlusion occluded share > 50 % (other part covers it in the full render)\n  G measurement artifact excess <= 0 (present at rest) or gap made only of anti-aliased edge pixels\nWrites tests/deformation_refine/results_06_2/defect_localization.json + defect_localization_preview.png",
+ "defects": [
+  {
+   "joint": "elbow_far",
+   "angle_deg": 45,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_far@+45__m06",
+   "bone_rotations_rad": {
+    "forearm_far": -0.7853981633974483
+   },
+   "parts": [
+    "arm_far"
+   ],
+   "layer_order": [
+    "arm_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     104.81460137246972,
+     -567.3556892416814
+    ],
+    "radius_px": 50.7
+   },
+   "gap_px": 21,
+   "excess_px": 13,
+   "largest_component_px": 4,
+   "largest_excess_px": 2,
+   "part_gap_px": 0,
+   "exposed_padding_px": 21,
+   "occluded_px": 7,
+   "visible_px": 14,
+   "outline_breaks_vs_rest": 3,
+   "triangles": {
+    "arm_far": [
+     30,
+     77,
+     84,
+     85,
+     134,
+     146,
+     154,
+     174,
+     175,
+     182,
+     183,
+     212,
+     213,
+     214,
+     215
+    ]
+   },
+   "vertices": {
+    "arm_far": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     76,
+     80,
+     81,
+     85,
+     86,
+     87,
+     91,
+     92,
+     97,
+     135
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_far": {
+     "shoulder_far": 0.002,
+     "upper_arm_far": 0.576,
+     "forearm_far": 0.423
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.3864,
+    "edge_stretch_max": 1.3821
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "joint": "elbow_far",
+   "angle_deg": 45,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_far@+45__v12_w2",
+   "bone_rotations_rad": {
+    "forearm_far": -0.7853981633974483
+   },
+   "parts": [
+    "arm_far"
+   ],
+   "layer_order": [
+    "arm_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     104.81460137246972,
+     -567.3556892416814
+    ],
+    "radius_px": 50.7
+   },
+   "gap_px": 44,
+   "excess_px": 37,
+   "largest_component_px": 29,
+   "largest_excess_px": 27,
+   "part_gap_px": 18,
+   "exposed_padding_px": 26,
+   "occluded_px": 3,
+   "visible_px": 42,
+   "outline_breaks_vs_rest": 3,
+   "triangles": {
+    "arm_far": [
+     121,
+     144,
+     159,
+     160,
+     186,
+     188,
+     199,
+     204,
+     217,
+     220,
+     236,
+     244
+    ]
+   },
+   "vertices": {
+    "arm_far": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     49,
+     50,
+     51,
+     52,
+     53,
+     78,
+     82,
+     83,
+     88,
+     91,
+     92,
+     93,
+     96,
+     97,
+     101,
+     106,
+     112
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_far": {
+     "upper_arm_far": 0.616,
+     "forearm_far": 0.384
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.4751,
+    "edge_stretch_max": 1.3854
+   },
+   "same_mesh_other_weights_excess_px": 11,
+   "cause_classes": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "joint": "elbow_far",
+   "angle_deg": 60,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_far@+60__m06",
+   "bone_rotations_rad": {
+    "forearm_far": -1.0471975511965976
+   },
+   "parts": [
+    "arm_far"
+   ],
+   "layer_order": [
+    "arm_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     104.81460137246972,
+     -567.3556892416814
+    ],
+    "radius_px": 50.7
+   },
+   "gap_px": 32,
+   "excess_px": 24,
+   "largest_component_px": 9,
+   "largest_excess_px": 7,
+   "part_gap_px": 1,
+   "exposed_padding_px": 31,
+   "occluded_px": 4,
+   "visible_px": 28,
+   "outline_breaks_vs_rest": 4,
+   "triangles": {
+    "arm_far": [
+     30,
+     77,
+     84,
+     134,
+     146,
+     151,
+     154,
+     169,
+     172,
+     175,
+     179,
+     180,
+     183,
+     213,
+     214,
+     215
+    ]
+   },
+   "vertices": {
+    "arm_far": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     76,
+     81,
+     85,
+     86,
+     87,
+     91,
+     92,
+     97,
+     98,
+     103,
+     135
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_far": {
+     "shoulder_far": 0.001,
+     "upper_arm_far": 0.489,
+     "forearm_far": 0.509
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.2303,
+    "edge_stretch_max": 1.4671
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "joint": "elbow_far",
+   "angle_deg": 60,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_far@+60__v12_w2",
+   "bone_rotations_rad": {
+    "forearm_far": -1.0471975511965976
+   },
+   "parts": [
+    "arm_far"
+   ],
+   "layer_order": [
+    "arm_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     104.81460137246972,
+     -567.3556892416814
+    ],
+    "radius_px": 50.7
+   },
+   "gap_px": 44,
+   "excess_px": 37,
+   "largest_component_px": 34,
+   "largest_excess_px": 32,
+   "part_gap_px": 28,
+   "exposed_padding_px": 16,
+   "occluded_px": 4,
+   "visible_px": 41,
+   "outline_breaks_vs_rest": 3,
+   "triangles": {
+    "arm_far": [
+     88,
+     99,
+     144,
+     160,
+     188,
+     204,
+     205,
+     206,
+     217,
+     220,
+     245
+    ]
+   },
+   "vertices": {
+    "arm_far": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     47,
+     48,
+     49,
+     50,
+     51,
+     53,
+     78,
+     82,
+     83,
+     88,
+     92,
+     93,
+     96,
+     97,
+     101,
+     102,
+     106
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_far": {
+     "upper_arm_far": 0.592,
+     "forearm_far": 0.408
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.3214,
+    "edge_stretch_max": 1.5504
+   },
+   "same_mesh_other_weights_excess_px": 42,
+   "cause_classes": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "joint": "elbow_far",
+   "angle_deg": 75,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_far@+75__m06",
+   "bone_rotations_rad": {
+    "forearm_far": -1.3089969389957472
+   },
+   "parts": [
+    "arm_far"
+   ],
+   "layer_order": [
+    "arm_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     104.81460137246972,
+     -567.3556892416814
+    ],
+    "radius_px": 50.7
+   },
+   "gap_px": 72,
+   "excess_px": 64,
+   "largest_component_px": 38,
+   "largest_excess_px": 36,
+   "part_gap_px": 16,
+   "exposed_padding_px": 56,
+   "occluded_px": 7,
+   "visible_px": 65,
+   "outline_breaks_vs_rest": 2,
+   "triangles": {
+    "arm_far": [
+     30,
+     77,
+     84,
+     85,
+     134,
+     146,
+     151,
+     153,
+     154,
+     183,
+     212,
+     213,
+     214,
+     215
+    ]
+   },
+   "vertices": {
+    "arm_far": [
+     13,
+     14,
+     15,
+     16,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     76,
+     81,
+     85,
+     86,
+     87,
+     91,
+     92,
+     135
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_far": {
+     "shoulder_far": 0.002,
+     "upper_arm_far": 0.563,
+     "forearm_far": 0.435
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.118,
+    "edge_stretch_max": 1.5278
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "joint": "elbow_far",
+   "angle_deg": 75,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_far@+75__v12_w2",
+   "bone_rotations_rad": {
+    "forearm_far": -1.3089969389957472
+   },
+   "parts": [
+    "arm_far"
+   ],
+   "layer_order": [
+    "arm_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     104.81460137246972,
+     -567.3556892416814
+    ],
+    "radius_px": 50.7
+   },
+   "gap_px": 38,
+   "excess_px": 34,
+   "largest_component_px": 30,
+   "largest_excess_px": 32,
+   "part_gap_px": 10,
+   "exposed_padding_px": 28,
+   "occluded_px": 1,
+   "visible_px": 41,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "arm_far": [
+     88,
+     89,
+     122,
+     145,
+     205,
+     218,
+     219,
+     220,
+     245
+    ]
+   },
+   "vertices": {
+    "arm_far": [
+     13,
+     14,
+     15,
+     16,
+     18,
+     19,
+     46,
+     47,
+     48,
+     51,
+     53,
+     54,
+     78,
+     83,
+     87,
+     88,
+     93,
+     101,
+     102,
+     112,
+     142
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_far": {
+     "upper_arm_far": 0.541,
+     "forearm_far": 0.459
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.1678,
+    "edge_stretch_max": 1.7296
+   },
+   "same_mesh_other_weights_excess_px": 44,
+   "cause_classes": [
+    "A"
+   ]
+  },
+  {
+   "joint": "elbow_far",
+   "angle_deg": 90,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_far@+90__m06",
+   "bone_rotations_rad": {
+    "forearm_far": -1.5707963267948966
+   },
+   "parts": [
+    "arm_far"
+   ],
+   "layer_order": [
+    "arm_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     104.81460137246972,
+     -567.3556892416814
+    ],
+    "radius_px": 50.7
+   },
+   "gap_px": 182,
+   "excess_px": 176,
+   "largest_component_px": 171,
+   "largest_excess_px": 171,
+   "part_gap_px": 83,
+   "exposed_padding_px": 99,
+   "occluded_px": 7,
+   "visible_px": 177,
+   "outline_breaks_vs_rest": 1,
+   "triangles": {
+    "arm_far": [
+     30,
+     77,
+     81,
+     85,
+     134,
+     146,
+     151,
+     153,
+     168,
+     170,
+     172,
+     180,
+     181,
+     183,
+     213,
+     214,
+     215
+    ]
+   },
+   "vertices": {
+    "arm_far": [
+     12,
+     13,
+     14,
+     15,
+     17,
+     18,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     76,
+     80,
+     81,
+     85,
+     86,
+     87,
+     91,
+     92,
+     97,
+     98,
+     103,
+     129,
+     135
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_far": {
+     "shoulder_far": 0.009,
+     "upper_arm_far": 0.525,
+     "forearm_far": 0.466
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.057,
+    "edge_stretch_max": 1.5965
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "joint": "elbow_far",
+   "angle_deg": 90,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_far@+90__v12_w2",
+   "bone_rotations_rad": {
+    "forearm_far": -1.5707963267948966
+   },
+   "parts": [
+    "arm_far"
+   ],
+   "layer_order": [
+    "arm_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     104.81460137246972,
+     -567.3556892416814
+    ],
+    "radius_px": 50.7
+   },
+   "gap_px": 9,
+   "excess_px": 1,
+   "largest_component_px": 1,
+   "largest_excess_px": -1,
+   "part_gap_px": 0,
+   "exposed_padding_px": 9,
+   "occluded_px": 6,
+   "visible_px": 3,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "arm_far": [
+     121,
+     144,
+     145,
+     156,
+     204
+    ]
+   },
+   "vertices": {
+    "arm_far": [
+     12,
+     13,
+     14,
+     15,
+     17,
+     18,
+     82,
+     87,
+     96,
+     106,
+     112
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_far": {
+     "upper_arm_far": 0.63,
+     "forearm_far": 0.37
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.0341,
+    "edge_stretch_max": 1.8979
+   },
+   "same_mesh_other_weights_excess_px": 149,
+   "cause_classes": [
+    "A",
+    "D",
+    "F"
+   ]
+  },
+  {
+   "joint": "elbow_near",
+   "angle_deg": 75,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_near@+75__m06",
+   "bone_rotations_rad": {
+    "forearm_near": -1.3089969389957472
+   },
+   "parts": [
+    "arm_near"
+   ],
+   "layer_order": [
+    "head",
+    "arm_near"
+   ],
+   "roi": {
+    "centre_char": [
+     -176.84546809677417,
+     -569.5427069822407
+    ],
+    "radius_px": 60.6
+   },
+   "gap_px": 55,
+   "excess_px": 13,
+   "largest_component_px": 19,
+   "largest_excess_px": 12,
+   "part_gap_px": 3,
+   "exposed_padding_px": 52,
+   "occluded_px": 17,
+   "visible_px": 38,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "arm_near": [
+     140,
+     168,
+     169,
+     177,
+     179,
+     202,
+     204,
+     226,
+     228,
+     230,
+     231,
+     244,
+     252,
+     272,
+     274,
+     309,
+     311
+    ]
+   },
+   "vertices": {
+    "arm_near": [
+     12,
+     13,
+     15,
+     16,
+     17,
+     18,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     90,
+     91,
+     99,
+     104,
+     105,
+     106,
+     111,
+     112,
+     118,
+     119,
+     124,
+     162,
+     175,
+     177
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_near": {
+     "upper_arm_near": 0.506,
+     "forearm_near": 0.494
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.1916,
+    "edge_stretch_max": 1.5998
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "A"
+   ]
+  },
+  {
+   "joint": "elbow_near",
+   "angle_deg": 75,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_near@+75__v12_w2",
+   "bone_rotations_rad": {
+    "forearm_near": -1.3089969389957472
+   },
+   "parts": [
+    "arm_near"
+   ],
+   "layer_order": [
+    "head",
+    "arm_near"
+   ],
+   "roi": {
+    "centre_char": [
+     -176.84546809677417,
+     -569.5427069822407
+    ],
+    "radius_px": 60.6
+   },
+   "gap_px": 47,
+   "excess_px": 6,
+   "largest_component_px": 14,
+   "largest_excess_px": 7,
+   "part_gap_px": 10,
+   "exposed_padding_px": 37,
+   "occluded_px": 11,
+   "visible_px": 37,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "arm_near": [
+     68,
+     79,
+     125,
+     126,
+     136,
+     194,
+     226,
+     227,
+     232,
+     233,
+     235,
+     293,
+     295
+    ]
+   },
+   "vertices": {
+    "arm_near": [
+     12,
+     13,
+     15,
+     16,
+     17,
+     18,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     100,
+     109,
+     114,
+     115,
+     120,
+     121,
+     127,
+     128,
+     133,
+     134,
+     139,
+     187
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_near": {
+     "upper_arm_near": 0.517,
+     "forearm_near": 0.483
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.1514,
+    "edge_stretch_max": 1.5221
+   },
+   "same_mesh_other_weights_excess_px": -9,
+   "cause_classes": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "joint": "elbow_near",
+   "angle_deg": 90,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_near@+90__m06",
+   "bone_rotations_rad": {
+    "forearm_near": -1.5707963267948966
+   },
+   "parts": [
+    "arm_near"
+   ],
+   "layer_order": [
+    "head",
+    "arm_near"
+   ],
+   "roi": {
+    "centre_char": [
+     -176.84546809677417,
+     -569.5427069822407
+    ],
+    "radius_px": 60.6
+   },
+   "gap_px": 44,
+   "excess_px": 2,
+   "largest_component_px": 26,
+   "largest_excess_px": 19,
+   "part_gap_px": 2,
+   "exposed_padding_px": 42,
+   "occluded_px": 16,
+   "visible_px": 28,
+   "outline_breaks_vs_rest": 2,
+   "triangles": {
+    "arm_near": [
+     140,
+     168,
+     179,
+     202,
+     206,
+     226,
+     228,
+     244,
+     252,
+     272,
+     311
+    ]
+   },
+   "vertices": {
+    "arm_near": [
+     12,
+     13,
+     15,
+     16,
+     17,
+     18,
+     49,
+     50,
+     51,
+     54,
+     55,
+     56,
+     91,
+     99,
+     104,
+     105,
+     106,
+     111,
+     112,
+     118,
+     119,
+     124,
+     162,
+     177
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_near": {
+     "upper_arm_near": 0.488,
+     "forearm_near": 0.512
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.0485,
+    "edge_stretch_max": 1.6688
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "joint": "elbow_near",
+   "angle_deg": 90,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_near@+90__v12_w2",
+   "bone_rotations_rad": {
+    "forearm_near": -1.5707963267948966
+   },
+   "parts": [
+    "arm_near"
+   ],
+   "layer_order": [
+    "head",
+    "arm_near"
+   ],
+   "roi": {
+    "centre_char": [
+     -176.84546809677417,
+     -569.5427069822407
+    ],
+    "radius_px": 60.6
+   },
+   "gap_px": 112,
+   "excess_px": 71,
+   "largest_component_px": 91,
+   "largest_excess_px": 84,
+   "part_gap_px": 69,
+   "exposed_padding_px": 43,
+   "occluded_px": 48,
+   "visible_px": 65,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "arm_near": [
+     68,
+     79,
+     125,
+     126,
+     136,
+     147,
+     150,
+     226,
+     235,
+     293,
+     295
+    ]
+   },
+   "vertices": {
+    "arm_near": [
+     12,
+     13,
+     15,
+     16,
+     17,
+     18,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     100,
+     109,
+     114,
+     115,
+     120,
+     121,
+     127,
+     133,
+     139,
+     187
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_near": {
+     "upper_arm_near": 0.532,
+     "forearm_near": 0.468
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.0583,
+    "edge_stretch_max": 1.7102
+   },
+   "same_mesh_other_weights_excess_px": 17,
+   "cause_classes": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "joint": "knee_far",
+   "angle_deg": 60,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__knee_far@+60__m06",
+   "bone_rotations_rad": {
+    "shin_far": 1.0471975511965976
+   },
+   "parts": [
+    "leg_far",
+    "boot_far"
+   ],
+   "layer_order": [
+    "leg_far",
+    "boot_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     50.71841312353539,
+     -294.09999999999997
+    ],
+    "radius_px": 77.4
+   },
+   "gap_px": 92,
+   "excess_px": 60,
+   "largest_component_px": 60,
+   "largest_excess_px": 55,
+   "part_gap_px": 24,
+   "exposed_padding_px": 68,
+   "occluded_px": 2,
+   "visible_px": 90,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "leg_far": [
+     1,
+     18,
+     19,
+     23,
+     35,
+     37,
+     39,
+     40,
+     42,
+     43,
+     46,
+     72,
+     73,
+     101,
+     134
+    ]
+   },
+   "vertices": {
+    "leg_far": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     86,
+     87,
+     93,
+     94,
+     99,
+     100,
+     101,
+     109,
+     134
+    ]
+   },
+   "bone_influences_mean": {
+    "leg_far": {
+     "pelvis": 0.008,
+     "thigh_far": 0.473,
+     "shin_far": 0.519
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.347,
+    "edge_stretch_max": 1.5082
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "A"
+   ]
+  },
+  {
+   "joint": "knee_far",
+   "angle_deg": 60,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__knee_far@+60__v12_w2",
+   "bone_rotations_rad": {
+    "shin_far": 1.0471975511965976
+   },
+   "parts": [
+    "leg_far",
+    "boot_far"
+   ],
+   "layer_order": [
+    "leg_far",
+    "boot_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     50.71841312353539,
+     -294.09999999999997
+    ],
+    "radius_px": 77.4
+   },
+   "gap_px": 56,
+   "excess_px": 24,
+   "largest_component_px": 8,
+   "largest_excess_px": 3,
+   "part_gap_px": 3,
+   "exposed_padding_px": 53,
+   "occluded_px": 0,
+   "visible_px": 56,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "leg_far": [
+     11,
+     16,
+     18,
+     42,
+     134,
+     135,
+     139,
+     157,
+     176,
+     219,
+     220,
+     221,
+     241,
+     243,
+     244,
+     246,
+     247,
+     254,
+     256,
+     279
+    ]
+   },
+   "vertices": {
+    "leg_far": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     82,
+     88,
+     94,
+     95,
+     101,
+     102,
+     108,
+     109,
+     110,
+     117,
+     118,
+     126,
+     127,
+     150
+    ]
+   },
+   "bone_influences_mean": {
+    "leg_far": {
+     "thigh_far": 0.531,
+     "shin_far": 0.469
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.236,
+    "edge_stretch_max": 1.4605
+   },
+   "same_mesh_other_weights_excess_px": 64,
+   "cause_classes": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "joint": "knee_far",
+   "angle_deg": 75,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__knee_far@+75__m06",
+   "bone_rotations_rad": {
+    "shin_far": 1.3089969389957472
+   },
+   "parts": [
+    "leg_far",
+    "boot_far"
+   ],
+   "layer_order": [
+    "leg_far",
+    "boot_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     50.71841312353539,
+     -294.09999999999997
+    ],
+    "radius_px": 77.4
+   },
+   "gap_px": 193,
+   "excess_px": 161,
+   "largest_component_px": 163,
+   "largest_excess_px": 158,
+   "part_gap_px": 25,
+   "exposed_padding_px": 168,
+   "occluded_px": 21,
+   "visible_px": 172,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "leg_far": [
+     1,
+     18,
+     19,
+     20,
+     23,
+     34,
+     35,
+     37,
+     39,
+     40,
+     41,
+     42,
+     43,
+     72,
+     73,
+     101,
+     102,
+     107,
+     108,
+     134
+    ]
+   },
+   "vertices": {
+    "leg_far": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     86,
+     87,
+     93,
+     94,
+     99,
+     100,
+     101,
+     102,
+     109,
+     134
+    ]
+   },
+   "bone_influences_mean": {
+    "leg_far": {
+     "pelvis": 0.007,
+     "thigh_far": 0.463,
+     "shin_far": 0.53
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.2139,
+    "edge_stretch_max": 1.5773
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "A"
+   ]
+  },
+  {
+   "joint": "knee_far",
+   "angle_deg": 75,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__knee_far@+75__v12_w2",
+   "bone_rotations_rad": {
+    "shin_far": 1.3089969389957472
+   },
+   "parts": [
+    "leg_far",
+    "boot_far"
+   ],
+   "layer_order": [
+    "leg_far",
+    "boot_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     50.71841312353539,
+     -294.09999999999997
+    ],
+    "radius_px": 77.4
+   },
+   "gap_px": 47,
+   "excess_px": 14,
+   "largest_component_px": 14,
+   "largest_excess_px": 9,
+   "part_gap_px": 6,
+   "exposed_padding_px": 41,
+   "occluded_px": 15,
+   "visible_px": 32,
+   "outline_breaks_vs_rest": 1,
+   "triangles": {
+    "leg_far": [
+     3,
+     4,
+     77,
+     139,
+     144,
+     145,
+     219,
+     220,
+     221,
+     243,
+     244,
+     254,
+     256,
+     278
+    ]
+   },
+   "vertices": {
+    "leg_far": [
+     8,
+     9,
+     10,
+     13,
+     14,
+     15,
+     17,
+     18,
+     19,
+     48,
+     49,
+     50,
+     51,
+     54,
+     55,
+     82,
+     87,
+     88,
+     94,
+     95,
+     101,
+     108,
+     109,
+     110,
+     117,
+     118,
+     126
+    ]
+   },
+   "bone_influences_mean": {
+    "leg_far": {
+     "pelvis": 0.004,
+     "thigh_far": 0.537,
+     "shin_far": 0.459
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.1415,
+    "edge_stretch_max": 1.5176
+   },
+   "same_mesh_other_weights_excess_px": 17,
+   "cause_classes": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "joint": "knee_far",
+   "angle_deg": 15,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__knee_far@+15__m06",
+   "bone_rotations_rad": {
+    "shin_far": 0.2617993877991494
+   },
+   "parts": [
+    "leg_far",
+    "boot_far"
+   ],
+   "layer_order": [
+    "leg_far",
+    "boot_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     50.71841312353539,
+     -294.09999999999997
+    ],
+    "radius_px": 77.4
+   },
+   "gap_px": 30,
+   "excess_px": -3,
+   "largest_component_px": 5,
+   "largest_excess_px": 0,
+   "part_gap_px": 0,
+   "exposed_padding_px": 30,
+   "occluded_px": 2,
+   "visible_px": 27,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "leg_far": [
+     1,
+     18,
+     23,
+     34,
+     35,
+     39,
+     43,
+     46,
+     73,
+     101,
+     102,
+     107,
+     135
+    ]
+   },
+   "vertices": {
+    "leg_far": [
+     8,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     45,
+     47,
+     48,
+     49,
+     50,
+     86,
+     87,
+     93,
+     94,
+     100,
+     101,
+     102,
+     109,
+     134
+    ]
+   },
+   "bone_influences_mean": {
+    "leg_far": {
+     "pelvis": 0.009,
+     "thigh_far": 0.433,
+     "shin_far": 0.558
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.8377,
+    "edge_stretch_max": 1.1572
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "G"
+   ]
+  },
+  {
+   "joint": "knee_far",
+   "angle_deg": 15,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__knee_far@+15__v12_w2",
+   "bone_rotations_rad": {
+    "shin_far": 0.2617993877991494
+   },
+   "parts": [
+    "leg_far",
+    "boot_far"
+   ],
+   "layer_order": [
+    "leg_far",
+    "boot_far",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     50.71841312353539,
+     -294.09999999999997
+    ],
+    "radius_px": 77.4
+   },
+   "gap_px": 42,
+   "excess_px": 9,
+   "largest_component_px": 8,
+   "largest_excess_px": 3,
+   "part_gap_px": 0,
+   "exposed_padding_px": 42,
+   "occluded_px": 2,
+   "visible_px": 39,
+   "outline_breaks_vs_rest": 1,
+   "triangles": {
+    "leg_far": [
+     3,
+     11,
+     16,
+     17,
+     133,
+     134,
+     145,
+     157,
+     176,
+     219,
+     220,
+     221,
+     241,
+     243,
+     244,
+     246
+    ]
+   },
+   "vertices": {
+    "leg_far": [
+     9,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     48,
+     49,
+     50,
+     51,
+     52,
+     55,
+     82,
+     87,
+     94,
+     95,
+     101,
+     102,
+     108,
+     109,
+     117,
+     118,
+     126,
+     150
+    ]
+   },
+   "bone_influences_mean": {
+    "leg_far": {
+     "pelvis": 0.004,
+     "thigh_far": 0.541,
+     "shin_far": 0.455
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.7757,
+    "edge_stretch_max": 1.1463
+   },
+   "same_mesh_other_weights_excess_px": 5,
+   "cause_classes": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "joint": "neck",
+   "angle_deg": -5,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__neck@-5__m06",
+   "bone_rotations_rad": {
+    "neck": -0.08726646259971647
+   },
+   "parts": [
+    "torso",
+    "neck",
+    "head"
+   ],
+   "layer_order": [
+    "neck",
+    "torso",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     -21.28158687646464,
+     -723.0
+    ],
+    "radius_px": 55.2
+   },
+   "gap_px": 43,
+   "excess_px": 41,
+   "largest_component_px": 22,
+   "largest_excess_px": 20,
+   "part_gap_px": 2,
+   "exposed_padding_px": 41,
+   "occluded_px": 0,
+   "visible_px": 43,
+   "outline_breaks_vs_rest": 4,
+   "triangles": {
+    "torso": [
+     108,
+     220,
+     221
+    ],
+    "neck": [
+     53,
+     54
+    ]
+   },
+   "vertices": {
+    "torso": [
+     52,
+     53,
+     54,
+     55,
+     131
+    ],
+    "neck": [
+     30,
+     31,
+     55,
+     56
+    ]
+   },
+   "bone_influences_mean": {
+    "torso": {
+     "chest": 0.995,
+     "shoulder_far": 0.005
+    },
+    "neck": {
+     "chest": 0.27,
+     "neck": 0.058,
+     "head": 0.671
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.7716,
+    "edge_stretch_max": 1.2072
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "joint": "neck",
+   "angle_deg": -5,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__neck@-5__v12_w2",
+   "bone_rotations_rad": {
+    "neck": -0.08726646259971647
+   },
+   "parts": [
+    "torso",
+    "neck",
+    "head"
+   ],
+   "layer_order": [
+    "neck",
+    "torso",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     -21.28158687646464,
+     -723.0
+    ],
+    "radius_px": 55.2
+   },
+   "gap_px": 44,
+   "excess_px": 42,
+   "largest_component_px": 22,
+   "largest_excess_px": 20,
+   "part_gap_px": 3,
+   "exposed_padding_px": 41,
+   "occluded_px": 0,
+   "visible_px": 44,
+   "outline_breaks_vs_rest": 4,
+   "triangles": {
+    "torso": [
+     108,
+     220,
+     221
+    ],
+    "neck": [
+     50
+    ]
+   },
+   "vertices": {
+    "torso": [
+     52,
+     53,
+     54,
+     55,
+     131
+    ],
+    "neck": [
+     28,
+     29,
+     60
+    ]
+   },
+   "bone_influences_mean": {
+    "torso": {
+     "chest": 0.995,
+     "shoulder_far": 0.005
+    },
+    "neck": {
+     "chest": 0.324,
+     "neck": 0.09,
+     "head": 0.586
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.7173,
+    "edge_stretch_max": 1.1748
+   },
+   "same_mesh_other_weights_excess_px": 41,
+   "cause_classes": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "joint": "neck",
+   "angle_deg": -10,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__neck@-10__m06",
+   "bone_rotations_rad": {
+    "neck": -0.17453292519943295
+   },
+   "parts": [
+    "torso",
+    "neck",
+    "head"
+   ],
+   "layer_order": [
+    "neck",
+    "torso",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     -21.28158687646464,
+     -723.0
+    ],
+    "radius_px": 55.2
+   },
+   "gap_px": 101,
+   "excess_px": 98,
+   "largest_component_px": 98,
+   "largest_excess_px": 95,
+   "part_gap_px": 29,
+   "exposed_padding_px": 72,
+   "occluded_px": 0,
+   "visible_px": 100,
+   "outline_breaks_vs_rest": 2,
+   "triangles": {
+    "torso": [
+     108,
+     220,
+     221
+    ],
+    "neck": [
+     53,
+     54,
+     153
+    ]
+   },
+   "vertices": {
+    "torso": [
+     52,
+     53,
+     54,
+     55,
+     131
+    ],
+    "neck": [
+     30,
+     31,
+     55,
+     56,
+     89
+    ]
+   },
+   "bone_influences_mean": {
+    "torso": {
+     "chest": 0.995,
+     "shoulder_far": 0.005
+    },
+    "neck": {
+     "chest": 0.408,
+     "neck": 0.055,
+     "head": 0.537
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.5582,
+    "edge_stretch_max": 1.4322
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "joint": "neck",
+   "angle_deg": -10,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__neck@-10__v12_w2",
+   "bone_rotations_rad": {
+    "neck": -0.17453292519943295
+   },
+   "parts": [
+    "torso",
+    "neck",
+    "head"
+   ],
+   "layer_order": [
+    "neck",
+    "torso",
+    "head"
+   ],
+   "roi": {
+    "centre_char": [
+     -21.28158687646464,
+     -723.0
+    ],
+    "radius_px": 55.2
+   },
+   "gap_px": 106,
+   "excess_px": 103,
+   "largest_component_px": 104,
+   "largest_excess_px": 101,
+   "part_gap_px": 34,
+   "exposed_padding_px": 72,
+   "occluded_px": 0,
+   "visible_px": 105,
+   "outline_breaks_vs_rest": 2,
+   "triangles": {
+    "torso": [
+     108,
+     220,
+     221
+    ],
+    "neck": [
+     50
+    ]
+   },
+   "vertices": {
+    "torso": [
+     52,
+     53,
+     54,
+     55,
+     131
+    ],
+    "neck": [
+     28,
+     29,
+     60
+    ]
+   },
+   "bone_influences_mean": {
+    "torso": {
+     "chest": 0.995,
+     "shoulder_far": 0.005
+    },
+    "neck": {
+     "chest": 0.324,
+     "neck": 0.09,
+     "head": 0.586
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.4528,
+    "edge_stretch_max": 1.3992
+   },
+   "same_mesh_other_weights_excess_px": 99,
+   "cause_classes": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "joint": "elbow_near",
+   "angle_deg": 45,
+   "variant": "m06",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_near@+45__m06",
+   "bone_rotations_rad": {
+    "forearm_near": -0.7853981633974483
+   },
+   "parts": [
+    "arm_near"
+   ],
+   "layer_order": [
+    "head",
+    "arm_near"
+   ],
+   "roi": {
+    "centre_char": [
+     -176.84546809677417,
+     -569.5427069822407
+    ],
+    "radius_px": 60.6
+   },
+   "gap_px": 35,
+   "excess_px": -7,
+   "largest_component_px": 7,
+   "largest_excess_px": 0,
+   "part_gap_px": 0,
+   "exposed_padding_px": 35,
+   "occluded_px": 8,
+   "visible_px": 27,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "arm_near": [
+     138,
+     140,
+     167,
+     168,
+     169,
+     177,
+     178,
+     204,
+     205,
+     206,
+     228,
+     244,
+     245,
+     252,
+     274,
+     309,
+     311
+    ]
+   },
+   "vertices": {
+    "arm_near": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     90,
+     99,
+     104,
+     105,
+     106,
+     112,
+     118,
+     119,
+     124,
+     162,
+     169,
+     175,
+     177
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_near": {
+     "upper_arm_near": 0.497,
+     "forearm_near": 0.503
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.4977,
+    "edge_stretch_max": 1.3995
+   },
+   "same_mesh_other_weights_excess_px": null,
+   "cause_classes": [
+    "G"
+   ]
+  },
+  {
+   "joint": "elbow_near",
+   "angle_deg": 45,
+   "variant": "v12_w2",
+   "class": "PRODUCTION",
+   "pose_id": "sw__elbow_near@+45__v12_w2",
+   "bone_rotations_rad": {
+    "forearm_near": -0.7853981633974483
+   },
+   "parts": [
+    "arm_near"
+   ],
+   "layer_order": [
+    "head",
+    "arm_near"
+   ],
+   "roi": {
+    "centre_char": [
+     -176.84546809677417,
+     -569.5427069822407
+    ],
+    "radius_px": 60.6
+   },
+   "gap_px": 46,
+   "excess_px": 4,
+   "largest_component_px": 7,
+   "largest_excess_px": 0,
+   "part_gap_px": 0,
+   "exposed_padding_px": 46,
+   "occluded_px": 8,
+   "visible_px": 38,
+   "outline_breaks_vs_rest": 0,
+   "triangles": {
+    "arm_near": [
+     68,
+     70,
+     79,
+     125,
+     126,
+     127,
+     136,
+     150,
+     226,
+     232,
+     233,
+     235,
+     295
+    ]
+   },
+   "vertices": {
+    "arm_near": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     100,
+     109,
+     114,
+     115,
+     120,
+     121,
+     127,
+     128,
+     133,
+     139
+    ]
+   },
+   "bone_influences_mean": {
+    "arm_near": {
+     "upper_arm_near": 0.594,
+     "forearm_near": 0.406
+    }
+   },
+   "cpu": {
+    "inverted": 0,
+    "degenerate": 0,
+    "min_area_ratio": 0.4466,
+    "edge_stretch_max": 1.3771
+   },
+   "same_mesh_other_weights_excess_px": 0,
+   "cause_classes": [
+    "A",
+    "D"
+   ]
+  }
+ ],
+ "motion_regressions": {
+  "elbow_near": {
+   "joints_worse_than_module06": {
+    "elbow_near": {
+     "frames": 4,
+     "delta_px": 68,
+     "worst_frame": {
+      "frame": 9,
+      "m06": 0,
+      "m06_1": 26
+     }
+    }
+   }
+  },
+  "idle": {
+   "joints_worse_than_module06": {
+    "elbow_near": {
+     "frames": 5,
+     "delta_px": 23,
+     "worst_frame": {
+      "frame": 0,
+      "m06": 2,
+      "m06_1": 7
+     }
+    },
+    "shoulder_far": {
+     "frames": 2,
+     "delta_px": 9,
+     "worst_frame": {
+      "frame": 21,
+      "m06": 1,
+      "m06_1": 6
+     }
+    },
+    "elbow_far": {
+     "frames": 1,
+     "delta_px": 6,
+     "worst_frame": {
+      "frame": 22,
+      "m06": 0,
+      "m06_1": 6
+     }
+    }
+   }
+  },
+  "pass": {
+   "joints_worse_than_module06": {
+    "knee_near": {
+     "frames": 4,
+     "delta_px": 22,
+     "worst_frame": {
+      "frame": 19,
+      "m06": 0,
+      "m06_1": 6
+     }
+    },
+    "elbow_near": {
+     "frames": 6,
+     "delta_px": 40,
+     "worst_frame": {
+      "frame": 10,
+      "m06": 4,
+      "m06_1": 16
+     }
+    },
+    "elbow_far": {
+     "frames": 7,
+     "delta_px": 59,
+     "worst_frame": {
+      "frame": 15,
+      "m06": 6,
+      "m06_1": 18
+     }
+    },
+    "knee_far": {
+     "frames": 1,
+     "delta_px": 6,
+     "worst_frame": {
+      "frame": 19,
+      "m06": 3,
+      "m06_1": 9
+     }
+    }
+   }
+  },
+  "celebration": {
+   "joints_worse_than_module06": {
+    "elbow_far": {
+     "frames": 16,
+     "delta_px": 208,
+     "worst_frame": {
+      "frame": 10,
+      "m06": 25,
+      "m06_1": 45
+     }
+    },
+    "shoulder_far": {
+     "frames": 2,
+     "delta_px": 10,
+     "worst_frame": {
+      "frame": 20,
+      "m06": 4,
+      "m06_1": 10
+     }
+    },
+    "knee_near": {
+     "frames": 5,
+     "delta_px": 28,
+     "worst_frame": {
+      "frame": 9,
+      "m06": 4,
+      "m06_1": 13
+     }
+    }
+   }
+  }
+ },
+ "renders": "tests/deformation_refine/results/main_render (06.1, same renderer / metric)"
+}

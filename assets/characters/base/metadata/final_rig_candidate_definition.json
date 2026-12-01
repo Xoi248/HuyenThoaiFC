@@ -1,0 +1,170 @@
+{
+ "schema": "huyen_thoai_fc.final_rig_candidate.v1",
+ "status": "CANDIDATE_NOT_APPROVED",
+ "module": "06.2",
+ "approved_by_owner": false,
+ "character_definition": {
+  "path": "res://assets/characters/base/metadata/character_definition_v4.json",
+  "sha256": "c5d1de0162b3f98bac8d9e999b6e80a4ca2dc340e095d7b8105580e9762a3935"
+ },
+ "mesh_definition": {
+  "path": "res://assets/characters/base/metadata/mesh_definition_v1_3.json",
+  "sha256": "018120f8bd8c1e1eba38ece45734fe153766d22a9fdcc6d5a2700e64cab660e0",
+  "totals": {
+   "vertex_count": 1283,
+   "triangle_count": 2063,
+   "boundary_vertex_count": 489,
+   "internal_vertex_count": 794
+  }
+ },
+ "skin_weights": {
+  "path": "res://assets/characters/base/metadata/skin_weights_definition_v3.json",
+  "sha256": "b6f0ef293b94c084615f7f0d40a0b695974a69848cd86b81c357f461a8908cbc"
+ },
+ "smoke_weights": {
+  "path": "res://assets/characters/base/metadata/mesh_smoke_test_weights_v1_3.json",
+  "sha256": "2f7e29f3f98151d13adb9ad376d72956d72eeb79cecaa1dcfb37350f776e2e9f"
+ },
+ "skeleton": {
+  "path": "res://assets/characters/base/metadata/skeleton_definition.json",
+  "sha256": "4f16e55061335c07aab25b2f6c1d2476b70f070a733b11b16b6b7684f1034484",
+  "bones": 22
+ },
+ "render_mode": "mesh_bound_production",
+ "corrective": "none (06.2L: corrective_shapes_definition_v1 is bound to mesh v1_2 and stays experimental/off)",
+ "parts": {
+  "neck": {
+   "weights_file": "skin_weights_definition_v3_neck_b.json",
+   "weight_set_id": "base_body_v2_hybrid_mesh_v1_3_neck_skin_v3_neck_b"
+  },
+  "torso": {
+   "weights_file": "skin_weights_definition_v2.json",
+   "weight_set_id": "base_body_v2_hybrid_mesh_v1_2_skin_v2"
+  },
+  "arm_near": {
+   "weights_file": "skin_weights_definition_v1.json",
+   "weight_set_id": "base_body_v2_hybrid_mesh_v1_1_skin_v1"
+  },
+  "arm_far": {
+   "weights_file": "skin_weights_definition_v3_limbs_d.json",
+   "weight_set_id": "base_body_v2_hybrid_mesh_v13_skin_v3_limbs"
+  },
+  "pelvis": {
+   "weights_file": "skin_weights_definition_v2.json",
+   "weight_set_id": "base_body_v2_hybrid_mesh_v1_2_skin_v2"
+  },
+  "leg_near": {
+   "weights_file": "skin_weights_definition_v2.json",
+   "weight_set_id": "base_body_v2_hybrid_mesh_v1_2_skin_v2"
+  },
+  "leg_far": {
+   "weights_file": "skin_weights_definition_v2.json",
+   "weight_set_id": "base_body_v2_hybrid_mesh_v1_2_skin_v2"
+  }
+ },
+ "per_part_provenance": {
+  "module": "06.2D",
+  "parts": {
+   "neck": {
+    "mesh_file": "mesh_definition_v1_3_neck.json",
+    "mesh_sha256": "8496c42df2e0e2356c16bb9325f418bd652dfc99821b0a679f74724d9ba92855",
+    "weights_file": "skin_weights_definition_v3_neck_b.json",
+    "weights_sha256": "29d567b59ef09d2218e3fc956dd5860ce30ab74e1a82e347446862218bc81b4f",
+    "mesh_set_id": "base_body_v2_hybrid_mesh_v1_3_neck",
+    "weight_set_id": "base_body_v2_hybrid_mesh_v1_3_neck_skin_v3_neck_b",
+    "geometry_hash": "73bd79a6ced3807fecc0e516611e753acaff272103a824aaf9230860331442e0"
+   },
+   "torso": {
+    "mesh_file": "mesh_definition_v1_2.json",
+    "mesh_sha256": "88fe26e3ce9edda924d791c3afc4b38e7e63ac061f395b40c82d13b8e28ab26b",
+    "weights_file": "skin_weights_definition_v2.json",
+    "weights_sha256": "f84095b67f0f075abf3aabe709d9422b44637bad1e159755d8ac297b0f1730da",
+    "mesh_set_id": "base_body_v2_hybrid_mesh_v1_2",
+    "weight_set_id": "base_body_v2_hybrid_mesh_v1_2_skin_v2",
+    "geometry_hash": "3471a3955cbf040bdb78398bdf72ea5f39ae8454d3e49229a810d5b089fcc65f"
+   },
+   "arm_near": {
+    "mesh_file": "mesh_definition_v1_1.json",
+    "mesh_sha256": "6eb5a4056bbb12e1702a5aae337c827060d4f17acf39d01af970b0cfc86ef9d4",
+    "weights_file": "skin_weights_definition_v1.json",
+    "weights_sha256": "2197b7f03d28d87590f2baa9a6138766568ae84b3a17b0362ecdb040f5c9d318",
+    "mesh_set_id": "base_body_v2_hybrid_mesh_v1_1",
+    "weight_set_id": "base_body_v2_hybrid_mesh_v1_1_skin_v1",
+    "geometry_hash": "5290b0192181d7012f37e5e70171ebf11ae3b4efd88cd6e4efb613c2e9d8e079"
+   },
+   "arm_far": {
+    "mesh_file": "mesh_definition_v13_pre.json",
+    "mesh_sha256": "16b64c9163426ffd61ceb51b61e73ce0a372f66b7cad0413676c5a4c19aa3699",
+    "weights_file": "skin_weights_definition_v3_limbs_d.json",
+    "weights_sha256": "aae50d649613fed989784e79c1f0fefe9aadf2893333ab7b8b34a81de98a2d85",
+    "mesh_set_id": "base_body_v2_hybrid_mesh_v13_pre",
+    "weight_set_id": "base_body_v2_hybrid_mesh_v13_skin_v3_limbs",
+    "geometry_hash": "c3aad49b748cd1bf0aa8d34f538120d6e167d14b459c1c39b1c2334f15b77f63"
+   },
+   "pelvis": {
+    "mesh_file": "mesh_definition_v1_2.json",
+    "mesh_sha256": "88fe26e3ce9edda924d791c3afc4b38e7e63ac061f395b40c82d13b8e28ab26b",
+    "weights_file": "skin_weights_definition_v2.json",
+    "weights_sha256": "f84095b67f0f075abf3aabe709d9422b44637bad1e159755d8ac297b0f1730da",
+    "mesh_set_id": "base_body_v2_hybrid_mesh_v1_2",
+    "weight_set_id": "base_body_v2_hybrid_mesh_v1_2_skin_v2",
+    "geometry_hash": "b725b8a775bdcc176598fe428a0579e278abca1511719828dcfd6086cb7b43ba"
+   },
+   "leg_near": {
+    "mesh_file": "mesh_definition_v1_2.json",
+    "mesh_sha256": "88fe26e3ce9edda924d791c3afc4b38e7e63ac061f395b40c82d13b8e28ab26b",
+    "weights_file": "skin_weights_definition_v2.json",
+    "weights_sha256": "f84095b67f0f075abf3aabe709d9422b44637bad1e159755d8ac297b0f1730da",
+    "mesh_set_id": "base_body_v2_hybrid_mesh_v1_2",
+    "weight_set_id": "base_body_v2_hybrid_mesh_v1_2_skin_v2",
+    "geometry_hash": "e4f012f61ac3fb03eb44b373313ddbe6a53718367c7885f96d13ee38d0e179c3"
+   },
+   "leg_far": {
+    "mesh_file": "mesh_definition_v1_2.json",
+    "mesh_sha256": "88fe26e3ce9edda924d791c3afc4b38e7e63ac061f395b40c82d13b8e28ab26b",
+    "weights_file": "skin_weights_definition_v2.json",
+    "weights_sha256": "f84095b67f0f075abf3aabe709d9422b44637bad1e159755d8ac297b0f1730da",
+    "mesh_set_id": "base_body_v2_hybrid_mesh_v1_2",
+    "weight_set_id": "base_body_v2_hybrid_mesh_v1_2_skin_v2",
+    "geometry_hash": "1aefae121212f588a1bb74984312023ae49b748f4a19f9398512395da7b1489d"
+   }
+  }
+ },
+ "rigid_parts": [
+  "head",
+  "boot_near",
+  "boot_far"
+ ],
+ "hard_caps_06_2I": {
+  "torso": {
+   "caps": {
+    "upper_arm_near": 0.35,
+    "upper_arm_far": 0.35
+   },
+   "vertices_changed": 5,
+   "max_weight_before": {
+    "upper_arm_near": 0.35544365606164646,
+    "upper_arm_far": 0.35342946517128254
+   },
+   "max_weight_after": {
+    "upper_arm_near": 0.3499961852445258,
+    "upper_arm_far": 0.3499961852445258
+   },
+   "max_abs_change": 0.005447470817120622
+  }
+ },
+ "rollback": {
+  "module06_1": [
+   "mesh_definition_v1_2.json",
+   "skin_weights_definition_v2.json",
+   "character_definition_v3.json"
+  ],
+  "module06": [
+   "mesh_definition_v1_1.json",
+   "skin_weights_definition_v1.json",
+   "character_definition_v3.json"
+  ]
+ },
+ "acceptance": "review/module06_2/acceptance_report.json",
+ "recommendation": "READY_WITH_ACCEPTANCE_REQUIRED"
+}

@@ -1,0 +1,291 @@
+{
+ "method": "Anatomical joint coverage (Module 05, spec 21). Source space, official V2 textures (read-only).\n\nFor each joint: is the anatomical joint inside the CHILD texture's alpha? how far away is the child texture? how much\nparent/child overlap exists within the joint radius? If the child texture does not reach the joint, the missing\nstrip (from the joint - radius to the child's first pixel along the bone axis, child width) is estimated: that is a\nTEXTURE COVERAGE issue (C), never solved by stretching the mesh. Topology (A) is judged from the mesh rows.",
+ "joints": {
+  "head_neck": {
+   "anatomical_joint_source": [
+    637.1941176470589,
+    472.0329411764706
+   ],
+   "parent_part": "head",
+   "child_part": "neck",
+   "joint_inside_child_alpha": true,
+   "joint_inside_parent_alpha": false,
+   "child_width_px": 80.0,
+   "joint_radius_px": 40.0,
+   "parent_child_overlap_px_in_radius": 2034,
+   "child_coverage_in_radius": 1.0,
+   "mesh_joint_rows": 5,
+   "rigid_sweep_module04": {
+    "anatomical": 1907,
+    "test_pivot": 1820
+   },
+   "issue_classes": [],
+   "status": "OK",
+   "deficit": null
+  },
+  "neck_torso": {
+   "anatomical_joint_source": [
+    641.5,
+    494.0
+   ],
+   "parent_part": "torso",
+   "child_part": "neck",
+   "joint_inside_child_alpha": true,
+   "joint_inside_parent_alpha": false,
+   "child_width_px": 90.5,
+   "joint_radius_px": 45.2,
+   "parent_child_overlap_px_in_radius": 2836,
+   "child_coverage_in_radius": 0.935,
+   "mesh_joint_rows": 2,
+   "rigid_sweep_module04": {
+    "anatomical": null,
+    "test_pivot": null
+   },
+   "issue_classes": [],
+   "status": "OK",
+   "deficit": null
+  },
+  "shoulder_near": {
+   "anatomical_joint_source": [
+    541.5628752790228,
+    551.9502739496814
+   ],
+   "parent_part": "torso",
+   "child_part": "arm_near",
+   "joint_inside_child_alpha": true,
+   "joint_inside_parent_alpha": true,
+   "child_width_px": 108.0,
+   "joint_radius_px": 54.0,
+   "parent_child_overlap_px_in_radius": 6084,
+   "child_coverage_in_radius": 0.857,
+   "mesh_joint_rows": 2,
+   "rigid_sweep_module04": {
+    "anatomical": 3457,
+    "test_pivot": 3497
+   },
+   "issue_classes": [],
+   "status": "OK",
+   "deficit": null
+  },
+  "shoulder_far": {
+   "anatomical_joint_source": [
+    751.8914972478078,
+    555.1383536635965
+   ],
+   "parent_part": "torso",
+   "child_part": "arm_far",
+   "joint_inside_child_alpha": true,
+   "joint_inside_parent_alpha": false,
+   "child_width_px": 78.0,
+   "joint_radius_px": 39.0,
+   "parent_child_overlap_px_in_radius": 1191,
+   "child_coverage_in_radius": 1.0,
+   "mesh_joint_rows": 2,
+   "rigid_sweep_module04": {
+    "anatomical": 8241,
+    "test_pivot": 8036
+   },
+   "issue_classes": [],
+   "status": "OK",
+   "deficit": null
+  },
+  "waist": {
+   "anatomical_joint_source": [
+    647.5,
+    743.0
+   ],
+   "parent_part": "pelvis",
+   "child_part": "torso",
+   "joint_inside_child_alpha": true,
+   "joint_inside_parent_alpha": true,
+   "child_width_px": 53.5,
+   "joint_radius_px": 26.8,
+   "parent_child_overlap_px_in_radius": 1159,
+   "child_coverage_in_radius": 0.514,
+   "mesh_joint_rows": 1,
+   "rigid_sweep_module04": {
+    "anatomical": null,
+    "test_pivot": null
+   },
+   "issue_classes": [],
+   "status": "OK",
+   "deficit": null
+  },
+  "hip_near": {
+   "anatomical_joint_source": [
+    584.9153846153846,
+    798.44
+   ],
+   "parent_part": "pelvis",
+   "child_part": "leg_near",
+   "joint_inside_child_alpha": true,
+   "joint_inside_parent_alpha": true,
+   "child_width_px": 102.0,
+   "joint_radius_px": 51.0,
+   "parent_child_overlap_px_in_radius": 7558,
+   "child_coverage_in_radius": 0.925,
+   "mesh_joint_rows": 4,
+   "rigid_sweep_module04": {
+    "anatomical": 3598,
+    "test_pivot": 856
+   },
+   "issue_classes": [],
+   "status": "OK",
+   "deficit": null
+  },
+  "hip_far": {
+   "anatomical_joint_source": [
+    711.974328358209,
+    798.86
+   ],
+   "parent_part": "pelvis",
+   "child_part": "leg_far",
+   "joint_inside_child_alpha": true,
+   "joint_inside_parent_alpha": true,
+   "child_width_px": 70.0,
+   "joint_radius_px": 35.0,
+   "parent_child_overlap_px_in_radius": 2693,
+   "child_coverage_in_radius": 0.699,
+   "mesh_joint_rows": 3,
+   "rigid_sweep_module04": {
+    "anatomical": 3411,
+    "test_pivot": 2874
+   },
+   "issue_classes": [],
+   "status": "OK",
+   "deficit": null
+  },
+  "ankle_near": {
+   "anatomical_joint_source": [
+    496.39171779141105,
+    1102.52
+   ],
+   "parent_part": "leg_near",
+   "child_part": "boot_near",
+   "joint_inside_child_alpha": true,
+   "joint_inside_parent_alpha": true,
+   "child_width_px": 98.5,
+   "joint_radius_px": 49.2,
+   "parent_child_overlap_px_in_radius": 4583,
+   "child_coverage_in_radius": 0.698,
+   "mesh_joint_rows": 2,
+   "rigid_sweep_module04": {
+    "anatomical": 1077,
+    "test_pivot": 1157
+   },
+   "issue_classes": [],
+   "status": "OK",
+   "deficit": null
+  },
+  "ankle_far": {
+   "anatomical_joint_source": [
+    703.1661971830986,
+    1109.66
+   ],
+   "parent_part": "leg_far",
+   "child_part": "boot_far",
+   "joint_inside_child_alpha": true,
+   "joint_inside_parent_alpha": true,
+   "child_width_px": 162.5,
+   "joint_radius_px": 81.2,
+   "parent_child_overlap_px_in_radius": 2605,
+   "child_coverage_in_radius": 0.751,
+   "mesh_joint_rows": 2,
+   "rigid_sweep_module04": {
+    "anatomical": 921,
+    "test_pivot": 1453
+   },
+   "issue_classes": [],
+   "status": "OK",
+   "deficit": null
+  }
+ },
+ "per_part_texture_coverage": {
+  "neck": {
+   "alpha_pixels": 9984,
+   "alpha_pixels_covered": 9984,
+   "alpha_coverage_ratio": 1.0,
+   "reconstruction_pixels": 7466,
+   "reconstruction_coverage_ratio": 1.0,
+   "mesh_area_px": 10975.25,
+   "triangle_area_sum_px": 10975.250000000004,
+   "area_mismatch_px": 3.637978807091713e-12,
+   "alpha_bbox_area_px": 14241,
+   "mesh_area_vs_texture_rect": 0.7706797275472228
+  },
+  "torso": {
+   "alpha_pixels": 55397,
+   "alpha_pixels_covered": 55397,
+   "alpha_coverage_ratio": 1.0,
+   "reconstruction_pixels": 7882,
+   "reconstruction_coverage_ratio": 1.0,
+   "mesh_area_px": 59220.25,
+   "triangle_area_sum_px": 59220.25,
+   "area_mismatch_px": 0.0,
+   "alpha_bbox_area_px": 77220,
+   "mesh_area_vs_texture_rect": 0.7669030044030044
+  },
+  "arm_near": {
+   "alpha_pixels": 34955,
+   "alpha_pixels_covered": 34955,
+   "alpha_coverage_ratio": 1.0,
+   "reconstruction_pixels": 0,
+   "reconstruction_coverage_ratio": 1.0,
+   "mesh_area_px": 38187.25,
+   "triangle_area_sum_px": 38187.25,
+   "area_mismatch_px": 0.0,
+   "alpha_bbox_area_px": 76560,
+   "mesh_area_vs_texture_rect": 0.49878853187042843
+  },
+  "arm_far": {
+   "alpha_pixels": 27375,
+   "alpha_pixels_covered": 27375,
+   "alpha_coverage_ratio": 1.0,
+   "reconstruction_pixels": 6588,
+   "reconstruction_coverage_ratio": 1.0,
+   "mesh_area_px": 30090.125,
+   "triangle_area_sum_px": 30090.125,
+   "area_mismatch_px": 0.0,
+   "alpha_bbox_area_px": 66332,
+   "mesh_area_vs_texture_rect": 0.4536290930470964
+  },
+  "pelvis": {
+   "alpha_pixels": 47818,
+   "alpha_pixels_covered": 47818,
+   "alpha_coverage_ratio": 1.0,
+   "reconstruction_pixels": 9114,
+   "reconstruction_coverage_ratio": 1.0,
+   "mesh_area_px": 50491.25,
+   "triangle_area_sum_px": 50491.25,
+   "area_mismatch_px": 0.0,
+   "alpha_bbox_area_px": 59210,
+   "mesh_area_vs_texture_rect": 0.8527486910994765
+  },
+  "leg_near": {
+   "alpha_pixels": 44629,
+   "alpha_pixels_covered": 44629,
+   "alpha_coverage_ratio": 1.0,
+   "reconstruction_pixels": 18141,
+   "reconstruction_coverage_ratio": 1.0,
+   "mesh_area_px": 47600.75,
+   "triangle_area_sum_px": 47600.75,
+   "area_mismatch_px": 0.0,
+   "alpha_bbox_area_px": 78606,
+   "mesh_area_vs_texture_rect": 0.6055612803093912
+  },
+  "leg_far": {
+   "alpha_pixels": 35983,
+   "alpha_pixels_covered": 35983,
+   "alpha_coverage_ratio": 1.0,
+   "reconstruction_pixels": 11432,
+   "reconstruction_coverage_ratio": 1.0,
+   "mesh_area_px": 38614.5,
+   "triangle_area_sum_px": 38614.5,
+   "area_mismatch_px": 0.0,
+   "alpha_bbox_area_px": 49580,
+   "mesh_area_vs_texture_rect": 0.7788321903993546
+  }
+ },
+ "character_definition": "character_definition_v3.json",
+ "note_06_2": "coverage report of the default mesh; part meshes of v1_3 keep their own coverage (per-part sources in mesh provenance)"
+}

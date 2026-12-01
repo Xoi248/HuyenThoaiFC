@@ -1,0 +1,397 @@
+{
+ "generated_by": "weight_validation_06_2.py",
+ "scope": "final Godot arrays (dense_weights decoded through the simulated Polygon2D float32 + uint16 path)",
+ "hard_caps_source": "local_bone_constraints in each part (weight_config_v2 torso.local_bones: upper_arm_near/far cap 0.35)",
+ "versions": {
+  "m06": {
+   "mesh": "mesh_definition_v1_1.json",
+   "weights": "skin_weights_definition_v1.json",
+   "status": "FAIL",
+   "fails": [
+    "torso: cap exceeded {'upper_arm_near': {'cap': 0.35, 'max_weight': 0.353933, 'vertices_over': 1}, 'upper_arm_far': {'cap': 0.35, 'max_weight': 0.373281, 'vertices_over': 1}}"
+   ],
+   "parts": {
+    "neck": {
+     "vertices": 101,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 47,
+     "anchors_multi_bone": 0
+    },
+    "torso": {
+     "vertices": 165,
+     "fails": [
+      "cap exceeded {'upper_arm_near': {'cap': 0.35, 'max_weight': 0.353933, 'vertices_over': 1}, 'upper_arm_far': {'cap': 0.35, 'max_weight': 0.373281, 'vertices_over': 1}}"
+     ],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 4,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {
+      "upper_arm_near": {
+       "cap": 0.35,
+       "max_weight": 0.353933,
+       "vertices_over": 1
+      },
+      "upper_arm_far": {
+       "cap": 0.35,
+       "max_weight": 0.373281,
+       "vertices_over": 1
+      }
+     },
+     "anchors": 17,
+     "anchors_multi_bone": 0
+    },
+    "arm_near": {
+     "vertices": 196,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 2,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 45,
+     "anchors_multi_bone": 0
+    },
+    "arm_far": {
+     "vertices": 149,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 2,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 45,
+     "anchors_multi_bone": 0
+    },
+    "pelvis": {
+     "vertices": 203,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "pelvis_region_isolation_violations": {
+      "region:near_shorts_leg->thigh_far": 0,
+      "region:far_shorts_leg->thigh_near": 0
+     },
+     "caps": {},
+     "anchors": 0,
+     "anchors_multi_bone": 0
+    },
+    "leg_near": {
+     "vertices": 244,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 61,
+     "anchors_multi_bone": 0
+    },
+    "leg_far": {
+     "vertices": 170,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 52,
+     "anchors_multi_bone": 0
+    }
+   }
+  },
+  "v12_w2": {
+   "mesh": "mesh_definition_v1_2.json",
+   "weights": "skin_weights_definition_v2.json",
+   "status": "FAIL",
+   "fails": [
+    "torso: cap exceeded {'upper_arm_near': {'cap': 0.35, 'max_weight': 0.355444, 'vertices_over': 4}, 'upper_arm_far': {'cap': 0.35, 'max_weight': 0.353429, 'vertices_over': 1}}"
+   ],
+   "parts": {
+    "neck": {
+     "vertices": 109,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 46,
+     "anchors_multi_bone": 0
+    },
+    "torso": {
+     "vertices": 165,
+     "fails": [
+      "cap exceeded {'upper_arm_near': {'cap': 0.35, 'max_weight': 0.355444, 'vertices_over': 4}, 'upper_arm_far': {'cap': 0.35, 'max_weight': 0.353429, 'vertices_over': 1}}"
+     ],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 4,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {
+      "upper_arm_near": {
+       "cap": 0.35,
+       "max_weight": 0.355444,
+       "vertices_over": 4
+      },
+      "upper_arm_far": {
+       "cap": 0.35,
+       "max_weight": 0.353429,
+       "vertices_over": 1
+      }
+     },
+     "anchors": 17,
+     "anchors_multi_bone": 0
+    },
+    "arm_near": {
+     "vertices": 202,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 46,
+     "anchors_multi_bone": 0
+    },
+    "arm_far": {
+     "vertices": 158,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 2,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 52,
+     "anchors_multi_bone": 0
+    },
+    "pelvis": {
+     "vertices": 203,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "pelvis_region_isolation_violations": {
+      "region:near_shorts_leg->thigh_far": 0,
+      "region:far_shorts_leg->thigh_near": 0
+     },
+     "caps": {},
+     "anchors": 0,
+     "anchors_multi_bone": 0
+    },
+    "leg_near": {
+     "vertices": 243,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 62,
+     "anchors_multi_bone": 0
+    },
+    "leg_far": {
+     "vertices": 185,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 2,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 55,
+     "anchors_multi_bone": 0
+    }
+   }
+  },
+  "v13": {
+   "mesh": "mesh_definition_v1_3.json",
+   "weights": "skin_weights_definition_v3.json",
+   "status": "PASS",
+   "fails": [],
+   "parts": {
+    "neck": {
+     "vertices": 133,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 45,
+     "anchors_multi_bone": 0
+    },
+    "torso": {
+     "vertices": 165,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 4,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {
+      "upper_arm_near": {
+       "cap": 0.35,
+       "max_weight": 0.349996,
+       "vertices_over": 0
+      },
+      "upper_arm_far": {
+       "cap": 0.35,
+       "max_weight": 0.349996,
+       "vertices_over": 0
+      }
+     },
+     "anchors": 17,
+     "anchors_multi_bone": 0
+    },
+    "arm_near": {
+     "vertices": 196,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 2,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 45,
+     "anchors_multi_bone": 0
+    },
+    "arm_far": {
+     "vertices": 158,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 2,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 52,
+     "anchors_multi_bone": 0
+    },
+    "pelvis": {
+     "vertices": 203,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "pelvis_region_isolation_violations": {
+      "region:near_shorts_leg->thigh_far": 0,
+      "region:far_shorts_leg->thigh_near": 0
+     },
+     "caps": {},
+     "anchors": 0,
+     "anchors_multi_bone": 0
+    },
+    "leg_near": {
+     "vertices": 243,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 3,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 62,
+     "anchors_multi_bone": 0
+    },
+    "leg_far": {
+     "vertices": 185,
+     "fails": [],
+     "sum_k_ok": true,
+     "godot_decode_mismatch_vertices": 0,
+     "max_influences": 2,
+     "negative": 0,
+     "unknown_bones": [],
+     "bound_not_in_candidates": [],
+     "forbidden_cross_side": {},
+     "caps": {},
+     "anchors": 55,
+     "anchors_multi_bone": 0
+    }
+   }
+  }
+ },
+ "v13_hard_cap_pass": {
+  "torso": {
+   "caps": {
+    "upper_arm_near": 0.35,
+    "upper_arm_far": 0.35
+   },
+   "vertices_changed": 5,
+   "max_weight_before": {
+    "upper_arm_near": 0.35544365606164646,
+    "upper_arm_far": 0.35342946517128254
+   },
+   "max_weight_after": {
+    "upper_arm_near": 0.3499961852445258,
+    "upper_arm_far": 0.3499961852445258
+   },
+   "max_abs_change": 0.005447470817120622
+  }
+ },
+ "status": "PASS"
+}

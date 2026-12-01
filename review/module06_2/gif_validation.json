@@ -1,0 +1,310 @@
+{
+ "validator": "Pillow (frame count, unique frames, per-frame body change, loop, duration)",
+ "gifs": {
+  "neck_refinement": {
+   "file": "review/module06_2/gifs/neck_refinement.gif",
+   "readable": true,
+   "sha256": "19925383174a784c544d3b5d861b102d42c5a8bbab0365b0c567161784b50bdb",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    1038,
+    394
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0652,
+   "bytes": 8645196,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "neck",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "elbow_near_refinement": {
+   "file": "review/module06_2/gifs/elbow_near_refinement.gif",
+   "readable": true,
+   "sha256": "f29d8c4b80a9dd258768f7ed0e5113a619ed205a4e29ef77ebacd1fe17561791",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    1038,
+    394
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0819,
+   "bytes": 6049597,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "elbow_near",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "elbow_far_refinement": {
+   "file": "review/module06_2/gifs/elbow_far_refinement.gif",
+   "readable": true,
+   "sha256": "5d9f31bd4559add1284cc0a83dceae597d3e63cdd6b862ee3aa51350496e3c49",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    1038,
+    394
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0756,
+   "bytes": 6951238,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "elbow_far",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "knee_near_refinement": {
+   "file": "review/module06_2/gifs/knee_near_refinement.gif",
+   "readable": true,
+   "sha256": "ead3231dcacbc522eecac2b3f08df8dc203d09291fa9177d0161461376c60071",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    1038,
+    394
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0949,
+   "bytes": 7194821,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "knee_near",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "knee_far_refinement": {
+   "file": "review/module06_2/gifs/knee_far_refinement.gif",
+   "readable": true,
+   "sha256": "79ffe609b78609a62a01d1dc939e535787a2794921c9ea238230d2450fe87345",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    1038,
+    394
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0906,
+   "bytes": 6568061,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "knee_far",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "idle_preview": {
+   "file": "review/module06_2/gifs/idle_preview.gif",
+   "readable": true,
+   "sha256": "4c6a267d78ae8b58a41cd4dbd6409d92d3f9e1211c375dcb1e73e234d2703a8a",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    918,
+    484
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0244,
+   "bytes": 4308158,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "idle",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "run_preview": {
+   "file": "review/module06_2/gifs/run_preview.gif",
+   "readable": true,
+   "sha256": "23e37fe6e5d15ee1f26a69c6370e9f5efd1d7049dc735bc784bb0f5f62acb68d",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    918,
+    484
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0758,
+   "bytes": 4245912,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "run",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "sprint_preview": {
+   "file": "review/module06_2/gifs/sprint_preview.gif",
+   "readable": true,
+   "sha256": "2dcae612ceff313a3d9999af4f2072df6d9a24b217bec71529e38f8f45dce329",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    918,
+    484
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0803,
+   "bytes": 4276934,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "sprint",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "pass_preview": {
+   "file": "review/module06_2/gifs/pass_preview.gif",
+   "readable": true,
+   "sha256": "d65ee5f88559dbb7e6064a13228d08dca206491fcd4e20976192d41cbfe3e5b8",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    918,
+    484
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0702,
+   "bytes": 4404989,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "pass",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "shoot_preview": {
+   "file": "review/module06_2/gifs/shoot_preview.gif",
+   "readable": true,
+   "sha256": "2f9cf3692573ddd0a1222fcfede45d4e95c536579140f85af99da8360ff32821",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    918,
+    484
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.1701,
+   "bytes": 4408517,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "shoot",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "celebration_preview": {
+   "file": "review/module06_2/gifs/celebration_preview.gif",
+   "readable": true,
+   "sha256": "146d3f090073a138933d7b0e4c81cb3a82d2d582a14c02be53ee8d3c18448f2d",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    918,
+    484
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0918,
+   "bytes": 4240167,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "celebration",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  },
+  "multi_character_preview": {
+   "file": "review/module06_2/gifs/multi_character_preview.gif",
+   "readable": true,
+   "sha256": "31f2d8834563c5b34ec100056708b01070ab11c7d5b8e943efd829036c9d051b",
+   "frames": 48,
+   "unique_frames": 48,
+   "size": [
+    700,
+    1053
+   ],
+   "duration_ms": 80,
+   "total_duration_ms": 3840,
+   "loop": 0,
+   "max_frame_change_fraction": 0.0347,
+   "bytes": 7483656,
+   "real_motion": true,
+   "status": "PASS",
+   "motion": "run (22 instances, phase offsets)",
+   "source_frames": 48,
+   "versions": [
+    "Module 06",
+    "Module 06.1",
+    "Module 06.2"
+   ]
+  }
+ },
+ "summary": {
+  "count": 12,
+  "pass": 12
+ },
+ "min_frames": 48
+}

@@ -1,0 +1,96 @@
+{
+ "fail_count": 0,
+ "godot_version": "4.7.2-stable (official)",
+ "tests": [
+  {
+   "details": {
+    "errors": []
+   },
+   "id": "D01",
+   "name": "skin weights v2 validate against mesh v1_2 + skeleton",
+   "status": "PASS"
+  },
+  {
+   "details": {
+    "max_abs_sum_error": 0.0000000372529029846191,
+    "max_influences": 4,
+    "negative": 0
+   },
+   "id": "D02",
+   "name": "Godot weights normalised / <= 4 influences / non-negative",
+   "status": "PASS"
+  },
+  {
+   "details": {
+    "hits": 1,
+    "misses": 1
+   },
+   "id": "D03",
+   "name": "runtime validation cache (2nd build is a hit)",
+   "status": "PASS"
+  },
+  {
+   "details": {},
+   "id": "D04",
+   "name": "production default has no corrective (polygon stays the rest polygon, Godot skins it)",
+   "status": "PASS"
+  },
+  {
+   "details": {
+    "corrective_loaded": false,
+    "not_applicable": true
+   },
+   "id": "D05",
+   "name": "corrective N/A on v1_3 (bound to mesh v1_2, rejected; rest unchanged)",
+   "status": "PASS"
+  },
+  {
+   "details": {
+    "corrective_loaded": false,
+    "not_applicable": true
+   },
+   "id": "D06",
+   "name": "corrective N/A on v1_3 (bound to mesh v1_2, rejected; rest unchanged)",
+   "status": "PASS"
+  },
+  {
+   "details": {
+    "corrective_loaded": false,
+    "not_applicable": true
+   },
+   "id": "D07",
+   "name": "corrective N/A on v1_3 (bound to mesh v1_2, rejected; rest unchanged)",
+   "status": "PASS"
+  },
+  {
+   "details": {},
+   "id": "D08",
+   "name": "22 instances independent (v2)",
+   "status": "PASS"
+  },
+  {
+   "details": {
+    "bones": 22
+   },
+   "id": "D09",
+   "name": "skeleton unchanged (22 bones, rest, hierarchy)",
+   "status": "PASS"
+  },
+  {
+   "details": {
+    "rigid": 3
+   },
+   "id": "D10",
+   "name": "head / boots rigid Sprite2D",
+   "status": "PASS"
+  },
+  {
+   "details": {
+    "poses": 56
+   },
+   "id": "D11-dump",
+   "name": "CPU/Godot deformation dump (v2)",
+   "status": "DUMPED"
+  }
+ ]
+}

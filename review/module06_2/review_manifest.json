@@ -1,0 +1,757 @@
+{
+ "schema": "huyen_thoai_fc.review_manifest.v1",
+ "module_id": "06.2",
+ "status": "IMPLEMENTED_AWAITING_REVIEW (NOT APPROVED)",
+ "recommendation": "READY_WITH_ACCEPTANCE_REQUIRED",
+ "approved": false,
+ "approval_rule": "only the owner can approve; this manifest never marks APPROVED",
+ "repository": "https://github.com/Xoi248/HuyenThoaiFC",
+ "branch": "module/06.2",
+ "baseline_commit": "b4fa70d",
+ "implementation_commit": "a1206e296e3e8ffb274f7c5b71f699b879fa4a65",
+ "pull_request": "https://github.com/Xoi248/HuyenThoaiFC/pull/1",
+ "release_url": "https://github.com/Xoi248/HuyenThoaiFC/releases/tag/module-06.2-review-1",
+ "reading_order": [
+  "review/module06_2/module06_2_report.md",
+  "review/module06_2/acceptance_report.json",
+  "review/module06_2/variant_selection_report.json",
+  "review/module06_2/deformation_metrics.json",
+  "review/module06_2/neck_reconstruction_report.json",
+  "release: images/ + gifs/ (module06_2_review.zip)"
+ ],
+ "groups": {
+  "REQUIRED_REVIEW": [
+   {
+    "path": "review/module06_2/module06_2_report.md",
+    "role": "final report (Vietnamese)",
+    "exists": true,
+    "sha256": "1510a408b3c0552df7c14353c02aabc7b0ddd56ae33fe1aa2068971b95092337",
+    "bytes": 13250
+   },
+   {
+    "path": "review/module06_2/acceptance_report.json",
+    "role": "A01-A24 + B01-B15",
+    "exists": true,
+    "sha256": "ae4adfab3a5cc8f88ed04c95c134f31aa44bd0d16467e8d376caf63c8b3ad7a1",
+    "bytes": 32234
+   },
+   {
+    "path": "review/module06_2/variant_selection_report.json",
+    "role": "per-part selection",
+    "exists": true,
+    "sha256": "9f12e83a056e1e97e7b93c3012b1859a36fe3feb3b9e4aaea43236b778e7ce40",
+    "bytes": 13578
+   },
+   {
+    "path": "review/module06_2/technical_debt_update.json",
+    "role": "TD changes with history",
+    "exists": true,
+    "sha256": "3f3c0a2be48deba61aab1e1c02bb1797c44098b31a4b9505c06eaab4d59df727",
+    "bytes": 3460
+   }
+  ],
+  "SOURCE_CODE": {
+   "added": [
+    {
+     "path": "run_module06_2_verification.bat",
+     "role": "added",
+     "exists": true,
+     "sha256": "e77a4b4f3cf187479810458aafa98ae0341228b65f586c82a3547443e9c9c883",
+     "bytes": 329
+    },
+    {
+     "path": "run_module06_2_verification.ps1",
+     "role": "added",
+     "exists": true,
+     "sha256": "8580fb5cb75af2d11d170e0adc4b996f52ebafcc7660f50a804c3c2ad1b3a8cb",
+     "bytes": 7908
+    },
+    {
+     "path": "run_module06_2_verification.sh",
+     "role": "added",
+     "exists": true,
+     "sha256": "d43e3477b9e67c4fa7bc9e1e7648f7fa5936c1691ab05a7923c4b13e0aa468b2",
+     "bytes": 8143
+    },
+    {
+     "path": "scenes/characters/MeshBaseCharacterWeighted_v3.tscn",
+     "role": "added",
+     "exists": true,
+     "sha256": "bfd85b1bc005b495cc8db437b679b80cfb8f17b9a3b076ffe787f58dfc81e07a",
+     "bytes": 754
+    },
+    {
+     "path": "tools/character_factory/auto_weights/hard_caps.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "cc7fae92e98b95ecd97241d911548ee5dacab9ea29f6f53e10605df96b3db90d",
+     "bytes": 3107
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/build_module06_2_report.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "524612644dd070f2ec9bed72edf18738462c8513f4fb04981d55350591c00294",
+     "bytes": 47401
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/defect_localization.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "2f8681adf5ae0763dc179719f78a2d18ad5f1e55f5a4c856497d0ceccc1aa257",
+     "bytes": 11252
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/holdout_06_2.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "be49c00270ab383795bbb2b1b06b5617186dce634058148e1b3393ba3c4254c3",
+     "bytes": 10800
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/hybrid_rig.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "517ab586eea8a10db1575787038d26bd9409a74a5301b60d5f14f17e63f5c12d",
+     "bytes": 8830
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/images_06_2.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "cdec4f62b1f0fd820114800512b77c5514f33422dc9ccf9a74c2677ff45755dc",
+     "bytes": 13777
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/mesh_v1_3.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "6cafdba61c794ba7af57135ea0c2a2a27f38641c2a2d8bede8233b6cdc65bbb2",
+     "bytes": 2664
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/neck_reconstruction.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "2b8ce51b0ae2332ad4509aa818fd1a7f25f70695089bbc5f152fb9f04756d318",
+     "bytes": 18283
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/regression_06_2.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "7aa71761a5a7e9f1e34db2fc217f0017ae7a29255988a525c721c846826f628e",
+     "bytes": 2610
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/stress_analysis.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "a55cc5d3c6a709be5e12d09ee5d7b1b6b32e91c6ef92407ffa332be30178c39d",
+     "bytes": 5171
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/variant_selection_06_2.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "e392ae6f91a0c5fdc4c9fbdceec63d5b86652dafeed9994aeb20e8dc595e85e4",
+     "bytes": 5667
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/weight_validation_06_2.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "c99ef53283c3af9fd52041774cda0131e9e641f6c5b2fe79958b8640f9fba9ca",
+     "bytes": 6528
+    },
+    {
+     "path": "tools/repo/review_manifest.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "0a8fc2b8874cf0f4ef79abaa7bef09fecd4da436f2dc5e087caded07d67ca1fc",
+     "bytes": 8732
+    },
+    {
+     "path": "tools/repo/review_protocol.py",
+     "role": "added",
+     "exists": true,
+     "sha256": "ea79fc680684e3a360440d23dbf2c461dfcc0012c4503ac034526fc4964a0326",
+     "bytes": 7429
+    }
+   ],
+   "modified": [
+    {
+     "path": "tests/auto_mesh/mesh_test_config.gd",
+     "role": "modified",
+     "exists": true,
+     "sha256": "3eb031d274fca41a4a994b09cd94807fffec5d54d27d9357eb677aa308049fb3",
+     "bytes": 3640
+    },
+    {
+     "path": "tests/auto_mesh/run_mesh_tests.gd",
+     "role": "modified",
+     "exists": true,
+     "sha256": "43c9b01c20e96ee5c89975d29dd57f151732a2b4d727cb3b516c003620ad5aa8",
+     "bytes": 17861
+    },
+    {
+     "path": "tests/deformation_refine/benchmark_06_1.gd",
+     "role": "modified",
+     "exists": true,
+     "sha256": "d61291a8414779ecc7ececa7d01df9e9627c0ee21c15bffbec8ad8dc0fa659ab",
+     "bytes": 8023
+    },
+    {
+     "path": "tests/deformation_refine/run_refine_tests.gd",
+     "role": "modified",
+     "exists": true,
+     "sha256": "c59c7aaa346ae64adb6b872f9de3a0e4385e7cac55923c0ea28313369784e031",
+     "bytes": 9802
+    },
+    {
+     "path": "tools/character_factory/auto_weights/main.py",
+     "role": "modified",
+     "exists": true,
+     "sha256": "bfa11ca6cd0c440aa163bb729f4f772a16636856227a95dd8658b045effbdeab",
+     "bytes": 31854
+    },
+    {
+     "path": "tools/character_factory/auto_weights/seam_weight_coordinator.py",
+     "role": "modified",
+     "exists": true,
+     "sha256": "748295cfe7a0ef7f3441537fea2e281ea8b52ab8d86ae92a3687f7b7c84f638e",
+     "bytes": 4628
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/gifs_06_1.py",
+     "role": "modified",
+     "exists": true,
+     "sha256": "2c55c8825bd723e29d0baf1c83b3229d47c31fe1d2456a27a33143151b817548",
+     "bytes": 9985
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/mesh_v1_2.py",
+     "role": "modified",
+     "exists": true,
+     "sha256": "f128b421117ee167daa560d8f23c17c72b2bd8120250681bb9cb92b735d94742",
+     "bytes": 6176
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/motions_06_1.py",
+     "role": "modified",
+     "exists": true,
+     "sha256": "512f91c8038b0857a52a705a21692dbc134a0acb62ae2d706058f9987384547d",
+     "bytes": 10858
+    },
+    {
+     "path": "tools/character_factory/deformation_refine/post_metrics.py",
+     "role": "modified",
+     "exists": true,
+     "sha256": "66856317f1bce12effbbccd295f2f6f0f9e3c35a1ed700ef3c13c91a30919d10",
+     "bytes": 6835
+    }
+   ],
+   "removed": []
+  },
+  "VALIDATION": [
+   {
+    "path": "review/module06_2/weight_validation.json",
+    "role": "06.2I hard constraints on final Godot arrays",
+    "exists": true,
+    "sha256": "fd1f099771501dbdeeae4dd3f72d5d9e20ce164f8e1390630bcf3638b27cdada",
+    "bytes": 10106
+   },
+   {
+    "path": "review/module06_2/holdout_validation.json",
+    "role": "fresh holdout + stress",
+    "exists": true,
+    "sha256": "6ee2813e73d681052af04e08e8b0eb263ba677f58922f3147231271a5afe5b98",
+    "bytes": 22044
+   },
+   {
+    "path": "review/module06_2/deformation_metrics.json",
+    "role": "per-angle metrics, 3 versions",
+    "exists": true,
+    "sha256": "e6d4dd77aba4c9337c209fbc7e74e068feb33dc9a1c225541afc32d97f886c75",
+    "bytes": 112601
+   },
+   {
+    "path": "review/module06_2/render_metrics.json",
+    "role": "render summary",
+    "exists": true,
+    "sha256": "5e55cfef4756f6f0084a35e3bf225b46cd5f01897409fb245eb3081eb397565f",
+    "bytes": 28234
+   },
+   {
+    "path": "review/module06_2/godot_refine_tests_v1_3.json",
+    "role": "D01-D11 on v1_3",
+    "exists": true,
+    "sha256": "ec8e07351e46a1c03ccd63b96c272012300af28acd8377a236de423588ed522a",
+    "bytes": 1927
+   },
+   {
+    "path": "review/module06_2/d11_consistency_v1_3.json",
+    "role": "CPU/GPU",
+    "exists": true,
+    "sha256": "e99eb3c5887746bc6c03746639db52756151e145d95648a9d8e4f026e2fe55da",
+    "bytes": 2001
+   },
+   {
+    "path": "review/module06_2/godot_mesh_tests_v1_3.json",
+    "role": "M-tests",
+    "exists": true,
+    "sha256": "6b5ae5809c7c758df598e423effb7bb02d89a65f63415c1630f5ce581f674463",
+    "bytes": 6166
+   },
+   {
+    "path": "review/module06_2/godot_mesh_tests_v1_3_weighted.json",
+    "role": "M-tests weighted",
+    "exists": true,
+    "sha256": "f2fda343e684ba81e79d121a63d9fb9af41b451628f3d003e77bc51661b3b0ef",
+    "bytes": 6039
+   },
+   {
+    "path": "review/module06_2/overlap_validation_v3.json",
+    "role": "depth sorting",
+    "exists": true,
+    "sha256": "b59af8f6b38f2c3653fc6af70a9ca1cbdb91dfae525b85436d95739a3cfa1831",
+    "bytes": 15740
+   },
+   {
+    "path": "review/module06_2/rest_check.json",
+    "role": "rest pixels",
+    "exists": true,
+    "sha256": "d55b1f1009d2e7626b27d701c3626b5f7cae0f85338c23b42ee4fd1e3980b4a3",
+    "bytes": 997
+   },
+   {
+    "path": "review/module06_2/stress_analysis.json",
+    "role": "06.2M",
+    "exists": true,
+    "sha256": "b6cb0fb692c1f04d599120db55e2b6e90cac3a82f62fc7bc926fa868035d7308",
+    "bytes": 21466
+   },
+   {
+    "path": "review/module06_2/motion_metrics.json",
+    "role": "48-frame motions",
+    "exists": true,
+    "sha256": "6926b0f2a9a7cb1cfc88554c26205a7f95b6a790a7e108376753e38758407184",
+    "bytes": 482571
+   },
+   {
+    "path": "review/module06_2/defect_localization.json",
+    "role": "06.2A",
+    "exists": true,
+    "sha256": "f847497844eea2b40e002253405e0ca43df4643788dc1281061b40d5fe15ba0d",
+    "bytes": 37135
+   },
+   {
+    "path": "review/module06_2/neck_reconstruction_report.json",
+    "role": "06.2B",
+    "exists": true,
+    "sha256": "e2fbbbc02709269e145ba635d59db3918cb04f0089ef834296e20c78bd474a1c",
+    "bytes": 1920
+   }
+  ],
+  "VISUAL_REVIEW": {
+   "images": [
+    {
+     "path": "review/module06_2/images/elbow_far_comparison.png",
+     "sha256": "e2dad5aa1506765cfe54875a84b3fb7c91e1fe91f906ac1ef245f2118608243e",
+     "bytes": 476714,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/elbow_near_comparison.png",
+     "sha256": "2b450300359c782da212e6c5eb2197f773edd175f07fa564327e28c2bbeafcd2",
+     "bytes": 504780,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/gameplay_scale_comparison.png",
+     "sha256": "f83ec6c32541663f6b542e390250717906f284c1419cd8d36c97e3da025d7540",
+     "bytes": 342177,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/hip_regression_comparison.png",
+     "sha256": "808260864155ad4a4a265817ef2a482421e3aa51a0608c8995e9cd3b5fe22f70",
+     "bytes": 969817,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/holdout_worst_cases.png",
+     "sha256": "2a7f50bdb5f4356ec88b1f78a4544467a035d423565c77f2913f9b158ccdcd97",
+     "bytes": 877626,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/knee_far_comparison.png",
+     "sha256": "4610dd87f9d182f38ad1b644557d20919377bc45e8c12ff539568a2edc475fa3",
+     "bytes": 537870,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/knee_near_comparison.png",
+     "sha256": "994888bc376e105322b3690f833625b01db455d72cbe39fe1ef0299dec471719",
+     "bytes": 546417,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/multi_instance_preview.png",
+     "sha256": "403a5cfd575058bb8d9e689f3a10950e4d9146bbb9f04b28dfeb6b580faa013b",
+     "bytes": 582588,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/neck_deformation_comparison.png",
+     "sha256": "fb7b688152c99355a83ef0ace06e90de4a9f4adc410f2687ac7a97ef781b2cdd",
+     "bytes": 631805,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/neck_mesh_before_after.png",
+     "sha256": "367615ec06ba2aae6fcf3b9e99e3ae3942a252c993550444f617c8dfc014a0a3",
+     "bytes": 65973,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/neck_reconstruction_mask.png",
+     "sha256": "2db760fb1506b72b9c58ab029ad3430988f02fc43df6765fb70a52a9702e83d5",
+     "bytes": 18902,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/neck_texture_before_after.png",
+     "sha256": "6bb7a249a5e12394d1f86721f2341d74b2f0132c03cad77af170570dc2d75376",
+     "bytes": 33627,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/production_pose_sheet.png",
+     "sha256": "385fcf8160a5005ccbeace60311cdc1552970ae8a03ca1ca996b5a7fc50e8ccd",
+     "bytes": 1935887,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/rest_pose_comparison.png",
+     "sha256": "4326abc5fcc1dee76d54e1d505f1e35ab422782a0eb62e3a1be55720a82bf300",
+     "bytes": 94757,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/rest_pose_difference.png",
+     "sha256": "5e06f675c0a93144c030919fe38acff3be17902c7a5bdc3a3cbf735818d90979",
+     "bytes": 146262,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/shoulder_regression_comparison.png",
+     "sha256": "bf7600a055e36bad0561db0fab33a537951c6a538d9de1902dbe60f5ad55294d",
+     "bytes": 1143513,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/images/texture_integrity_comparison.png",
+     "sha256": "9ccb63d98172d9d31f623225f912650187d4fddd8aca2b2c13613c71bf46f6dc",
+     "bytes": 113361,
+     "location": "Git (this path) + release zip"
+    }
+   ],
+   "gifs": [
+    {
+     "path": "review/module06_2/gifs/celebration_preview.gif",
+     "sha256": "146d3f090073a138933d7b0e4c81cb3a82d2d582a14c02be53ee8d3c18448f2d",
+     "bytes": 4240167,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/elbow_far_refinement.gif",
+     "sha256": "5d9f31bd4559add1284cc0a83dceae597d3e63cdd6b862ee3aa51350496e3c49",
+     "bytes": 6951238,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/elbow_near_refinement.gif",
+     "sha256": "f29d8c4b80a9dd258768f7ed0e5113a619ed205a4e29ef77ebacd1fe17561791",
+     "bytes": 6049597,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/idle_preview.gif",
+     "sha256": "4c6a267d78ae8b58a41cd4dbd6409d92d3f9e1211c375dcb1e73e234d2703a8a",
+     "bytes": 4308158,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/knee_far_refinement.gif",
+     "sha256": "79ffe609b78609a62a01d1dc939e535787a2794921c9ea238230d2450fe87345",
+     "bytes": 6568061,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/knee_near_refinement.gif",
+     "sha256": "ead3231dcacbc522eecac2b3f08df8dc203d09291fa9177d0161461376c60071",
+     "bytes": 7194821,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/multi_character_preview.gif",
+     "sha256": "31f2d8834563c5b34ec100056708b01070ab11c7d5b8e943efd829036c9d051b",
+     "bytes": 7483656,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/neck_refinement.gif",
+     "sha256": "19925383174a784c544d3b5d861b102d42c5a8bbab0365b0c567161784b50bdb",
+     "bytes": 8645196,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/pass_preview.gif",
+     "sha256": "d65ee5f88559dbb7e6064a13228d08dca206491fcd4e20976192d41cbfe3e5b8",
+     "bytes": 4404989,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/run_preview.gif",
+     "sha256": "23e37fe6e5d15ee1f26a69c6370e9f5efd1d7049dc735bc784bb0f5f62acb68d",
+     "bytes": 4245912,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/shoot_preview.gif",
+     "sha256": "2f9cf3692573ddd0a1222fcfede45d4e95c536579140f85af99da8360ff32821",
+     "bytes": 4408517,
+     "location": "Git (this path) + release zip"
+    },
+    {
+     "path": "review/module06_2/gifs/sprint_preview.gif",
+     "sha256": "2dcae612ceff313a3d9999af4f2072df6d9a24b217bec71529e38f8f45dce329",
+     "bytes": 4276934,
+     "location": "Git (this path) + release zip"
+    }
+   ],
+   "gif_validation": {
+    "path": "review/module06_2/gif_validation.json",
+    "role": "frame counts / sha",
+    "exists": true,
+    "sha256": "b5bcc93c3f4ef4a3fe2942da8687c3de6bdc7b9c1852c41b88ccf5e30f97a1b3",
+    "bytes": 6959
+   }
+  },
+  "PERFORMANCE": [
+   {
+    "path": "review/module06_2/benchmark.json",
+    "role": "llvmpipe benchmark, relative only",
+    "exists": true,
+    "sha256": "a6386cb09cd9c2d671186d863c7c5ff93add4ef2e5f16b28acbce20028a2e6ca",
+    "bytes": 9797
+   }
+  ],
+  "REGRESSION": [
+   {
+    "path": "review/module06_2/regression_check.json",
+    "role": "Module 04-06 + 06.1 runtime + assets unchanged",
+    "exists": true,
+    "sha256": "2eb0decb0be6b918dc619e667affd8236abd0fa9093d97a560de00b0620467c1",
+    "bytes": 12566
+   },
+   {
+    "path": "review/module06_2/regression_06_1_outputs.json",
+    "role": "assets byte-identical vs baseline",
+    "exists": true,
+    "sha256": "b4d03a0a816303dbcd88fcbc389f5780028e943ed6683064c5045b6d65451712",
+    "bytes": 8596
+   },
+   {
+    "path": "review/module06_2/input_manifest_verify.json",
+    "role": "220 accepted inputs",
+    "exists": true,
+    "sha256": "04a6d1dfe44fb010ddc61a8ad112583249bf8dbd97e9d53743e3434b8480f65d",
+    "bytes": 306
+   }
+  ],
+  "OPTIONAL_DEBUG": [
+   {
+    "path": "review/module06_2/texture_integrity.json",
+    "role": "texture v3 -> v4 changes",
+    "exists": true,
+    "sha256": "1c66b3f1f04b236fdaf09ff426209108b0e8bb0a2c116a9d01e3db485120f50d",
+    "bytes": 268
+   },
+   {
+    "path": "review/module06_2/hash_manifest.json",
+    "role": "sha256 of every new definition/report/image/gif/code",
+    "exists": true,
+    "sha256": "61a9098a607c3c410e65333538a5f00cf49de187a1df67ef8f383eb74b6e0fef",
+    "bytes": 15249
+   },
+   {
+    "path": "review/module06_2/run_manifest_module06_2.json",
+    "role": "runner steps + exit codes",
+    "exists": true,
+    "sha256": "a4e6455b06c457e4b437ad20f0914c7573ff7fb8e90c5b287ada2d39e0c44df0",
+    "bytes": 3502
+   }
+  ]
+ },
+ "definitions": [
+  {
+   "path": "assets/characters/base/metadata/character_definition_v4.json",
+   "role": "06.2 versioned definition",
+   "exists": true,
+   "sha256": "c5d1de0162b3f98bac8d9e999b6e80a4ca2dc340e095d7b8105580e9762a3935",
+   "bytes": 27418
+  },
+  {
+   "path": "assets/characters/base/metadata/mesh_definition_v1_3.json",
+   "role": "06.2 versioned definition",
+   "exists": true,
+   "sha256": "018120f8bd8c1e1eba38ece45734fe153766d22a9fdcc6d5a2700e64cab660e0",
+   "bytes": 430244
+  },
+  {
+   "path": "assets/characters/base/metadata/skin_weights_definition_v3.json",
+   "role": "06.2 versioned definition",
+   "exists": true,
+   "sha256": "b6f0ef293b94c084615f7f0d40a0b695974a69848cd86b81c357f461a8908cbc",
+   "bytes": 172069
+  },
+  {
+   "path": "assets/characters/base/metadata/mesh_smoke_test_weights_v1_3.json",
+   "role": "06.2 versioned definition",
+   "exists": true,
+   "sha256": "2f7e29f3f98151d13adb9ad376d72956d72eeb79cecaa1dcfb37350f776e2e9f",
+   "bytes": 22105
+  },
+  {
+   "path": "assets/characters/base/metadata/final_rig_candidate_definition.json",
+   "role": "06.2 versioned definition",
+   "exists": true,
+   "sha256": "264fbe4fc7abcbd088dc02667d84f8852c5c0d72e772ffc79d3b0d7945b86515",
+   "bytes": 6824
+  },
+  {
+   "path": "assets/characters/base/parts_completed_v3/neck_v3.png",
+   "role": "06.2B neck texture",
+   "exists": true,
+   "sha256": "a3d34371a6fc15c117990243d5118486d4e5d9de3485f24940e3beac33b4f79c",
+   "bytes": 8928
+  }
+ ],
+ "configs": [
+  {
+   "path": "tools/character_factory/auto_weights/weight_config_v3.json",
+   "role": "config",
+   "exists": true,
+   "sha256": "7c3998f9a23cc06b6dae9556fbb35c92ada96f38508a219fee90d82effc50413",
+   "bytes": 14971
+  },
+  {
+   "path": "tools/character_factory/auto_weights/weight_config_v3_limbs.json",
+   "role": "config",
+   "exists": true,
+   "sha256": "704a60b9002320f0b04daf4bcff31fe1e0d4ae39fb3308ad70d13c783f17faa0",
+   "bytes": 15185
+  },
+  {
+   "path": "tools/character_factory/deformation_refine/hybrids/final_v1_3.json",
+   "role": "config",
+   "exists": true,
+   "sha256": "96b5df647c1b2ca74daa11e5d3c3d2c62091cb86943f943a175a6a6f6dfbba30",
+   "bytes": 979
+  },
+  {
+   "path": "tests/deformation_refine/jobs/extra_06_2.json",
+   "role": "config",
+   "exists": true,
+   "sha256": "2f491b9fd5936cec3b5168dad6f33302969b682fccf3ceba1beec6222a996c51",
+   "bytes": 4252
+  }
+ ],
+ "dependencies": {
+  "godot": "4.7.2-stable (gl_compatibility / opengl3)",
+  "python": ">=3.10 numpy pillow scipy",
+  "modules": [
+   "06.1 (baseline B)",
+   "06 (baseline A)"
+  ]
+ },
+ "tests": [
+  "tests/auto_mesh/run_mesh_tests.gd -- --mesh-set=v1_3 | v1_3_weighted",
+  "tests/deformation_refine/run_refine_tests.gd -- --set=v1_3",
+  "tests/character_assembly/overlap_test.gd -- --mesh --mesh-set=v1_3_weighted",
+  "tests/deformation_refine/benchmark_06_1.gd -- --module=06.2"
+ ],
+ "runners": [
+  {
+   "path": "run_module06_2_verification.sh",
+   "role": "runner",
+   "exists": true,
+   "sha256": "d43e3477b9e67c4fa7bc9e1e7648f7fa5936c1691ab05a7923c4b13e0aa468b2",
+   "bytes": 8143
+  },
+  {
+   "path": "run_module06_2_verification.ps1",
+   "role": "runner (NOT_TESTED on Windows)",
+   "exists": true,
+   "sha256": "8580fb5cb75af2d11d170e0adc4b996f52ebafcc7660f50a804c3c2ad1b3a8cb",
+   "bytes": 7908
+  },
+  {
+   "path": "run_module06_2_verification.bat",
+   "role": "runner (NOT_TESTED on Windows)",
+   "exists": true,
+   "sha256": "e77a4b4f3cf187479810458aafa98ae0341228b65f586c82a3547443e9c9c883",
+   "bytes": 329
+  }
+ ],
+ "technical_debt": {
+  "file": "assets/characters/base/metadata/technical_debt.json",
+  "open": [
+   "TD-01",
+   "TD-02",
+   "TD-03",
+   "TD-04",
+   "TD-06",
+   "TD-08",
+   "TD-10",
+   "TD-13",
+   "TD-14",
+   "TD-15",
+   "TD-16",
+   "TD-17",
+   "TD-23",
+   "TD-22",
+   "TD-24",
+   "TD-25",
+   "TD-26",
+   "TD-27"
+  ]
+ },
+ "known_issues": [
+  "P0 A10/B03 neck: -10 48/46 px (target 19/19), -5 21/18 (target 8/4); Module 06 98/95 and 41/20",
+  "B02 rest pose: 1178 px differ by <= 3 levels (neck_v3 under TD-08 alpha); bbox/ground identical",
+  "A08 elbow_far +45/+60 worse than Module 06: {45: {'m06': [13, 2], 'v12_w2': [37, 27], 'v13': [38, 30]}, 60: {'m06': [24, 7], 'v12_w2': [37, 32], 'v13': [39, 34]}}",
+  "A09/B06 knee_far +60: 24/3 px (target 12/3)",
+  "A15 motions above Module 06 (24f sampling): {'idle': [151, 169]}",
+  "A21 stress inversions (beyond production): {'m06': 12, 'v12_w2': 37, 'v13': 40}",
+  "A11 outline breaks per job max: {'m06': 4, 'v12_w2': 5, 'v13': 5}"
+ ],
+ "release_assets": [
+  {
+   "name": "module06_2_review.zip",
+   "sha256": "36549174c1d7fa3b52eed7ac3fc4e160ce5946a825eb2b685b6eedbb6b7dd0c4",
+   "bytes": 77715688
+  }
+ ],
+ "reproduction": [
+  "git clone https://github.com/Xoi248/HuyenThoaiFC.git && cd HuyenThoaiFC && git checkout module/06.2",
+  "./run_module06_2_verification.sh --validate   # final candidate only (Godot 4.7.2 required, GODOT_PATH=...)",
+  "./run_module06_2_verification.sh --all        # full regeneration",
+  "sha256sum -c against review/module06_2/hash_manifest.json for downloaded release assets"
+ ],
+ "missing_paths": [],
+ "release_note": "prerelease module-06.2-review-1 at commit 8d3fcfc; its 'Source code (zip)' contains every review file (images, GIFs, reports). The separate module06_2_review.zip (sha256 above) was delivered in chat: asset upload is not possible from the automation session."
+}

@@ -1,0 +1,1188 @@
+{
+ "pose_set": "tests/deformation_refine/results/pose_sets_v2.json[stress_group]",
+ "poses": 40,
+ "versions": {
+  "m06": {
+   "stress_inverted_total": 12,
+   "poses_with_inversion": 11,
+   "by_driving_joint": {
+    "forearm_far": 5,
+    "forearm_near": 4,
+    "shin_near": 2,
+    "thigh_far": 1
+   },
+   "by_mesh": {
+    "arm_far": 5,
+    "arm_near": 4,
+    "leg_near": 2,
+    "leg_far": 1
+   },
+   "production_inverted_total": 0,
+   "per_pose": {
+    "stress_000": {
+     "beyond_production_deg": {
+      "forearm_far": 104.1,
+      "shin_near": 0.9,
+      "shin_far": 27.8
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        212
+       ],
+       "vertices": [
+        50,
+        51,
+        86
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 104.1
+      }
+     }
+    },
+    "stress_003": {
+     "beyond_production_deg": {
+      "shoulder_far": 4.3,
+      "forearm_far": 112.6
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        212
+       ],
+       "vertices": [
+        50,
+        51,
+        86
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 112.6
+      }
+     }
+    },
+    "stress_007": {
+     "beyond_production_deg": {
+      "shin_near": 10.2,
+      "spine": 2.3,
+      "shin_far": 22.0
+     },
+     "meshes": {
+      "leg_near": {
+       "inverted_triangles": [
+        74
+       ],
+       "vertices": [
+        16,
+        17,
+        135
+       ],
+       "dominant_bones": [
+        "shin_near",
+        "thigh_near",
+        "pelvis"
+       ],
+       "driving_joint": "shin_near",
+       "beyond_production_deg": 10.2
+      }
+     }
+    },
+    "stress_012": {
+     "beyond_production_deg": {
+      "pelvis": 3.1,
+      "forearm_near": 92.9,
+      "chest": 1.0
+     },
+     "meshes": {
+      "arm_near": {
+       "inverted_triangles": [
+        167
+       ],
+       "vertices": [
+        51,
+        52,
+        105
+       ],
+       "dominant_bones": [
+        "upper_arm_near",
+        "forearm_near",
+        "shoulder_near"
+       ],
+       "driving_joint": "forearm_near",
+       "beyond_production_deg": 92.9
+      }
+     }
+    },
+    "stress_014": {
+     "beyond_production_deg": {
+      "foot_near": 1.5,
+      "hand_far": 6.5,
+      "shin_near": 28.4
+     },
+     "meshes": {
+      "leg_near": {
+       "inverted_triangles": [
+        74
+       ],
+       "vertices": [
+        16,
+        17,
+        135
+       ],
+       "dominant_bones": [
+        "shin_near",
+        "thigh_near",
+        "pelvis"
+       ],
+       "driving_joint": "shin_near",
+       "beyond_production_deg": 28.4
+      }
+     }
+    },
+    "stress_016": {
+     "beyond_production_deg": {
+      "forearm_near": 111.2,
+      "head": 6.2,
+      "shoulder_far": 4.5
+     },
+     "meshes": {
+      "arm_near": {
+       "inverted_triangles": [
+        167,
+        178
+       ],
+       "vertices": [
+        50,
+        51,
+        52,
+        105,
+        112
+       ],
+       "dominant_bones": [
+        "forearm_near",
+        "upper_arm_near",
+        "shoulder_near"
+       ],
+       "driving_joint": "forearm_near",
+       "beyond_production_deg": 111.2
+      }
+     }
+    },
+    "stress_018": {
+     "beyond_production_deg": {
+      "forearm_far": 103.2,
+      "hand_far": 1.5,
+      "foot_far": 8.1
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        212
+       ],
+       "vertices": [
+        50,
+        51,
+        86
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 103.2
+      }
+     }
+    },
+    "stress_030": {
+     "beyond_production_deg": {
+      "thigh_far": 24.8,
+      "head": 8.1,
+      "forearm_far": 100.5
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        212
+       ],
+       "vertices": [
+        50,
+        51,
+        86
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 100.5
+      }
+     }
+    },
+    "stress_032": {
+     "beyond_production_deg": {
+      "shoulder_far": 4.9,
+      "forearm_near": 101.8
+     },
+     "meshes": {
+      "arm_near": {
+       "inverted_triangles": [
+        167
+       ],
+       "vertices": [
+        51,
+        52,
+        105
+       ],
+       "dominant_bones": [
+        "upper_arm_near",
+        "forearm_near",
+        "shoulder_near"
+       ],
+       "driving_joint": "forearm_near",
+       "beyond_production_deg": 101.8
+      }
+     }
+    },
+    "stress_035": {
+     "beyond_production_deg": {
+      "forearm_far": 113.4,
+      "spine": 8.5
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        212
+       ],
+       "vertices": [
+        50,
+        51,
+        86
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 113.4
+      }
+     }
+    },
+    "stress_036": {
+     "beyond_production_deg": {
+      "hand_near": 9.3,
+      "thigh_far": 22.0
+     },
+     "meshes": {
+      "leg_far": {
+       "inverted_triangles": [
+        59
+       ],
+       "vertices": [
+        5,
+        6,
+        124
+       ],
+       "dominant_bones": [
+        "pelvis",
+        "thigh_far",
+        "shin_far"
+       ],
+       "driving_joint": "thigh_far",
+       "beyond_production_deg": 22.0
+      }
+     }
+    }
+   }
+  },
+  "v12_w2": {
+   "stress_inverted_total": 37,
+   "poses_with_inversion": 12,
+   "by_driving_joint": {
+    "forearm_far": 20,
+    "shin_far": 10,
+    "shin_near": 5,
+    "forearm_near": 2
+   },
+   "by_mesh": {
+    "arm_far": 20,
+    "leg_far": 10,
+    "leg_near": 5,
+    "arm_near": 2
+   },
+   "production_inverted_total": 0,
+   "per_pose": {
+    "stress_000": {
+     "beyond_production_deg": {
+      "forearm_far": 104.1,
+      "shin_near": 0.9,
+      "shin_far": 27.8
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        186,
+        217,
+        236
+       ],
+       "vertices": [
+        49,
+        50,
+        51,
+        52,
+        88,
+        92
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 104.1
+      },
+      "leg_far": {
+       "inverted_triangles": [
+        135,
+        136,
+        221
+       ],
+       "vertices": [
+        12,
+        13,
+        14,
+        101,
+        108,
+        116,
+        117
+       ],
+       "dominant_bones": [
+        "shin_far",
+        "thigh_far",
+        "pelvis"
+       ],
+       "driving_joint": "shin_far",
+       "beyond_production_deg": 27.8
+      }
+     }
+    },
+    "stress_001": {
+     "beyond_production_deg": {
+      "hand_near": 4.2,
+      "shin_far": 22.4,
+      "hand_far": 0.3
+     },
+     "meshes": {
+      "leg_far": {
+       "inverted_triangles": [
+        135,
+        136,
+        221
+       ],
+       "vertices": [
+        12,
+        13,
+        14,
+        101,
+        108,
+        116,
+        117
+       ],
+       "dominant_bones": [
+        "shin_far",
+        "thigh_far",
+        "pelvis"
+       ],
+       "driving_joint": "shin_far",
+       "beyond_production_deg": 22.4
+      }
+     }
+    },
+    "stress_003": {
+     "beyond_production_deg": {
+      "shoulder_far": 4.3,
+      "forearm_far": 112.6
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        186,
+        187,
+        217,
+        236
+       ],
+       "vertices": [
+        49,
+        50,
+        51,
+        52,
+        88,
+        92,
+        97,
+        98
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 112.6
+      }
+     }
+    },
+    "stress_007": {
+     "beyond_production_deg": {
+      "shin_near": 10.2,
+      "spine": 2.3,
+      "shin_far": 22.0
+     },
+     "meshes": {
+      "leg_near": {
+       "inverted_triangles": [
+        67,
+        98
+       ],
+       "vertices": [
+        14,
+        15,
+        16,
+        135,
+        142
+       ],
+       "dominant_bones": [
+        "thigh_near",
+        "shin_near",
+        "pelvis"
+       ],
+       "driving_joint": "shin_near",
+       "beyond_production_deg": 10.2
+      },
+      "leg_far": {
+       "inverted_triangles": [
+        135,
+        136,
+        221
+       ],
+       "vertices": [
+        12,
+        13,
+        14,
+        101,
+        108,
+        116,
+        117
+       ],
+       "dominant_bones": [
+        "shin_far",
+        "thigh_far",
+        "pelvis"
+       ],
+       "driving_joint": "shin_far",
+       "beyond_production_deg": 22.0
+      }
+     }
+    },
+    "stress_014": {
+     "beyond_production_deg": {
+      "foot_near": 1.5,
+      "hand_far": 6.5,
+      "shin_near": 28.4
+     },
+     "meshes": {
+      "leg_near": {
+       "inverted_triangles": [
+        67,
+        71,
+        98
+       ],
+       "vertices": [
+        14,
+        15,
+        16,
+        17,
+        135,
+        142,
+        150
+       ],
+       "dominant_bones": [
+        "shin_near",
+        "thigh_near",
+        "pelvis"
+       ],
+       "driving_joint": "shin_near",
+       "beyond_production_deg": 28.4
+      }
+     }
+    },
+    "stress_016": {
+     "beyond_production_deg": {
+      "forearm_near": 111.2,
+      "head": 6.2,
+      "shoulder_far": 4.5
+     },
+     "meshes": {
+      "arm_near": {
+       "inverted_triangles": [
+        232
+       ],
+       "vertices": [
+        59,
+        60,
+        121
+       ],
+       "dominant_bones": [
+        "upper_arm_near",
+        "forearm_near",
+        "shoulder_near"
+       ],
+       "driving_joint": "forearm_near",
+       "beyond_production_deg": 111.2
+      }
+     }
+    },
+    "stress_018": {
+     "beyond_production_deg": {
+      "forearm_far": 103.2,
+      "hand_far": 1.5,
+      "foot_far": 8.1
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        186,
+        217,
+        236
+       ],
+       "vertices": [
+        49,
+        50,
+        51,
+        52,
+        88,
+        92
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 103.2
+      }
+     }
+    },
+    "stress_025": {
+     "beyond_production_deg": {
+      "forearm_far": 94.0,
+      "thigh_far": 1.8,
+      "upper_arm_near": 13.6
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        186,
+        217,
+        236
+       ],
+       "vertices": [
+        49,
+        50,
+        51,
+        52,
+        88,
+        92
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 94.0
+      }
+     }
+    },
+    "stress_026": {
+     "beyond_production_deg": {
+      "shin_far": 4.2
+     },
+     "meshes": {
+      "leg_far": {
+       "inverted_triangles": [
+        221
+       ],
+       "vertices": [
+        13,
+        14,
+        108
+       ],
+       "dominant_bones": [
+        "shin_far",
+        "thigh_far",
+        "pelvis"
+       ],
+       "driving_joint": "shin_far",
+       "beyond_production_deg": 4.2
+      }
+     }
+    },
+    "stress_030": {
+     "beyond_production_deg": {
+      "thigh_far": 24.8,
+      "head": 8.1,
+      "forearm_far": 100.5
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        186,
+        217,
+        236
+       ],
+       "vertices": [
+        49,
+        50,
+        51,
+        52,
+        88,
+        92
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 100.5
+      }
+     }
+    },
+    "stress_032": {
+     "beyond_production_deg": {
+      "shoulder_far": 4.9,
+      "forearm_near": 101.8
+     },
+     "meshes": {
+      "arm_near": {
+       "inverted_triangles": [
+        232
+       ],
+       "vertices": [
+        59,
+        60,
+        121
+       ],
+       "dominant_bones": [
+        "upper_arm_near",
+        "forearm_near",
+        "shoulder_near"
+       ],
+       "driving_joint": "forearm_near",
+       "beyond_production_deg": 101.8
+      }
+     }
+    },
+    "stress_035": {
+     "beyond_production_deg": {
+      "forearm_far": 113.4,
+      "spine": 8.5
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        186,
+        187,
+        217,
+        236
+       ],
+       "vertices": [
+        49,
+        50,
+        51,
+        52,
+        88,
+        92,
+        97,
+        98
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 113.4
+      }
+     }
+    }
+   }
+  },
+  "v13": {
+   "stress_inverted_total": 40,
+   "poses_with_inversion": 13,
+   "by_driving_joint": {
+    "forearm_far": 21,
+    "shin_far": 10,
+    "shin_near": 5,
+    "forearm_near": 4
+   },
+   "by_mesh": {
+    "arm_far": 21,
+    "leg_far": 10,
+    "leg_near": 5,
+    "arm_near": 4
+   },
+   "production_inverted_total": 0,
+   "per_pose": {
+    "stress_000": {
+     "beyond_production_deg": {
+      "forearm_far": 104.1,
+      "shin_near": 0.9,
+      "shin_far": 27.8
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        85,
+        87,
+        123
+       ],
+       "vertices": [
+        48,
+        49,
+        50,
+        51,
+        87,
+        92
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 104.1
+      },
+      "leg_far": {
+       "inverted_triangles": [
+        135,
+        136,
+        221
+       ],
+       "vertices": [
+        12,
+        13,
+        14,
+        101,
+        108,
+        116,
+        117
+       ],
+       "dominant_bones": [
+        "shin_far",
+        "thigh_far",
+        "pelvis"
+       ],
+       "driving_joint": "shin_far",
+       "beyond_production_deg": 27.8
+      }
+     }
+    },
+    "stress_001": {
+     "beyond_production_deg": {
+      "hand_near": 4.2,
+      "shin_far": 22.4,
+      "hand_far": 0.3
+     },
+     "meshes": {
+      "leg_far": {
+       "inverted_triangles": [
+        135,
+        136,
+        221
+       ],
+       "vertices": [
+        12,
+        13,
+        14,
+        101,
+        108,
+        116,
+        117
+       ],
+       "dominant_bones": [
+        "shin_far",
+        "thigh_far",
+        "pelvis"
+       ],
+       "driving_joint": "shin_far",
+       "beyond_production_deg": 22.4
+      }
+     }
+    },
+    "stress_003": {
+     "beyond_production_deg": {
+      "shoulder_far": 4.3,
+      "forearm_far": 112.6
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        85,
+        87,
+        123,
+        224
+       ],
+       "vertices": [
+        48,
+        49,
+        50,
+        51,
+        82,
+        87,
+        88,
+        92
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 112.6
+      }
+     }
+    },
+    "stress_007": {
+     "beyond_production_deg": {
+      "shin_near": 10.2,
+      "spine": 2.3,
+      "shin_far": 22.0
+     },
+     "meshes": {
+      "leg_near": {
+       "inverted_triangles": [
+        67,
+        98
+       ],
+       "vertices": [
+        14,
+        15,
+        16,
+        135,
+        142
+       ],
+       "dominant_bones": [
+        "thigh_near",
+        "shin_near",
+        "pelvis"
+       ],
+       "driving_joint": "shin_near",
+       "beyond_production_deg": 10.2
+      },
+      "leg_far": {
+       "inverted_triangles": [
+        135,
+        136,
+        221
+       ],
+       "vertices": [
+        12,
+        13,
+        14,
+        101,
+        108,
+        116,
+        117
+       ],
+       "dominant_bones": [
+        "shin_far",
+        "thigh_far",
+        "pelvis"
+       ],
+       "driving_joint": "shin_far",
+       "beyond_production_deg": 22.0
+      }
+     }
+    },
+    "stress_012": {
+     "beyond_production_deg": {
+      "pelvis": 3.1,
+      "forearm_near": 92.9,
+      "chest": 1.0
+     },
+     "meshes": {
+      "arm_near": {
+       "inverted_triangles": [
+        167
+       ],
+       "vertices": [
+        51,
+        52,
+        105
+       ],
+       "dominant_bones": [
+        "upper_arm_near",
+        "forearm_near",
+        "shoulder_near"
+       ],
+       "driving_joint": "forearm_near",
+       "beyond_production_deg": 92.9
+      }
+     }
+    },
+    "stress_014": {
+     "beyond_production_deg": {
+      "foot_near": 1.5,
+      "hand_far": 6.5,
+      "shin_near": 28.4
+     },
+     "meshes": {
+      "leg_near": {
+       "inverted_triangles": [
+        67,
+        71,
+        98
+       ],
+       "vertices": [
+        14,
+        15,
+        16,
+        17,
+        135,
+        142,
+        150
+       ],
+       "dominant_bones": [
+        "shin_near",
+        "thigh_near",
+        "pelvis"
+       ],
+       "driving_joint": "shin_near",
+       "beyond_production_deg": 28.4
+      }
+     }
+    },
+    "stress_016": {
+     "beyond_production_deg": {
+      "forearm_near": 111.2,
+      "head": 6.2,
+      "shoulder_far": 4.5
+     },
+     "meshes": {
+      "arm_near": {
+       "inverted_triangles": [
+        167,
+        178
+       ],
+       "vertices": [
+        50,
+        51,
+        52,
+        105,
+        112
+       ],
+       "dominant_bones": [
+        "forearm_near",
+        "upper_arm_near",
+        "shoulder_near"
+       ],
+       "driving_joint": "forearm_near",
+       "beyond_production_deg": 111.2
+      }
+     }
+    },
+    "stress_018": {
+     "beyond_production_deg": {
+      "forearm_far": 103.2,
+      "hand_far": 1.5,
+      "foot_far": 8.1
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        85,
+        87,
+        123
+       ],
+       "vertices": [
+        48,
+        49,
+        50,
+        51,
+        87,
+        92
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 103.2
+      }
+     }
+    },
+    "stress_025": {
+     "beyond_production_deg": {
+      "forearm_far": 94.0,
+      "thigh_far": 1.8,
+      "upper_arm_near": 13.6
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        85,
+        87,
+        123
+       ],
+       "vertices": [
+        48,
+        49,
+        50,
+        51,
+        87,
+        92
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 94.0
+      }
+     }
+    },
+    "stress_026": {
+     "beyond_production_deg": {
+      "shin_far": 4.2
+     },
+     "meshes": {
+      "leg_far": {
+       "inverted_triangles": [
+        221
+       ],
+       "vertices": [
+        13,
+        14,
+        108
+       ],
+       "dominant_bones": [
+        "shin_far",
+        "thigh_far",
+        "pelvis"
+       ],
+       "driving_joint": "shin_far",
+       "beyond_production_deg": 4.2
+      }
+     }
+    },
+    "stress_030": {
+     "beyond_production_deg": {
+      "thigh_far": 24.8,
+      "head": 8.1,
+      "forearm_far": 100.5
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        85,
+        87,
+        123
+       ],
+       "vertices": [
+        48,
+        49,
+        50,
+        51,
+        87,
+        92
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 100.5
+      }
+     }
+    },
+    "stress_032": {
+     "beyond_production_deg": {
+      "shoulder_far": 4.9,
+      "forearm_near": 101.8
+     },
+     "meshes": {
+      "arm_near": {
+       "inverted_triangles": [
+        167
+       ],
+       "vertices": [
+        51,
+        52,
+        105
+       ],
+       "dominant_bones": [
+        "upper_arm_near",
+        "forearm_near",
+        "shoulder_near"
+       ],
+       "driving_joint": "forearm_near",
+       "beyond_production_deg": 101.8
+      }
+     }
+    },
+    "stress_035": {
+     "beyond_production_deg": {
+      "forearm_far": 113.4,
+      "spine": 8.5
+     },
+     "meshes": {
+      "arm_far": {
+       "inverted_triangles": [
+        85,
+        87,
+        123,
+        142,
+        224
+       ],
+       "vertices": [
+        48,
+        49,
+        50,
+        51,
+        82,
+        87,
+        88,
+        92,
+        97,
+        98
+       ],
+       "dominant_bones": [
+        "upper_arm_far",
+        "forearm_far",
+        "shoulder_far"
+       ],
+       "driving_joint": "forearm_far",
+       "beyond_production_deg": 113.4
+      }
+     }
+    }
+   }
+  }
+ }
+}

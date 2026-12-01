@@ -34,16 +34,16 @@ ROWS7 = [-0.9, -0.6, -0.3, 0.0, 0.3, 0.6, 0.9]
 ROWS5 = [-0.5, -0.25, 0.0, 0.25, 0.5]
 
 
-def build_override(pad: float, prof: dict) -> dict:
+def build_override(pad: float, prof: dict, cdef_name: str = "character_definition_v3.json", parts: list | None = None) -> dict:
     base_cfg = json.loads((AM / "mesh_config.json").read_text())
     v11 = json.loads((AM / "mesh_config_v1_1.json").read_text())
-    cdef = {p["id"]: p for p in json.loads((MD / "character_definition_v3.json").read_text())["parts"]}
+    cdef = {p["id"]: p for p in json.loads((MD / cdef_name).read_text())["parts"]}
     lms = json.loads((MD / "anatomical_landmarks.json").read_text())["landmarks"]
     lim = json.loads((MD / "skeleton_definition.json").read_text())["joint_limits"]["bones"]
     mdef = json.loads((MD / "mesh_definition_v1_1.json").read_text())
     ov = {"generator_version": "06.1.0", "parts": {}}
     doc = {}
-    for pid in REGEN:
+    for pid in (parts or REGEN):
         pc = copy.deepcopy(base_cfg["parts"][pid])
         if pid in v11["parts"]:
             pc.update(copy.deepcopy(v11["parts"][pid]))

@@ -10,7 +10,7 @@ extends SceneTree
 const CDEF := "res://assets/characters/base/metadata/character_definition_v3.json"
 const MD := "res://assets/characters/base/metadata/"
 const FRAMES := 90
-const VARIANTS := {
+var VARIANTS := {
 	"m06": {"mdef": "mesh_definition_v1_1.json", "smoke": "mesh_smoke_test_weights_v1_1.json", "weights": "skin_weights_definition_v1.json", "corrective": ""},
 	"v12_w2": {"mdef": "mesh_definition_v1_2.json", "smoke": "mesh_smoke_test_weights_v1_2.json", "weights": "skin_weights_definition_v2.json", "corrective": ""},
 	"v12_w2_corrective": {"mdef": "mesh_definition_v1_2.json", "smoke": "mesh_smoke_test_weights_v1_2.json", "weights": "skin_weights_definition_v2.json",
@@ -23,6 +23,11 @@ func _initialize() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out_path = a.substr(6)
+		elif a == "--module=06.2":
+			# Module 06.2: Module 06 / 06.1 / 06.2 final candidate (character_definition_v4 for v13); corrective not benchmarked (not default)
+			VARIANTS = {"m06": VARIANTS["m06"], "v12_w2": VARIANTS["v12_w2"],
+				"v13": {"mdef": "mesh_definition_v1_3.json", "smoke": "mesh_smoke_test_weights_v1_3.json", "weights": "skin_weights_definition_v3.json",
+					"corrective": "", "cdef": "character_definition_v4.json"}}
 	_run.call_deferred()
 
 
@@ -35,7 +40,7 @@ func _make(parent: Node, v: Dictionary) -> MeshCharacter:
 	m.corrective_path = (MD + String(v["corrective"])) if String(v["corrective"]) != "" else ""
 	m.build_on_ready = false
 	parent.add_child(m)
-	m.load_definition(CDEF)
+	m.load_definition((MD + String(v["cdef"])) if v.has("cdef") else CDEF)
 	if not m.build_character():
 		push_error("build failed %s" % [m.mesh_errors])
 	return m
