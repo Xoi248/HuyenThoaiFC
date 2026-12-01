@@ -1,0 +1,1083 @@
+{
+ "schema": "huyen_thoai_fc.loop_velocity_validation",
+ "module": "08.2",
+ "metric": "seam_v1 (golden_metrics.py); F27 verbatim = h 1/30 s",
+ "f27_threshold_deg_s": 360.0,
+ "clips": {
+  "idle": {
+   "v1": {
+    "metric_version": "seam_v1",
+    "duration_s": 2.0,
+    "f27_deg_s": 6.28,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      6.3
+     ],
+     [
+      "thigh_far",
+      3.8
+     ],
+     [
+      "foot_far",
+      2.5
+     ],
+     [
+      "head",
+      1.1
+     ],
+     [
+      "upper_arm_near",
+      0.4
+     ]
+    ],
+    "by_h": {
+     "1/30": 6.28,
+     "1/60": 3.23,
+     "1/120": 1.63,
+     "1/240": 1.63,
+     "1/480": 1.63
+    },
+    "cycle_profile_1_30": {
+     "median": 3.1,
+     "max": 54.5,
+     "seam_rank_pct": 82.4
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "A_golden"
+   },
+   "v2": {
+    "metric_version": "seam_v1",
+    "duration_s": 2.0,
+    "f27_deg_s": 6.28,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      6.3
+     ],
+     [
+      "thigh_far",
+      3.8
+     ],
+     [
+      "foot_far",
+      2.5
+     ],
+     [
+      "head",
+      1.1
+     ],
+     [
+      "upper_arm_near",
+      0.4
+     ]
+    ],
+    "by_h": {
+     "1/30": 6.28,
+     "1/60": 3.23,
+     "1/120": 1.63,
+     "1/240": 1.63,
+     "1/480": 1.63
+    },
+    "cycle_profile_1_30": {
+     "median": 3.1,
+     "max": 54.5,
+     "seam_rank_pct": 82.4
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "A_golden"
+   },
+   "v3": {
+    "metric_version": "seam_v1",
+    "duration_s": 2.0,
+    "f27_deg_s": 6.28,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      6.3
+     ],
+     [
+      "thigh_far",
+      3.8
+     ],
+     [
+      "foot_far",
+      2.5
+     ],
+     [
+      "head",
+      1.1
+     ],
+     [
+      "upper_arm_near",
+      0.4
+     ]
+    ],
+    "by_h": {
+     "1/30": 6.28,
+     "1/60": 3.23,
+     "1/120": 1.63,
+     "1/240": 1.63,
+     "1/480": 1.63
+    },
+    "cycle_profile_1_30": {
+     "median": 3.1,
+     "max": 54.5,
+     "seam_rank_pct": 82.4
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "A_golden"
+   }
+  },
+  "walk": {
+   "v1": {
+    "metric_version": "seam_v1",
+    "duration_s": 1.0,
+    "f27_deg_s": 88.43,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_near",
+      88.4
+     ],
+     [
+      "shin_far",
+      50.2
+     ],
+     [
+      "thigh_far",
+      43.3
+     ],
+     [
+      "forearm_near",
+      37.2
+     ],
+     [
+      "forearm_far",
+      37.2
+     ]
+    ],
+    "by_h": {
+     "1/30": 88.43,
+     "1/60": 26.95,
+     "1/120": 51.21,
+     "1/240": 35.82,
+     "1/480": 35.82
+    },
+    "cycle_profile_1_30": {
+     "median": 297.2,
+     "max": 2134.3,
+     "seam_rank_pct": 10.2
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "A_golden"
+   },
+   "v2": {
+    "metric_version": "seam_v1",
+    "duration_s": 1.0,
+    "f27_deg_s": 178.13,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "thigh_near",
+      178.1
+     ],
+     [
+      "foot_near",
+      42.7
+     ],
+     [
+      "forearm_far",
+      30.7
+     ],
+     [
+      "forearm_near",
+      30.7
+     ],
+     [
+      "shin_near",
+      19.4
+     ]
+    ],
+    "by_h": {
+     "1/30": 178.13,
+     "1/60": 90.12,
+     "1/120": 45.06,
+     "1/240": 45.06,
+     "1/480": 45.06
+    },
+    "cycle_profile_1_30": {
+     "median": 245.8,
+     "max": 1027.4,
+     "seam_rank_pct": 28.8
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "A_golden"
+   },
+   "v3": {
+    "metric_version": "seam_v1",
+    "duration_s": 1.0,
+    "f27_deg_s": 20.32,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_near",
+      20.3
+     ],
+     [
+      "shin_far",
+      14.3
+     ],
+     [
+      "upper_arm_far",
+      13.2
+     ],
+     [
+      "upper_arm_near",
+      13.2
+     ],
+     [
+      "thigh_far",
+      11.0
+     ]
+    ],
+    "by_h": {
+     "1/30": 20.32,
+     "1/60": 46.29,
+     "1/120": 46.5,
+     "1/240": 3.31,
+     "1/480": 3.31
+    },
+    "cycle_profile_1_30": {
+     "median": 258.3,
+     "max": 1001.3,
+     "seam_rank_pct": 1.7
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": {
+     "rotated_by_s": 0.3,
+     "phase": 0.3,
+     "rule": "same periodic motion; the loop seam is placed at this phase of the solved cycle (golden_v3.rotate_loop)"
+    },
+    "group": "A_golden"
+   }
+  },
+  "run": {
+   "v1": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.7,
+    "f27_deg_s": 86.6,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "thigh_near",
+      86.6
+     ],
+     [
+      "forearm_near",
+      82.7
+     ],
+     [
+      "forearm_far",
+      82.7
+     ],
+     [
+      "foot_far",
+      49.7
+     ],
+     [
+      "foot_near",
+      17.7
+     ]
+    ],
+    "by_h": {
+     "1/30": 86.6,
+     "1/60": 72.51,
+     "1/120": 25.95,
+     "1/240": 72.31,
+     "1/480": 72.31
+    },
+    "cycle_profile_1_30": {
+     "median": 566.9,
+     "max": 3341.3,
+     "seam_rank_pct": 2.4
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "A_golden"
+   },
+   "v2": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.7,
+    "f27_deg_s": 267.05,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      267.0
+     ],
+     [
+      "thigh_far",
+      177.9
+     ],
+     [
+      "thigh_near",
+      131.3
+     ],
+     [
+      "forearm_near",
+      69.3
+     ],
+     [
+      "forearm_far",
+      69.3
+     ]
+    ],
+    "by_h": {
+     "1/30": 267.05,
+     "1/60": 235.92,
+     "1/120": 46.7,
+     "1/240": 32.46,
+     "1/480": 32.46
+    },
+    "cycle_profile_1_30": {
+     "median": 266.3,
+     "max": 590.1,
+     "seam_rank_pct": 51.2
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "A_golden"
+   },
+   "v3": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.7,
+    "f27_deg_s": 68.08,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "thigh_far",
+      68.1
+     ],
+     [
+      "foot_near",
+      59.3
+     ],
+     [
+      "shin_far",
+      28.6
+     ],
+     [
+      "upper_arm_near",
+      24.0
+     ],
+     [
+      "upper_arm_far",
+      24.0
+     ]
+    ],
+    "by_h": {
+     "1/30": 68.08,
+     "1/60": 34.04,
+     "1/120": 66.54,
+     "1/240": 18.97,
+     "1/480": 19.0
+    },
+    "cycle_profile_1_30": {
+     "median": 313.2,
+     "max": 1112.7,
+     "seam_rank_pct": 2.4
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": {
+     "rotated_by_s": 0.308333,
+     "phase": 0.440476,
+     "rule": "same periodic motion; the loop seam is placed at this phase of the solved cycle (golden_v3.rotate_loop)"
+    },
+    "group": "A_golden"
+   }
+  },
+  "sprint": {
+   "v1": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.52,
+    "f27_deg_s": 1511.65,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": false,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      1511.7
+     ],
+     [
+      "foot_far",
+      751.9
+     ],
+     [
+      "thigh_far",
+      697.6
+     ],
+     [
+      "shin_near",
+      193.7
+     ],
+     [
+      "thigh_near",
+      185.4
+     ]
+    ],
+    "by_h": {
+     "1/30": 1511.65,
+     "1/60": 5361.37,
+     "1/120": 12308.59,
+     "1/240": 18019.31,
+     "1/480": 260.54
+    },
+    "cycle_profile_1_30": {
+     "median": 1073.2,
+     "max": 3898.4,
+     "seam_rank_pct": 73.3
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": true,
+    "cycle_origin": null,
+    "group": "A_golden"
+   },
+   "v2": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.52,
+    "f27_deg_s": 415.31,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": false,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      415.3
+     ],
+     [
+      "foot_far",
+      359.1
+     ],
+     [
+      "thigh_near",
+      226.1
+     ],
+     [
+      "shin_near",
+      196.9
+     ],
+     [
+      "thigh_far",
+      51.6
+     ]
+    ],
+    "by_h": {
+     "1/30": 415.31,
+     "1/60": 114.84,
+     "1/120": 79.8,
+     "1/240": 69.79,
+     "1/480": 67.15
+    },
+    "cycle_profile_1_30": {
+     "median": 519.0,
+     "max": 809.6,
+     "seam_rank_pct": 33.3
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": true,
+    "cycle_origin": null,
+    "group": "A_golden"
+   },
+   "v3": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.52,
+    "f27_deg_s": 141.73,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_near",
+      141.7
+     ],
+     [
+      "foot_near",
+      140.2
+     ],
+     [
+      "thigh_near",
+      107.2
+     ],
+     [
+      "upper_arm_near",
+      68.9
+     ],
+     [
+      "upper_arm_far",
+      68.9
+     ]
+    ],
+    "by_h": {
+     "1/30": 141.73,
+     "1/60": 37.49,
+     "1/120": 35.09,
+     "1/240": 129.15,
+     "1/480": 129.15
+    },
+    "cycle_profile_1_30": {
+     "median": 535.1,
+     "max": 1016.9,
+     "seam_rank_pct": 3.3
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": {
+     "rotated_by_s": 0.183333,
+     "phase": 0.352563,
+     "rule": "same periodic motion; the loop seam is placed at this phase of the solved cycle (golden_v3.rotate_loop)"
+    },
+    "group": "A_golden"
+   }
+  },
+  "dribble_run": {
+   "v1": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.74,
+    "f27_deg_s": 1702.17,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": false,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      1702.2
+     ],
+     [
+      "thigh_far",
+      1148.8
+     ],
+     [
+      "forearm_near",
+      62.8
+     ],
+     [
+      "forearm_far",
+      62.8
+     ],
+     [
+      "thigh_near",
+      61.2
+     ]
+    ],
+    "by_h": {
+     "1/30": 1702.17,
+     "1/60": 196.41,
+     "1/120": 378.8,
+     "1/240": 834.36,
+     "1/480": 811.06
+    },
+    "cycle_profile_1_30": {
+     "median": 421.1,
+     "max": 4116.4,
+     "seam_rank_pct": 81.4
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": true,
+    "cycle_origin": null,
+    "group": "B_frozen"
+   },
+   "v2": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.74,
+    "f27_deg_s": 206.31,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      206.3
+     ],
+     [
+      "thigh_far",
+      159.3
+     ],
+     [
+      "thigh_near",
+      97.1
+     ],
+     [
+      "forearm_far",
+      52.7
+     ],
+     [
+      "forearm_near",
+      52.5
+     ]
+    ],
+    "by_h": {
+     "1/30": 206.31,
+     "1/60": 150.13,
+     "1/120": 83.04,
+     "1/240": 39.81,
+     "1/480": 72.55
+    },
+    "cycle_profile_1_30": {
+     "median": 237.8,
+     "max": 533.2,
+     "seam_rank_pct": 41.9
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "B_frozen"
+   },
+   "v3": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.74,
+    "f27_deg_s": 206.31,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      206.3
+     ],
+     [
+      "thigh_far",
+      159.3
+     ],
+     [
+      "thigh_near",
+      97.1
+     ],
+     [
+      "forearm_far",
+      52.7
+     ],
+     [
+      "forearm_near",
+      52.5
+     ]
+    ],
+    "by_h": {
+     "1/30": 206.31,
+     "1/60": 150.13,
+     "1/120": 83.04,
+     "1/240": 39.81,
+     "1/480": 72.55
+    },
+    "cycle_profile_1_30": {
+     "median": 237.8,
+     "max": 533.2,
+     "seam_rank_pct": 41.9
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "B_frozen"
+   }
+  },
+  "gk_ready": {
+   "v1": {
+    "metric_version": "seam_v1",
+    "duration_s": 1.4,
+    "f27_deg_s": 8.0,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      8.0
+     ],
+     [
+      "thigh_far",
+      4.8
+     ],
+     [
+      "foot_far",
+      3.2
+     ],
+     [
+      "foot_near",
+      3.0
+     ],
+     [
+      "thigh_near",
+      0.9
+     ]
+    ],
+    "by_h": {
+     "1/30": 8.0,
+     "1/60": 4.13,
+     "1/120": 2.1,
+     "1/240": 2.1,
+     "1/480": 2.1
+    },
+    "cycle_profile_1_30": {
+     "median": 4.7,
+     "max": 55.2,
+     "seam_rank_pct": 77.1
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "B_frozen"
+   },
+   "v2": {
+    "metric_version": "seam_v1",
+    "duration_s": 1.4,
+    "f27_deg_s": 20.74,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_near",
+      20.7
+     ],
+     [
+      "thigh_near",
+      11.4
+     ],
+     [
+      "foot_near",
+      9.4
+     ],
+     [
+      "shin_far",
+      8.6
+     ],
+     [
+      "thigh_far",
+      5.2
+     ]
+    ],
+    "by_h": {
+     "1/30": 20.74,
+     "1/60": 10.6,
+     "1/120": 5.36,
+     "1/240": 5.36,
+     "1/480": 5.36
+    },
+    "cycle_profile_1_30": {
+     "median": 17.6,
+     "max": 296.7,
+     "seam_rank_pct": 57.8
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "B_frozen"
+   },
+   "v3": {
+    "metric_version": "seam_v1",
+    "duration_s": 1.4,
+    "f27_deg_s": 20.74,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_near",
+      20.7
+     ],
+     [
+      "thigh_near",
+      11.4
+     ],
+     [
+      "foot_near",
+      9.4
+     ],
+     [
+      "shin_far",
+      8.6
+     ],
+     [
+      "thigh_far",
+      5.2
+     ]
+    ],
+    "by_h": {
+     "1/30": 20.74,
+     "1/60": 10.6,
+     "1/120": 5.36,
+     "1/240": 5.36,
+     "1/480": 5.36
+    },
+    "cycle_profile_1_30": {
+     "median": 17.6,
+     "max": 296.7,
+     "seam_rank_pct": 57.8
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "B_frozen"
+   }
+  },
+  "dribble_walk": {
+   "v1": {
+    "metric_version": "seam_v1",
+    "duration_s": 1.0,
+    "f27_deg_s": 35.86,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_near",
+      35.9
+     ],
+     [
+      "thigh_near",
+      31.0
+     ],
+     [
+      "forearm_near",
+      29.8
+     ],
+     [
+      "forearm_far",
+      29.8
+     ],
+     [
+      "foot_far",
+      26.0
+     ]
+    ],
+    "by_h": {
+     "1/30": 35.86,
+     "1/60": 30.19,
+     "1/120": 50.41,
+     "1/240": 34.24,
+     "1/480": 34.24
+    },
+    "cycle_profile_1_30": {
+     "median": 196.0,
+     "max": 1785.6,
+     "seam_rank_pct": 5.1
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "B_frozen"
+   },
+   "v2": {
+    "metric_version": "seam_v1",
+    "duration_s": 1.0,
+    "f27_deg_s": 144.8,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_near",
+      144.8
+     ],
+     [
+      "thigh_near",
+      69.2
+     ],
+     [
+      "foot_near",
+      38.0
+     ],
+     [
+      "forearm_far",
+      24.6
+     ],
+     [
+      "forearm_near",
+      24.6
+     ]
+    ],
+    "by_h": {
+     "1/30": 144.8,
+     "1/60": 74.9,
+     "1/120": 37.45,
+     "1/240": 37.45,
+     "1/480": 37.45
+    },
+    "cycle_profile_1_30": {
+     "median": 183.0,
+     "max": 1445.9,
+     "seam_rank_pct": 40.7
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "B_frozen"
+   },
+   "v3": {
+    "metric_version": "seam_v1",
+    "duration_s": 1.0,
+    "f27_deg_s": 144.8,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_near",
+      144.8
+     ],
+     [
+      "thigh_near",
+      69.2
+     ],
+     [
+      "foot_near",
+      38.0
+     ],
+     [
+      "forearm_far",
+      24.6
+     ],
+     [
+      "forearm_near",
+      24.6
+     ]
+    ],
+    "by_h": {
+     "1/30": 144.8,
+     "1/60": 74.9,
+     "1/120": 37.45,
+     "1/240": 37.45,
+     "1/480": 37.45
+    },
+    "cycle_profile_1_30": {
+     "median": 183.0,
+     "max": 1445.9,
+     "seam_rank_pct": 40.7
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "B_frozen"
+   }
+  }
+ },
+ "global_f27": {
+  "v1": false,
+  "v2": false,
+  "v3": true
+ },
+ "golden_f27": {
+  "v1": false,
+  "v2": false,
+  "v3": true
+ },
+ "global_failing": {
+  "v1": [
+   "sprint",
+   "dribble_run"
+  ],
+  "v2": [
+   "sprint"
+  ],
+  "v3": []
+ }
+}

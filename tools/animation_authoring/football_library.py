@@ -44,7 +44,13 @@ def use_version(v: int) -> None:
     """Module 08.1: v2 = versioned directories; the Module 08 (v1) clips, runtime resources, reports and registry stay untouched"""
     global LIB, RT, RES, SPECS, VERSION, REG_NAME
     VERSION = v
-    if v >= 2:
+    if v >= 3:
+        LIB = ROOT / "assets/animations/football_v3"
+        RT = "assets/animations/runtime/football_v3"
+        RES = ROOT / "tests/animation/results/football_v3"
+        SPECS = LIB / "motion_specifications_v3.json"
+        REG_NAME = "football_animation_registry_v3.json"
+    elif v >= 2:
         LIB = ROOT / "assets/animations/football_v2"
         RT = "assets/animations/runtime/football_v2"
         RES = ROOT / "tests/animation/results/football_v2"
@@ -86,6 +92,25 @@ TRANSITIONS = {
          "interrupt": "recovery may be shortened by the gameplay request (AnimPlayer.fast_forward_to('recovery'))"},
         {"id": "to_reaction", "from": "*", "to": "reaction", "blend_seconds": 0.1, "ground_policy": "ground_aware", "phase_match": False,
          "event_ownership": "target"}]}
+
+
+# Module 08.2 Golden transition profiles (measured: review/module08_2/transition_validation.json; experiments listed there)
+_G = {"ground_policy": "ground_aware_v3", "event_ownership": "target"}
+GOLDEN_TRANSITIONS = [
+    dict(_G, id="golden_idle_walk", **{"from": "idle", "to": "walk"}, blend_seconds=0.3, phase_match=False, dest_window=[0.65, 0.75],
+         note="walk starts inside its double-support phase (0.65-0.75 s of the 08.2 cycle = the 08.1 cycle origin), chosen by leg-pose match"),
+    dict(_G, id="golden_walk_idle", **{"from": "walk", "to": "idle"}, blend_seconds=0.45, phase_match=False),
+    dict(_G, id="golden_walk_run", **{"from": "walk", "to": "run"}, blend_seconds=0.4, phase_match=True),
+    dict(_G, id="golden_run_walk", **{"from": "run", "to": "walk"}, blend_seconds=0.35, phase_match=True, phase_sync=True),
+    dict(_G, id="golden_run_sprint", **{"from": "run", "to": "sprint"}, blend_seconds=0.4, phase_match=True),
+    dict(_G, id="golden_sprint_run", **{"from": "sprint", "to": "run"}, blend_seconds=0.25, phase_match=True),
+    dict(_G, id="golden_run_idle", **{"from": "run|sprint", "to": "idle"}, blend_seconds=0.45, phase_match=False),
+    dict(_G, id="golden_idle_action", **{"from": "idle", "to": "short_pass|normal_shot"}, blend_seconds=0.12, phase_match=False),
+    dict(_G, id="golden_run_action", **{"from": "run|walk|sprint", "to": "short_pass|normal_shot"}, blend_seconds=0.3, phase_match=False,
+         dest_window=[0.0, 0.15], note="destination start chosen in [0, 0.15] s by leg-pose match (support step of the anticipation); "
+                                        "ball contact at 0.357 / 0.389 s always plays"),
+    dict(_G, id="golden_action_idle", **{"from": "short_pass|normal_shot", "to": "idle"}, blend_seconds=0.3, phase_match=False),
+    dict(_G, id="golden_action_run", **{"from": "short_pass|normal_shot", "to": "run|walk|sprint"}, blend_seconds=0.3, phase_match=False)]
 
 
 QUALITY = {
@@ -172,7 +197,7 @@ def _entry(s: dict, p: Path, res: Path, rt: str, rig) -> dict | None:
             "validation_status": final.get("final_status", py.get("python_validation", {}).get("status", "NOT_RUN")),
             "python_validation": py.get("python_validation", {}).get("status"), "godot_validation": gstat,
             "visual_review_status": "PENDING_OWNER_REVIEW", "quality_status": c["quality_status"],
-            "version": 2 if "Module 08.1" in str(md.get("generator", "")) else 1,
+            "version": 3 if "Module 08.2" in str(md.get("generator", "")) else (2 if "Module 08.1" in str(md.get("generator", "")) else 1),
             "content_hash": hashlib.sha256(p.read_bytes()).hexdigest(), "spec_sha256": md.get("spec_sha256")}
 
 
@@ -180,7 +205,30 @@ def write_registry(specs: list) -> dict:
     rig = A.Rig()
     entries = []
     support = []
-    if VERSION >= 2:
+    if VERSION >= 3:          # Module 08.2: Golden Six candidate on top of the frozen Module 08.1 library
+        v2reg = json.loads((REG / "football_animation_registry_v2.json").read_text())
+        golden = {x["motion_id"]: x for x in specs}
+        for e2 in v2reg["animations"]:
+            mid = e2["animation_id"]
+            if mid in golden:
+                e = _entry(golden[mid], clip_path(golden[mid]), RES, RT, rig)
+                e["version"] = 3
+                e["golden_scope"] = True
+                e["baseline_v2_entry"] = {"source_clip": e2["source_clip"], "content_hash": e2["content_hash"]}
+            else:
+                e = json.loads(json.dumps(e2))
+                e["golden_scope"] = mid == "idle"
+                e["frozen_at"] = "Module 08 (v1, carried over)" if mid == "idle" else "Module 08.1 (v2)"
+                gsv = ROOT / "review/module08_2/golden_six_validation.json"
+                if mid == "idle" and gsv.exists():   # Golden gate verdict, never the carried-over Module 08 status (spec: no automatic exemption)
+                    e["validation_status_module08"] = e.get("validation_status")
+                    e["validation_status"] = json.loads(gsv.read_text())["clips"]["idle"]["final_status"]
+            entries.append(e)
+        for e2 in v2reg.get("supporting", []):
+            e = json.loads(json.dumps(e2))
+            e["frozen_at"] = "Module 08.1 (v2)"
+            support.append(e)
+    elif VERSION >= 2:
         carry = json.loads(SPECS.read_text()).get("carry_over", {})
         v1specs = {x["motion_id"]: x for x in json.loads((ROOT / "assets/animations/football/motion_specifications.json").read_text())["motions"]}
         byid = {x["motion_id"]: x for x in specs}
@@ -214,7 +262,25 @@ def write_registry(specs: list) -> dict:
            "foot_contact_definition": "assets/animations/rig/foot_contact_definition.json", "ball_contact_definition": "assets/animations/rig/ball_contact_definition.json",
            "motion_specifications": str(SPECS.relative_to(ROOT)), "count": len(entries), "animations": entries,
            "rule": "the ONLY list of football animation paths; runtime (FootballAnimLibrary) and tools read this file"}
-    if VERSION >= 2:
+    if VERSION >= 3:
+        tp = json.loads((REG / "animation_transition_profiles_v2.json").read_text())
+        tp["schema_version"] = 3
+        tp["module"] = "Module 08.2 (candidate): Module 08.1 profiles unchanged + Golden Six transition profiles (first match wins)"
+        tp["golden_rule"] = ("golden_* profiles match ONLY Golden Six animation ids (never a category token), so every transition of a frozen "
+                             "clip resolves exactly as in Module 08.1. Opt-in keys: ground_policy ground_aware_v3 (baked, smoothed correction "
+                             "envelope), phase_sync (source advanced at the destination cycle rate), dest_window [a, b] s (destination start "
+                             "chosen by leg-pose match; the action's ball contact lies after b)")
+        tp["profiles"] = GOLDEN_TRANSITIONS + tp["profiles"]
+        (REG / "animation_transition_profiles_v3.json").write_text(json.dumps(tp, indent=1) + "\n")
+        doc.update({"schema_version": 3, "library": "Football Animation Library V1.2 (Module 08.2 Golden Six candidate)",
+                    "transition_profiles": "assets/animations/registry/animation_transition_profiles_v3.json",
+                    "baseline_registry": "assets/animations/registry/football_animation_registry_v2.json (Module 08.1, unchanged)",
+                    "golden_six": ["idle", "walk", "run", "sprint", "short_pass", "normal_shot"],
+                    "frozen_rule": "24 main clips + gk_recover point at the Module 08.1 v2 files (byte-identical, hash manifest "
+                                   "review/module08_2/frozen_clip_manifest.json); idle points at the Module 08 v1 file",
+                    "supporting_count": len(support), "supporting": support,
+                    "supporting_rule": "supporting clips (e.g. gk_recover) complete a transition of a main clip; they are NOT part of the 30-clip main library"})
+    elif VERSION >= 2:
         tp = json.loads(json.dumps(TRANSITIONS))
         tp["schema_version"] = 2
         tp["module"] = "Module 08.1 (candidate): Module 08 profiles + goalkeeper recovery chain (TD-33)"

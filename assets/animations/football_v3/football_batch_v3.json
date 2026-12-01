@@ -1,0 +1,18 @@
+{
+ "comment": "Module 08.2 Golden Six candidate (v3): Godot runtime validation, evaluate parity, runtime export at 240 Hz (same tolerances as Module 08 / 08.1). idle keeps its Module 08 resource; the 24 frozen clips keep their Module 08.1 resources.",
+ "clips": [
+  "assets/animations/football_v3/locomotion/walk.json",
+  "assets/animations/football_v3/locomotion/run.json",
+  "assets/animations/football_v3/locomotion/sprint.json",
+  "assets/animations/football_v3/passing/short_pass.json",
+  "assets/animations/football_v3/shooting/normal_shot.json"
+ ],
+ "steps": [
+  "validate",
+  "evaluate",
+  "export"
+ ],
+ "out_dir": "tests/animation/results/football_v3",
+ "resource_dir": "assets/animations/runtime/football_v3",
+ "bake_fps": 240
+}

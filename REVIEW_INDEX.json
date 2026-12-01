@@ -410,12 +410,47 @@
    "note": "candidate; Module 08 not merged into main"
   },
   {
+   "module_id": "08.2",
+   "name": "Golden Motion Quality Gate (Golden Six)",
+   "status": "IMPLEMENTED_AWAITING_REVIEW",
+   "dependencies": [
+    "08",
+    "08.1"
+   ],
+   "branch": "module/08.2",
+   "implementation_commit": "07fa0eaea0d78570656b7eee0dda1b26bcaec635",
+   "review_head_commit": null,
+   "approved_commit": null,
+   "approved_tag": null,
+   "user_acceptance": null,
+   "baseline_commit": "3428c822a42a67105adfb07fa1ec6bfba4693c32",
+   "review_dir": "review/module08_2",
+   "review_manifest": "review/module08_2/review_manifest.json",
+   "acceptance_criteria": "review/module08_2/acceptance_report.json",
+   "reports": [
+    "review/module08_2/module08_2_report.md"
+   ],
+   "runner": "run_module08_2_verification.sh",
+   "release_url": null,
+   "pr_url": "https://github.com/Xoi248/HuyenThoaiFC/pull/5",
+   "technical_debt_refs": [
+    "TD-28",
+    "TD-31",
+    "TD-32",
+    "TD-34",
+    "TD-35",
+    "TD-36"
+   ],
+   "note": "Golden scope only - not a full-library acceptance"
+  },
+  {
    "module_id": "09",
    "name": "Character variants (face, kits, goalkeeper outfit)",
    "status": "NOT_STARTED",
    "dependencies": [
     "08",
-    "08.1"
+    "08.1",
+    "08.2"
    ],
    "branch": "main",
    "implementation_commit": null,
@@ -432,7 +467,7 @@
    "release_url": null,
    "pr_url": null,
    "technical_debt_refs": [],
-   "note": "must not start before the owner accepts Module 08 / 08.1"
+   "note": "must not start before the owner accepts Module 08 / 08.1 / 08.2"
   }
  ]
 }

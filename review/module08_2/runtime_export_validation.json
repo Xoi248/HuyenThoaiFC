@@ -1,0 +1,96 @@
+{
+ "golden": {
+  "idle": {
+   "export": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 6.488679711512113e-05,
+    "events_match": true
+   },
+   "evaluate": "PASS"
+  },
+  "walk": {
+   "export": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 2.7320756680051004e-05,
+    "events_match": true
+   },
+   "evaluate": "PASS"
+  },
+  "run": {
+   "export": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 1.730284401098934e-05,
+    "events_match": true
+   },
+   "evaluate": "PASS"
+  },
+  "sprint": {
+   "export": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 1.730284401098934e-05,
+    "events_match": true
+   },
+   "evaluate": "PASS"
+  },
+  "short_pass": {
+   "export": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 1.730284401098934e-05,
+    "events_match": true
+   },
+   "evaluate": "PASS"
+  },
+  "normal_shot": {
+   "export": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 2.3051888448793034e-05,
+    "events_match": true
+   },
+   "evaluate": "PASS"
+  }
+ },
+ "godot_081_runtime_tests_v3": {
+  "R44": {
+   "status": "PASS",
+   "name": "event ownership during the 19 transitions x 6 phases x 5 speeds: duplicate gameplay events 0"
+  },
+  "R45": {
+   "status": "PASS",
+   "name": "logical position isolation: character node position never moved by any transition (max drift 0)"
+  },
+  "R42": {
+   "status": "PASS",
+   "name": "deterministic seek: same clip + same time + same context -> same bone positions (out-of-order scrub, restart after another clip; tolerance 0.01 px)"
+  },
+  "R43": {
+   "status": "PASS",
+   "name": "playback speed / variable delta: normal_shot fires the same events at 0.5x / 1x / 2x with mixed 1/240..1/15 s frames"
+  },
+  "R46": {
+   "status": "PASS",
+   "name": "22 instances: independent clips / times, character positions unchanged after 60 frames"
+  },
+  "R47": {
+   "status": "PASS",
+   "name": "CharacterDepthSorter present and unchanged (sorting uses the character node position, which animation never moves - R45)"
+  }
+ },
+ "module08_runtime_tests_v3": {
+  "F30": "PASS",
+  "F31": "PASS",
+  "F32": "PASS",
+  "F33": "PASS",
+  "F34": "PASS",
+  "F35": "PASS",
+  "F36": "PASS",
+  "F37": "PASS",
+  "F46": "PASS",
+  "F47": "PASS",
+  "F51": "PASS",
+  "F49": "PASS",
+  "F50": "PASS",
+  "F48": "PASS",
+  "F52": "PASS",
+  "F53": "PASS"
+ }
+}

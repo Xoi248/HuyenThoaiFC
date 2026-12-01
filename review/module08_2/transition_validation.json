@@ -1,0 +1,1242 @@
+{
+ "module": "08.2",
+ "metric": "transition metric V2 (08.1 formula unchanged) + planted drift / joint limits / ball-contact events",
+ "golden_profiles": "assets/animations/registry/animation_transition_profiles_v3.json (golden_* entries; frozen transitions resolve as in 08.1)",
+ "experiments": {
+  "A smootherstep weight + push-up correction": "rejected: mid-blend peak steps grew (run->normal_shot excess 70 px)",
+  "B push-up-only correction": "pops slightly lower, excess unchanged",
+  "C/D destination window + longer blends": "kept (dest_window for run->action)",
+  "E + baked correction envelope (ground_aware_v3)": "kept: run->idle pop 17.7 -> 7.6 px",
+  "F phase_sync for every locomotion pair": "kept only for run->walk (walk->run / run->sprint excess grew with the time-warped source)",
+  "H/I/J run->sprint blend 0.15 / 0.4 / 0.55 s": "0.4 s kept (excess 15.9 -> 9.7 px, pop 2.3 px)",
+  "K..T idle->walk / action->idle": "idle->walk: the 08.2 walk content alone raises the excess (4.39 px with the 08.1 profile); best found 0.3 s + destination window 0.65-0.75 s (3.84 px excess, 1.22 px pop vs 08.1 2.97 / 1.82); action->idle 0.3 s"
+ },
+ "transitions": {
+  "idle->normal_shot": {
+   "v2_08_1": {
+    "profile": "to_action",
+    "max_step_px": 45.1068344116211,
+    "max_excess_step_px": 13.2828132808208,
+    "max_root_pop_px": 8.51278686523438,
+    "max_pen": 4.57763671875e-05,
+    "planted_drift_excess_px": 0.854185986318043
+   },
+   "v3_08_2": {
+    "profile": "golden_idle_action",
+    "args": {
+     "blend_seconds": 0.12,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 71.7265701293945,
+    "max_excess_step_px": 6.63925164937973,
+    "max_root_pop_px": 1.1526927947998,
+    "max_pen": 3.0517578125e-05,
+    "planted_drift_excess_px": 1.19511893134768,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst": {
+     "phase": 0.71,
+     "point": "head",
+     "step_blend": 7.22979640960693,
+     "step_destination": 0.590544760227203,
+     "step_source": 0.0392324589192867,
+     "tick": 5
+    }
+   }
+  },
+  "idle->short_pass": {
+   "v2_08_1": {
+    "profile": "to_action",
+    "max_step_px": 71.8596801757812,
+    "max_excess_step_px": 12.9224548339844,
+    "max_root_pop_px": 11.9274368286133,
+    "max_pen": 3.0517578125e-05,
+    "planted_drift_excess_px": 0.311562161892653
+   },
+   "v3_08_2": {
+    "profile": "golden_idle_action",
+    "args": {
+     "blend_seconds": 0.12,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 55.7366905212402,
+    "max_excess_step_px": 5.42556583881378,
+    "max_root_pop_px": 0.862466096878052,
+    "max_pen": 1.52587890625e-05,
+    "planted_drift_excess_px": 0.986151932411303,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst": {
+     "phase": 0.71,
+     "point": "head",
+     "step_blend": 6.54040956497192,
+     "step_destination": 1.11484372615814,
+     "step_source": 0.0392324589192867,
+     "tick": 5
+    }
+   }
+  },
+  "idle->walk": {
+   "v2_08_1": {
+    "profile": "idle_to_locomotion",
+    "max_step_px": 14.7174024581909,
+    "max_excess_step_px": 2.97079944610596,
+    "max_root_pop_px": 1.82499694824219,
+    "max_pen": 4.57763671875e-05,
+    "planted_drift_excess_px": 2.53137826919556
+   },
+   "v3_08_2": {
+    "profile": "golden_idle_walk",
+    "args": {
+     "blend_seconds": 0.3,
+     "dest_window": [
+      0.65,
+      0.75
+     ],
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 42.2377586364746,
+    "max_excess_step_px": 3.8423216342926,
+    "max_root_pop_px": 1.21971503893534,
+    "max_pen": 3.0517578125e-05,
+    "planted_drift_excess_px": 2.67091655731201,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.7083,
+     0.7083,
+     0.7083,
+     0.7083,
+     0.7083,
+     0.7083
+    ],
+    "worst": {
+     "phase": 0.37,
+     "point": "foot_far",
+     "step_blend": 6.35814046859741,
+     "step_destination": 2.51581883430481,
+     "step_source": 8.9055007265415e-05,
+     "tick": 17
+    }
+   }
+  },
+  "normal_shot->idle": {
+   "v2_08_1": {
+    "profile": "action_to_base",
+    "max_step_px": 21.9676818847656,
+    "max_excess_step_px": 8.08345317840576,
+    "max_root_pop_px": 0.961502075195312,
+    "max_pen": 4.57763671875e-05,
+    "planted_drift_excess_px": 3.21244089410175
+   },
+   "v3_08_2": {
+    "profile": "golden_action_idle",
+    "args": {
+     "blend_seconds": 0.3,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 13.4486589431763,
+    "max_excess_step_px": 4.66165101528168,
+    "max_root_pop_px": 0.613688111305237,
+    "max_pen": 2.288818359375e-05,
+    "planted_drift_excess_px": 1.89365323819948,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst": {
+     "phase": 0.05,
+     "point": "head",
+     "step_blend": 6.07140350341797,
+     "step_destination": 0.0414826981723309,
+     "step_source": 1.40975248813629,
+     "tick": 1
+    }
+   }
+  },
+  "normal_shot->run": {
+   "v2_08_1": {
+    "profile": "action_to_base",
+    "max_step_px": 45.4203872680664,
+    "max_excess_step_px": 24.5717811584473,
+    "max_root_pop_px": 13.9250183105469,
+    "max_pen": 3.814697265625e-05,
+    "planted_drift_excess_px": 0.0
+   },
+   "v3_08_2": {
+    "profile": "golden_action_run",
+    "args": {
+     "blend_seconds": 0.3,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 48.7690010070801,
+    "max_excess_step_px": 11.9623670578003,
+    "max_root_pop_px": 5.11760711669922,
+    "max_pen": 3.814697265625e-05,
+    "planted_drift_excess_px": 2.46017932891846,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst": {
+     "phase": 0.37,
+     "point": "foot_near",
+     "step_blend": 25.7608623504639,
+     "step_destination": 13.7984952926636,
+     "step_source": 0.00578332273289561,
+     "tick": 12
+    }
+   }
+  },
+  "run->idle": {
+   "v2_08_1": {
+    "profile": "locomotion_to_idle",
+    "max_step_px": 36.6278228759766,
+    "max_excess_step_px": 20.3711113929749,
+    "max_root_pop_px": 17.7264709472656,
+    "max_pen": 4.57763671875e-05,
+    "planted_drift_excess_px": 11.215931892395
+   },
+   "v3_08_2": {
+    "profile": "golden_run_idle",
+    "args": {
+     "blend_seconds": 0.45,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 46.4070281982422,
+    "max_excess_step_px": 10.6135535240173,
+    "max_root_pop_px": 7.58353106180828,
+    "max_pen": 4.57763671875e-05,
+    "planted_drift_excess_px": 6.04938089847565,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst": {
+     "phase": 0.2,
+     "point": "foot_near",
+     "step_blend": 18.5937461853027,
+     "step_destination": 4.57763671875e-05,
+     "step_source": 7.9801926612854,
+     "tick": 5
+    }
+   }
+  },
+  "run->normal_shot": {
+   "v2_08_1": {
+    "profile": "to_action",
+    "max_step_px": 52.1889495849609,
+    "max_excess_step_px": 44.8802990913391,
+    "max_root_pop_px": 20.5292892456055,
+    "max_pen": 4.57763671875e-05,
+    "planted_drift_excess_px": 12.6026635169983
+   },
+   "v3_08_2": {
+    "profile": "golden_run_action",
+    "args": {
+     "blend_seconds": 0.3,
+     "dest_window": [
+      0.0,
+      0.15
+     ],
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 147.581314086914,
+    "max_excess_step_px": 21.9253559112549,
+    "max_root_pop_px": 10.1934432983398,
+    "max_pen": 0.00043487548828125,
+    "planted_drift_excess_px": 2.37044334411621,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.1125,
+     0.1063,
+     0.15,
+     0.1125,
+     0.1125,
+     0.1125
+    ],
+    "worst": {
+     "phase": 0.52,
+     "point": "foot_near",
+     "step_blend": 38.4230346679688,
+     "step_destination": 16.4976787567139,
+     "step_source": 13.3959846496582,
+     "tick": 12
+    }
+   }
+  },
+  "run->short_pass": {
+   "v2_08_1": {
+    "profile": "to_action",
+    "max_step_px": 72.9488372802734,
+    "max_excess_step_px": 37.7329692840576,
+    "max_root_pop_px": 12.851806640625,
+    "max_pen": 3.814697265625e-05,
+    "planted_drift_excess_px": 10.6285093426704
+   },
+   "v3_08_2": {
+    "profile": "golden_run_action",
+    "args": {
+     "blend_seconds": 0.3,
+     "dest_window": [
+      0.0,
+      0.15
+     ],
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 67.7056198120117,
+    "max_excess_step_px": 18.3044319152832,
+    "max_root_pop_px": 10.5949020385742,
+    "max_pen": 0.0146026611328125,
+    "planted_drift_excess_px": 2.21630311012268,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.1125,
+     0.1125,
+     0.15,
+     0.1125,
+     0.1125,
+     0.1125
+    ],
+    "worst": {
+     "phase": 0.88,
+     "point": "foot_near",
+     "step_blend": 32.4940567016602,
+     "step_destination": 12.7343254089355,
+     "step_source": 14.189624786377,
+     "tick": 17
+    }
+   }
+  },
+  "run->sprint": {
+   "v2_08_1": {
+    "profile": "locomotion_to_locomotion",
+    "max_step_px": 87.4966812133789,
+    "max_excess_step_px": 15.9530487060547,
+    "max_root_pop_px": 3.99542236328125,
+    "max_pen": 0.0106201171875,
+    "planted_drift_excess_px": 5.3744010925293
+   },
+   "v3_08_2": {
+    "profile": "golden_run_sprint",
+    "args": {
+     "blend_seconds": 0.4,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": true
+    },
+    "max_step_px": 97.4124450683594,
+    "max_excess_step_px": 9.65329742431641,
+    "max_root_pop_px": 2.30803275108337,
+    "max_pen": 0.0128402709960938,
+    "planted_drift_excess_px": 4.073805809021,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.0717,
+     0.1497,
+     0.2381,
+     0.3161,
+     0.4149,
+     0.5033
+    ],
+    "worst": {
+     "phase": 0.05,
+     "point": "foot_near",
+     "step_blend": 49.6574783325195,
+     "step_destination": 36.1308631896973,
+     "step_source": 40.0041809082031,
+     "tick": 5
+    }
+   }
+  },
+  "run->walk": {
+   "v2_08_1": {
+    "profile": "locomotion_to_locomotion",
+    "max_step_px": 40.1205101013184,
+    "max_excess_step_px": 16.1875996589661,
+    "max_root_pop_px": 10.2650451660156,
+    "max_pen": 0.0003814697265625,
+    "planted_drift_excess_px": 1.9596471786499
+   },
+   "v3_08_2": {
+    "profile": "golden_run_walk",
+    "args": {
+     "blend_seconds": 0.35,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": true,
+     "phase_sync": true
+    },
+    "max_step_px": 41.9766273498535,
+    "max_excess_step_px": 6.85003089904785,
+    "max_root_pop_px": 0.97538672174726,
+    "max_pen": 0.0014801025390625,
+    "planted_drift_excess_px": 0.080864429473877,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.1905,
+     0.3405,
+     0.5105,
+     0.6605,
+     0.8505,
+     0.0205
+    ],
+    "worst": {
+     "phase": 0.05,
+     "point": "foot_far",
+     "step_blend": 17.1710548400879,
+     "step_destination": 10.32102394104,
+     "step_source": 5.39907312393188,
+     "tick": 9
+    }
+   }
+  },
+  "short_pass->idle": {
+   "v2_08_1": {
+    "profile": "action_to_base",
+    "max_step_px": 16.122257232666,
+    "max_excess_step_px": 4.11037826538086,
+    "max_root_pop_px": 0.307975769042969,
+    "max_pen": 4.57763671875e-05,
+    "planted_drift_excess_px": 3.22815021919087
+   },
+   "v3_08_2": {
+    "profile": "golden_action_idle",
+    "args": {
+     "blend_seconds": 0.3,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 18.9714298248291,
+    "max_excess_step_px": 2.83430886268616,
+    "max_root_pop_px": 0.643443028132121,
+    "max_pen": 2.288818359375e-05,
+    "planted_drift_excess_px": 1.63946150668198,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst": {
+     "phase": 0.05,
+     "point": "head",
+     "step_blend": 5.36815452575684,
+     "step_destination": 0.0414826981723309,
+     "step_source": 2.53384566307068,
+     "tick": 1
+    }
+   }
+  },
+  "short_pass->run": {
+   "v2_08_1": {
+    "profile": "action_to_base",
+    "max_step_px": 44.456657409668,
+    "max_excess_step_px": 23.218578338623,
+    "max_root_pop_px": 10.3897094726562,
+    "max_pen": 5.340576171875e-05,
+    "planted_drift_excess_px": 0.0
+   },
+   "v3_08_2": {
+    "profile": "golden_action_run",
+    "args": {
+     "blend_seconds": 0.3,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 45.0686531066895,
+    "max_excess_step_px": 11.9523038864136,
+    "max_root_pop_px": 5.87417602539062,
+    "max_pen": 4.57763671875e-05,
+    "planted_drift_excess_px": 2.36669480800629,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst": {
+     "phase": 0.37,
+     "point": "foot_near",
+     "step_blend": 25.7507991790771,
+     "step_destination": 13.7984952926636,
+     "step_source": 0.0,
+     "tick": 12
+    }
+   }
+  },
+  "sprint->run": {
+   "v2_08_1": {
+    "profile": "locomotion_to_locomotion",
+    "max_step_px": 68.3477935791016,
+    "max_excess_step_px": 3.96750116348267,
+    "max_root_pop_px": 2.58775329589844,
+    "max_pen": 0.005096435546875,
+    "planted_drift_excess_px": 0.0
+   },
+   "v3_08_2": {
+    "profile": "golden_sprint_run",
+    "args": {
+     "blend_seconds": 0.25,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": true
+    },
+    "max_step_px": 71.0742492675781,
+    "max_excess_step_px": 3.5514612197876,
+    "max_root_pop_px": 1.14498060941696,
+    "max_pen": 0.0953216552734375,
+    "planted_drift_excess_px": 0.0,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.6735,
+     0.0785,
+     0.1975,
+     0.3025,
+     0.4355,
+     0.5545
+    ],
+    "worst": {
+     "phase": 0.05,
+     "point": "head",
+     "step_blend": 8.54292678833008,
+     "step_destination": 1.39506578445435,
+     "step_source": 4.99146556854248,
+     "tick": 1
+    }
+   }
+  },
+  "walk->idle": {
+   "v2_08_1": {
+    "profile": "locomotion_to_idle",
+    "max_step_px": 29.2623519897461,
+    "max_excess_step_px": 10.1272068023682,
+    "max_root_pop_px": 9.92596435546875,
+    "max_pen": 4.57763671875e-05,
+    "planted_drift_excess_px": 7.8111777305603
+   },
+   "v3_08_2": {
+    "profile": "golden_walk_idle",
+    "args": {
+     "blend_seconds": 0.45,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": false
+    },
+    "max_step_px": 36.5073471069336,
+    "max_excess_step_px": 5.98342895507812,
+    "max_root_pop_px": 6.86042881011963,
+    "max_pen": 4.57763671875e-05,
+    "planted_drift_excess_px": 3.21453857421875,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst": {
+     "phase": 0.05,
+     "point": "pelvis",
+     "step_blend": 6.39132690429688,
+     "step_destination": 0.0509033203125,
+     "step_source": 0.40789794921875,
+     "tick": 6
+    }
+   }
+  },
+  "walk->run": {
+   "v2_08_1": {
+    "profile": "locomotion_to_locomotion",
+    "max_step_px": 68.3477935791016,
+    "max_excess_step_px": 16.7406311035156,
+    "max_root_pop_px": 10.0249481201172,
+    "max_pen": 0.005096435546875,
+    "planted_drift_excess_px": 7.58167839050293
+   },
+   "v3_08_2": {
+    "profile": "golden_walk_run",
+    "args": {
+     "blend_seconds": 0.4,
+     "ground_aware": true,
+     "ground_v3": true,
+     "phase_match": true
+    },
+    "max_step_px": 60.7928276062012,
+    "max_excess_step_px": 10.6914768218994,
+    "max_root_pop_px": 2.22448635101318,
+    "max_pen": 0.0725555419921875,
+    "planted_drift_excess_px": 5.54281616210938,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "root_drift_px": 0.0,
+    "dest_start_s": [
+     0.6367,
+     0.0417,
+     0.1607,
+     0.2657,
+     0.3987,
+     0.5177
+    ],
+    "worst": {
+     "phase": 0.88,
+     "point": "foot_near",
+     "step_blend": 38.3478240966797,
+     "step_destination": 27.6563472747803,
+     "step_source": 2.67343711853027,
+     "tick": 22
+    }
+   }
+  }
+ },
+ "tests": {
+  "G16": {
+   "id": "G16",
+   "name": "walk->run: excess 16.74 -> 10.69 px, root pop 10.02 -> 2.22 px, pen 0.07, planted drift 7.58 -> 5.54, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "locomotion_to_locomotion",
+     "max_excess_step_px": 16.7406311035156,
+     "max_root_pop_px": 10.0249481201172,
+     "planted_drift_excess_px": 7.58167839050293
+    },
+    "v3": {
+     "profile": "golden_walk_run",
+     "args": {
+      "blend_seconds": 0.4,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": true
+     },
+     "max_excess_step_px": 10.6914768218994,
+     "max_root_pop_px": 2.22448635101318,
+     "planted_drift_excess_px": 5.54281616210938,
+     "max_pen": 0.0725555419921875,
+     "dest_start_s": [
+      0.6367,
+      0.0417,
+      0.1607,
+      0.2657,
+      0.3987,
+      0.5177
+     ]
+    }
+   }
+  },
+  "G17": {
+   "id": "G17",
+   "name": "run->sprint: excess 15.95 -> 9.65 px, root pop 4.00 -> 2.31 px, pen 0.01, planted drift 5.37 -> 4.07, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "locomotion_to_locomotion",
+     "max_excess_step_px": 15.9530487060547,
+     "max_root_pop_px": 3.99542236328125,
+     "planted_drift_excess_px": 5.3744010925293
+    },
+    "v3": {
+     "profile": "golden_run_sprint",
+     "args": {
+      "blend_seconds": 0.4,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": true
+     },
+     "max_excess_step_px": 9.65329742431641,
+     "max_root_pop_px": 2.30803275108337,
+     "planted_drift_excess_px": 4.073805809021,
+     "max_pen": 0.0128402709960938,
+     "dest_start_s": [
+      0.0717,
+      0.1497,
+      0.2381,
+      0.3161,
+      0.4149,
+      0.5033
+     ]
+    }
+   }
+  },
+  "G18": {
+   "id": "G18",
+   "name": "sprint->run: excess 3.97 -> 3.55 px, root pop 2.59 -> 1.14 px, pen 0.10, planted drift 0.00 -> 0.00, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "locomotion_to_locomotion",
+     "max_excess_step_px": 3.96750116348267,
+     "max_root_pop_px": 2.58775329589844,
+     "planted_drift_excess_px": 0.0
+    },
+    "v3": {
+     "profile": "golden_sprint_run",
+     "args": {
+      "blend_seconds": 0.25,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": true
+     },
+     "max_excess_step_px": 3.5514612197876,
+     "max_root_pop_px": 1.14498060941696,
+     "planted_drift_excess_px": 0.0,
+     "max_pen": 0.0953216552734375,
+     "dest_start_s": [
+      0.6735,
+      0.0785,
+      0.1975,
+      0.3025,
+      0.4355,
+      0.5545
+     ]
+    }
+   }
+  },
+  "G19": {
+   "id": "G19",
+   "name": "run->idle: excess 20.37 -> 10.61 px, root pop 17.73 -> 7.58 px, pen 0.00, planted drift 11.22 -> 6.05, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "locomotion_to_idle",
+     "max_excess_step_px": 20.3711113929749,
+     "max_root_pop_px": 17.7264709472656,
+     "planted_drift_excess_px": 11.215931892395
+    },
+    "v3": {
+     "profile": "golden_run_idle",
+     "args": {
+      "blend_seconds": 0.45,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 10.6135535240173,
+     "max_root_pop_px": 7.58353106180828,
+     "planted_drift_excess_px": 6.04938089847565,
+     "max_pen": 4.57763671875e-05,
+     "dest_start_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "G20": {
+   "id": "G20",
+   "name": "run->short_pass: excess 37.73 -> 18.30 px, root pop 12.85 -> 10.59 px, pen 0.01, planted drift 10.63 -> 2.22, limits 0, dup events 0, ball contacts [1, 1, 1, 1, 1, 1] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "to_action",
+     "max_excess_step_px": 37.7329692840576,
+     "max_root_pop_px": 12.851806640625,
+     "planted_drift_excess_px": 10.6285093426704
+    },
+    "v3": {
+     "profile": "golden_run_action",
+     "args": {
+      "blend_seconds": 0.3,
+      "dest_window": [
+       0.0,
+       0.15
+      ],
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 18.3044319152832,
+     "max_root_pop_px": 10.5949020385742,
+     "planted_drift_excess_px": 2.21630311012268,
+     "max_pen": 0.0146026611328125,
+     "dest_start_s": [
+      0.1125,
+      0.1125,
+      0.15,
+      0.1125,
+      0.1125,
+      0.1125
+     ]
+    }
+   }
+  },
+  "G21": {
+   "id": "G21",
+   "name": "run->normal_shot: excess 44.88 -> 21.93 px, root pop 20.53 -> 10.19 px, pen 0.00, planted drift 12.60 -> 2.37, limits 0, dup events 0, ball contacts [1, 1, 1, 1, 1, 1] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "to_action",
+     "max_excess_step_px": 44.8802990913391,
+     "max_root_pop_px": 20.5292892456055,
+     "planted_drift_excess_px": 12.6026635169983
+    },
+    "v3": {
+     "profile": "golden_run_action",
+     "args": {
+      "blend_seconds": 0.3,
+      "dest_window": [
+       0.0,
+       0.15
+      ],
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 21.9253559112549,
+     "max_root_pop_px": 10.1934432983398,
+     "planted_drift_excess_px": 2.37044334411621,
+     "max_pen": 0.00043487548828125,
+     "dest_start_s": [
+      0.1125,
+      0.1063,
+      0.15,
+      0.1125,
+      0.1125,
+      0.1125
+     ]
+    }
+   }
+  },
+  "G21a": {
+   "id": "G21a",
+   "name": "idle->walk: excess 2.97 -> 3.84 px, root pop 1.82 -> 1.22 px, pen 0.00, planted drift 2.53 -> 2.67, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "FAIL",
+   "detail": {
+    "v2": {
+     "profile": "idle_to_locomotion",
+     "max_excess_step_px": 2.97079944610596,
+     "max_root_pop_px": 1.82499694824219,
+     "planted_drift_excess_px": 2.53137826919556
+    },
+    "v3": {
+     "profile": "golden_idle_walk",
+     "args": {
+      "blend_seconds": 0.3,
+      "dest_window": [
+       0.65,
+       0.75
+      ],
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 3.8423216342926,
+     "max_root_pop_px": 1.21971503893534,
+     "planted_drift_excess_px": 2.67091655731201,
+     "max_pen": 3.0517578125e-05,
+     "dest_start_s": [
+      0.7083,
+      0.7083,
+      0.7083,
+      0.7083,
+      0.7083,
+      0.7083
+     ]
+    }
+   }
+  },
+  "G21b": {
+   "id": "G21b",
+   "name": "walk->idle: excess 10.13 -> 5.98 px, root pop 9.93 -> 6.86 px, pen 0.00, planted drift 7.81 -> 3.21, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "locomotion_to_idle",
+     "max_excess_step_px": 10.1272068023682,
+     "max_root_pop_px": 9.92596435546875,
+     "planted_drift_excess_px": 7.8111777305603
+    },
+    "v3": {
+     "profile": "golden_walk_idle",
+     "args": {
+      "blend_seconds": 0.45,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 5.98342895507812,
+     "max_root_pop_px": 6.86042881011963,
+     "planted_drift_excess_px": 3.21453857421875,
+     "max_pen": 4.57763671875e-05,
+     "dest_start_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "G21c": {
+   "id": "G21c",
+   "name": "run->walk: excess 16.19 -> 6.85 px, root pop 10.27 -> 0.98 px, pen 0.00, planted drift 1.96 -> 0.08, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "locomotion_to_locomotion",
+     "max_excess_step_px": 16.1875996589661,
+     "max_root_pop_px": 10.2650451660156,
+     "planted_drift_excess_px": 1.9596471786499
+    },
+    "v3": {
+     "profile": "golden_run_walk",
+     "args": {
+      "blend_seconds": 0.35,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": true,
+      "phase_sync": true
+     },
+     "max_excess_step_px": 6.85003089904785,
+     "max_root_pop_px": 0.97538672174726,
+     "planted_drift_excess_px": 0.080864429473877,
+     "max_pen": 0.0014801025390625,
+     "dest_start_s": [
+      0.1905,
+      0.3405,
+      0.5105,
+      0.6605,
+      0.8505,
+      0.0205
+     ]
+    }
+   }
+  },
+  "G21d": {
+   "id": "G21d",
+   "name": "idle->short_pass: excess 12.92 -> 5.43 px, root pop 11.93 -> 0.86 px, pen 0.00, planted drift 0.31 -> 0.99, limits 0, dup events 0, ball contacts [1, 1, 1, 1, 1, 1] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "to_action",
+     "max_excess_step_px": 12.9224548339844,
+     "max_root_pop_px": 11.9274368286133,
+     "planted_drift_excess_px": 0.311562161892653
+    },
+    "v3": {
+     "profile": "golden_idle_action",
+     "args": {
+      "blend_seconds": 0.12,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 5.42556583881378,
+     "max_root_pop_px": 0.862466096878052,
+     "planted_drift_excess_px": 0.986151932411303,
+     "max_pen": 1.52587890625e-05,
+     "dest_start_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "G21e": {
+   "id": "G21e",
+   "name": "short_pass->idle: excess 4.11 -> 2.83 px, root pop 0.31 -> 0.64 px, pen 0.00, planted drift 3.23 -> 1.64, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "PASS",
+   "detail": {
+    "v2": {
+     "profile": "action_to_base",
+     "max_excess_step_px": 4.11037826538086,
+     "max_root_pop_px": 0.307975769042969,
+     "planted_drift_excess_px": 3.22815021919087
+    },
+    "v3": {
+     "profile": "golden_action_idle",
+     "args": {
+      "blend_seconds": 0.3,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 2.83430886268616,
+     "max_root_pop_px": 0.643443028132121,
+     "planted_drift_excess_px": 1.63946150668198,
+     "max_pen": 2.288818359375e-05,
+     "dest_start_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "G21f": {
+   "id": "G21f",
+   "name": "short_pass->run: excess 23.22 -> 11.95 px, root pop 10.39 -> 5.87 px, pen 0.00, planted drift 0.00 -> 2.37, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "action_to_base",
+     "max_excess_step_px": 23.218578338623,
+     "max_root_pop_px": 10.3897094726562,
+     "planted_drift_excess_px": 0.0
+    },
+    "v3": {
+     "profile": "golden_action_run",
+     "args": {
+      "blend_seconds": 0.3,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 11.9523038864136,
+     "max_root_pop_px": 5.87417602539062,
+     "planted_drift_excess_px": 2.36669480800629,
+     "max_pen": 4.57763671875e-05,
+     "dest_start_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "G21g": {
+   "id": "G21g",
+   "name": "idle->normal_shot: excess 13.28 -> 6.64 px, root pop 8.51 -> 1.15 px, pen 0.00, planted drift 0.85 -> 1.20, limits 0, dup events 0, ball contacts [1, 1, 1, 1, 1, 1] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "to_action",
+     "max_excess_step_px": 13.2828132808208,
+     "max_root_pop_px": 8.51278686523438,
+     "planted_drift_excess_px": 0.854185986318043
+    },
+    "v3": {
+     "profile": "golden_idle_action",
+     "args": {
+      "blend_seconds": 0.12,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 6.63925164937973,
+     "max_root_pop_px": 1.1526927947998,
+     "planted_drift_excess_px": 1.19511893134768,
+     "max_pen": 3.0517578125e-05,
+     "dest_start_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "G21h": {
+   "id": "G21h",
+   "name": "normal_shot->idle: excess 8.08 -> 4.66 px, root pop 0.96 -> 0.61 px, pen 0.00, planted drift 3.21 -> 1.89, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "action_to_base",
+     "max_excess_step_px": 8.08345317840576,
+     "max_root_pop_px": 0.961502075195312,
+     "planted_drift_excess_px": 3.21244089410175
+    },
+    "v3": {
+     "profile": "golden_action_idle",
+     "args": {
+      "blend_seconds": 0.3,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 4.66165101528168,
+     "max_root_pop_px": 0.613688111305237,
+     "planted_drift_excess_px": 1.89365323819948,
+     "max_pen": 2.288818359375e-05,
+     "dest_start_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "G21i": {
+   "id": "G21i",
+   "name": "normal_shot->run: excess 24.57 -> 11.96 px, root pop 13.93 -> 5.12 px, pen 0.00, planted drift 0.00 -> 2.46, limits 0, dup events 0, ball contacts [] (PASS = <= 3 px excess and pop)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "v2": {
+     "profile": "action_to_base",
+     "max_excess_step_px": 24.5717811584473,
+     "max_root_pop_px": 13.9250183105469,
+     "planted_drift_excess_px": 0.0
+    },
+    "v3": {
+     "profile": "golden_action_run",
+     "args": {
+      "blend_seconds": 0.3,
+      "ground_aware": true,
+      "ground_v3": true,
+      "phase_match": false
+     },
+     "max_excess_step_px": 11.9623670578003,
+     "max_root_pop_px": 5.11760711669922,
+     "planted_drift_excess_px": 2.46017932891846,
+     "max_pen": 3.814697265625e-05,
+     "dest_start_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ }
+}

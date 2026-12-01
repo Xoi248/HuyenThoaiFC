@@ -36,6 +36,7 @@ import contacts as C  # noqa: E402
 
 GENERATOR = "motion.py v1 (Module 08)"
 GENERATOR_V2 = "motion.py v2 + contact_v2.py (Module 08.1)"
+GENERATOR_V3 = "motion.py v2 + contact_v2.py + golden_v3.py (Module 08.2 Golden Six)"
 LEG = {"near": ("thigh_near", "shin_near", "foot_near"), "far": ("thigh_far", "shin_far", "foot_far")}
 BALL_DEF = ROOT / "assets/animations/rig/ball_contact_definition.json"
 
@@ -606,6 +607,9 @@ def generate_clip(spec: dict, rig: A.Rig | None = None) -> dict:
     elif sver >= 2:                                    # Module 08.1 contact-continuity solver (contact_v2.py)
         import contact_v2
         solver = contact_v2.foot_lock_v2(clip, spec, rig)
+        if spec.get("solver", {}).get("edge_blend"):    # Module 08.2 Golden Six opt-in (golden_v3.py); absent for every other clip
+            import golden_v3
+            solver["edge_blend"] = golden_v3.edge_blend(clip, spec, rig)
     else:
         solver = foot_lock(clip, spec, rig)
     # ---- events
@@ -636,7 +640,7 @@ def generate_clip(spec: dict, rig: A.Rig | None = None) -> dict:
         add("animation_finished", 1.0, None, {"action_id": spec.get("action_id", spec["motion_id"])})
     # ---- metadata
     md = clip["metadata"]
-    md["generator"] = GENERATOR if sver < 2 else GENERATOR_V2
+    md["generator"] = GENERATOR if sver < 2 else (GENERATOR_V2 if not spec.get("solver", {}).get("edge_blend") else GENERATOR_V3)
     md["spec_id"] = spec["motion_id"]
     md["spec_sha256"] = spec_hash(orig)
     md["motion_type"] = spec.get("motion_type")
@@ -672,6 +676,13 @@ def generate_clip(spec: dict, rig: A.Rig | None = None) -> dict:
     md["transition_profile"] = spec.get("transition_profile")
     md["supported_directions"] = ["right_3_4", "mirrored_left_3_4 (preview, horizontal flip)"]
     md["recommended_speed_range"] = spec.get("speed_range", [0.8, 1.25])
+    co = (spec.get("golden_profile") or {}).get("cycle_rotate")
+    if co is not None and loop:                         # Module 08.2 opt-in: loop seam placement on the finished cycle
+        import golden_v3
+        golden_v3.rotate_loop(clip, spec, float(co["delta_s"]))
+        for e in clip["events"]:
+            if e.get("payload", {}).get("contact_position") is not None and e.get("payload", {}).get("socket_id"):
+                e["payload"]["contact_position"] = socket_world(rig, clip, e["time_seconds"], e["payload"]["socket_id"])
     return A.canonical(clip)
 
 

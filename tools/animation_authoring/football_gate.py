@@ -37,6 +37,19 @@ if V2:
         for r_ in json.loads(_c.read_text())["boundaries"]:
             CONT.setdefault(r_["animation_id"], []).append(r_)
     LOOPS = json.loads(_l.read_text()) if _l.exists() else {}
+V3 = __import__("os").environ.get("FOOTBALL_LIB_VERSION") == "3"      # Module 08.2: same gate on the v3 registry (Golden v3 + frozen v2 + idle v1)
+if V3:
+    V2 = True
+    FB = RES / "football_v3"
+    REG = ROOT / "assets/animations/registry/football_animation_registry_v3.json"
+    RT_PATH = RES / "m082/football_godot_tests_v3.json"
+    OUT_PATH = ROOT / "review/module08_2/per_clip_metrics_gate.json"
+    CONT = {}
+    for r_ in json.loads((ROOT / "review/module08_2/contact_boundary_analysis.json").read_text())["boundaries"]["v3"]:
+        CONT.setdefault(r_["animation_id"], []).append({"edge": r_["edge"], "side": r_["side"], "boundary_s": r_["t"], "f11_snap_px": r_["f11_snap_px"],
+                                                        "f11_threshold_px": r_["f11_threshold_px"], "f11_fail": r_["f11_fail"]})
+    LOOPS = {k: {"f27_pass": v["v3"]["f27_pass"], "seam": {"1/30": {"seam_max_velocity_jump_deg_s": v["v3"]["f27_deg_s"]}}}
+             for k, v in json.loads((ROOT / "review/module08_2/loop_velocity_validation.json").read_text())["clips"].items() if "v3" in v}
 TH = {"pen": 2.0, "lock": 5.0, "slide": 5.0}
 
 
@@ -139,11 +152,19 @@ def main():
     reg = json.loads(REG.read_text())
     visd = jl(VIS_PATH) or {}
     vis = visd.get("clips", {})
+    if V3:                     # frozen clips: Module 08.1 visual evidence (same bytes); Golden Six: visual validator v3
+        vis = dict((jl(RES / "visual_v2/visual_validation_v2.json") or {}).get("clips", {}))
+        v3 = (jl(RES / "visual_v3/visual_validation_v3.json") or {}).get("clips", {})
+        for g_ in ("idle", "walk", "run", "sprint", "short_pass", "normal_shot"):
+            if g_ in v3:
+                vis[g_] = v3[g_]
     rtd = jl(RT_PATH) or {}
     rt = (rtd.get("extra") or {}).get("runtime_penetration_60hz", {})
     rows = []
     for e in reg["animations"] + reg.get("supporting", []):
         fb = RES / "football" if e.get("carried_over_from") else FB
+        if V3:
+            fb = RES / ("football" if e["animation_id"] == "idle" else ("football_v3" if e.get("version") == 3 else "football_v2"))
         r = gate(e["animation_id"], e, vis, rt, fb)
         if e.get("supporting_for"):
             r["supporting_for"] = e["supporting_for"]

@@ -8,8 +8,10 @@ extends RefCounted
 
 ## Module 08.1: the default is the versioned v2 registry (candidate); the Module 08 registry stays loadable for regression / comparison:
 ## command line user arg  --football-registry=v1  (or a res:// path)
-const REGISTRY := "res://assets/animations/registry/football_animation_registry_v2.json"
+## Module 08.2: the default is the v3 registry (Golden Six candidate on the frozen 08.1 library); --football-registry=v1 | v2 | v3 | res://...
+const REGISTRY := "res://assets/animations/registry/football_animation_registry_v3.json"
 const REGISTRY_V1 := "res://assets/animations/registry/football_animation_registry.json"
+const REGISTRY_V2 := "res://assets/animations/registry/football_animation_registry_v2.json"
 static var _default: FootballAnimLibrary = null
 var support := {}            # supporting clips (v2: gk_recover) - resolvable by id, NOT part of the main library ids()
 
@@ -28,7 +30,7 @@ static func get_default() -> FootballAnimLibrary:
 		for a: String in OS.get_cmdline_user_args():
 			if a.begins_with("--football-registry="):
 				var v := a.get_slice("=", 1)
-				path = REGISTRY_V1 if v == "v1" else v
+				path = REGISTRY_V1 if v == "v1" else (REGISTRY_V2 if v == "v2" else (REGISTRY if v == "v3" else v))
 		_default.load_registry(path)
 	return _default
 
@@ -106,10 +108,26 @@ func play(player: AnimPlayer, animation_id: String, force := false) -> Dictionar
 	if not force and player.clip != null and not bool(player.can_interrupt(false)["allowed"]):
 		return {"error": "interrupt refused by clip policy (pass force=true when the match simulation requires it)", "phase": player.can_interrupt(false)["phase"]}
 	var p := profile_for(player.clip if player.state != AnimPlayer.State.STOPPED else null, c)
-	var prof := {"blend_seconds": float(p.get("blend_seconds", 0.15)) if player.clip != null else 0.0,
-		"ground_aware": String(p.get("ground_policy", "ground_aware")) == "ground_aware", "phase_match": bool(p.get("phase_match", false))}
+	var prof := profile_args(p, player.clip != null)
 	player.play_with_profile(c, prof)
 	return p
+
+
+## profile entry -> AnimPlayer.play_with_profile arguments. Module 08.2 opt-in keys (Golden transition profiles only): blend_curve,
+## dest_window (destination start chosen inside [a, b] s by leg-pose match), ground_policy "ground_aware_v3" (continuous correction)
+static func profile_args(p: Dictionary, has_source: bool) -> Dictionary:
+	var gp := String(p.get("ground_policy", "ground_aware"))
+	var o := {"blend_seconds": float(p.get("blend_seconds", 0.15)) if has_source else 0.0,
+		"ground_aware": gp == "ground_aware" or gp == "ground_aware_v3", "phase_match": bool(p.get("phase_match", false))}
+	if p.has("blend_curve"):
+		o["blend_curve"] = String(p["blend_curve"])
+	if p.has("dest_window"):
+		o["dest_window"] = p["dest_window"]
+	if gp == "ground_aware_v3":
+		o["ground_v3"] = true
+	if bool(p.get("phase_sync", false)):
+		o["phase_sync"] = true
+	return o
 
 
 func play_action(player: AnimPlayer, action_id: String, force := false) -> Dictionary:

@@ -540,6 +540,12 @@
     "from": "RESOLVED_PENDING_ACCEPTANCE",
     "to": "PARTIALLY_RESOLVED",
     "evidence": "Module 08.1: penetration <= 2 px kept in 19 transitions x 6 phases (R24); locomotion transitions: raw max step and root pop reduced (run->sprint 145->103 px raw, root pop 15.5->4.0 px); locomotion->action transitions still pop (excess step up to ~45 px, root pop ~20 px: R21 / R23 FAIL) - needs transition-specific poses"
+   },
+   {
+    "module": "08.2",
+    "from": "PARTIALLY_RESOLVED",
+    "to": "PARTIALLY_RESOLVED",
+    "evidence": "Module 08.2 Golden scope (15 transitions, metric V2 unchanged): baked ground-correction envelope + destination pose window + per-transition blends: run->normal_shot excess 44.9 -> 21.9 px / root pop 20.5 -> 10.2 px, run->short_pass 37.7 -> 18.3 / 12.9 -> 10.6, run->idle 20.4 -> 10.6 / 17.7 -> 7.6, run->sprint 16.0 -> 9.7 / 4.0 -> 2.3; still above 3 px (no transition-specific pose sequence); frozen transitions unchanged"
    }
   ]
  },
@@ -620,6 +626,12 @@
     "from": "OPEN",
     "to": "OPEN",
     "evidence": "Module 08.1: 1 / 30 VALIDATED (idle, carried over), 29 NEEDS_REVIEW (visual gaps at neck / elbows dominate; F11/F12 on 13 boundaries; sprint F27); 0 REJECTED"
+   },
+   {
+    "module": "08.2",
+    "from": "OPEN",
+    "to": "OPEN",
+    "evidence": "Module 08.2: Golden Six 0 / 6 VALIDATED (every Class A check passes: contacts, loops, ground, lock, ball contact, parity; remaining = visual validator v3 NEEDS_REVIEW: sock-boot ankle_far gaps, shoulder_far gaps in run / sprint, knee tears beyond the static envelope, rec_unexpected exposure). idle now NEEDS_REVIEW (30 Hz sampling found 1 frame: wrist_far 7 px scattered, largest 1 px). 24 frozen clips unchanged"
    }
   ]
  },
@@ -645,6 +657,12 @@
     "from": "OPEN",
     "to": "PARTIALLY_RESOLVED",
     "evidence": "Module 08.1: hidden reconstruction visibility + texture exposure integrated (diagnostic texture pass, FULL / BATCH, 440 samples); fixtures: neck x2, knee, hip, ankle detected; elbow -175 and spine -60 still missed; interior line-art metric non-discriminating (reported only)"
+   },
+   {
+    "module": "08.2",
+    "from": "PARTIALLY_RESOLVED",
+    "to": "PARTIALLY_RESOLVED",
+    "evidence": "Module 08.2 validator v3: ground-truth fixtures TP 7 / TN 5 / FP 0 / FN 1 (missing line art not detected: boundary_fill measures the anti-aliased rim; hole metric limited to the trunk group; tear detector gates knees only; no verified occlusion fixture)"
    }
   ]
  },
@@ -682,7 +700,7 @@
   "module_to_resolve": "08.x / tooling",
   "severity": "low",
   "issue": "the Module 03.1-06.2 runners write absolute texture paths into mesh_definition*.json and read untracked result folders; in a clean worktree their verify steps fail although nothing changed (isolation itself works: no output leaks into the main tree)",
-  "status": "PARTIALLY_RESOLVED",
+  "status": "RESOLVED_CANDIDATE",
   "history": [
    {
     "module": "08",
@@ -694,11 +712,55 @@
     "from": "OPEN",
     "to": "PARTIALLY_RESOLVED",
     "evidence": "Module 08.1: absolute paths fixed (chain runs in a clone bind-mounted at the project root, mount namespace) and the git-ignored Module 04 debug input restored -> mesh_definition*.json / mesh_coverage_report*.json now byte-identical, regression_verify exit 0 (was 1); runner exit still 1: regression_06_1_outputs byte-checks assembly_validation_report_v2.json (timestamps + run-time frame timings) and leg_near_v3.png.import (Godot uid) - generated environment data the historical criterion does not exempt (criterion left unchanged)"
+   },
+   {
+    "module": "08.2",
+    "from": "PARTIALLY_RESOLVED",
+    "to": "RESOLVED_CANDIDATE",
+    "evidence": "tools/animation_authoring/isolated_regression_082.py + tests/animation/baseline/regression_comparison_policy_v1.json (version 1.1): exit_code_policy_v1 = 0 (tests/animation/results/regression_isolation_082.json). Finding: in 08.1 the historical byte check regression_06_2.py never produced a report inside the clone (git merge-base HEAD main failed: no local main ref) - fixed by recreating the local main ref at the same commit; the script and its criterion are unchanged and still exit 1 (raw runner exit 1, reported next to the policy exit). Its 2 violations (assembly_validation_report_v2.json, leg_near_v3.png.import) are semantically identical under the policy; the full residual diff (8 output mtime timestamps) is archived in review/module08_2/regression_policy_evidence.json. Waiting for owner review of the policy before RESOLVED."
    }
   ],
   "evidence": {
-   "report": "tests/animation/results/regression_isolation_08.json"
+   "report": "tests/animation/results/regression_isolation_082.json",
+   "policy": "tests/animation/baseline/regression_comparison_policy_v1.json",
+   "policy_evidence": "review/module08_2/regression_policy_evidence.json"
   },
   "proposal": "relative paths + tracked baselines in the old runners"
+ },
+ {
+  "id": "TD-35",
+  "area": "animation / visual validation",
+  "module_to_resolve": "08.x (owner decision)",
+  "severity": "medium",
+  "status": "OPEN",
+  "issue": "Visual validator v3 limits: missing-line-art defects not detected (FN), enclosed-hole metric only on the trunk part group (limb loops are natural openings), texture-tear detector proven only for knees (elbows / ankles reported only), no fixture proving occlusion handling",
+  "evidence": "review/module08_2/visual_validator_ground_truth.json",
+  "proposal": "per-part line-art census against the part texture (UV space) and per-part alpha hole test; occlusion fixture from a real game pose",
+  "history": [
+   {
+    "module": "08.2",
+    "from": null,
+    "to": "OPEN",
+    "evidence": "created"
+   }
+  ]
+ },
+ {
+  "id": "TD-36",
+  "area": "animation / Golden Six motion",
+  "module_to_resolve": "08.x (owner decision)",
+  "severity": "low",
+  "status": "OPEN",
+  "issue": "Golden Six residual motion notes: walk near-foot approach reaches the hip production limit ~45 ms before heel strike (thigh clamp: small velocity kink, F11 passes); normal_shot follow-through lower than 08.1 after the independent ball fit (leg vertical at contact); sprint / run knee texture tears at >= 50 deg flexion are accepted-rig limitations (A11 / A20 / A21, TD-16 / TD-22) but visible at source scale",
+  "evidence": "review/module08_2/module08_2_report.md",
+  "proposal": "owner visual review; if required, author a dedicated follow-through key set and a walk approach that stays below the hip limit",
+  "history": [
+   {
+    "module": "08.2",
+    "from": null,
+    "to": "OPEN",
+    "evidence": "created"
+   }
+  ]
  }
 ]

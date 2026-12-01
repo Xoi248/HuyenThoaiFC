@@ -43,6 +43,13 @@ var record_events := false
 const GAMEPLAY_EVENTS := ["ball_contact", "tackle_contact", "block_contact", "header_contact", "catch_contact", "save_contact"]
 var ground_aware := false               # current transition corrects ground contact (08D)
 var contact_priority := true            # keep a foot planted when BOTH clips declare it PLANTED
+var blend_curve := "linear"             # Module 08.2 opt-in (Golden profiles): "smootherstep" crossfade weight
+var ground_v3 := false                  # Module 08.2 opt-in: baked, smoothed ground-correction envelope (no root popping)
+var phase_sync := false                 # Module 08.2 opt-in: loop -> loop blends advance the source at the destination's cycle rate
+var _in_profile := false
+var _genv := PackedFloat32Array()        # Module 08.2 ground_aware_v3: baked correction envelope of the CURRENT transition (cleared at its end)
+var _genv_T := 0.0
+const GENV_N := 48
 var ground_dy := 0.0                    # visual root correction applied this frame (px, character space; negative = up)
 var ground_dy_max := 0.0                # largest |correction| during the current transition (diagnostics)
 var play_serial := 0
@@ -64,6 +71,11 @@ func is_looping() -> bool:
 func play(c: AnimClip, from_start: bool = true, blend_seconds: float = 0.0) -> void:
 	if c == null:
 		return
+	if not _in_profile:              # a plain play() never inherits the options of a previous profiled transition
+		blend_curve = "linear"
+		ground_v3 = false
+		phase_sync = false
+	_genv = PackedFloat32Array()
 	if blend_seconds > 0.0 and clip != null and state in [State.PLAYING, State.PAUSED, State.FINISHED]:
 		from_clip = clip
 		from_time = time
@@ -95,12 +107,98 @@ func play_with_profile(c: AnimClip, profile: Dictionary) -> void:
 		var ps: float = (time / clip.duration) - float(((clip.data.get("metadata", {}) as Dictionary).get("locomotion", {}) as Dictionary).get("contact_phase_near", 0.0))
 		var pt: float = float(((c.data.get("metadata", {}) as Dictionary).get("locomotion", {}) as Dictionary).get("contact_phase_near", 0.0))
 		start = fposmod(ps + pt, 1.0) * c.duration
+	if profile.has("dest_window") and clip != null:
+		start = _best_dest_start(c, profile["dest_window"])
 	ground_aware = bool(profile.get("ground_aware", false))
 	contact_priority = bool(profile.get("contact_priority", true))
+	blend_curve = String(profile.get("blend_curve", "linear"))
+	ground_v3 = bool(profile.get("ground_v3", false))
+	phase_sync = bool(profile.get("phase_sync", false)) and clip != null and clip.looping and c.looping
+	_in_profile = true
 	play(c, start <= 0.0, float(profile.get("blend_seconds", 0.0)))
+	_in_profile = false
+	_genv = PackedFloat32Array()
+	if ground_v3 and from_clip != null and blend_duration > 0.0:
+		_build_ground_env(start if start > 0.0 else 0.0)
 	if start > 0.0:
 		time = start                # no events fire for the skipped part (phase-matched entry)
 		_apply()
+
+
+## Module 08.2 ground_aware_v3: the crossfade's penetration is known in advance (both clips, both start times, speed and blend
+## length are fixed when the transition starts), so the visual-root correction is BAKED for this transition: penetration of the
+## blended pose at GENV_N + 1 instants -> upper envelope (max over +-2 samples) -> two box filters (C1) -> taper to 0 at both ends.
+## The correction used each frame is max(envelope(t), actual penetration): no foot below ground, and no root popping from a max()
+## that switches between feet. Deterministic (pure function of clip data + start state), recomputed by every new transition.
+func _build_ground_env(dest_start: float) -> void:
+	var fc := FootContacts.get_default()
+	var T := blend_duration
+	var raw := PackedFloat32Array()
+	for k in GENV_N + 1:
+		var tau := T * float(k) / float(GENV_N)
+		var rate := (from_clip.duration / clip.duration) if phase_sync and clip.duration > 0.0 else 1.0
+		var ta := _wrap_or_clamp(from_clip, from_time + tau * speed * rate, from_clip.looping)
+		var tb := _wrap_or_clamp(clip, dest_start + tau * speed, clip.looping)
+		var w := tau / T
+		if blend_curve == "smootherstep":
+			w = w * w * w * (w * (w * 6.0 - 15.0) + 10.0)
+		var p := blend_pose(from_clip.evaluate(ta), clip.evaluate(tb), w)
+		raw.append(fc.pose_penetration(_rig, p["rotation"], p["position"]))
+	var env := PackedFloat32Array()
+	env.resize(raw.size())
+	for k in raw.size():
+		var m := 0.0
+		for j in range(maxi(0, k - 2), mini(raw.size(), k + 3)):
+			m = maxf(m, raw[j])
+		env[k] = m
+	for _pass in 2:
+		var sm := PackedFloat32Array()
+		sm.resize(env.size())
+		for k in env.size():
+			var acc := 0.0
+			var n := 0
+			for j in range(maxi(0, k - 3), mini(env.size(), k + 4)):
+				acc += env[j]
+				n += 1
+			sm[k] = acc / float(n)
+		env = sm
+	for k in env.size():
+		var u := float(k) / float(GENV_N)
+		var tp := clampf(minf(u, 1.0 - u) / 0.15, 0.0, 1.0)
+		env[k] *= tp * tp * (3.0 - 2.0 * tp)
+	_genv = env
+	_genv_T = T
+
+
+func _genv_at(tau: float) -> float:
+	if _genv.is_empty() or _genv_T <= 0.0:
+		return 0.0
+	var x := clampf(tau / _genv_T, 0.0, 1.0) * float(GENV_N)
+	var i := mini(int(floor(x)), GENV_N - 1)
+	return lerpf(_genv[i], _genv[i + 1], x - float(i))
+
+
+## Module 08.2 destination pose selection: the destination start time inside window [a, b] (s) whose LEG pose is closest to the
+## current (source) pose - an action entered from locomotion starts where its legs already match (no forced snap of the stride into the
+## standing anticipation pose). Events before the chosen start are not dispatched (same rule as a phase-matched entry); the
+## gameplay-equivalent event of the action (ball contact) always lies after the window (profile contract, test G21/G38).
+func _best_dest_start(c: AnimClip, win: Variant) -> float:
+	var w: Array = win
+	var cur := current_pose()["rotation"] as Dictionary
+	var best := float(w[0])
+	var best_d := INF
+	var n := 24
+	for k in n + 1:
+		var t := lerpf(float(w[0]), float(w[1]), float(k) / float(n))
+		var r: Dictionary = c.evaluate(t)["rotation"]
+		var dsum := 0.0
+		for b: String in ["thigh_near", "shin_near", "foot_near", "thigh_far", "shin_far", "foot_far"]:
+			var dd := float(r.get(b, 0.0)) - float(cur.get(b, 0.0))
+			dsum += dd * dd
+		if dsum < best_d - 1e-9:
+			best_d = dsum
+			best = t
+	return best
 
 
 ## interrupt policy (presentation only - the match simulation always wins): returns {"allowed", "reason", "phase"}
@@ -194,9 +292,12 @@ func advance(delta: float) -> void:
 	var dt := delta * speed
 	if from_clip != null:
 		blend_elapsed += delta
-		from_time = _wrap_or_clamp(from_clip, from_time + dt, from_clip.looping)
+		# phase_sync: both cycles keep the SAME normalized phase during the crossfade (feet stay in step; Module 08.2 locomotion)
+		var dt_from := dt * (from_clip.duration / clip.duration) if phase_sync and clip.duration > 0.0 else dt
+		from_time = _wrap_or_clamp(from_clip, from_time + dt_from, from_clip.looping)
 		if blend_elapsed >= blend_duration:
 			from_clip = null
+			_genv = PackedFloat32Array()
 	var t1 := time + dt
 	var dur := clip.duration
 	if is_looping():
@@ -250,6 +351,8 @@ func current_pose() -> Dictionary:
 	var p := clip.evaluate(time)
 	if from_clip != null and blend_duration > 0.0:
 		var w := clampf(blend_elapsed / blend_duration, 0.0, 1.0)
+		if blend_curve == "smootherstep":          # Module 08.2 opt-in: C2 weight (no velocity step at blend start / end)
+			w = w * w * w * (w * (w * 6.0 - 15.0) + 10.0)
 		var a := from_clip.evaluate(from_time)
 		p = blend_pose(a, p, w)
 	return p
@@ -307,7 +410,9 @@ func _ground_correct(rot: Dictionary, pos: Dictionary) -> void:
 		pen = maxf(pen, float(smp[s]["penetration_px"]))
 		clear_min = minf(clear_min, float(smp[s]["clearance_px"]))
 	var dy := -pen
-	if pen <= 0.0 and contact_priority:
+	if ground_v3 and not _genv.is_empty():
+		dy = -maxf(_genv_at(blend_elapsed), pen)
+	if pen <= 0.0 and contact_priority and not ground_v3:
 		var want := 1e20
 		for s: String in FootContacts.SIDES:
 			if FootContacts.declared(clip, s, time) == "PLANTED" and FootContacts.declared(from_clip, s, from_time) == "PLANTED":

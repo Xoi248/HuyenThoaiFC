@@ -1,0 +1,35 @@
+{
+ "module": "08.2",
+ "kick_probe_v3_identical": true,
+ "kick_probe_v3_support_lock_px": 2.0,
+ "kick_probe_v3_world_slide_px": 0.144,
+ "kick_probe_v3_penetration_px": 0.01,
+ "module08_1_reference": {
+  "module07_kick_probe": {
+   "penetration_px": 0.638,
+   "support_lock_error_px": 33.489,
+   "world_slide_px": 4.697,
+   "unreachable": 0,
+   "limit_reached": 0,
+   "f11_f12_failing_boundaries": 0
+  },
+  "module08_baseline_kick_probe_v2": {
+   "penetration_px": 0.126,
+   "support_lock_error_px": 3.0,
+   "world_slide_px": 0.753,
+   "unreachable": 0,
+   "limit_reached": 0,
+   "f11_f12_failing_boundaries": 1
+  },
+  "module08_kick_probe_v2": {
+   "penetration_px": 0.01,
+   "support_lock_error_px": 2.0,
+   "world_slide_px": 0.144,
+   "unreachable": 0,
+   "limit_reached": 0,
+   "f11_f12_failing_boundaries": 1
+  }
+ },
+ "normal_shot_support_lock_px": null,
+ "rule": "the 08.1 kick probe (support foot planted the whole clip) regenerated with the 08.2 code: byte-identical clip -> the 2.0 px support lock / 0.144 px slide / 0.01 px penetration result is kept"
+}

@@ -36,6 +36,16 @@ if V2:
               "per_clip": ROOT / "review/module08_1/per_clip_metrics.json", "visual": RES / "visual_v2/visual_validation_v2.json",
               "visual_fx": RES / "visual_v2/visual_fixtures_v2.json", "iso": RES / "regression_isolation_081.json",
               "out": RES / "m081/football_python_tests_v2.json", "suite": "Module 08 python tests re-run on the Module 08.1 candidate (v2)"})
+V3 = _os.environ.get("FOOTBALL_LIB_VERSION") == "3"
+if V3:      # Module 08.2: the SAME tests on the v3 registry; per-clip evidence comes from the directory of the clip's version
+    V2 = True
+    FB = RES / "football_v2"          # kick probe (byte-identical in 08.2, review/module08_2/foot_lock_regression.json), frozen exports
+    REG = ROOT / "assets/animations/registry/football_animation_registry_v3.json"
+    P.update({"godot": RES / "m082/football_godot_tests_v3.json", "specs": ROOT / "assets/animations/football_v3/motion_specifications_v3.json",
+              "per_clip": ROOT / "review/module08_2/per_clip_metrics_gate.json", "visual": RES / "visual_v3/visual_validation_v3_library.json",
+              "visual_fx": RES / "visual_v2/visual_fixtures_v2.json", "iso": RES / "regression_isolation_082.json",
+              "batch": RES / "football_v3/batch_report_library.json",
+              "out": RES / "m082/football_python_tests_v3.json", "suite": "Module 08 python tests re-run on the Module 08.2 candidate (v3 registry)"})
 results = []
 
 
@@ -166,6 +176,10 @@ def main():
     specs = {s["motion_id"]: s for s in json.loads(P["specs"].read_text())["motions"]}
     if V2:      # carried-over clips (idle) keep their Module 08 spec
         specs = {**{s["motion_id"]: s for s in json.loads((ROOT / "assets/animations/football/motion_specifications.json").read_text())["motions"]}, **specs}
+    if V3:      # frozen clips keep their Module 08.1 spec, Golden clips use v3
+        specs = {**{s["motion_id"]: s for s in json.loads((ROOT / "assets/animations/football/motion_specifications.json").read_text())["motions"]},
+                 **{s["motion_id"]: s for s in json.loads((ROOT / "assets/animations/football_v2/motion_specifications_v2.json").read_text())["motions"]},
+                 **{s["motion_id"]: s for s in json.loads(P["specs"].read_text())["motions"]}}
     regen = {}
     for i in ("short_pass", "landing"):
         g = M.generate_clip(specs[i], rig)
@@ -175,8 +189,12 @@ def main():
         "spec_sha256 matches its current spec", all(regen.values()) and spec_link, {"regenerated_identical": regen, "spec_links_ok": spec_link})
     rec("F25", "canonical serialization: dumps(load(file)) == file for all 30 clips", all(A.dumps(c) == (ROOT / ents[i]["source_clip"]).read_text() for i, c in clips.items()))
     # ---- F26 runtime export
-    ex = {i: (jl(FB / f"{i}.export.json") or jl(RES / "football" / f"{i}.export.json") or {}).get("status", "MISSING") for i in clips}
-    exd = {i: (jl(FB / f"{i}.export.json") or jl(RES / "football" / f"{i}.export.json") or {}).get("max_rotation_diff_deg") for i in clips}
+    def _ex(i):
+        if V3 and ents[i].get("version") == 3:
+            return jl(RES / "football_v3" / f"{i}.export.json")
+        return jl(FB / f"{i}.export.json") or jl(RES / "football" / f"{i}.export.json")
+    ex = {i: (_ex(i) or {}).get("status", "MISSING") for i in clips}
+    exd = {i: (_ex(i) or {}).get("max_rotation_diff_deg") for i in clips}
     rec("F26", f"runtime export: 30 Godot Animation resources, AnimationPlayer vs AnimPlayer parity (max {max([v for v in exd.values() if v is not None] or [0]):.3f} deg), events match",
         all(v == "PASS" for v in ex.values()), ex)
     # ---- F27 loops
@@ -263,7 +281,7 @@ def main():
     gm = C.measure(g, rig, 4, 0.0)
     rec("F55", f"AI authoring API: a new motion spec (not in the library) -> canonical clip by code, validator {v['status']}, penetration {gm['max_penetration_px']} px",
         v["status"] in ("VALIDATED", "NEEDS_REVIEW") and gm["max_penetration_px"] <= 2.0, {"validation": v["status"], "warnings": [w["code"] for w in v["warnings"]]})
-    bl = jl(FB / "batch_report.json")
+    bl = jl(P["batch"]) if "batch" in P else jl(FB / "batch_report.json")
     rec("F56", "headless generation: the whole library is built by football_library.py build (no GUI, no manual key) and exported by the Godot batch",
         bl is not None and len(bl.get("results", [])) == 30, {"batch_status": (bl or {}).get("status")})
     rec("F57", f"batch validation: Godot batch over 30 clips (validate + evaluate + export) status {(bl or {}).get('status')}",

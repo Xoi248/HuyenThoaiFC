@@ -96,3 +96,10 @@ annotated tag `module-<id>-accepted` after acceptance, rollback with `git checko
 * Solver tiep xuc v2: `docs/animation/CONTACT_CONTINUITY_V2.md`. Validator v2: `docs/animation/ANIMATION_VALIDATION_GUIDE.md`.
 * Chay kiem chung: `./run_module08_1_verification.sh --all` (hoac `--audit --contact --library --visual --tests --regression --benchmark --render --package`).
 * Bao cao: `review/module08_1/module08_1_report.md`, tieu chi: `review/module08_1/acceptance_report.json`.
+
+## Module 08.2 - Golden Motion Quality Gate (candidate, chua nghiem thu)
+
+* Chi Golden Six: registry `assets/animations/registry/football_animation_registry_v3.json` (Godot doc v3 mac dinh; `--football-registry=v1|v2|v3`).
+  5 clip Golden moi trong `assets/animations/football_v3/`; idle (v1) va 24 clip + gk_recover (v2) dong bang, byte-identical.
+* Ky thuat: `docs/animation/GOLDEN_GATE_08_2.md`. Chay: `./run_module08_2_verification.sh --all`.
+* Bao cao: `review/module08_2/module08_2_report.md`, tieu chi: `review/module08_2/acceptance_report.json`.

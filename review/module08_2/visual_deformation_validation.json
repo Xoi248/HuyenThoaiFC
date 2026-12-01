@@ -1,0 +1,798 @@
+{
+ "metric_version": "visual_metrics_v3 (Module 08.2) / v3.1 hole metric per part group (merge-time)",
+ "clips": {
+  "idle": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_status": "PASS",
+   "tear_status": "PASS",
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 61,
+    "NEEDS_REVIEW": 1,
+    "REJECTED": 0
+   },
+   "max": {
+    "enclosed_hole_excess_px": 0,
+    "excess_px": 16,
+    "largest_component_px": 13,
+    "outline_breaks": 0,
+    "rec_unexpected_excess": 15,
+    "interior_outline_excess": 193,
+    "boundary_fill_excess": 47,
+    "tear_branch_excess": 7
+   },
+   "worst_frame": {
+    "t": 0.466667,
+    "why": "frame_30hz",
+    "frame_png": "idle__014__full",
+    "diag_png": "idle__014__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "elbow_near": {
+      "gap_px": 32,
+      "excess_px": 6,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "wrist_far": {
+      "gap_px": 16,
+      "excess_px": 7,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 2,
+     "interior_outline_excess": 144,
+     "boundary_fill_excess": 46
+    },
+    "tears": {
+     "knee_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": -4.31
+     },
+     "knee_far": {
+      "branch_excess": 0,
+      "angle_anat_deg": 10.07
+     },
+     "elbow_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": 13.97,
+      "status": "REPORTED_ONLY"
+     },
+     "elbow_far": {
+      "branch_excess": 4,
+      "angle_anat_deg": 15.97,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": -1.85,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_far": {
+      "branch_excess": 1,
+      "angle_anat_deg": 4.02,
+      "status": "REPORTED_ONLY"
+     }
+    }
+   },
+   "coverage": {
+    "duration_s": 2.0,
+    "visual_samples": 62,
+    "largest_unsampled_interval_s": 0.0333,
+    "frames_30hz": 61,
+    "contact_boundary_samples": 0,
+    "adaptive_subframes": 0,
+    "loop": true,
+    "method": "1/30 s frames + contact edges + events + phase starts + loop seam + adaptive midpoints (ankle > 20 px/frame)"
+   },
+   "joint_counts": {
+    "elbow_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 48
+    },
+    "elbow_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 49
+    },
+    "shoulder_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 22
+    },
+    "wrist_far": {
+     "NEEDS_REVIEW": 1
+    },
+    "neck": {
+     "ACCEPTED_BASELINE_LIMITATION": 1
+    }
+   }
+  },
+  "walk": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_status": "NEEDS_REVIEW",
+   "tear_status": "NEEDS_REVIEW",
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 17,
+    "NEEDS_REVIEW": 37,
+    "REJECTED": 0
+   },
+   "max": {
+    "enclosed_hole_excess_px": 0,
+    "excess_px": 30,
+    "largest_component_px": 26,
+    "outline_breaks": 1,
+    "rec_unexpected_excess": 79,
+    "interior_outline_excess": 369,
+    "boundary_fill_excess": 101,
+    "tear_branch_excess": 13
+   },
+   "worst_frame": {
+    "t": 0.116667,
+    "why": "adaptive_subframe (48 px / frame)",
+    "frame_png": "walk__006__full",
+    "diag_png": "walk__006__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "elbow_near": {
+      "gap_px": 38,
+      "excess_px": 12,
+      "largest_component_px": 6,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 20,
+      "excess_px": 13,
+      "largest_component_px": 0,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 19,
+      "excess_px": 6,
+      "largest_component_px": 11,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_far": {
+      "gap_px": 28,
+      "excess_px": 28,
+      "largest_component_px": 26,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 36,
+     "interior_outline_excess": -1746,
+     "boundary_fill_excess": 65
+    },
+    "tears": {
+     "knee_near": {
+      "branch_excess": 2,
+      "angle_anat_deg": 31.86
+     },
+     "knee_far": {
+      "branch_excess": 7,
+      "angle_anat_deg": 65.66,
+      "static_envelope": 5.13,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": 22.62,
+      "status": "REPORTED_ONLY"
+     },
+     "elbow_far": {
+      "branch_excess": 2,
+      "angle_anat_deg": 18.0,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": 4.54,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_far": {
+      "branch_excess": -3,
+      "angle_anat_deg": -5.34,
+      "status": "REPORTED_ONLY"
+     }
+    }
+   },
+   "coverage": {
+    "duration_s": 1.0,
+    "visual_samples": 54,
+    "largest_unsampled_interval_s": 0.0333,
+    "frames_30hz": 31,
+    "contact_boundary_samples": 4,
+    "adaptive_subframes": 17,
+    "loop": true,
+    "method": "1/30 s frames + contact edges + events + phase starts + loop seam + adaptive midpoints (ankle > 20 px/frame)"
+   },
+   "joint_counts": {
+    "shoulder_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 38
+    },
+    "elbow_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 39
+    },
+    "elbow_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 48
+    },
+    "knee_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 21,
+     "NEEDS_REVIEW": 7
+    },
+    "ankle_far": {
+     "NEEDS_REVIEW": 17
+    },
+    "knee_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 15
+    },
+    "wrist_far": {
+     "NEEDS_REVIEW": 1
+    }
+   }
+  },
+  "run": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_status": "NEEDS_REVIEW",
+   "tear_status": "NEEDS_REVIEW",
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 46,
+    "REJECTED": 0
+   },
+   "max": {
+    "enclosed_hole_excess_px": 0,
+    "excess_px": 50,
+    "largest_component_px": 57,
+    "outline_breaks": 2,
+    "rec_unexpected_excess": 99,
+    "interior_outline_excess": -59,
+    "boundary_fill_excess": 91,
+    "tear_branch_excess": 21
+   },
+   "worst_frame": {
+    "t": 0.416667,
+    "why": "adaptive_subframe (24 px / frame)",
+    "frame_png": "run__025__full",
+    "diag_png": "run__025__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "shoulder_far": {
+      "gap_px": 18,
+      "excess_px": 8,
+      "largest_component_px": 5,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "elbow_near": {
+      "gap_px": 44,
+      "excess_px": 18,
+      "largest_component_px": 9,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 33,
+      "excess_px": 26,
+      "largest_component_px": 14,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 63,
+      "excess_px": 50,
+      "largest_component_px": 57,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "ankle_far": {
+      "gap_px": 25,
+      "excess_px": 24,
+      "largest_component_px": 10,
+      "outline_components": 2,
+      "outline_breaks": 1,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 46,
+     "interior_outline_excess": -374,
+     "boundary_fill_excess": 50
+    },
+    "tears": {
+     "knee_near": {
+      "branch_excess": 12,
+      "angle_anat_deg": 71.14,
+      "static_envelope": 7.46,
+      "status": "NEEDS_REVIEW"
+     },
+     "knee_far": {
+      "branch_excess": 1,
+      "angle_anat_deg": 44.32
+     },
+     "elbow_near": {
+      "branch_excess": 7,
+      "angle_anat_deg": 72.0,
+      "status": "REPORTED_ONLY"
+     },
+     "elbow_far": {
+      "branch_excess": 4,
+      "angle_anat_deg": 72.0,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": -3.66,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_far": {
+      "branch_excess": 1,
+      "angle_anat_deg": 20.0,
+      "status": "REPORTED_ONLY"
+     }
+    }
+   },
+   "coverage": {
+    "duration_s": 0.7,
+    "visual_samples": 46,
+    "largest_unsampled_interval_s": 0.024,
+    "frames_30hz": 22,
+    "contact_boundary_samples": 3,
+    "adaptive_subframes": 18,
+    "loop": true,
+    "method": "1/30 s frames + contact edges + events + phase starts + loop seam + adaptive midpoints (ankle > 20 px/frame)"
+   },
+   "joint_counts": {
+    "shoulder_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 20,
+     "NEEDS_REVIEW": 26
+    },
+    "elbow_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 46
+    },
+    "elbow_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 46
+    },
+    "knee_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 16,
+     "NEEDS_REVIEW": 3
+    },
+    "knee_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 24,
+     "NEEDS_REVIEW": 9
+    },
+    "ankle_far": {
+     "NEEDS_REVIEW": 24
+    },
+    "wrist_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 1,
+     "NEEDS_REVIEW": 1
+    }
+   }
+  },
+  "sprint": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_status": "NEEDS_REVIEW",
+   "tear_status": "NEEDS_REVIEW",
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 1,
+    "NEEDS_REVIEW": 38,
+    "REJECTED": 0
+   },
+   "max": {
+    "enclosed_hole_excess_px": 0,
+    "excess_px": 34,
+    "largest_component_px": 25,
+    "outline_breaks": 2,
+    "rec_unexpected_excess": 96,
+    "interior_outline_excess": 126,
+    "boundary_fill_excess": 101,
+    "tear_branch_excess": 24
+   },
+   "worst_frame": {
+    "t": 0.233333,
+    "why": "frame_30hz",
+    "frame_png": "sprint__017__full",
+    "diag_png": "sprint__017__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "shoulder_far": {
+      "gap_px": 26,
+      "excess_px": 16,
+      "largest_component_px": 6,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "elbow_near": {
+      "gap_px": 42,
+      "excess_px": 16,
+      "largest_component_px": 7,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 41,
+      "excess_px": 34,
+      "largest_component_px": 25,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 13,
+      "excess_px": 12,
+      "largest_component_px": 9,
+      "outline_components": 2,
+      "outline_breaks": 1,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 79,
+     "interior_outline_excess": -133,
+     "boundary_fill_excess": 16
+    },
+    "tears": {
+     "knee_near": {
+      "branch_excess": 23,
+      "angle_anat_deg": 99.48,
+      "static_envelope": 12.84,
+      "status": "NEEDS_REVIEW"
+     },
+     "knee_far": {
+      "branch_excess": 2,
+      "angle_anat_deg": 30.38
+     },
+     "elbow_near": {
+      "branch_excess": 1,
+      "angle_anat_deg": 72.0,
+      "status": "REPORTED_ONLY"
+     },
+     "elbow_far": {
+      "branch_excess": -4,
+      "angle_anat_deg": 72.0,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": -16.99,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_far": {
+      "branch_excess": 1,
+      "angle_anat_deg": 16.49,
+      "status": "REPORTED_ONLY"
+     }
+    }
+   },
+   "coverage": {
+    "duration_s": 0.52,
+    "visual_samples": 39,
+    "largest_unsampled_interval_s": 0.0167,
+    "frames_30hz": 16,
+    "contact_boundary_samples": 4,
+    "adaptive_subframes": 16,
+    "loop": true,
+    "method": "1/30 s frames + contact edges + events + phase starts + loop seam + adaptive midpoints (ankle > 20 px/frame)"
+   },
+   "joint_counts": {
+    "shoulder_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 15,
+     "NEEDS_REVIEW": 24
+    },
+    "elbow_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 38
+    },
+    "elbow_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 39
+    },
+    "knee_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 9
+    },
+    "knee_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 23,
+     "NEEDS_REVIEW": 4
+    },
+    "ankle_far": {
+     "NEEDS_REVIEW": 17
+    },
+    "wrist_far": {
+     "NEEDS_REVIEW": 1
+    }
+   }
+  },
+  "short_pass": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_status": "NEEDS_REVIEW",
+   "tear_status": "ACCEPTED_BASELINE_LIMITATION",
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 9,
+    "NEEDS_REVIEW": 29,
+    "REJECTED": 0
+   },
+   "max": {
+    "enclosed_hole_excess_px": 0,
+    "excess_px": 44,
+    "largest_component_px": 33,
+    "outline_breaks": 0,
+    "rec_unexpected_excess": 59,
+    "interior_outline_excess": 447,
+    "boundary_fill_excess": 112,
+    "tear_branch_excess": 9
+   },
+   "worst_frame": {
+    "t": 0.316667,
+    "why": "adaptive_subframe (83 px / frame)",
+    "frame_png": "short_pass__017__full",
+    "diag_png": "short_pass__017__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "shoulder_far": {
+      "gap_px": 17,
+      "excess_px": 7,
+      "largest_component_px": 0,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 35,
+      "excess_px": 9,
+      "largest_component_px": 5,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 42,
+      "excess_px": 35,
+      "largest_component_px": 33,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 19,
+      "excess_px": 6,
+      "largest_component_px": 6,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 53,
+     "interior_outline_excess": 154,
+     "boundary_fill_excess": 107
+    },
+    "tears": {
+     "knee_near": {
+      "branch_excess": 1,
+      "angle_anat_deg": 51.81
+     },
+     "knee_far": {
+      "branch_excess": 2,
+      "angle_anat_deg": 23.2
+     },
+     "elbow_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": 35.82,
+      "status": "REPORTED_ONLY"
+     },
+     "elbow_far": {
+      "branch_excess": 5,
+      "angle_anat_deg": 53.64,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": -5.63,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_far": {
+      "branch_excess": 1,
+      "angle_anat_deg": 5.11,
+      "status": "REPORTED_ONLY"
+     }
+    }
+   },
+   "coverage": {
+    "duration_s": 0.652,
+    "visual_samples": 38,
+    "largest_unsampled_interval_s": 0.0333,
+    "frames_30hz": 20,
+    "contact_boundary_samples": 5,
+    "adaptive_subframes": 9,
+    "loop": false,
+    "method": "1/30 s frames + contact edges + events + phase starts + loop seam + adaptive midpoints (ankle > 20 px/frame)"
+   },
+   "joint_counts": {
+    "elbow_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 33
+    },
+    "elbow_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 35
+    },
+    "knee_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 11
+    },
+    "ankle_far": {
+     "NEEDS_REVIEW": 3
+    },
+    "shoulder_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 16
+    },
+    "neck": {
+     "ACCEPTED_BASELINE_LIMITATION": 11
+    }
+   }
+  },
+  "normal_shot": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_status": "NEEDS_REVIEW",
+   "tear_status": "NEEDS_REVIEW",
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 7,
+    "NEEDS_REVIEW": 34,
+    "REJECTED": 0
+   },
+   "max": {
+    "enclosed_hole_excess_px": 0,
+    "excess_px": 44,
+    "largest_component_px": 50,
+    "outline_breaks": 1,
+    "rec_unexpected_excess": 96,
+    "interior_outline_excess": 496,
+    "boundary_fill_excess": 130,
+    "tear_branch_excess": 15
+   },
+   "worst_frame": {
+    "t": 0.25,
+    "why": "adaptive_subframe (141 px / frame)",
+    "frame_png": "normal_shot__014__full",
+    "diag_png": "normal_shot__014__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 41,
+      "excess_px": 0,
+      "largest_component_px": 10,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "shoulder_far": {
+      "gap_px": 17,
+      "excess_px": 7,
+      "largest_component_px": 4,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 39,
+      "excess_px": 13,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 43,
+      "excess_px": 36,
+      "largest_component_px": 21,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 57,
+      "excess_px": 44,
+      "largest_component_px": 50,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 76,
+     "interior_outline_excess": -20,
+     "boundary_fill_excess": 120
+    },
+    "tears": {
+     "knee_near": {
+      "branch_excess": 8,
+      "angle_anat_deg": 73.29,
+      "static_envelope": 8.32,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_far": {
+      "branch_excess": 0,
+      "angle_anat_deg": 17.64
+     },
+     "elbow_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": 32.97,
+      "status": "REPORTED_ONLY"
+     },
+     "elbow_far": {
+      "branch_excess": 4,
+      "angle_anat_deg": 51.69,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_near": {
+      "branch_excess": 0,
+      "angle_anat_deg": 11.86,
+      "status": "REPORTED_ONLY"
+     },
+     "ankle_far": {
+      "branch_excess": -2,
+      "angle_anat_deg": 2.03,
+      "status": "REPORTED_ONLY"
+     }
+    }
+   },
+   "coverage": {
+    "duration_s": 0.72,
+    "visual_samples": 41,
+    "largest_unsampled_interval_s": 0.0333,
+    "frames_30hz": 22,
+    "contact_boundary_samples": 5,
+    "adaptive_subframes": 10,
+    "loop": false,
+    "method": "1/30 s frames + contact edges + events + phase starts + loop seam + adaptive midpoints (ankle > 20 px/frame)"
+   },
+   "joint_counts": {
+    "elbow_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 35
+    },
+    "elbow_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 40
+    },
+    "shoulder_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 20
+    },
+    "ankle_far": {
+     "NEEDS_REVIEW": 6
+    },
+    "knee_far": {
+     "ACCEPTED_BASELINE_LIMITATION": 2
+    },
+    "knee_near": {
+     "ACCEPTED_BASELINE_LIMITATION": 9,
+     "NEEDS_REVIEW": 1
+    },
+    "neck": {
+     "ACCEPTED_BASELINE_LIMITATION": 12
+    }
+   }
+  }
+ }
+}

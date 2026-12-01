@@ -1,0 +1,94 @@
+{
+ "module": "08.2 Golden Motion Quality Gate",
+ "scope": "Golden Six only - NOT a full-library or Module 08 acceptance",
+ "criteria": {
+  "A01": {
+   "name": "Base Rig integrity 47/47",
+   "status": "PASS"
+  },
+  "A02": {
+   "name": "25 frozen clips not regenerated / changed",
+   "status": "PASS"
+  },
+  "A03": {
+   "name": "rest pose 0 px",
+   "status": "PASS"
+  },
+  "A04": {
+   "name": "contact acquisition Golden subset",
+   "status": "PASS"
+  },
+  "A05": {
+   "name": "contact release Golden subset",
+   "status": "PASS"
+  },
+  "A06": {
+   "name": "loop velocity Golden + sprint F27",
+   "status": "PASS"
+  },
+  "A07": {
+   "name": "ground penetration <= 2 px",
+   "status": "PASS"
+  },
+  "A08": {
+   "name": "foot lock <= 5 px",
+   "status": "PASS"
+  },
+  "A09": {
+   "name": "transition quality (no serious discontinuity / popping)",
+   "status": "FAIL"
+  },
+  "A10": {
+   "name": "visual validator: ground truth fixtures + negative tests",
+   "status": "NEEDS_REVIEW"
+  },
+  "A11": {
+   "name": "geometry: no production violation",
+   "status": "PASS"
+  },
+  "A12": {
+   "name": "ball contact independent target",
+   "status": "PASS"
+  },
+  "A13": {
+   "name": "Golden Six: 6 reports, target 6/6 VALIDATED",
+   "status": "NEEDS_REVIEW"
+  },
+  "A14": {
+   "name": "runtime parity",
+   "status": "PASS"
+  },
+  "A15": {
+   "name": "22 characters independent",
+   "status": "PASS"
+  },
+  "A16": {
+   "name": "logical position unchanged",
+   "status": "PASS"
+  },
+  "A17": {
+   "name": "isolated regression runner exit 0",
+   "status": "PASS"
+  },
+  "A18": {
+   "name": "evidence: code, data, lossless images, GIFs",
+   "status": "PASS"
+  }
+ },
+ "counts": {
+  "PASS": 15,
+  "FAIL": 1,
+  "NEEDS_REVIEW": 2
+ },
+ "golden_six": {
+  "idle": "NEEDS_REVIEW",
+  "walk": "NEEDS_REVIEW",
+  "run": "NEEDS_REVIEW",
+  "sprint": "NEEDS_REVIEW",
+  "short_pass": "NEEDS_REVIEW",
+  "normal_shot": "NEEDS_REVIEW"
+ },
+ "golden_validated": 0,
+ "approved": 0,
+ "user_visual_approval": "NOT GRANTED (pending owner review)"
+}

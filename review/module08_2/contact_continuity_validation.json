@@ -1,0 +1,2329 @@
+{
+ "module": "08.2",
+ "metric": "F11/F12 verbatim (25 ankle samples at 1/240 s, snap > max(3 px, 2.5 x median)) + boundary_v1 (left/right limits, velocity / acceleration, max step at 1/30..1/480 s, classification) - golden_metrics.py",
+ "scope_rule": "Group A = Golden Six boundaries (mandatory target 08.2); Group B = 24 frozen main clips (reported, not fixed); gk_recover reported separately (supporting). Global F11/F12 PASS only if every main-library boundary passes.",
+ "global_f11_f12": {
+  "v1": {
+   "boundaries": 91,
+   "acquire": 43,
+   "release": 48,
+   "f11_fail": 27,
+   "f12_fail": 24,
+   "f11_pass": false,
+   "f12_pass": false,
+   "f11_worst": [
+    126.027,
+    "run",
+    0.525
+   ],
+   "f12_worst": [
+    99.144,
+    "gk_dive",
+    0.12
+   ],
+   "true_discontinuities": 17,
+   "max_position_jump_px": 4.4223,
+   "max_ground_penetration_px": 0.5575,
+   "failing": [
+    {
+     "animation_id": "walk",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 24.272,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "walk",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.75,
+     "snap_px": 45.394,
+     "threshold_px": 3.15,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "walk",
+     "edge": "release",
+     "side": "far",
+     "t": 0.35,
+     "snap_px": 4.359,
+     "threshold_px": 7.488,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.175,
+     "snap_px": 115.228,
+     "threshold_px": 10.828,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.525,
+     "snap_px": 126.027,
+     "threshold_px": 6.498,
+     "classes": [
+      "ROOT_POP"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "release",
+     "side": "far",
+     "t": 0.7,
+     "snap_px": 66.111,
+     "threshold_px": 7.967,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0,
+     "snap_px": 66.111,
+     "threshold_px": 7.967,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "release",
+     "side": "far",
+     "t": 0.049,
+     "snap_px": 64.041,
+     "threshold_px": 12.665,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "sprint",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.13,
+     "snap_px": 104.751,
+     "threshold_px": 14.52,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "sprint",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.39,
+     "snap_px": 77.447,
+     "threshold_px": 10.95,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "sprint",
+     "edge": "release",
+     "side": "far",
+     "t": 0.52,
+     "snap_px": 58.754,
+     "threshold_px": 23.345,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "sprint",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0,
+     "snap_px": 58.754,
+     "threshold_px": 23.345,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "sprint",
+     "edge": "release",
+     "side": "far",
+     "t": 0.0052,
+     "snap_px": 62.107,
+     "threshold_px": 24.602,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "run_start",
+     "edge": "release",
+     "side": "near",
+     "t": 0.306,
+     "snap_px": 22.207,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "dribble_run",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.185,
+     "snap_px": 65.108,
+     "threshold_px": 10.008,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "dribble_run",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.555,
+     "snap_px": 74.005,
+     "threshold_px": 5.11,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_run",
+     "edge": "release",
+     "side": "far",
+     "t": 0.74,
+     "snap_px": 37.102,
+     "threshold_px": 6.67,
+     "classes": [
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_run",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0,
+     "snap_px": 37.102,
+     "threshold_px": 6.67,
+     "classes": [
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_run",
+     "edge": "release",
+     "side": "far",
+     "t": 0.0814,
+     "snap_px": 64.267,
+     "threshold_px": 15.342,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "receive_ball",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.4,
+     "snap_px": 1.49,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.11,
+     "snap_px": 24.458,
+     "threshold_px": 11.27,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "release",
+     "side": "near",
+     "t": 0.0396,
+     "snap_px": 14.717,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "release",
+     "side": "far",
+     "t": 0.033,
+     "snap_px": 43.261,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "release",
+     "side": "near",
+     "t": 0.0672,
+     "snap_px": 3.557,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 9.895,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "normal_shot",
+     "edge": "release",
+     "side": "near",
+     "t": 0.05616,
+     "snap_px": 22.355,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "normal_shot",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.6048,
+     "snap_px": 4.786,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "normal_shot",
+     "edge": "release",
+     "side": "far",
+     "t": 0.0468,
+     "snap_px": 41.515,
+     "threshold_px": 4.02,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "power_shot",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.288,
+     "snap_px": 17.3,
+     "threshold_px": 13.062,
+     "classes": [
+      "POSITION_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "power_shot",
+     "edge": "release",
+     "side": "near",
+     "t": 0.09216,
+     "snap_px": 7.204,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "power_shot",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.8448,
+     "snap_px": 3.534,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "standing_tackle",
+     "edge": "release",
+     "side": "near",
+     "t": 0.108,
+     "snap_px": 13.033,
+     "threshold_px": 3.25,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "standing_tackle",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.528,
+     "snap_px": 3.091,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "landing",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.0576,
+     "snap_px": 7.712,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "landing",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0576,
+     "snap_px": 9.555,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 4.562,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.75,
+     "snap_px": 118.403,
+     "threshold_px": 3.252,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "release",
+     "side": "far",
+     "t": 0.35,
+     "snap_px": 26.036,
+     "threshold_px": 4.5,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "turn_with_ball",
+     "edge": "release",
+     "side": "near",
+     "t": 0.06,
+     "snap_px": 10.875,
+     "threshold_px": 7.73,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.1008,
+     "snap_px": 34.249,
+     "threshold_px": 10.723,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "release",
+     "side": "near",
+     "t": 0.0336,
+     "snap_px": 20.156,
+     "threshold_px": 4.38,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.4368,
+     "snap_px": 3.639,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "release",
+     "side": "far",
+     "t": 0.028,
+     "snap_px": 27.974,
+     "threshold_px": 6.627,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "volley",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.176,
+     "snap_px": 11.309,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "volley",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 6.619,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "release",
+     "side": "near",
+     "t": 0.12,
+     "snap_px": 45.285,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "release",
+     "side": "far",
+     "t": 0.18,
+     "snap_px": 89.888,
+     "threshold_px": 12.138,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.9,
+     "snap_px": 52.804,
+     "threshold_px": 26.595,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.92,
+     "snap_px": 62.831,
+     "threshold_px": 6.518,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "header",
+     "edge": "release",
+     "side": "near",
+     "t": 0.2592,
+     "snap_px": 18.66,
+     "threshold_px": 11.527,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "header",
+     "edge": "release",
+     "side": "far",
+     "t": 0.2592,
+     "snap_px": 25.009,
+     "threshold_px": 15.252,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "gk_dive",
+     "edge": "release",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 16.982,
+     "threshold_px": 15.828,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP"
+     ]
+    },
+    {
+     "animation_id": "gk_dive",
+     "edge": "release",
+     "side": "far",
+     "t": 0.12,
+     "snap_px": 99.144,
+     "threshold_px": 3.0,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "ROOT_POP"
+     ]
+    }
+   ]
+  },
+  "v2": {
+   "boundaries": 91,
+   "acquire": 43,
+   "release": 48,
+   "f11_fail": 7,
+   "f12_fail": 6,
+   "f11_pass": false,
+   "f12_pass": false,
+   "f11_worst": [
+    8.685,
+    "through_pass",
+    0.1008
+   ],
+   "f12_worst": [
+    57.585,
+    "sliding_tackle",
+    0.18
+   ],
+   "true_discontinuities": 10,
+   "max_position_jump_px": 0.0051,
+   "max_ground_penetration_px": 0.1262,
+   "failing": [
+    {
+     "animation_id": "walk",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 5.068,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "walk",
+     "edge": "release",
+     "side": "far",
+     "t": 0.35,
+     "snap_px": 4.477,
+     "threshold_px": 11.982,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.175,
+     "snap_px": 3.662,
+     "threshold_px": 8.103,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.525,
+     "snap_px": 1.75,
+     "threshold_px": 9.077,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "run_start",
+     "edge": "release",
+     "side": "near",
+     "t": 0.306,
+     "snap_px": 8.846,
+     "threshold_px": 4.753,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.11,
+     "snap_px": 6.44,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "release",
+     "side": "far",
+     "t": 0.033,
+     "snap_px": 9.881,
+     "threshold_px": 3.505,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.208,
+     "snap_px": 2.434,
+     "threshold_px": 5.98,
+     "classes": [
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 5.81,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "standing_tackle",
+     "edge": "release",
+     "side": "near",
+     "t": 0.108,
+     "snap_px": 9.702,
+     "threshold_px": 8.908,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "jump",
+     "edge": "release",
+     "side": "near",
+     "t": 0.248,
+     "snap_px": 15.385,
+     "threshold_px": 8.328,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "jump",
+     "edge": "release",
+     "side": "far",
+     "t": 0.248,
+     "snap_px": 11.405,
+     "threshold_px": 10.355,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "landing",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0576,
+     "snap_px": 6.681,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 1.143,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.75,
+     "snap_px": 1.288,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "release",
+     "side": "far",
+     "t": 0.35,
+     "snap_px": 1.991,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.1008,
+     "snap_px": 8.685,
+     "threshold_px": 3.29,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "release",
+     "side": "near",
+     "t": 0.0336,
+     "snap_px": 8.717,
+     "threshold_px": 16.107,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.4368,
+     "snap_px": 4.391,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "volley",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 8.554,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "release",
+     "side": "far",
+     "t": 0.18,
+     "snap_px": 57.585,
+     "threshold_px": 16.165,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    }
+   ]
+  },
+  "v3": {
+   "boundaries": 93,
+   "acquire": 44,
+   "release": 49,
+   "f11_fail": 5,
+   "f12_fail": 5,
+   "f11_pass": false,
+   "f12_pass": false,
+   "f11_worst": [
+    8.685,
+    "through_pass",
+    0.1008
+   ],
+   "f12_worst": [
+    57.585,
+    "sliding_tackle",
+    0.18
+   ],
+   "true_discontinuities": 5,
+   "max_position_jump_px": 0.0051,
+   "max_ground_penetration_px": 0.1262,
+   "failing": [
+    {
+     "animation_id": "run_start",
+     "edge": "release",
+     "side": "near",
+     "t": 0.306,
+     "snap_px": 8.846,
+     "threshold_px": 4.753,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.208,
+     "snap_px": 2.434,
+     "threshold_px": 5.98,
+     "classes": [
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 5.81,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "standing_tackle",
+     "edge": "release",
+     "side": "near",
+     "t": 0.108,
+     "snap_px": 9.702,
+     "threshold_px": 8.908,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "jump",
+     "edge": "release",
+     "side": "near",
+     "t": 0.248,
+     "snap_px": 15.385,
+     "threshold_px": 8.328,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "jump",
+     "edge": "release",
+     "side": "far",
+     "t": 0.248,
+     "snap_px": 11.405,
+     "threshold_px": 10.355,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "landing",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0576,
+     "snap_px": 6.681,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 1.143,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.75,
+     "snap_px": 1.288,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "release",
+     "side": "far",
+     "t": 0.35,
+     "snap_px": 1.991,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.1008,
+     "snap_px": 8.685,
+     "threshold_px": 3.29,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "release",
+     "side": "near",
+     "t": 0.0336,
+     "snap_px": 8.717,
+     "threshold_px": 16.107,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.4368,
+     "snap_px": 4.391,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "volley",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 8.554,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "release",
+     "side": "far",
+     "t": 0.18,
+     "snap_px": 57.585,
+     "threshold_px": 16.165,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    }
+   ]
+  }
+ },
+ "golden_subset": {
+  "v1": {
+   "boundaries": 30,
+   "acquire": 15,
+   "release": 15,
+   "f11_fail": 10,
+   "f12_fail": 8,
+   "f11_pass": false,
+   "f12_pass": false,
+   "f11_worst": [
+    126.027,
+    "run",
+    0.525
+   ],
+   "f12_worst": [
+    66.111,
+    "run",
+    0.7
+   ],
+   "true_discontinuities": 7,
+   "max_position_jump_px": 4.4223,
+   "max_ground_penetration_px": 0.5575,
+   "failing": [
+    {
+     "animation_id": "walk",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 24.272,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "walk",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.75,
+     "snap_px": 45.394,
+     "threshold_px": 3.15,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "walk",
+     "edge": "release",
+     "side": "far",
+     "t": 0.35,
+     "snap_px": 4.359,
+     "threshold_px": 7.488,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.175,
+     "snap_px": 115.228,
+     "threshold_px": 10.828,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.525,
+     "snap_px": 126.027,
+     "threshold_px": 6.498,
+     "classes": [
+      "ROOT_POP"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "release",
+     "side": "far",
+     "t": 0.7,
+     "snap_px": 66.111,
+     "threshold_px": 7.967,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0,
+     "snap_px": 66.111,
+     "threshold_px": 7.967,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "release",
+     "side": "far",
+     "t": 0.049,
+     "snap_px": 64.041,
+     "threshold_px": 12.665,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "sprint",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.13,
+     "snap_px": 104.751,
+     "threshold_px": 14.52,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "sprint",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.39,
+     "snap_px": 77.447,
+     "threshold_px": 10.95,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "sprint",
+     "edge": "release",
+     "side": "far",
+     "t": 0.52,
+     "snap_px": 58.754,
+     "threshold_px": 23.345,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "sprint",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0,
+     "snap_px": 58.754,
+     "threshold_px": 23.345,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "sprint",
+     "edge": "release",
+     "side": "far",
+     "t": 0.0052,
+     "snap_px": 62.107,
+     "threshold_px": 24.602,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.11,
+     "snap_px": 24.458,
+     "threshold_px": 11.27,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "release",
+     "side": "near",
+     "t": 0.0396,
+     "snap_px": 14.717,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "release",
+     "side": "far",
+     "t": 0.033,
+     "snap_px": 43.261,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "normal_shot",
+     "edge": "release",
+     "side": "near",
+     "t": 0.05616,
+     "snap_px": 22.355,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "normal_shot",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.6048,
+     "snap_px": 4.786,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "normal_shot",
+     "edge": "release",
+     "side": "far",
+     "t": 0.0468,
+     "snap_px": 41.515,
+     "threshold_px": 4.02,
+     "classes": [
+      "SMOOTH"
+     ]
+    }
+   ]
+  },
+  "v2": {
+   "boundaries": 30,
+   "acquire": 15,
+   "release": 15,
+   "f11_fail": 2,
+   "f12_fail": 1,
+   "f11_pass": false,
+   "f12_pass": false,
+   "f11_worst": [
+    6.44,
+    "short_pass",
+    0.11
+   ],
+   "f12_worst": [
+    9.881,
+    "short_pass",
+    0.033
+   ],
+   "true_discontinuities": 5,
+   "max_position_jump_px": 0.0016,
+   "max_ground_penetration_px": 0.0001,
+   "failing": [
+    {
+     "animation_id": "walk",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 5.068,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "walk",
+     "edge": "release",
+     "side": "far",
+     "t": 0.35,
+     "snap_px": 4.477,
+     "threshold_px": 11.982,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.175,
+     "snap_px": 3.662,
+     "threshold_px": 8.103,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "run",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.525,
+     "snap_px": 1.75,
+     "threshold_px": 9.077,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.11,
+     "snap_px": 6.44,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "release",
+     "side": "far",
+     "t": 0.033,
+     "snap_px": 9.881,
+     "threshold_px": 3.505,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    }
+   ]
+  },
+  "v3": {
+   "boundaries": 32,
+   "acquire": 16,
+   "release": 16,
+   "f11_fail": 0,
+   "f12_fail": 0,
+   "f11_pass": true,
+   "f12_pass": true,
+   "f11_worst": [
+    4.694,
+    "sprint",
+    0.0
+   ],
+   "f12_worst": [
+    4.729,
+    "sprint",
+    0.081867
+   ],
+   "true_discontinuities": 0,
+   "max_position_jump_px": 0.0028,
+   "max_ground_penetration_px": 0.098,
+   "failing": []
+  }
+ },
+ "frozen_24": {
+  "v1": {
+   "boundaries": 61,
+   "acquire": 28,
+   "release": 33,
+   "f11_fail": 17,
+   "f12_fail": 16,
+   "f11_pass": false,
+   "f12_pass": false,
+   "f11_worst": [
+    118.403,
+    "dribble_walk",
+    0.75
+   ],
+   "f12_worst": [
+    99.144,
+    "gk_dive",
+    0.12
+   ],
+   "true_discontinuities": 10,
+   "max_position_jump_px": 2.5894,
+   "max_ground_penetration_px": 0.0072,
+   "failing": [
+    {
+     "animation_id": "run_start",
+     "edge": "release",
+     "side": "near",
+     "t": 0.306,
+     "snap_px": 22.207,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "dribble_run",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.185,
+     "snap_px": 65.108,
+     "threshold_px": 10.008,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "dribble_run",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.555,
+     "snap_px": 74.005,
+     "threshold_px": 5.11,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_run",
+     "edge": "release",
+     "side": "far",
+     "t": 0.74,
+     "snap_px": 37.102,
+     "threshold_px": 6.67,
+     "classes": [
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_run",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0,
+     "snap_px": 37.102,
+     "threshold_px": 6.67,
+     "classes": [
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_run",
+     "edge": "release",
+     "side": "far",
+     "t": 0.0814,
+     "snap_px": 64.267,
+     "threshold_px": 15.342,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "receive_ball",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.4,
+     "snap_px": 1.49,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "release",
+     "side": "near",
+     "t": 0.0672,
+     "snap_px": 3.557,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 9.895,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "power_shot",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.288,
+     "snap_px": 17.3,
+     "threshold_px": 13.062,
+     "classes": [
+      "POSITION_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "power_shot",
+     "edge": "release",
+     "side": "near",
+     "t": 0.09216,
+     "snap_px": 7.204,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "power_shot",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.8448,
+     "snap_px": 3.534,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "standing_tackle",
+     "edge": "release",
+     "side": "near",
+     "t": 0.108,
+     "snap_px": 13.033,
+     "threshold_px": 3.25,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "standing_tackle",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.528,
+     "snap_px": 3.091,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "landing",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.0576,
+     "snap_px": 7.712,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "landing",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0576,
+     "snap_px": 9.555,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 4.562,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.75,
+     "snap_px": 118.403,
+     "threshold_px": 3.252,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "release",
+     "side": "far",
+     "t": 0.35,
+     "snap_px": 26.036,
+     "threshold_px": 4.5,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "turn_with_ball",
+     "edge": "release",
+     "side": "near",
+     "t": 0.06,
+     "snap_px": 10.875,
+     "threshold_px": 7.73,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.1008,
+     "snap_px": 34.249,
+     "threshold_px": 10.723,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "release",
+     "side": "near",
+     "t": 0.0336,
+     "snap_px": 20.156,
+     "threshold_px": 4.38,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.4368,
+     "snap_px": 3.639,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "release",
+     "side": "far",
+     "t": 0.028,
+     "snap_px": 27.974,
+     "threshold_px": 6.627,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "volley",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.176,
+     "snap_px": 11.309,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "volley",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 6.619,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "release",
+     "side": "near",
+     "t": 0.12,
+     "snap_px": 45.285,
+     "threshold_px": 3.0,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "release",
+     "side": "far",
+     "t": 0.18,
+     "snap_px": 89.888,
+     "threshold_px": 12.138,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.9,
+     "snap_px": 52.804,
+     "threshold_px": 26.595,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.92,
+     "snap_px": 62.831,
+     "threshold_px": 6.518,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "header",
+     "edge": "release",
+     "side": "near",
+     "t": 0.2592,
+     "snap_px": 18.66,
+     "threshold_px": 11.527,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "header",
+     "edge": "release",
+     "side": "far",
+     "t": 0.2592,
+     "snap_px": 25.009,
+     "threshold_px": 15.252,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "gk_dive",
+     "edge": "release",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 16.982,
+     "threshold_px": 15.828,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "ROOT_POP"
+     ]
+    },
+    {
+     "animation_id": "gk_dive",
+     "edge": "release",
+     "side": "far",
+     "t": 0.12,
+     "snap_px": 99.144,
+     "threshold_px": 3.0,
+     "classes": [
+      "POSITION_DISCONTINUITY",
+      "ROOT_POP"
+     ]
+    }
+   ]
+  },
+  "v2": {
+   "boundaries": 61,
+   "acquire": 28,
+   "release": 33,
+   "f11_fail": 5,
+   "f12_fail": 5,
+   "f11_pass": false,
+   "f12_pass": false,
+   "f11_worst": [
+    8.685,
+    "through_pass",
+    0.1008
+   ],
+   "f12_worst": [
+    57.585,
+    "sliding_tackle",
+    0.18
+   ],
+   "true_discontinuities": 5,
+   "max_position_jump_px": 0.0051,
+   "max_ground_penetration_px": 0.1262,
+   "failing": [
+    {
+     "animation_id": "run_start",
+     "edge": "release",
+     "side": "near",
+     "t": 0.306,
+     "snap_px": 8.846,
+     "threshold_px": 4.753,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.208,
+     "snap_px": 2.434,
+     "threshold_px": 5.98,
+     "classes": [
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 5.81,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "standing_tackle",
+     "edge": "release",
+     "side": "near",
+     "t": 0.108,
+     "snap_px": 9.702,
+     "threshold_px": 8.908,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "jump",
+     "edge": "release",
+     "side": "near",
+     "t": 0.248,
+     "snap_px": 15.385,
+     "threshold_px": 8.328,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "jump",
+     "edge": "release",
+     "side": "far",
+     "t": 0.248,
+     "snap_px": 11.405,
+     "threshold_px": 10.355,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "landing",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0576,
+     "snap_px": 6.681,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 1.143,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.75,
+     "snap_px": 1.288,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "release",
+     "side": "far",
+     "t": 0.35,
+     "snap_px": 1.991,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.1008,
+     "snap_px": 8.685,
+     "threshold_px": 3.29,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "release",
+     "side": "near",
+     "t": 0.0336,
+     "snap_px": 8.717,
+     "threshold_px": 16.107,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.4368,
+     "snap_px": 4.391,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "volley",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 8.554,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "release",
+     "side": "far",
+     "t": 0.18,
+     "snap_px": 57.585,
+     "threshold_px": 16.165,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    }
+   ]
+  },
+  "v3": {
+   "boundaries": 61,
+   "acquire": 28,
+   "release": 33,
+   "f11_fail": 5,
+   "f12_fail": 5,
+   "f11_pass": false,
+   "f12_pass": false,
+   "f11_worst": [
+    8.685,
+    "through_pass",
+    0.1008
+   ],
+   "f12_worst": [
+    57.585,
+    "sliding_tackle",
+    0.18
+   ],
+   "true_discontinuities": 5,
+   "max_position_jump_px": 0.0051,
+   "max_ground_penetration_px": 0.1262,
+   "failing": [
+    {
+     "animation_id": "run_start",
+     "edge": "release",
+     "side": "near",
+     "t": 0.306,
+     "snap_px": 8.846,
+     "threshold_px": 4.753,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.208,
+     "snap_px": 2.434,
+     "threshold_px": 5.98,
+     "classes": [
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "long_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 5.81,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "standing_tackle",
+     "edge": "release",
+     "side": "near",
+     "t": 0.108,
+     "snap_px": 9.702,
+     "threshold_px": 8.908,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "jump",
+     "edge": "release",
+     "side": "near",
+     "t": 0.248,
+     "snap_px": 15.385,
+     "threshold_px": 8.328,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "jump",
+     "edge": "release",
+     "side": "far",
+     "t": 0.248,
+     "snap_px": 11.405,
+     "threshold_px": 10.355,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "landing",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.0576,
+     "snap_px": 6.681,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.25,
+     "snap_px": 1.143,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.75,
+     "snap_px": 1.288,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "dribble_walk",
+     "edge": "release",
+     "side": "far",
+     "t": 0.35,
+     "snap_px": 1.991,
+     "threshold_px": 3.0,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "far",
+     "t": 0.1008,
+     "snap_px": 8.685,
+     "threshold_px": 3.29,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "release",
+     "side": "near",
+     "t": 0.0336,
+     "snap_px": 8.717,
+     "threshold_px": 16.107,
+     "classes": [
+      "VELOCITY_DISCONTINUITY",
+      "IK_TARGET_JUMP"
+     ]
+    },
+    {
+     "animation_id": "through_pass",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.4368,
+     "snap_px": 4.391,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "volley",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.688,
+     "snap_px": 8.554,
+     "threshold_px": 3.0,
+     "classes": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "animation_id": "sliding_tackle",
+     "edge": "release",
+     "side": "far",
+     "t": 0.18,
+     "snap_px": 57.585,
+     "threshold_px": 16.165,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    }
+   ]
+  }
+ },
+ "gk_recover": {
+  "v1": {
+   "boundaries": 0,
+   "acquire": 0,
+   "release": 0,
+   "f11_fail": 0,
+   "f12_fail": 0,
+   "f11_pass": true,
+   "f12_pass": true,
+   "f11_worst": null,
+   "f12_worst": null,
+   "true_discontinuities": 0,
+   "max_position_jump_px": 0,
+   "max_ground_penetration_px": 0,
+   "failing": []
+  },
+  "v2": {
+   "boundaries": 2,
+   "acquire": 2,
+   "release": 0,
+   "f11_fail": 1,
+   "f12_fail": 0,
+   "f11_pass": false,
+   "f12_pass": true,
+   "f11_worst": [
+    19.682,
+    "gk_recover",
+    0.738
+   ],
+   "f12_worst": null,
+   "true_discontinuities": 0,
+   "max_position_jump_px": 0.006,
+   "max_ground_penetration_px": 0.0,
+   "failing": [
+    {
+     "animation_id": "gk_recover",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.738,
+     "snap_px": 19.682,
+     "threshold_px": 9.205,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    }
+   ]
+  },
+  "v3": {
+   "boundaries": 2,
+   "acquire": 2,
+   "release": 0,
+   "f11_fail": 1,
+   "f12_fail": 0,
+   "f11_pass": false,
+   "f12_pass": true,
+   "f11_worst": [
+    19.682,
+    "gk_recover",
+    0.738
+   ],
+   "f12_worst": null,
+   "true_discontinuities": 0,
+   "max_position_jump_px": 0.006,
+   "max_ground_penetration_px": 0.0,
+   "failing": [
+    {
+     "animation_id": "gk_recover",
+     "edge": "acquire",
+     "side": "near",
+     "t": 0.738,
+     "snap_px": 19.682,
+     "threshold_px": 9.205,
+     "classes": [
+      "FAST_VALID_MOTION"
+     ]
+    }
+   ]
+  }
+ },
+ "global_f11_pass_v3": false,
+ "global_f12_pass_v3": false,
+ "golden_f11_pass_v3": true,
+ "golden_f12_pass_v3": true
+}

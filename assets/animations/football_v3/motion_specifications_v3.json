@@ -1,0 +1,2266 @@
+{
+ "schema": "huyen_thoai_fc.motion_specifications",
+ "schema_version": 3,
+ "rig_family_id": "base_body_v2",
+ "generator": "tools/animation_authoring/football_specs_v3.py (on motion_specifications_v2.json)",
+ "baseline": "assets/animations/football_v2/motion_specifications_v2.json (Module 08.1 candidate, unchanged)",
+ "scope": "Golden Six only (spec 08.2 s4): idle carried over from Module 08 (v1), 24 main clips + gk_recover frozen at Module 08.1 (v2)",
+ "carry_over": {
+  "idle": "Module 08 VALIDATED clip kept byte-identical (spec 08.2 s29)"
+ },
+ "motions": [
+  {
+   "motion_id": "walk",
+   "display_name": "walk",
+   "motion_type": "locomotion_cycle",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 1.0,
+   "loop": true,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.25,
+     "pose": {
+      "thigh_near": 15,
+      "shin_near": 4,
+      "foot_near": 5.0
+     }
+    },
+    {
+     "t": 0.52,
+     "pose": {
+      "thigh_near": 0.45,
+      "shin_near": 10
+     }
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "thigh_near": -14,
+      "shin_near": 12,
+      "foot_near": -12.0
+     }
+    },
+    {
+     "t": 0.94,
+     "pose": {
+      "thigh_near": -4.8999999999999995,
+      "shin_near": 48,
+      "foot_near": -18.0
+     }
+    },
+    {
+     "t": 0.03,
+     "pose": {
+      "thigh_near": 17,
+      "shin_near": 40,
+      "foot_near": -4.0
+     }
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "thigh_near": 14.7,
+      "shin_near": 14,
+      "foot_near": 5.0
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "thigh_far": 15,
+      "shin_far": 4,
+      "foot_far": 5.0
+     }
+    },
+    {
+     "t": 0.02,
+     "pose": {
+      "thigh_far": 0.45,
+      "shin_far": 10
+     }
+    },
+    {
+     "t": 0.35,
+     "pose": {
+      "thigh_far": -14,
+      "shin_far": 12,
+      "foot_far": -12.0
+     }
+    },
+    {
+     "t": 0.44,
+     "pose": {
+      "thigh_far": -4.8999999999999995,
+      "shin_far": 48,
+      "foot_far": -18.0
+     }
+    },
+    {
+     "t": 0.53,
+     "pose": {
+      "thigh_far": 17,
+      "shin_far": 40,
+      "foot_far": -4.0
+     }
+    },
+    {
+     "t": 0.68,
+     "pose": {
+      "thigh_far": 14.7,
+      "shin_far": 14,
+      "foot_far": 5.0
+     }
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "upper_arm_near": -12.0,
+      "upper_arm_far": 12.0,
+      "forearm_near": 28.0,
+      "forearm_far": 18.0,
+      "shoulder_near": -2.0,
+      "shoulder_far": 2.0
+     }
+    },
+    {
+     "t": 0.375,
+     "pose": {
+      "upper_arm_near": -8.485,
+      "upper_arm_far": 8.485,
+      "forearm_near": 25.071,
+      "forearm_far": 18.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "upper_arm_near": -0.0,
+      "upper_arm_far": 0.0,
+      "forearm_near": 18.0,
+      "forearm_far": 18.0,
+      "shoulder_near": -0.0,
+      "shoulder_far": 0.0
+     }
+    },
+    {
+     "t": 0.625,
+     "pose": {
+      "upper_arm_near": 8.485,
+      "upper_arm_far": -8.485,
+      "forearm_near": 18.0,
+      "forearm_far": 25.071,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "upper_arm_near": 12.0,
+      "upper_arm_far": -12.0,
+      "forearm_near": 18.0,
+      "forearm_far": 28.0,
+      "shoulder_near": 2.0,
+      "shoulder_far": -2.0
+     }
+    },
+    {
+     "t": 0.875,
+     "pose": {
+      "upper_arm_near": 8.485,
+      "upper_arm_far": -8.485,
+      "forearm_near": 18.0,
+      "forearm_far": 25.071,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.0,
+     "pose": {
+      "upper_arm_near": 0.0,
+      "upper_arm_far": -0.0,
+      "forearm_near": 18.0,
+      "forearm_far": 18.0,
+      "shoulder_near": 0.0,
+      "shoulder_far": -0.0
+     }
+    },
+    {
+     "t": 0.125,
+     "pose": {
+      "upper_arm_near": -8.485,
+      "upper_arm_far": 8.485,
+      "forearm_near": 25.071,
+      "forearm_far": 18.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      7.573
+     ],
+     "pose": {
+      "pelvis": -0.214,
+      "spine": 1.191,
+      "chest": -0.75,
+      "neck": -0.4,
+      "head": 0.647
+     }
+    },
+    {
+     "t": 0.375,
+     "root": [
+      0.0,
+      8.237
+     ],
+     "pose": {
+      "pelvis": 0.118,
+      "spine": 1.412,
+      "chest": -0.53,
+      "neck": -0.4,
+      "head": 0.47
+     }
+    },
+    {
+     "t": 0.5,
+     "root": [
+      0.0,
+      10.809
+     ],
+     "pose": {
+      "pelvis": 2.214,
+      "spine": 2.809,
+      "chest": -0.0,
+      "neck": -0.4,
+      "head": -0.647
+     }
+    },
+    {
+     "t": 0.625,
+     "root": [
+      0.0,
+      10.588
+     ],
+     "pose": {
+      "pelvis": 1.882,
+      "spine": 2.588,
+      "chest": 0.53,
+      "neck": -0.4,
+      "head": -0.47
+     }
+    },
+    {
+     "t": 0.75,
+     "root": [
+      0.0,
+      7.573
+     ],
+     "pose": {
+      "pelvis": -0.214,
+      "spine": 1.191,
+      "chest": 0.75,
+      "neck": -0.4,
+      "head": 0.647
+     }
+    },
+    {
+     "t": 0.875,
+     "root": [
+      0.0,
+      8.237
+     ],
+     "pose": {
+      "pelvis": 0.118,
+      "spine": 1.412,
+      "chest": 0.53,
+      "neck": -0.4,
+      "head": 0.47
+     }
+    },
+    {
+     "t": 0.0,
+     "root": [
+      0.0,
+      10.809
+     ],
+     "pose": {
+      "pelvis": 2.214,
+      "spine": 2.809,
+      "chest": 0.0,
+      "neck": -0.4,
+      "head": -0.647
+     }
+    },
+    {
+     "t": 0.125,
+     "root": [
+      0.0,
+      10.588
+     ],
+     "pose": {
+      "pelvis": 1.882,
+      "spine": 2.588,
+      "chest": -0.53,
+      "neck": -0.4,
+      "head": -0.47
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      7.573
+     ],
+     "pose": {
+      "pelvis": -0.214,
+      "spine": 1.191,
+      "chest": -0.75,
+      "neck": -0.4,
+      "head": 0.647
+     }
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.25,
+     "to": 0.85,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.75,
+     "to": 0.35,
+     "type": "PLANTED"
+    }
+   ],
+   "virtual_speed_px_s": "auto",
+   "phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.5,
+     "to": 1.0
+    }
+   ],
+   "interrupt": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.52,
+     "payload": {
+      "note": "near mid-stance"
+     }
+    }
+   ],
+   "transition_profile": "locomotion",
+   "solver": {
+    "lock_fps": 240,
+    "ramp_s": 0.08,
+    "lift_margin_px": 1.5,
+    "version": 2,
+    "edge_blend": {
+     "acquire_s": 0.1,
+     "release_s": 0.1,
+     "fit_s": 0.03,
+     "space": "cartesian"
+    },
+    "ankle_comfort": {
+     "far": [
+      -30.0,
+      5.0
+     ]
+    },
+    "ankle_comfort_weight": 0.5
+   },
+   "v2_changes": [
+    "solver v2 + authoring interpolation v2 (Module 08.1)",
+    "contact ramp 0.08 s (bounded acquisition / release acceleration)",
+    "double-support gait template: the knee-flexion swing key sat 45 ms after toe-off (0.645 of the cycle; formula made for flight gaits) -> 36 deg of shin flexion in 45 ms = toe-off jerk; moved to the middle of toe-off (0.6) .. drive (0.78)"
+   ],
+   "v3_changes": [
+    "Module 08.2 golden profile: walk acquire near (t=0.25) / release far (t=0.35): leg joint velocity jump 619 / 372 deg/s at the contact instant (ankle velocity jump 1575 / 1093 px/s; contact_v2 ramp clamped at the production range) -> C2 ankle approach / departure over 0.1 s (double-support gait: free span 0.4 s)",
+    "loop seam placed 0.3 s into the solved cycle (golden_v3.rotate_loop, exact re-keying of the same motion): the 08.1 walk seam showed 178 deg/s (thigh_near at its swing extremum, F27 h = 1/30 s); with the 08.2 profile the cycle origin would show 237 deg/s; 0.3 s into the solved cycle the motion is flat (~20 deg/s, 0.05 s from every contact edge). Module 08: 88 deg/s",
+    "pose constraints {'foot_near': [-30.0, 5.0], 'foot_far': [-30.0, 5.0]} (4 authored values clamped): heel-strike dorsiflexion 8 deg -> 5 deg (sock-boot notch above +5 deg on the accepted rig)",
+    "support-foot ankle comfort range {'far': [-30.0, 5.0]} (weight 0.5): the accepted rig shows a sock-boot notch at foot_far >= +5 deg (static render); the stance roll schedule prefers heel-off"
+   ],
+   "golden_profile": {
+    "pose_clamp": {
+     "range": {
+      "foot_near": [
+       -30.0,
+       5.0
+      ],
+      "foot_far": [
+       -30.0,
+       5.0
+      ]
+     },
+     "reason": "heel-strike dorsiflexion 8 deg -> 5 deg (sock-boot notch above +5 deg on the accepted rig)"
+    },
+    "solver": {
+     "ankle_comfort": {
+      "far": [
+       -30.0,
+       5.0
+      ]
+     },
+     "ankle_comfort_weight": 0.5
+    },
+    "edge_blend": {
+     "acquire_s": 0.1,
+     "release_s": 0.1,
+     "fit_s": 0.03,
+     "space": "cartesian"
+    },
+    "cycle_rotate": {
+     "delta_s": 0.3,
+     "reason": "the 08.1 walk seam showed 178 deg/s (thigh_near at its swing extremum, F27 h = 1/30 s); with the 08.2 profile the cycle origin would show 237 deg/s; 0.3 s into the solved cycle the motion is flat (~20 deg/s, 0.05 s from every contact edge). Module 08: 88 deg/s"
+    }
+   }
+  },
+  {
+   "motion_id": "run",
+   "display_name": "run",
+   "motion_type": "locomotion_cycle",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.7,
+   "loop": true,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.25,
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 14,
+      "foot_near": 5.0
+     }
+    },
+    {
+     "t": 0.394,
+     "pose": {
+      "thigh_near": -3.6,
+      "shin_near": 34
+     }
+    },
+    {
+     "t": 0.57,
+     "pose": {
+      "thigh_near": -24,
+      "shin_near": 22,
+      "foot_near": -12.0
+     }
+    },
+    {
+     "t": 0.769,
+     "pose": {
+      "thigh_near": -8.399999999999999,
+      "shin_near": 92,
+      "foot_near": -18.0
+     }
+    },
+    {
+     "t": 0.03,
+     "pose": {
+      "thigh_near": 27,
+      "shin_near": 72,
+      "foot_near": -4.0
+     }
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "thigh_near": 15.68,
+      "shin_near": 24,
+      "foot_near": 5.0
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "thigh_far": 16,
+      "shin_far": 14,
+      "foot_far": 5.0
+     }
+    },
+    {
+     "t": 0.894,
+     "pose": {
+      "thigh_far": -3.6,
+      "shin_far": 34
+     }
+    },
+    {
+     "t": 0.07,
+     "pose": {
+      "thigh_far": -24,
+      "shin_far": 22,
+      "foot_far": -12.0
+     }
+    },
+    {
+     "t": 0.269,
+     "pose": {
+      "thigh_far": -8.399999999999999,
+      "shin_far": 92,
+      "foot_far": -18.0
+     }
+    },
+    {
+     "t": 0.53,
+     "pose": {
+      "thigh_far": 27,
+      "shin_far": 72,
+      "foot_far": -4.0
+     }
+    },
+    {
+     "t": 0.68,
+     "pose": {
+      "thigh_far": 15.68,
+      "shin_far": 24,
+      "foot_far": 5.0
+     }
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "upper_arm_near": -20.0,
+      "upper_arm_far": 24.0,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": -2.0,
+      "shoulder_far": 2.0
+     }
+    },
+    {
+     "t": 0.375,
+     "pose": {
+      "upper_arm_near": -13.556,
+      "upper_arm_far": 17.556,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "upper_arm_near": 2.0,
+      "upper_arm_far": 2.0,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": -0.0,
+      "shoulder_far": 0.0
+     }
+    },
+    {
+     "t": 0.625,
+     "pose": {
+      "upper_arm_near": 17.556,
+      "upper_arm_far": -13.556,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "upper_arm_near": 24.0,
+      "upper_arm_far": -20.0,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 2.0,
+      "shoulder_far": -2.0
+     }
+    },
+    {
+     "t": 0.875,
+     "pose": {
+      "upper_arm_near": 17.556,
+      "upper_arm_far": -13.556,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.0,
+     "pose": {
+      "upper_arm_near": 2.0,
+      "upper_arm_far": 2.0,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 0.0,
+      "shoulder_far": -0.0
+     }
+    },
+    {
+     "t": 0.125,
+     "pose": {
+      "upper_arm_near": -13.556,
+      "upper_arm_far": 17.556,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      29.742
+     ],
+     "pose": {
+      "pelvis": 4.361,
+      "spine": 6.574,
+      "chest": 3.25,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.375,
+     "root": [
+      0.0,
+      39.429
+     ],
+     "pose": {
+      "pelvis": 6.357,
+      "spine": 7.905,
+      "chest": 3.47,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.5,
+     "root": [
+      0.0,
+      36.555
+     ],
+     "pose": {
+      "pelvis": 5.639,
+      "spine": 7.426,
+      "chest": 4.0,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.625,
+     "root": [
+      0.0,
+      24.952
+     ],
+     "pose": {
+      "pelvis": 3.643,
+      "spine": 6.095,
+      "chest": 4.53,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.75,
+     "root": [
+      0.0,
+      29.742
+     ],
+     "pose": {
+      "pelvis": 4.361,
+      "spine": 6.574,
+      "chest": 4.75,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.875,
+     "root": [
+      0.0,
+      39.429
+     ],
+     "pose": {
+      "pelvis": 6.357,
+      "spine": 7.905,
+      "chest": 4.53,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.0,
+     "root": [
+      0.0,
+      36.555
+     ],
+     "pose": {
+      "pelvis": 5.639,
+      "spine": 7.426,
+      "chest": 4.0,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.125,
+     "root": [
+      0.0,
+      24.952
+     ],
+     "pose": {
+      "pelvis": 3.643,
+      "spine": 6.095,
+      "chest": 3.47,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      29.742
+     ],
+     "pose": {
+      "pelvis": 4.361,
+      "spine": 6.574,
+      "chest": 3.25,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.25,
+     "to": 0.57,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.75,
+     "to": 0.07,
+     "type": "PLANTED"
+    }
+   ],
+   "virtual_speed_px_s": "auto",
+   "phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.5,
+     "to": 1.0
+    }
+   ],
+   "interrupt": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.394,
+     "payload": {
+      "note": "near mid-stance"
+     }
+    }
+   ],
+   "transition_profile": "locomotion",
+   "solver": {
+    "lock_fps": 240,
+    "ramp_s": 0.08,
+    "lift_margin_px": 1.5,
+    "version": 2,
+    "edge_blend": {
+     "acquire_s": 0.08,
+     "release_s": 0.12,
+     "fit_s": 0.03,
+     "space": "cartesian"
+    }
+   },
+   "v2_changes": [
+    "solver v2 + authoring interpolation v2 (Module 08.1)",
+    "contact ramp 0.08 s (bounded acquisition / release acceleration)"
+   ],
+   "v3_changes": [
+    "Module 08.2 golden profile: run acquire near / far: ankle velocity jump 771 / 1067 px/s at the contact instant -> C2 approach over 0.08 s; release 0.12 s: toe-off into the high heel-recovery swing (a 0.07 s window concentrated the acceleration: F11 3.4 px)",
+    "loop seam placed 0.308333 s into the solved cycle (golden_v3.rotate_loop, exact re-keying of the same motion): the 08.1 run seam sat on the far-foot stance (267 deg/s, shin_far; also 267 at the 08.2 cycle origin); 0.308 s into the solved cycle (near mid-stance) the motion is flat (~68 deg/s, 0.09 s from every contact edge); Module 08: 86.6 deg/s. Note: the support-foot ankle-comfort opt-in was tried on run / sprint and rejected (planted-foot lock error 6.0-6.1 px > 5 px)",
+    "pose constraints {'neck': [0.0, 10.0], 'head': [0.0, 15.0], 'forearm_near': [0.0, 72.0], 'forearm_far': [0.0, 72.0], 'foot_near': [-30.0, 5.0], 'foot_far': [-30.0, 5.0]} (28 authored values clamped): neck -2.2 / head -3.7 (head tipped back against the forward lean) opened the neck seam (88 px); elbow flexion 84 deg opened the elbow (64 px; 72 deg = accepted range); heel-strike dorsiflexion capped at 5 deg"
+   ],
+   "golden_profile": {
+    "pose_clamp": {
+     "range": {
+      "neck": [
+       0.0,
+       10.0
+      ],
+      "head": [
+       0.0,
+       15.0
+      ],
+      "forearm_near": [
+       0.0,
+       72.0
+      ],
+      "forearm_far": [
+       0.0,
+       72.0
+      ],
+      "foot_near": [
+       -30.0,
+       5.0
+      ],
+      "foot_far": [
+       -30.0,
+       5.0
+      ]
+     },
+     "reason": "neck -2.2 / head -3.7 (head tipped back against the forward lean) opened the neck seam (88 px); elbow flexion 84 deg opened the elbow (64 px; 72 deg = accepted range); heel-strike dorsiflexion capped at 5 deg"
+    },
+    "edge_blend": {
+     "acquire_s": 0.08,
+     "release_s": 0.12,
+     "fit_s": 0.03,
+     "space": "cartesian"
+    },
+    "cycle_rotate": {
+     "delta_s": 0.308333,
+     "reason": "the 08.1 run seam sat on the far-foot stance (267 deg/s, shin_far; also 267 at the 08.2 cycle origin); 0.308 s into the solved cycle (near mid-stance) the motion is flat (~68 deg/s, 0.09 s from every contact edge); Module 08: 86.6 deg/s. Note: the support-foot ankle-comfort opt-in was tried on run / sprint and rejected (planted-foot lock error 6.0-6.1 px > 5 px)"
+    }
+   }
+  },
+  {
+   "motion_id": "sprint",
+   "display_name": "sprint",
+   "motion_type": "locomotion_cycle",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.52,
+   "loop": true,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.25,
+     "pose": {
+      "thigh_near": 19,
+      "shin_near": 18,
+      "foot_near": 5.0
+     }
+    },
+    {
+     "t": 0.367,
+     "pose": {
+      "thigh_near": -3.15,
+      "shin_near": 40
+     }
+    },
+    {
+     "t": 0.51,
+     "pose": {
+      "thigh_near": -26,
+      "shin_near": 20,
+      "foot_near": -12.0
+     }
+    },
+    {
+     "t": 0.742,
+     "pose": {
+      "thigh_near": -9.1,
+      "shin_near": 100,
+      "foot_near": -18.0
+     }
+    },
+    {
+     "t": 0.03,
+     "pose": {
+      "thigh_near": 30,
+      "shin_near": 88,
+      "foot_near": -4.0
+     }
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "thigh_near": 18.62,
+      "shin_near": 28,
+      "foot_near": 5.0
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "thigh_far": 19,
+      "shin_far": 18,
+      "foot_far": 5.0
+     }
+    },
+    {
+     "t": 0.867,
+     "pose": {
+      "thigh_far": -3.15,
+      "shin_far": 40
+     }
+    },
+    {
+     "t": 0.01,
+     "pose": {
+      "thigh_far": -26,
+      "shin_far": 20,
+      "foot_far": -12.0
+     }
+    },
+    {
+     "t": 0.242,
+     "pose": {
+      "thigh_far": -9.1,
+      "shin_far": 100,
+      "foot_far": -18.0
+     }
+    },
+    {
+     "t": 0.53,
+     "pose": {
+      "thigh_far": 30,
+      "shin_far": 88,
+      "foot_far": -4.0
+     }
+    },
+    {
+     "t": 0.68,
+     "pose": {
+      "thigh_far": 18.62,
+      "shin_far": 28,
+      "foot_far": 5.0
+     }
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "upper_arm_near": -23.0,
+      "upper_arm_far": 29.0,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 0.0,
+      "shoulder_far": 4.0
+     }
+    },
+    {
+     "t": 0.375,
+     "pose": {
+      "upper_arm_near": -15.385,
+      "upper_arm_far": 21.385,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 0.586,
+      "shoulder_far": 3.414
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "upper_arm_near": 3.0,
+      "upper_arm_far": 3.0,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 2.0,
+      "shoulder_far": 2.0
+     }
+    },
+    {
+     "t": 0.625,
+     "pose": {
+      "upper_arm_near": 21.385,
+      "upper_arm_far": -15.385,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 3.414,
+      "shoulder_far": 0.586
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "upper_arm_near": 29.0,
+      "upper_arm_far": -23.0,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 4.0,
+      "shoulder_far": 0.0
+     }
+    },
+    {
+     "t": 0.875,
+     "pose": {
+      "upper_arm_near": 21.385,
+      "upper_arm_far": -15.385,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 3.414,
+      "shoulder_far": 0.586
+     }
+    },
+    {
+     "t": 0.0,
+     "pose": {
+      "upper_arm_near": 3.0,
+      "upper_arm_far": 3.0,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 2.0,
+      "shoulder_far": 2.0
+     }
+    },
+    {
+     "t": 0.125,
+     "pose": {
+      "upper_arm_near": -15.385,
+      "upper_arm_far": 21.385,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 0.586,
+      "shoulder_far": 3.414
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      42.995
+     ],
+     "pose": {
+      "pelvis": 8.906,
+      "spine": 12.937,
+      "chest": 7.25,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.375,
+     "root": [
+      0.0,
+      50.986
+     ],
+     "pose": {
+      "pelvis": 10.497,
+      "spine": 13.998,
+      "chest": 7.47,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.5,
+     "root": [
+      0.0,
+      44.44
+     ],
+     "pose": {
+      "pelvis": 9.094,
+      "spine": 13.063,
+      "chest": 8.0,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.625,
+     "root": [
+      0.0,
+      28.032
+     ],
+     "pose": {
+      "pelvis": 7.503,
+      "spine": 12.002,
+      "chest": 8.53,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.75,
+     "root": [
+      0.0,
+      42.995
+     ],
+     "pose": {
+      "pelvis": 8.906,
+      "spine": 12.937,
+      "chest": 8.75,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.875,
+     "root": [
+      0.0,
+      50.986
+     ],
+     "pose": {
+      "pelvis": 10.497,
+      "spine": 13.998,
+      "chest": 8.53,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.0,
+     "root": [
+      0.0,
+      44.44
+     ],
+     "pose": {
+      "pelvis": 9.094,
+      "spine": 13.063,
+      "chest": 8.0,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.125,
+     "root": [
+      0.0,
+      28.032
+     ],
+     "pose": {
+      "pelvis": 7.503,
+      "spine": 12.002,
+      "chest": 7.47,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      42.995
+     ],
+     "pose": {
+      "pelvis": 8.906,
+      "spine": 12.937,
+      "chest": 7.25,
+      "neck": 0.0,
+      "head": 0.0
+     }
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.25,
+     "to": 0.51,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.75,
+     "to": 0.01,
+     "type": "PLANTED"
+    }
+   ],
+   "virtual_speed_px_s": "auto",
+   "phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.5,
+     "to": 1.0
+    }
+   ],
+   "interrupt": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.367,
+     "payload": {
+      "note": "near mid-stance"
+     }
+    }
+   ],
+   "transition_profile": "locomotion",
+   "solver": {
+    "lock_fps": 240,
+    "ramp_s": 0.0702,
+    "lift_margin_px": 1.5,
+    "version": 2,
+    "edge_blend": {
+     "acquire_s": 0.04,
+     "release_s": 0.04,
+     "fit_s": 0.02,
+     "space": "cartesian"
+    }
+   },
+   "v2_changes": [
+    "solver v2 + authoring interpolation v2 (Module 08.1)",
+    "contact ramp 0.0702 s (bounded acquisition / release acceleration)"
+   ],
+   "v3_changes": [
+    "Module 08.2 golden profile: sprint: same C2 contact approach / departure, short windows (free span 0.13-0.15 s; 0.05/0.06 s made the near-acquisition IK path bend sharply: F27-quantity spike 2072 deg/s at t=0.1)",
+    "loop seam placed 0.183333 s into the solved cycle (golden_v3.rotate_loop, exact re-keying of the same motion): the 08.1 sprint seam sat 5 ms before the far-foot toe-off: F27 measured the push-off acceleration (415 deg/s; the solved 08.2 cycle would show 519 deg/s at its origin; ~60 % of all sprint phases exceed 360 at h = 1/30 s - a 0.52 s cadence is fast everywhere). Seam moved to near-foot mid-stance of the SAME solved cycle (0.183 s, ~142 deg/s, 0.05 s from every contact edge)",
+    "pose constraints {'neck': [0.0, 10.0], 'head': [0.0, 15.0], 'forearm_near': [0.0, 72.0], 'forearm_far': [0.0, 72.0], 'foot_near': [-30.0, 5.0], 'foot_far': [-30.0, 5.0]} (38 authored values clamped): neck -4.2 / head -10 opened the neck seam (47-55 px; any head tilt below 0 with neck 0 re-opens it: probe 73 px at head -5); elbow 86-90 deg opened the elbow (45-53 px); heel-strike dorsiflexion capped at 5 deg"
+   ],
+   "golden_profile": {
+    "pose_clamp": {
+     "range": {
+      "neck": [
+       0.0,
+       10.0
+      ],
+      "head": [
+       0.0,
+       15.0
+      ],
+      "forearm_near": [
+       0.0,
+       72.0
+      ],
+      "forearm_far": [
+       0.0,
+       72.0
+      ],
+      "foot_near": [
+       -30.0,
+       5.0
+      ],
+      "foot_far": [
+       -30.0,
+       5.0
+      ]
+     },
+     "reason": "neck -4.2 / head -10 opened the neck seam (47-55 px; any head tilt below 0 with neck 0 re-opens it: probe 73 px at head -5); elbow 86-90 deg opened the elbow (45-53 px); heel-strike dorsiflexion capped at 5 deg"
+    },
+    "edge_blend": {
+     "acquire_s": 0.04,
+     "release_s": 0.04,
+     "fit_s": 0.02,
+     "space": "cartesian"
+    },
+    "cycle_rotate": {
+     "delta_s": 0.183333,
+     "reason": "the 08.1 sprint seam sat 5 ms before the far-foot toe-off: F27 measured the push-off acceleration (415 deg/s; the solved 08.2 cycle would show 519 deg/s at its origin; ~60 % of all sprint phases exceed 360 at h = 1/30 s - a 0.52 s cadence is fast everywhere). Seam moved to near-foot mid-stance of the SAME solved cycle (0.183 s, ~142 deg/s, 0.05 s from every contact edge)"
+    }
+   }
+  },
+  {
+   "motion_id": "short_pass",
+   "display_name": "short pass",
+   "motion_type": "kick",
+   "category": "passing",
+   "priority": "P0",
+   "duration_seconds": 0.652,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.260736,
+     "pose": {
+      "thigh_far": 6,
+      "shin_far": 22,
+      "foot_far": 0,
+      "pelvis": 0.0,
+      "spine": 0.5,
+      "chest": 0.0
+     },
+     "root": [
+      2.0,
+      6.0
+     ]
+    },
+    {
+     "t": 0.460123,
+     "pose": {
+      "thigh_near": -14,
+      "shin_near": 58,
+      "foot_near": -6,
+      "thigh_far": 2,
+      "shin_far": 26,
+      "foot_far": 0,
+      "pelvis": 0,
+      "spine": 1,
+      "chest": 0,
+      "neck": 3,
+      "head": 4,
+      "upper_arm_near": -10,
+      "upper_arm_far": 16,
+      "forearm_near": 35,
+      "forearm_far": 55,
+      "shoulder_far": 6
+     },
+     "root": [
+      4.0,
+      8.0
+     ]
+    },
+    {
+     "t": 0.578221,
+     "pose": {
+      "thigh_far": -4,
+      "shin_far": 18,
+      "foot_far": 0,
+      "pelvis": 5,
+      "spine": 6,
+      "chest": 3,
+      "neck": 5,
+      "head": 8,
+      "upper_arm_near": -4,
+      "upper_arm_far": 18,
+      "forearm_near": 40,
+      "forearm_far": 40,
+      "shoulder_far": 2
+     },
+     "root": [
+      0.0,
+      0.0
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.696319,
+     "pose": {
+      "thigh_near": 18,
+      "shin_near": 12,
+      "foot_near": -6,
+      "thigh_far": -8,
+      "shin_far": 20,
+      "foot_far": 0,
+      "pelvis": 4,
+      "spine": 5,
+      "chest": 3,
+      "neck": 3,
+      "head": 5,
+      "upper_arm_near": 0,
+      "upper_arm_far": 10,
+      "forearm_near": 45,
+      "forearm_far": 30
+     },
+     "root": [
+      0.0,
+      -2.0
+     ]
+    },
+    {
+     "t": 0.831288,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 12,
+      "foot_far": 0,
+      "pelvis": 3,
+      "spine": 4,
+      "chest": 2,
+      "neck": 0,
+      "head": 2,
+      "upper_arm_near": 0,
+      "upper_arm_far": 6,
+      "forearm_near": 25,
+      "forearm_far": 25,
+      "shoulder_far": 0
+     },
+     "root": [
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.156442,
+     "pose": {
+      "thigh_near": 2,
+      "shin_near": 14,
+      "foot_near": 0,
+      "pelvis": 3,
+      "spine": 4,
+      "chest": 2,
+      "upper_arm_near": -6,
+      "upper_arm_far": 8,
+      "forearm_near": 30,
+      "forearm_far": 35
+     },
+     "root": [
+      0.0,
+      2.0
+     ]
+    },
+    {
+     "t": 0.17,
+     "pose": {
+      "thigh_far": 26,
+      "shin_far": 34,
+      "foot_far": 2
+     }
+    },
+    {
+     "t": 0.578221,
+     "pose": {
+      "thigh_near": 7.307,
+      "shin_near": 6.512,
+      "foot_near": -2.956
+     },
+     "ball_fit": true
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.260736,
+     "to": 1.0,
+     "type": "PLANTED",
+     "x": 64.0
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.291411,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.8,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.08,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.260736
+    },
+    {
+     "name": "plant",
+     "from": 0.260736,
+     "to": 0.460123
+    },
+    {
+     "name": "backswing",
+     "from": 0.460123,
+     "to": 0.519172
+    },
+    {
+     "name": "acceleration",
+     "from": 0.519172,
+     "to": 0.578221
+    },
+    {
+     "name": "contact",
+     "from": 0.578221,
+     "to": 0.595092
+    },
+    {
+     "name": "follow_through",
+     "from": 0.595092,
+     "to": 0.831288
+    },
+    {
+     "name": "recovery",
+     "from": 0.831288,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.578221,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "pass",
+      "contact_side": "near",
+      "suggested_direction": [
+       1.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.460123,
+     "payload": {
+      "note": "top of the backswing"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.831288
+    }
+   ],
+   "kicking_leg": "near",
+   "support_leg": "far",
+   "ball": {
+    "t": 0.578221,
+    "socket": "instep_near",
+    "contact_type": "pass",
+    "suggested_direction": [
+     1.0,
+     0.0
+    ]
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true,
+    "version": 2,
+    "edge_key_fit": true,
+    "edge_blend": {
+     "acquire_s": 0.05,
+     "release_s": 0.05,
+     "fit_s": 0.025,
+     "space": "cartesian"
+    },
+    "ankle_comfort": {
+     "far": [
+      -30.0,
+      5.0
+     ]
+    },
+    "ankle_comfort_weight": 0.5
+   },
+   "v2_changes": [
+    "solver v2 + authoring interpolation v2 (Module 08.1)",
+    "edge key fit: authored leg pose at every contact edge = stance solution (contact target preparation)"
+   ],
+   "ball_fit": {
+    "pelvis_lean_change_deg": 0.0,
+    "reached": true,
+    "root_used": [
+     0.006,
+     0.033
+    ],
+    "target": {
+     "centre": [
+      -84.666,
+      -40.0
+     ],
+     "radius_px": 40.0,
+     "support_plant_x": 64.0,
+     "support_shift_px": 23.615,
+     "rest_instep_x": -108.282,
+     "rule": "ground ball beside the support foot (moved with the support step), centred below the rest instep of the kicking leg",
+     "independent_of": "the evaluated clip (rig rest + motion spec only)"
+    },
+    "contact_point": [
+     -124.2,
+     -46.08
+    ],
+    "instep_after_fit": [
+     -124.07,
+     -46.5
+    ],
+    "residual_px": 0.439,
+    "key": {
+     "t": 0.578221,
+     "pose": {
+      "thigh_near": 7.307,
+      "shin_near": 6.512,
+      "foot_near": -2.956
+     },
+     "ball_fit": true
+    }
+   },
+   "v3_changes": [
+    "Module 08.2 golden profile: short_pass release far (t=0.033): ankle velocity jump 1420 px/s (support foot left the ground with a kink); acquire far: F11 6.44 px (77 ms step)",
+    "retime [[0, 0], [0.11, 0.17], [0.198, 0.3], [0.55, 0.652]] -> duration 0.652 s: the support step took 77 ms (ankle 4096 px/s, both feet in the air 0.04-0.11 s = a hop in a standing pass) and the backswing 88 ms: step 0.033 -> 0.17 s (137 ms), backswing top 0.30 s; contact -> end unchanged in length (ball contact 0.275 -> 0.357 s; normal_shot 0.389 s, 0.72 s - short_pass stays shorter)",
+    "contact intervals redesigned: support foot (far) plants 24 px AHEAD of its rest position (x 64) instead of 37 px behind it; the kicking foot (near) stays planted until 20 ms after the support plant (weight transfer, no double-float hop)",
+    "support-leg mid-step key at t=0.169479 removed: the authored mid-step key (thigh 12, shin 55) flicked the support heel 110 px backward and 63 px up before the plant",
+    "extra authored keys: forward support step: knee forward and up (thigh 26, shin 34) at mid-step",
+    "ball contact fit: kicking-leg pose at the ball time solved so the instep meets the independent ball target [-84.666, -40.0] (residual 0.439 px): the 08.1/08.2 pass met the ball 49 px short of a ball placed beside the support foot (instep 88 px behind it)",
+    "support-foot ankle comfort range {'far': [-30.0, 5.0]} (weight 0.5): the accepted rig shows a sock-boot notch at foot_far >= +5 deg (static render); the stance roll schedule prefers heel-off"
+   ],
+   "golden_profile": {
+    "ball_fit": {
+     "reason": "the 08.1/08.2 pass met the ball 49 px short of a ball placed beside the support foot (instep 88 px behind it)"
+    },
+    "solver": {
+     "ankle_comfort": {
+      "far": [
+       -30.0,
+       5.0
+      ]
+     },
+     "ankle_comfort_weight": 0.5
+    },
+    "edge_blend": {
+     "acquire_s": 0.05,
+     "release_s": 0.05,
+     "fit_s": 0.025,
+     "space": "cartesian"
+    },
+    "retime": {
+     "warp": [
+      [
+       0,
+       0
+      ],
+      [
+       0.11,
+       0.17
+      ],
+      [
+       0.198,
+       0.3
+      ],
+      [
+       0.55,
+       0.652
+      ]
+     ],
+     "duration_s": 0.652,
+     "reason": "the support step took 77 ms (ankle 4096 px/s, both feet in the air 0.04-0.11 s = a hop in a standing pass) and the backswing 88 ms: step 0.033 -> 0.17 s (137 ms), backswing top 0.30 s; contact -> end unchanged in length (ball contact 0.275 -> 0.357 s; normal_shot 0.389 s, 0.72 s - short_pass stays shorter)"
+    },
+    "contacts_override": {
+     "contacts": [
+      {
+       "side": "far",
+       "from": 0.260736,
+       "to": 1.0,
+       "type": "PLANTED",
+       "x": 64.0
+      },
+      {
+       "side": "near",
+       "from": 0.0,
+       "to": 0.291411,
+       "type": "PLANTED",
+       "anchor": "rest"
+      },
+      {
+       "side": "near",
+       "from": 0.8,
+       "to": 1.0,
+       "type": "PLANTED"
+      },
+      {
+       "side": "far",
+       "from": 0.0,
+       "to": 0.08,
+       "type": "PLANTED",
+       "anchor": "rest"
+      }
+     ],
+     "reason": "support foot (far) plants 24 px AHEAD of its rest position (x 64) instead of 37 px behind it; the kicking foot (near) stays planted until 20 ms after the support plant (weight transfer, no double-float hop)"
+    },
+    "drop_far_step_key": {
+     "t": 0.169479,
+     "reason": "the authored mid-step key (thigh 12, shin 55) flicked the support heel 110 px backward and 63 px up before the plant"
+    },
+    "extra_keys": {
+     "keys": [
+      {
+       "t": 0.17,
+       "pose": {
+        "thigh_far": 26,
+        "shin_far": 34,
+        "foot_far": 2
+       }
+      }
+     ],
+     "reason": "forward support step: knee forward and up (thigh 26, shin 34) at mid-step"
+    }
+   }
+  },
+  {
+   "motion_id": "normal_shot",
+   "display_name": "normal shot",
+   "motion_type": "kick",
+   "category": "shooting",
+   "priority": "P0",
+   "duration_seconds": 0.72,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.24,
+     "pose": {
+      "thigh_far": 6,
+      "shin_far": 22,
+      "foot_far": 0,
+      "pelvis": -1.0,
+      "spine": -1.5,
+      "chest": -1.0
+     },
+     "root": [
+      2.0,
+      6.0
+     ]
+    },
+    {
+     "t": 0.463889,
+     "pose": {
+      "thigh_near": -28,
+      "shin_near": 100,
+      "foot_near": -14,
+      "thigh_far": 2,
+      "shin_far": 26,
+      "foot_far": 0,
+      "pelvis": -2,
+      "spine": -3,
+      "chest": -2,
+      "neck": 3,
+      "head": 4,
+      "upper_arm_near": -22,
+      "upper_arm_far": 28,
+      "forearm_near": 35,
+      "forearm_far": 55,
+      "shoulder_far": 6
+     },
+     "root": [
+      4.0,
+      8.0
+     ]
+    },
+    {
+     "t": 0.54,
+     "pose": {
+      "thigh_far": -4,
+      "shin_far": 18,
+      "foot_far": 0,
+      "spine": 9,
+      "chest": 5,
+      "neck": 5,
+      "head": 8,
+      "upper_arm_near": -12,
+      "upper_arm_far": 26,
+      "forearm_near": 40,
+      "forearm_far": 40,
+      "shoulder_far": 2
+     },
+     "root": [
+      6.0,
+      4.0
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "thigh_near": 28,
+      "shin_near": 14,
+      "foot_near": -12,
+      "thigh_far": -8,
+      "shin_far": 20,
+      "foot_far": 0,
+      "pelvis": 6,
+      "spine": 8,
+      "chest": 4,
+      "neck": 3,
+      "head": 5,
+      "upper_arm_near": 4,
+      "upper_arm_far": 6,
+      "forearm_near": 45,
+      "forearm_far": 30
+     },
+     "root": [
+      3.5999999999999996,
+      2.0
+     ]
+    },
+    {
+     "t": 0.84,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 12,
+      "foot_far": 0,
+      "pelvis": 3,
+      "spine": 4,
+      "chest": 2,
+      "neck": 0,
+      "head": 2,
+      "upper_arm_near": 0,
+      "upper_arm_far": 6,
+      "forearm_near": 25,
+      "forearm_far": 25,
+      "shoulder_far": 0
+     },
+     "root": [
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.13,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 18,
+      "foot_near": 0,
+      "pelvis": 4,
+      "spine": 5,
+      "chest": 3,
+      "upper_arm_near": -10,
+      "upper_arm_far": 14,
+      "forearm_near": 30,
+      "forearm_far": 35
+     },
+     "root": [
+      0.0,
+      2.0
+     ]
+    },
+    {
+     "t": 0.1525,
+     "pose": {
+      "thigh_far": 24,
+      "shin_far": 34,
+      "foot_far": 2
+     }
+    },
+    {
+     "t": 0.54,
+     "pose": {
+      "thigh_near": 7.686,
+      "shin_near": 6.512,
+      "foot_near": -0.445,
+      "pelvis": 5.871
+     },
+     "ball_fit": true
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.24,
+     "to": 1.0,
+     "type": "PLANTED",
+     "x": 70.0
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.25,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.84,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.065,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.24
+    },
+    {
+     "name": "plant",
+     "from": 0.24,
+     "to": 0.463889
+    },
+    {
+     "name": "backswing",
+     "from": 0.463889,
+     "to": 0.501944
+    },
+    {
+     "name": "acceleration",
+     "from": 0.501944,
+     "to": 0.54
+    },
+    {
+     "name": "contact",
+     "from": 0.54,
+     "to": 0.56
+    },
+    {
+     "name": "follow_through",
+     "from": 0.56,
+     "to": 0.84
+    },
+    {
+     "name": "recovery",
+     "from": 0.84,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.54,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "shot",
+      "contact_side": "near",
+      "suggested_direction": [
+       1.0,
+       -0.1
+      ]
+     }
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.463889,
+     "payload": {
+      "note": "top of the backswing"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.84
+    }
+   ],
+   "kicking_leg": "near",
+   "support_leg": "far",
+   "ball": {
+    "t": 0.54,
+    "socket": "instep_near",
+    "contact_type": "shot",
+    "suggested_direction": [
+     1.0,
+     -0.1
+    ]
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true,
+    "version": 2,
+    "edge_key_fit": true,
+    "edge_blend": {
+     "acquire_s": 0.08,
+     "release_s": 0.12,
+     "fit_s": 0.025,
+     "space": "cartesian"
+    },
+    "ankle_comfort": {
+     "far": [
+      -30.0,
+      5.0
+     ]
+    },
+    "ankle_comfort_weight": 0.5
+   },
+   "v2_changes": [
+    "solver v2 + authoring interpolation v2 (Module 08.1)",
+    "edge key fit: authored leg pose at every contact edge = stance solution (contact target preparation)"
+   ],
+   "ball_fit": {
+    "pelvis_lean_change_deg": -2.0,
+    "reached": true,
+    "root_used": [
+     5.945,
+     4.052
+    ],
+    "target": {
+     "centre": [
+      -78.666,
+      -40.0
+     ],
+     "radius_px": 40.0,
+     "support_plant_x": 70.0,
+     "support_shift_px": 29.615,
+     "rest_instep_x": -108.282,
+     "rule": "ground ball beside the support foot (moved with the support step), centred below the rest instep of the kicking leg",
+     "independent_of": "the evaluated clip (rig rest + motion spec only)"
+    },
+    "contact_point": [
+     -118.2,
+     -46.08
+    ],
+    "instep_after_fit": [
+     -118.19,
+     -46.1
+    ],
+    "residual_px": 0.026,
+    "key": {
+     "t": 0.54,
+     "pose": {
+      "thigh_near": 7.686,
+      "shin_near": 6.512,
+      "foot_near": -0.445,
+      "pelvis": 5.871
+     },
+     "ball_fit": true
+    }
+   },
+   "v3_changes": [
+    "Module 08.2 golden profile: normal_shot: same contact-boundary C2 treatment and support-step redesign as short_pass; kick-probe support lock (2.0 px) must be preserved (G09); acquisition window 0.08 s: after the ball fit the follow-through rises from a vertical contact leg, a 0.05 s plant window gave F11 7.5 px at the recovery plant",
+    "retime [[0, 0], [0.1728, 0.1728], [0.3024, 0.334], [0.3888, 0.3888], [0.72, 0.72]] -> duration 0.72 s: backswing top 0.302 -> 0.334 s: the kicking foot now leaves the ground AFTER the support plant (no hop) and needs 154 ms (330 px ankle travel) to reach the top; ball contact time (0.389 s) and duration unchanged, downswing 55 ms (acceleration phase)",
+    "contact intervals redesigned: support foot plants 30 px ahead of rest (x 70) instead of 32 px behind; the kicking foot stays planted until 7 ms after the support plant (Module 08/08.1: both feet off 0.056-0.173 s)",
+    "support-leg mid-step key at t=0.1525 removed: same backward support-heel flick as short_pass (thigh 12, shin 55)",
+    "extra authored keys: forward support step at mid-step",
+    "ball contact fit: kicking-leg pose at the ball time solved so the instep meets the independent ball target [-78.666, -40.0] (residual 0.026 px): the shot met the ball 72 px short (instep 111 px behind a ball beside the support foot)",
+    "support-foot ankle comfort range {'far': [-30.0, 5.0]} (weight 0.5): the accepted rig shows a sock-boot notch at foot_far >= +5 deg (static render); the stance roll schedule prefers heel-off"
+   ],
+   "golden_profile": {
+    "ball_fit": {
+     "reason": "the shot met the ball 72 px short (instep 111 px behind a ball beside the support foot)"
+    },
+    "solver": {
+     "ankle_comfort": {
+      "far": [
+       -30.0,
+       5.0
+      ]
+     },
+     "ankle_comfort_weight": 0.5
+    },
+    "edge_blend": {
+     "acquire_s": 0.08,
+     "release_s": 0.12,
+     "fit_s": 0.025,
+     "space": "cartesian"
+    },
+    "retime": {
+     "warp": [
+      [
+       0,
+       0
+      ],
+      [
+       0.1728,
+       0.1728
+      ],
+      [
+       0.3024,
+       0.334
+      ],
+      [
+       0.3888,
+       0.3888
+      ],
+      [
+       0.72,
+       0.72
+      ]
+     ],
+     "duration_s": 0.72,
+     "reason": "backswing top 0.302 -> 0.334 s: the kicking foot now leaves the ground AFTER the support plant (no hop) and needs 154 ms (330 px ankle travel) to reach the top; ball contact time (0.389 s) and duration unchanged, downswing 55 ms (acceleration phase)"
+    },
+    "contacts_override": {
+     "contacts": [
+      {
+       "side": "far",
+       "from": 0.24,
+       "to": 1.0,
+       "type": "PLANTED",
+       "x": 70.0
+      },
+      {
+       "side": "near",
+       "from": 0.0,
+       "to": 0.25,
+       "type": "PLANTED",
+       "anchor": "rest"
+      },
+      {
+       "side": "near",
+       "from": 0.84,
+       "to": 1.0,
+       "type": "PLANTED"
+      },
+      {
+       "side": "far",
+       "from": 0.0,
+       "to": 0.065,
+       "type": "PLANTED",
+       "anchor": "rest"
+      }
+     ],
+     "reason": "support foot plants 30 px ahead of rest (x 70) instead of 32 px behind; the kicking foot stays planted until 7 ms after the support plant (Module 08/08.1: both feet off 0.056-0.173 s)"
+    },
+    "drop_far_step_key": {
+     "t": 0.1525,
+     "reason": "same backward support-heel flick as short_pass (thigh 12, shin 55)"
+    },
+    "extra_keys": {
+     "keys": [
+      {
+       "t": 0.1525,
+       "pose": {
+        "thigh_far": 24,
+        "shin_far": 34,
+        "foot_far": 2
+       }
+      }
+     ],
+     "reason": "forward support step at mid-step"
+    }
+   }
+  }
+ ]
+}
