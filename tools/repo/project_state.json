@@ -1,5 +1,5 @@
 {
- "blockers": "tags module-06.2-accepted-conditional (c8a0df2) and module-07-accepted-conditional (752d7d4): annotated tags created locally, push refused by the session proxy (git push tag disconnects; REST git/tags + git/refs denied)|GitHub Releases: API returns 403 for this session type (module-07-review-1 and later prereleases not created)",
+ "blockers": "tags module-06.2-accepted-conditional (c8a0df2) and module-07-accepted-conditional (752d7d4): annotated tags created locally, push refused by the session proxy (git push tag disconnects; REST git/tags + git/refs denied)|GitHub Releases: API returns 403 for this session type (module-07-review-1 and later prereleases not created)|prerelease module-08-review-1: releases API 403 for this session type",
  "m06_2_accepted": "c8a0df29989ffe59db5273d3803b8b17f1453454",
  "m06_2_impl": "a1206e296e3e8ffb274f7c5b71f699b879fa4a65",
  "m06_2_pr": "https://github.com/Xoi248/HuyenThoaiFC/pull/1",
@@ -14,8 +14,10 @@
  "m07_review": "1",
  "m07_status": "IMPLEMENTED_AWAITING_REVIEW",
  "m07_tag": "module-07-accepted-conditional",
+ "m08_handover": "db11ca0d618a854ef0c3915909c9b83842aebf98",
  "m08_impl": "8471f8da74e67172c6aced7d6b18fc783cae9a4b",
  "m08_library": "30 clips: 1 VALIDATED, 29 NEEDS_REVIEW, 0 REJECTED (gate); none APPROVED",
+ "m08_pr": "https://github.com/Xoi248/HuyenThoaiFC/pull/3",
  "m08_recommendation": "NEEDS_ANIMATION_REFINEMENT",
  "m08_review": "1",
  "m08_status": "IMPLEMENTED_AWAITING_REVIEW"

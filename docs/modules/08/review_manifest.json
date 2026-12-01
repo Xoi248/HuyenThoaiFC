@@ -10,8 +10,8 @@
  },
  "branch": "module/08",
  "tested_commit": "8471f8da74e67172c6aced7d6b18fc783cae9a4b",
- "handover_commit": null,
- "pull_request": null,
+ "handover_commit": "db11ca0d618a854ef0c3915909c9b83842aebf98",
+ "pull_request": "https://github.com/Xoi248/HuyenThoaiFC/pull/3",
  "required_reading": [
   "review/module08/module08_report.md",
   "review/module08/acceptance_report.json",
@@ -360,7 +360,8 @@
  },
  "github_blockers": [
   "tags module-06.2-accepted-conditional (c8a0df2) and module-07-accepted-conditional (752d7d4): annotated tags created locally, push refused by the session proxy (git push tag disconnects; REST git/tags + git/refs denied)",
-  "GitHub Releases: API returns 403 for this session type (module-07-review-1 and later prereleases not created)"
+  "GitHub Releases: API returns 403 for this session type (module-07-review-1 and later prereleases not created)",
+  "prerelease module-08-review-1: releases API 403 for this session type"
  ],
  "missing_paths": []
 }
