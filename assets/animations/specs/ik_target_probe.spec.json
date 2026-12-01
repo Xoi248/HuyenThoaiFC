@@ -1,0 +1,101 @@
+{
+ "spec_id": "ik_target_probe",
+ "animation_id": "ik_target_probe",
+ "duration_seconds": 2.0,
+ "loop": false,
+ "interpolation": "smooth",
+ "keys": [
+  {
+   "time_seconds": 0.0,
+   "pose": {}
+  },
+  {
+   "time_seconds": 2.0,
+   "pose": {}
+  }
+ ],
+ "ik": [
+  {
+   "time_seconds": 0.5,
+   "chain": "arm_near",
+   "target": [
+    -60.9004,
+    -511.3622
+   ]
+  },
+  {
+   "time_seconds": 1.0,
+   "chain": "arm_near",
+   "target": [
+    -80.1537,
+    -537.4137
+   ]
+  },
+  {
+   "time_seconds": 1.5,
+   "chain": "arm_near",
+   "target": [
+    -230.0765,
+    -515.0659
+   ]
+  },
+  {
+   "time_seconds": 0.5,
+   "chain": "leg_near",
+   "target": [
+    -163.1798,
+    -131.2183
+   ],
+   "end_orientation": "rest"
+  },
+  {
+   "time_seconds": 1.0,
+   "chain": "leg_near",
+   "target": [
+    -223.6564,
+    -230.4052
+   ],
+   "end_orientation": "rest"
+  },
+  {
+   "time_seconds": 1.5,
+   "chain": "leg_near",
+   "target": [
+    -172.2965,
+    -118.0044
+   ],
+   "end_orientation": "rest"
+  }
+ ],
+ "ground_bake": {
+  "contacts": [
+   {
+    "from": 0.0,
+    "to": 2.0,
+    "sides": [
+     "far"
+    ],
+    "level": true,
+    "lock_x": true
+   },
+   {
+    "from": 0.0,
+    "to": 0.0,
+    "sides": [
+     "near"
+    ]
+   },
+   {
+    "from": 2.0,
+    "to": 2.0,
+    "sides": [
+     "near"
+    ]
+   }
+  ]
+ },
+ "metadata": {
+  "purpose": "hand reach + foot lift authored ONLY as IK targets (character px), baked into rotation tracks; runtime does not run IK",
+  "target_source": "FK of production poses (reachable inside the soft limits)"
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "module": "07",
+ "group": "timeline_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E19",
+   "name": "add / update / delete keyframe",
+   "status": "PASS",
+   "detail": [
+    {
+     "time_seconds": 0.0,
+     "value": 0.0,
+     "interpolation": "linear"
+    },
+    {
+     "time_seconds": 0.7,
+     "value": 12.0,
+     "interpolation": "linear"
+    }
+   ],
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E20",
+   "name": "move keyframe (0.5 -> 0.7 s); moving onto an existing key is refused (no duplicate timestamps)",
+   "status": "PASS",
+   "detail": null,
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E21",
+   "name": "multiple tracks: spine/chest/neck rotation + root position evaluated together",
+   "status": "PASS",
+   "detail": {
+    "tracks": [
+     "spine",
+     "chest",
+     "neck",
+     "root"
+    ]
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E22",
+   "name": "copy/paste keyframes keep relative timing (chest 0.2 -> 0.5, neck 0.4 -> 0.7)",
+   "status": "PASS",
+   "detail": null,
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E23",
+   "name": "undo/redo: 10 operations undone back to the empty clip and redone to the same final clip (no data loss)",
+   "status": "PASS",
+   "detail": {
+    "undo": 10,
+    "redo": 10
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E24",
+   "name": "auto keyframe: OFF never writes the clip (edit + scrub), ON writes one key at the playhead",
+   "status": "PASS",
+   "detail": null,
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E52",
+   "name": "timeline scrubbing by mouse: t 0.000 -> 0.800 s, 47 distinct poses, clip unchanged",
+   "status": "PASS",
+   "detail": {
+    "clip_hash_unchanged": true,
+    "times": [
+     0.0,
+     0.01702127608041915,
+     0.0340425521608383,
+     0.051063828241257436,
+     0.0680851043216766,
+     0.08510638040209574,
+     0.10212765648251487,
+     0.11914893256293402,
+     0.1361702086433532,
+     0.15319148472377234,
+     0.17021276080419148,
+     0.18723403688461063,
+     0.20425531296502974,
+     0.2212765890454489,
+     0.23829786512586804,
+     0.2553191412062872,
+     0.2723404172867064,
+     0.2893617175874256,
+     0.3063829694475447,
+     0.3234042697482639,
+     0.34042552160838296,
+     0.3574468219091022,
+     0.37446807376922125,
+     0.3914893740699405,
+     0.4085106259300595,
+     0.42553192623077885,
+     0.4425531780908978,
+     0.45957447839161714,
+     0.47659573025173607,
+     0.4936170305524554,
+     0.5106382824125744,
+     0.5276595827132937,
+     0.5446808345734128,
+     0.561702134874132,
+     0.578723386734251,
+     0.5957446870349703,
+     0.6127659388950893,
+     0.6297872391958086,
+     0.6468084910559276,
+     0.6638297913566469,
+     0.6808510432167659,
+     0.697872295076885,
+     0.7148936438182044,
+     0.7319148956783235,
+     0.7489361475384425,
+     0.7659573993985616,
+     0.782978748139881,
+     0.8
+    ]
+   },
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E52b",
+   "name": "timeline key click + drag moves the key (0.8 -> 1.0 s), toolbar undo restores it",
+   "status": "PASS",
+   "detail": {
+    "moved": true,
+    "undone": true
+   },
+   "suite": "editor_ui"
+  }
+ ]
+}

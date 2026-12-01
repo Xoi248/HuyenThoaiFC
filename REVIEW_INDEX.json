@@ -280,7 +280,7 @@
    "branch": "module/06.2",
    "implementation_commit": "a1206e296e3e8ffb274f7c5b71f699b879fa4a65",
    "review_head_commit": "0827e98cc10a10205d6afab0f7bb1d1d74ae113f",
-   "approved_commit": null,
+   "approved_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454",
    "approved_tag": "module-06.2-accepted-conditional",
    "user_acceptance": "review/module06_2/USER_ACCEPTANCE.md",
    "baseline_commit": "b4fa70d",
@@ -306,11 +306,46 @@
   {
    "module_id": "07",
    "name": "Animation editor & automated animation authoring",
-   "status": "IN_PROGRESS",
+   "status": "ACCEPTED_WITH_CONDITIONS",
    "dependencies": [
     "06.2"
    ],
    "branch": "module/07",
+   "implementation_commit": "72143c0488aa01d1316679fa800bd0a1afb3cfdf",
+   "review_head_commit": "a6efef36979a454ae0322fcced3116895916ab04",
+   "approved_commit": null,
+   "approved_tag": null,
+   "user_acceptance": "review/module07/USER_ACCEPTANCE.md",
+   "baseline_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454",
+   "review_dir": "review/module07",
+   "review_manifest": "review/module07/review_manifest.json",
+   "acceptance_criteria": "review/module07/acceptance_report.json",
+   "reports": [
+    "review/module07/module07_report.md",
+    "review/module07/acceptance_report.json",
+    "review/module07/USER_ACCEPTANCE.md"
+   ],
+   "runner": "run_module07_verification.sh",
+   "release_url": null,
+   "pr_url": "https://github.com/Xoi248/HuyenThoaiFC/pull/2",
+   "technical_debt_refs": [
+    "TD-10",
+    "TD-17",
+    "TD-22",
+    "TD-28",
+    "TD-29",
+    "TD-30"
+   ],
+   "note": null
+  },
+  {
+   "module_id": "08",
+   "name": "Football animation library & motion quality system",
+   "status": "NOT_STARTED",
+   "dependencies": [
+    "07"
+   ],
+   "branch": "module/08",
    "implementation_commit": null,
    "review_head_commit": null,
    "approved_commit": null,
@@ -325,14 +360,14 @@
    "release_url": null,
    "pr_url": null,
    "technical_debt_refs": [],
-   "note": "not merged to main and not approved before the owner's acceptance"
+   "note": "candidate; not merged to main and not approved before the owner's acceptance"
   },
   {
-   "module_id": "08",
-   "name": "Football animation library (AI-produced)",
+   "module_id": "09",
+   "name": "Character variants (face, kits, goalkeeper outfit)",
    "status": "NOT_STARTED",
    "dependencies": [
-    "07"
+    "08"
    ],
    "branch": "main",
    "implementation_commit": null,
@@ -349,7 +384,7 @@
    "release_url": null,
    "pr_url": null,
    "technical_debt_refs": [],
-   "note": "must not start before the owner accepts Module 07"
+   "note": "must not start before the owner accepts Module 08"
   }
  ]
 }

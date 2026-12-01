@@ -1,0 +1,61 @@
+{
+ "schema": "huyen_thoai_fc.animation_clip",
+ "schema_version": 1,
+ "animation_id": "elbow_bend_probe",
+ "animation_name": "elbow_bend_probe",
+ "category": "probe",
+ "rig_family_id": "base_body_v2",
+ "compatible_rig_version": "06.2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "duration_seconds": 1.6,
+ "authoring_fps": 30,
+ "loop_mode": "once",
+ "root_motion_mode": "in_place",
+ "quality_status": "DRAFT",
+ "tracks": {
+  "forearm_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": -90.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.6,
+     "value": 0.0
+    }
+   ]
+  },
+  "forearm_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": -90.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.6,
+     "value": 0.0
+    }
+   ]
+  }
+ },
+ "events": [],
+ "metadata": {
+  "generated_from_spec": "elbow_bend_probe",
+  "purpose": "elbow flexion 0 -> 90 (production limit) -> 0, both sides; elbow_far 45-60 is an accepted 06.2 limitation",
+  "units_in_spec": "anatomical"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "schema": "huyen_thoai_fc.animation_clip",
+ "schema_version": 1,
+ "animation_id": "rest_probe",
+ "animation_name": "rest_probe",
+ "category": "test",
+ "rig_family_id": "base_body_v2",
+ "compatible_rig_version": "06.2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "duration_seconds": 1.0,
+ "authoring_fps": 30,
+ "loop_mode": "once",
+ "root_motion_mode": "in_place",
+ "quality_status": "DRAFT",
+ "tracks": {},
+ "events": [],
+ "metadata": {
+  "generated_from_spec": "rest_probe",
+  "purpose": "empty-track clip: every bone must stay at the accepted rest pose (rest regression)",
+  "units_in_spec": "raw"
+ }
+}

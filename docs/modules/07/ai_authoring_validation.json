@@ -1,0 +1,335 @@
+{
+ "module": "07",
+ "group": "ai_authoring_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E37",
+   "name": "headless clip generation (Godot API, no UI): 7 programmatic poses + event -> saved -> VALIDATED",
+   "status": "PASS",
+   "detail": {
+    "status": "VALIDATED",
+    "errors": [],
+    "warnings": [],
+    "samples": {
+     "sample_count": 109,
+     "classes": {
+      "PRODUCTION": 109,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 7.105427357601002e-15,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 4.263256414560601e-13
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E38",
+   "name": "programmatic pose creation: save / load / rename / apply to timeline / delete + the 6 technical pose files load",
+   "status": "PASS",
+   "detail": {
+    "pose": {
+     "forearm_far": -30.0,
+     "spine": 6.0
+    },
+    "rename": true,
+    "renamed_id": "e38_renamed",
+    "applied": true,
+    "deleted": true,
+    "library_ok": true,
+    "last_error": ""
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E39",
+   "name": "headless validation: all probes validated in the Godot runtime with continuous sampling",
+   "status": "PASS",
+   "detail": {
+    "rest_probe": {
+     "status": "VALIDATED",
+     "samples": 91,
+     "warnings": []
+    },
+    "idle_probe": {
+     "status": "VALIDATED",
+     "samples": 181,
+     "warnings": []
+    },
+    "elbow_bend_probe": {
+     "status": "VALIDATED",
+     "samples": 145,
+     "warnings": []
+    },
+    "knee_bend_probe": {
+     "status": "VALIDATED",
+     "samples": 217,
+     "warnings": []
+    },
+    "shoulder_swing_probe": {
+     "status": "VALIDATED",
+     "samples": 145,
+     "warnings": []
+    },
+    "neck_tilt_probe": {
+     "status": "VALIDATED",
+     "samples": 193,
+     "warnings": []
+    },
+    "run_cycle_probe": {
+     "status": "VALIDATED",
+     "samples": 73,
+     "warnings": []
+    },
+    "kick_probe": {
+     "status": "VALIDATED",
+     "samples": 136,
+     "warnings": []
+    },
+    "blend_transition_probe": {
+     "status": "VALIDATED",
+     "samples": 325,
+     "warnings": []
+    },
+    "ik_target_probe": {
+     "status": "VALIDATED",
+     "samples": 181,
+     "warnings": []
+    },
+    "event_marker_probe": {
+     "status": "VALIDATED",
+     "samples": 109,
+     "warnings": []
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E42",
+   "name": "batch processing: 10 specs + 1 clip -> create, Python + Godot validation, evaluate parity, runtime export in one CLI call (9.2 s)",
+   "status": "PASS",
+   "detail": {
+    "assets/animations/probes/blend_transition_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "assets/animations/probes/rest_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "assets/animations/probes/idle_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "assets/animations/probes/elbow_bend_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "assets/animations/probes/knee_bend_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "assets/animations/probes/shoulder_swing_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "assets/animations/probes/neck_tilt_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "assets/animations/probes/run_cycle_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "assets/animations/probes/kick_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "assets/animations/probes/ik_target_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "assets/animations/probes/event_marker_probe.json": {
+     "python_validation": "VALIDATED",
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    }
+   },
+   "suite": "python_cli"
+  },
+  {
+   "id": "P01",
+   "name": "CLI create: JSON spec -> canonical clip with no GUI (python validation VALIDATED)",
+   "status": "PASS",
+   "detail": {
+    "created": "/home/claude/huyen_thoai_fc/tests/animation/results/cli_wave_test.json",
+    "python_validation": "VALIDATED",
+    "errors": [],
+    "warnings": []
+   },
+   "suite": "python_cli"
+  },
+  {
+   "id": "P02",
+   "name": "CLI exit codes: valid clip 0 (Python + Godot validation), invalid clip 1, missing file 2",
+   "status": "PASS",
+   "detail": {
+    "valid": [
+     0,
+     "VALIDATED"
+    ],
+    "invalid": [
+     1,
+     [
+      {
+       "code": "E_UNKNOWN_BONE",
+       "message": "unknown bone 'nope'",
+       "path": "tracks.nope"
+      }
+     ]
+    ],
+    "missing": [
+     2,
+     {
+      "status": "ERROR",
+      "error": "[Errno 2] No such file or directory: '/home/claude/huyen_thoai_fc/tests/animation/results/does_not_exist.json'"
+     }
+    ]
+   },
+   "suite": "python_cli"
+  },
+  {
+   "id": "P04",
+   "name": "evaluator parity: Python canonical == Godot canonical == runtime Bone2D (FK) for every authoring frame of all 11 probes",
+   "status": "PASS",
+   "detail": {
+    "blend_transition_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 0.000244408700382337,
+     "runtime_vs_canonical_deg": 1.4964370203429667e-05,
+     "python_vs_godot_deg": 4.994800271163058e-07,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/blend_transition_probe.evaluate.json"
+    },
+    "elbow_bend_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 0.00013037114695180207,
+     "runtime_vs_canonical_deg": 8.799993949537566e-06,
+     "python_vs_godot_deg": 5.000000058430487e-07,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/elbow_bend_probe.evaluate.json"
+    },
+    "event_marker_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 0.0001258271950064227,
+     "runtime_vs_canonical_deg": 8.14206495158921e-06,
+     "python_vs_godot_deg": 4.074074073656675e-07,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/event_marker_probe.evaluate.json"
+    },
+    "idle_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 0.00012697842612396926,
+     "runtime_vs_canonical_deg": 1.492115911272407e-05,
+     "python_vs_godot_deg": 4.844103123069488e-07,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/idle_probe.evaluate.json"
+    },
+    "ik_target_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 0.00012992390838917345,
+     "runtime_vs_canonical_deg": 1.4121654341892054e-05,
+     "python_vs_godot_deg": 4.960000019593735e-07,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/ik_target_probe.evaluate.json"
+    },
+    "kick_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 0.00019301011343486607,
+     "runtime_vs_canonical_deg": 1.4941164122372896e-05,
+     "python_vs_godot_deg": 4.977800429628587e-07,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/kick_probe.evaluate.json"
+    },
+    "knee_bend_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 0.00014475757780019194,
+     "runtime_vs_canonical_deg": 1.3028816326254855e-05,
+     "python_vs_godot_deg": 4.6090538319276675e-07,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/knee_bend_probe.evaluate.json"
+    },
+    "neck_tilt_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 7.965321856318042e-05,
+     "runtime_vs_canonical_deg": 8.14206495158921e-06,
+     "python_vs_godot_deg": 4.7348148179970906e-07,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/neck_tilt_probe.evaluate.json"
+    },
+    "rest_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 7.965321856318042e-05,
+     "runtime_vs_canonical_deg": 8.14206495158921e-06,
+     "python_vs_godot_deg": 0.0,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/rest_probe.evaluate.json"
+    },
+    "run_cycle_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 0.000244408700382337,
+     "runtime_vs_canonical_deg": 1.452744090713054e-05,
+     "python_vs_godot_deg": 3.7037037114995286e-07,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/run_cycle_probe.evaluate.json"
+    },
+    "shoulder_swing_probe": {
+     "status": "PASS",
+     "runtime_vs_fk_px": 9.650505671743304e-05,
+     "runtime_vs_canonical_deg": 8.14206495158921e-06,
+     "python_vs_godot_deg": 5.00000002290335e-07,
+     "out": "/home/claude/huyen_thoai_fc/tests/animation/results/shoulder_swing_probe.evaluate.json"
+    }
+   },
+   "suite": "python_cli"
+  },
+  {
+   "id": "P07",
+   "name": "authoring helpers: retime, reverse, resample, offset (wrap), duplicate, speed, pose blend",
+   "status": "PASS",
+   "detail": {
+    "retime_half_speed": true,
+    "reverse": true,
+    "resample_exact_at_samples": true,
+    "offset_wrap": true,
+    "duplicate_is_draft": true,
+    "blend_poses": true,
+    "speed_x2": true,
+    "validated_after_helpers": true
+   },
+   "suite": "python_cli"
+  }
+ ]
+}

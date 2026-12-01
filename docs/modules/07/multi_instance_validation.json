@@ -1,0 +1,118 @@
+{
+ "module": "07",
+ "group": "multi_instance_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E46",
+   "name": "22 instances: shared immutable clips (2 file parses for 22 players), pause / seek / speed on one player leave the other 21 unchanged",
+   "status": "PASS",
+   "detail": {
+    "parses": 2
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E47",
+   "name": "CharacterDepthSorter regression with animation (order + z bands from the ground position only, root bounce ignored) - see E33; pixel-level overlap test runs in the regression suite",
+   "status": "PASS",
+   "detail": {
+    "order": [
+     "@Node2D@20",
+     "@Node2D@18",
+     "@Node2D@16",
+     "@Node2D@14",
+     "@Node2D@12",
+     "@Node2D@10"
+    ]
+   },
+   "suite": "godot_runtime"
+  }
+ ],
+ "benchmark_22": [
+  {
+   "bone_update_ms_median": 0.002,
+   "bone_update_ms_p95": 0.003,
+   "build_ms": 148.33,
+   "draw_calls_median": 157.0,
+   "events_dispatched": null,
+   "frame_ms_median": 23.293,
+   "frame_ms_p95": 28.674,
+   "instances": 22,
+   "node_count": 990.0,
+   "scenario": "rest",
+   "static_mem_delta_mb": 15.61,
+   "video_mem_mb": 30.31
+  },
+  {
+   "bone_update_ms_median": 1.944,
+   "bone_update_ms_p95": 2.485,
+   "build_ms": 148.33,
+   "draw_calls_median": 157.0,
+   "events_dispatched": null,
+   "frame_ms_median": 27.366,
+   "frame_ms_p95": 35.403,
+   "instances": 22,
+   "node_count": 990.0,
+   "scenario": "procedural_06_2",
+   "static_mem_delta_mb": 15.61,
+   "video_mem_mb": 30.31
+  },
+  {
+   "bone_update_ms_median": 2.399,
+   "bone_update_ms_p95": 3.706,
+   "build_ms": 148.33,
+   "draw_calls_median": 157.0,
+   "events_dispatched": null,
+   "frame_ms_median": 30.723,
+   "frame_ms_p95": 40.916,
+   "instances": 22,
+   "node_count": 990.0,
+   "scenario": "one_animation",
+   "static_mem_delta_mb": 15.61,
+   "video_mem_mb": 30.31
+  },
+  {
+   "bone_update_ms_median": 1.807,
+   "bone_update_ms_p95": 2.515,
+   "build_ms": 148.33,
+   "draw_calls_median": 157.0,
+   "events_dispatched": null,
+   "frame_ms_median": 29.524,
+   "frame_ms_p95": 35.805,
+   "instances": 22,
+   "node_count": 990.0,
+   "scenario": "independent",
+   "static_mem_delta_mb": 15.61,
+   "video_mem_mb": 30.31
+  },
+  {
+   "bone_update_ms_median": 1.475,
+   "bone_update_ms_p95": 2.017,
+   "build_ms": 148.33,
+   "draw_calls_median": 157.0,
+   "events_dispatched": 627,
+   "frame_ms_median": 29.16,
+   "frame_ms_p95": 37.036,
+   "instances": 22,
+   "node_count": 990.0,
+   "scenario": "loop",
+   "static_mem_delta_mb": 15.61,
+   "video_mem_mb": 30.31
+  },
+  {
+   "bone_update_ms_median": 2.444,
+   "bone_update_ms_p95": 3.745,
+   "build_ms": 148.33,
+   "draw_calls_median": 157.0,
+   "events_dispatched": null,
+   "frame_ms_median": 30.548,
+   "frame_ms_p95": 38.896,
+   "instances": 22,
+   "node_count": 990.0,
+   "scenario": "blending",
+   "static_mem_delta_mb": 15.61,
+   "video_mem_mb": 30.31
+  }
+ ]
+}

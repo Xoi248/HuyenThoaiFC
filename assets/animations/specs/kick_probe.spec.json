@@ -1,0 +1,149 @@
+{
+ "spec_id": "kick_probe",
+ "animation_id": "kick_probe",
+ "duration_seconds": 1.4,
+ "loop": false,
+ "category": "action",
+ "units": "anatomical",
+ "interpolation": "smooth",
+ "keys": [
+  {
+   "time_seconds": 0.0,
+   "pose": {}
+  },
+  {
+   "time_seconds": 0.35,
+   "pose": {
+    "pelvis": -10,
+    "spine": -8,
+    "chest": -6,
+    "thigh_near": -30,
+    "shin_near": 100,
+    "foot_near": -18,
+    "thigh_far": 8,
+    "shin_far": 25,
+    "upper_arm_near": 30,
+    "forearm_near": 40,
+    "upper_arm_far": -25,
+    "forearm_far": 35
+   }
+  },
+  {
+   "time_seconds": 0.45,
+   "pose": {
+    "thigh_far": 1.5,
+    "forearm_near": 37.5,
+    "forearm_far": 32.5,
+    "thigh_near": 0,
+    "pelvis": -1.0,
+    "shin_near": 75,
+    "spine": 1.0,
+    "upper_arm_far": 0.0,
+    "shin_far": 30.0,
+    "chest": -0.5,
+    "foot_near": -19.0,
+    "upper_arm_near": 5.0
+   },
+   "ground": {
+    "plant": [
+     "far"
+    ],
+    "root_snap": true
+   }
+  },
+  {
+   "time_seconds": 0.55,
+   "pose": {
+    "pelvis": 8,
+    "spine": 10,
+    "chest": 5,
+    "thigh_near": 25,
+    "shin_near": 30,
+    "foot_near": -20,
+    "thigh_far": -5,
+    "shin_far": 35,
+    "upper_arm_near": -20,
+    "forearm_near": 35,
+    "upper_arm_far": 25,
+    "forearm_far": 30
+   },
+   "interpolation": "linear"
+  },
+  {
+   "time_seconds": 0.8,
+   "pose": {
+    "pelvis": 15,
+    "spine": 12,
+    "chest": 8,
+    "thigh_near": 30,
+    "shin_near": 10,
+    "foot_near": -10,
+    "thigh_far": -20,
+    "shin_far": 45,
+    "upper_arm_near": -30,
+    "forearm_near": 50,
+    "upper_arm_far": 30,
+    "forearm_far": 40
+   }
+  },
+  {
+   "time_seconds": 1.4,
+   "pose": {}
+  }
+ ],
+ "events": [
+  {
+   "event_id": "ball_contact",
+   "time_seconds": 0.55,
+   "bone_id": "foot_near",
+   "payload": {
+    "power": 1.0
+   }
+  },
+  {
+   "event_id": "impact",
+   "time_seconds": 0.55
+  },
+  {
+   "event_id": "animation_peak",
+   "time_seconds": 0.8
+  },
+  {
+   "event_id": "animation_finished",
+   "time_seconds": 1.4
+  }
+ ],
+ "ground_bake": {
+  "contacts": [
+   {
+    "from": 0.0,
+    "to": 1.4,
+    "sides": [
+     "far"
+    ],
+    "level": true,
+    "ik_lock": true
+   },
+   {
+    "from": 0.0,
+    "to": 0.0,
+    "sides": [
+     "near"
+    ],
+    "level": true
+   },
+   {
+    "from": 1.4,
+    "to": 1.4,
+    "sides": [
+     "near"
+    ],
+    "level": true
+   }
+  ]
+ },
+ "metadata": {
+  "purpose": "kick: rest -> backswing -> contact -> follow-through -> rest; support foot (far) planted by the ground helper",
+  "ground_contact_expectation": "support_far"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "schema": "huyen_thoai_fc.animation_pose",
+ "schema_version": 1,
+ "pose_id": "running_anticipation",
+ "description": "Module 06 production pose (anatomical source values converted to raw deltas)",
+ "rig_family_id": "base_body_v2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "partial": false,
+ "rotation_delta_degrees": {
+  "spine": 10.0,
+  "chest": 5.0,
+  "thigh_near": -20.0,
+  "shin_near": 45.0,
+  "thigh_far": 10.0,
+  "shin_far": 20.0,
+  "upper_arm_near": 20.0,
+  "forearm_near": -70.0,
+  "upper_arm_far": -20.0,
+  "forearm_far": -60.0
+ },
+ "position_delta_px": {}
+}

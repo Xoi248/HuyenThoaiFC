@@ -1,0 +1,25 @@
+{
+ "spec_id": "neck_tilt_probe",
+ "animation_id": "neck_tilt_probe",
+ "duration_seconds": 2.0,
+ "loop": true,
+ "units": "anatomical",
+ "interpolation": "smooth",
+ "cycles": [
+  {
+   "bone": "neck",
+   "center": 0,
+   "amplitude": 10,
+   "phase_deg": 0
+  },
+  {
+   "bone": "head",
+   "center": 0,
+   "amplitude": 15,
+   "phase_deg": 0
+  }
+ ],
+ "metadata": {
+  "purpose": "neck -10..+10 with head -15..+15 (production limits); the neck wedge is the accepted 06.2 limitation TD-24"
+ }
+}

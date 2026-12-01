@@ -1,0 +1,44 @@
+{
+ "spec_id": "event_marker_probe",
+ "animation_id": "event_marker_probe",
+ "duration_seconds": 1.0,
+ "loop": true,
+ "units": "anatomical",
+ "interpolation": "smooth",
+ "cycles": [
+  {
+   "bone": "spine",
+   "center": 0,
+   "amplitude": 6
+  }
+ ],
+ "events": [
+  {
+   "event_id": "foot_contact_near",
+   "time_seconds": 0.0,
+   "bone_id": "foot_near"
+  },
+  {
+   "event_id": "animation_peak",
+   "time_seconds": 0.25,
+   "payload": {
+    "note": "peak"
+   }
+  },
+  {
+   "event_id": "foot_contact_far",
+   "time_seconds": 0.5,
+   "bone_id": "foot_far"
+  },
+  {
+   "event_id": "impact",
+   "time_seconds": 0.75,
+   "payload": {
+    "strength": 0.5
+   }
+  }
+ ],
+ "metadata": {
+  "purpose": "event dispatch: loop, seek, pause, speed"
+ }
+}

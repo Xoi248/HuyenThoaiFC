@@ -1,0 +1,50 @@
+{
+ "module": "07",
+ "group": "interpolation_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E25",
+   "name": "deterministic evaluation: 200 samples identical across two independent loads and repeated calls",
+   "status": "PASS",
+   "detail": null,
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E26",
+   "name": "step interpolation holds the left key until the next key",
+   "status": "PASS",
+   "detail": null,
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E27",
+   "name": "linear interpolation exact (0.25 -> 2.5, 0.5 -> 5.0)",
+   "status": "PASS",
+   "detail": null,
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E28",
+   "name": "smooth interpolation: zero-tangent cubic, monotonic, never overshoots the keys (1001 samples), midpoint 5.0",
+   "status": "PASS",
+   "detail": null,
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E29",
+   "name": "rotation continuity: deltas are never wrapped (170 -> -170 passes through 0, mid 0.0) and a > 180 deg jump between keys is flagged",
+   "status": "PASS",
+   "detail": {
+    "codes": [
+     "E_LIMIT_INVALID",
+     "E_LIMIT_INVALID"
+    ],
+    "warnings": [
+     "W_LONG_ROTATION"
+    ]
+   },
+   "suite": "godot_runtime"
+  }
+ ]
+}

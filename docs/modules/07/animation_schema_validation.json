@@ -1,0 +1,1095 @@
+{
+ "module": "07",
+ "group": "animation_schema_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E02",
+   "name": "valid clip parsing: all 11 probes parse + validate (not REJECTED)",
+   "status": "PASS",
+   "detail": {
+    "rest_probe": "VALIDATED",
+    "idle_probe": "VALIDATED",
+    "elbow_bend_probe": "VALIDATED",
+    "knee_bend_probe": "VALIDATED",
+    "shoulder_swing_probe": "VALIDATED",
+    "neck_tilt_probe": "VALIDATED",
+    "run_cycle_probe": "VALIDATED",
+    "kick_probe": "VALIDATED",
+    "blend_transition_probe": "VALIDATED",
+    "ik_target_probe": "VALIDATED",
+    "event_marker_probe": "VALIDATED"
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E03",
+   "name": "invalid clip rejection: 28 negative cases each REJECTED with its own code; STRESS -> NEEDS_REVIEW (not clamped)",
+   "status": "PASS",
+   "detail": {
+    "cases": {
+     "E_UNKNOWN_BONE": {
+      "status": "REJECTED",
+      "codes": [
+       "E_UNKNOWN_BONE"
+      ],
+      "detected": true
+     },
+     "E_TRACK_TYPE": {
+      "status": "REJECTED",
+      "codes": [
+       "E_TRACK_TYPE"
+      ],
+      "detected": true
+     },
+     "E_NONFINITE": {
+      "status": "REJECTED",
+      "codes": [
+       "E_NONFINITE"
+      ],
+      "detected": true
+     },
+     "E_NONFINITE#nan": {
+      "status": "REJECTED",
+      "codes": [
+       "E_NONFINITE"
+      ],
+      "detected": true
+     },
+     "E_NONFINITE#string": {
+      "status": "REJECTED",
+      "codes": [
+       "E_NONFINITE"
+      ],
+      "detected": true
+     },
+     "E_NEG_TIME": {
+      "status": "REJECTED",
+      "codes": [
+       "E_NEG_TIME"
+      ],
+      "detected": true
+     },
+     "E_TIME_OUT_OF_RANGE": {
+      "status": "REJECTED",
+      "codes": [
+       "E_TIME_OUT_OF_RANGE"
+      ],
+      "detected": true
+     },
+     "E_DUPLICATE_KEY": {
+      "status": "REJECTED",
+      "codes": [
+       "E_DUPLICATE_KEY"
+      ],
+      "detected": true
+     },
+     "E_BAD_INTERP": {
+      "status": "REJECTED",
+      "codes": [
+       "E_BAD_INTERP"
+      ],
+      "detected": true
+     },
+     "E_EVENT": {
+      "status": "REJECTED",
+      "codes": [
+       "E_EVENT"
+      ],
+      "detected": true
+     },
+     "E_EVENT_TIME": {
+      "status": "REJECTED",
+      "codes": [
+       "E_EVENT_TIME"
+      ],
+      "detected": true
+     },
+     "E_EVENT_DUPLICATE": {
+      "status": "REJECTED",
+      "codes": [
+       "E_EVENT_DUPLICATE"
+      ],
+      "detected": true
+     },
+     "E_EVENT_BONE": {
+      "status": "REJECTED",
+      "codes": [
+       "E_EVENT_BONE"
+      ],
+      "detected": true
+     },
+     "E_EVENT_LOOP_END": {
+      "status": "REJECTED",
+      "codes": [
+       "E_EVENT_LOOP_END"
+      ],
+      "detected": true
+     },
+     "E_TRANSLATION_NOT_ALLOWED": {
+      "status": "REJECTED",
+      "codes": [
+       "E_TRANSLATION_NOT_ALLOWED"
+      ],
+      "detected": true
+     },
+     "E_TRANSLATION_RANGE": {
+      "status": "REJECTED",
+      "codes": [
+       "E_TRANSLATION_RANGE"
+      ],
+      "detected": true
+     },
+     "E_SCALE_NOT_ALLOWED": {
+      "status": "REJECTED",
+      "codes": [
+       "E_SCALE_NOT_ALLOWED"
+      ],
+      "detected": true
+     },
+     "E_SCHEMA_VERSION": {
+      "status": "REJECTED",
+      "codes": [
+       "E_SCHEMA_VERSION"
+      ],
+      "detected": true
+     },
+     "E_RIG_FAMILY": {
+      "status": "REJECTED",
+      "codes": [
+       "E_RIG_FAMILY"
+      ],
+      "detected": true
+     },
+     "E_DURATION": {
+      "status": "REJECTED",
+      "codes": [
+       "E_DURATION"
+      ],
+      "detected": true
+     },
+     "E_FPS": {
+      "status": "REJECTED",
+      "codes": [
+       "E_FPS"
+      ],
+      "detected": true
+     },
+     "E_LOOP_MODE": {
+      "status": "REJECTED",
+      "codes": [
+       "E_LOOP_MODE"
+      ],
+      "detected": true
+     },
+     "E_ROOT_MODE": {
+      "status": "REJECTED",
+      "codes": [
+       "E_ROOT_MODE"
+      ],
+      "detected": true
+     },
+     "E_LIMIT_INVALID": {
+      "status": "REJECTED",
+      "codes": [
+       "E_LIMIT_INVALID"
+      ],
+      "detected": true
+     },
+     "E_APPROVED_WITHOUT_RECORD": {
+      "status": "REJECTED",
+      "codes": [
+       "E_APPROVED_WITHOUT_RECORD"
+      ],
+      "detected": true
+     },
+     "E_MISSING_FIELD": {
+      "status": "REJECTED",
+      "codes": [
+       "E_MISSING_FIELD"
+      ],
+      "detected": true
+     },
+     "E_LOOP_DISCONTINUITY": {
+      "status": "REJECTED",
+      "codes": [
+       "E_LOOP_DISCONTINUITY"
+      ],
+      "detected": true
+     },
+     "E_ROOT_DRIFT": {
+      "status": "REJECTED",
+      "codes": [
+       "E_LOOP_DISCONTINUITY",
+       "E_ROOT_DRIFT"
+      ],
+      "detected": true
+     }
+    },
+    "stress": "NEEDS_REVIEW"
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E04",
+   "name": "stable serialization: save -> load -> save byte-identical for all probes, no lost keys / events",
+   "status": "PASS",
+   "detail": {
+    "rest_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      0,
+      0
+     ],
+     "events": [
+      0,
+      0
+     ]
+    },
+    "idle_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      216,
+      216
+     ],
+     "events": [
+      0,
+      0
+     ]
+    },
+    "elbow_bend_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      6,
+      6
+     ],
+     "events": [
+      0,
+      0
+     ]
+    },
+    "knee_bend_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      185,
+      185
+     ],
+     "events": [
+      0,
+      0
+     ]
+    },
+    "shoulder_swing_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      36,
+      36
+     ],
+     "events": [
+      0,
+      0
+     ]
+    },
+    "neck_tilt_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      18,
+      18
+     ],
+     "events": [
+      0,
+      0
+     ]
+    },
+    "run_cycle_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      85,
+      85
+     ],
+     "events": [
+      2,
+      2
+     ]
+    },
+    "kick_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      232,
+      232
+     ],
+     "events": [
+      4,
+      4
+     ]
+    },
+    "blend_transition_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      1727,
+      1727
+     ],
+     "events": [
+      5,
+      5
+     ]
+    },
+    "ik_target_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      139,
+      139
+     ],
+     "events": [
+      0,
+      0
+     ]
+    },
+    "event_marker_probe": {
+     "save_load_save_identical": true,
+     "keys": [
+      9,
+      9
+     ],
+     "events": [
+      4,
+      4
+     ]
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E05",
+   "name": "round trip export/import: .tres saved + reloaded (tracks 25, loop, length) and sampled values match the canonical clip (max 0.0462 deg)",
+   "status": "PASS",
+   "detail": {
+    "max_deg": 0.046215280467410795,
+    "tracks": 25
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E11",
+   "name": "joint limits from skeleton_definition: soft edge PRODUCTION, +0.1 STRESS, beyond stress INVALID for all 21 limited bones; validation never clamps the data",
+   "status": "PASS",
+   "detail": {
+    "pelvis": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "spine": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "chest": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "neck": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "head": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "shoulder_near": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "upper_arm_near": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "forearm_near": [
+     "PRODUCTION",
+     "INVALID",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "hand_near": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "shoulder_far": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "upper_arm_far": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "forearm_far": [
+     "PRODUCTION",
+     "INVALID",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "hand_far": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "thigh_near": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "shin_near": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "INVALID"
+    ],
+    "foot_near": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "toe_near": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "thigh_far": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "shin_far": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "INVALID"
+    ],
+    "foot_far": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ],
+    "toe_far": [
+     "PRODUCTION",
+     "STRESS",
+     "INVALID",
+     "PRODUCTION",
+     "STRESS"
+    ]
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E12",
+   "name": "unauthorized transforms: thigh translation refused by API + validator, scale tracks refused, root offset allowed within policy",
+   "status": "PASS",
+   "detail": {
+    "thigh_position_key": false,
+    "root_position_key": true,
+    "thigh_pose_position": false,
+    "scale_rejected": true,
+    "translation_rejected": true
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "P03",
+   "name": "negative tests: 28 mutations rejected by the Python validator with the same codes as the Godot validator",
+   "status": "PASS",
+   "detail": {
+    "E_UNKNOWN_BONE": {
+     "python": [
+      "E_UNKNOWN_BONE"
+     ],
+     "godot": [
+      "E_UNKNOWN_BONE"
+     ],
+     "detected": true
+    },
+    "E_TRACK_TYPE": {
+     "python": [
+      "E_TRACK_TYPE"
+     ],
+     "godot": [
+      "E_TRACK_TYPE"
+     ],
+     "detected": true
+    },
+    "E_NONFINITE": {
+     "python": [
+      "E_NONFINITE"
+     ],
+     "godot": [
+      "E_NONFINITE"
+     ],
+     "detected": true
+    },
+    "E_NONFINITE#nan": {
+     "python": [
+      "E_NONFINITE"
+     ],
+     "godot": [
+      "E_NONFINITE"
+     ],
+     "detected": true
+    },
+    "E_NONFINITE#string": {
+     "python": [
+      "E_NONFINITE"
+     ],
+     "godot": [
+      "E_NONFINITE"
+     ],
+     "detected": true
+    },
+    "E_NEG_TIME": {
+     "python": [
+      "E_NEG_TIME"
+     ],
+     "godot": [
+      "E_NEG_TIME"
+     ],
+     "detected": true
+    },
+    "E_TIME_OUT_OF_RANGE": {
+     "python": [
+      "E_TIME_OUT_OF_RANGE"
+     ],
+     "godot": [
+      "E_TIME_OUT_OF_RANGE"
+     ],
+     "detected": true
+    },
+    "E_DUPLICATE_KEY": {
+     "python": [
+      "E_DUPLICATE_KEY"
+     ],
+     "godot": [
+      "E_DUPLICATE_KEY"
+     ],
+     "detected": true
+    },
+    "E_BAD_INTERP": {
+     "python": [
+      "E_BAD_INTERP"
+     ],
+     "godot": [
+      "E_BAD_INTERP"
+     ],
+     "detected": true
+    },
+    "E_EVENT": {
+     "python": [
+      "E_EVENT"
+     ],
+     "godot": [
+      "E_EVENT"
+     ],
+     "detected": true
+    },
+    "E_EVENT_TIME": {
+     "python": [
+      "E_EVENT_TIME"
+     ],
+     "godot": [
+      "E_EVENT_TIME"
+     ],
+     "detected": true
+    },
+    "E_EVENT_DUPLICATE": {
+     "python": [
+      "E_EVENT_DUPLICATE"
+     ],
+     "godot": [
+      "E_EVENT_DUPLICATE"
+     ],
+     "detected": true
+    },
+    "E_EVENT_BONE": {
+     "python": [
+      "E_EVENT_BONE"
+     ],
+     "godot": [
+      "E_EVENT_BONE"
+     ],
+     "detected": true
+    },
+    "E_EVENT_LOOP_END": {
+     "python": [
+      "E_EVENT_LOOP_END"
+     ],
+     "godot": [
+      "E_EVENT_LOOP_END"
+     ],
+     "detected": true
+    },
+    "E_TRANSLATION_NOT_ALLOWED": {
+     "python": [
+      "E_TRANSLATION_NOT_ALLOWED"
+     ],
+     "godot": [
+      "E_TRANSLATION_NOT_ALLOWED"
+     ],
+     "detected": true
+    },
+    "E_TRANSLATION_RANGE": {
+     "python": [
+      "E_TRANSLATION_RANGE"
+     ],
+     "godot": [
+      "E_TRANSLATION_RANGE"
+     ],
+     "detected": true
+    },
+    "E_SCALE_NOT_ALLOWED": {
+     "python": [
+      "E_SCALE_NOT_ALLOWED"
+     ],
+     "godot": [
+      "E_SCALE_NOT_ALLOWED"
+     ],
+     "detected": true
+    },
+    "E_SCHEMA_VERSION": {
+     "python": [
+      "E_SCHEMA_VERSION"
+     ],
+     "godot": [
+      "E_SCHEMA_VERSION"
+     ],
+     "detected": true
+    },
+    "E_RIG_FAMILY": {
+     "python": [
+      "E_RIG_FAMILY"
+     ],
+     "godot": [
+      "E_RIG_FAMILY"
+     ],
+     "detected": true
+    },
+    "E_DURATION": {
+     "python": [
+      "E_DURATION"
+     ],
+     "godot": [
+      "E_DURATION"
+     ],
+     "detected": true
+    },
+    "E_FPS": {
+     "python": [
+      "E_FPS"
+     ],
+     "godot": [
+      "E_FPS"
+     ],
+     "detected": true
+    },
+    "E_LOOP_MODE": {
+     "python": [
+      "E_LOOP_MODE"
+     ],
+     "godot": [
+      "E_LOOP_MODE"
+     ],
+     "detected": true
+    },
+    "E_ROOT_MODE": {
+     "python": [
+      "E_ROOT_MODE"
+     ],
+     "godot": [
+      "E_ROOT_MODE"
+     ],
+     "detected": true
+    },
+    "E_LIMIT_INVALID": {
+     "python": [
+      "E_LIMIT_INVALID"
+     ],
+     "godot": [
+      "E_LIMIT_INVALID"
+     ],
+     "detected": true
+    },
+    "E_APPROVED_WITHOUT_RECORD": {
+     "python": [
+      "E_APPROVED_WITHOUT_RECORD"
+     ],
+     "godot": [
+      "E_APPROVED_WITHOUT_RECORD"
+     ],
+     "detected": true
+    },
+    "E_MISSING_FIELD": {
+     "python": [
+      "E_MISSING_FIELD"
+     ],
+     "godot": [
+      "E_MISSING_FIELD"
+     ],
+     "detected": true
+    },
+    "E_LOOP_DISCONTINUITY": {
+     "python": [
+      "E_LOOP_DISCONTINUITY"
+     ],
+     "godot": [
+      "E_LOOP_DISCONTINUITY"
+     ],
+     "detected": true
+    },
+    "E_ROOT_DRIFT": {
+     "python": [
+      "E_LOOP_DISCONTINUITY",
+      "E_ROOT_DRIFT"
+     ],
+     "godot": [
+      "E_LOOP_DISCONTINUITY",
+      "E_ROOT_DRIFT"
+     ],
+     "detected": true
+    }
+   },
+   "suite": "python_cli"
+  },
+  {
+   "id": "P05",
+   "name": "deterministic canonical JSON: every probe file is byte-identical to dumps(load(file)) and idempotent",
+   "status": "PASS",
+   "detail": null,
+   "suite": "python_cli"
+  },
+  {
+   "id": "P08",
+   "name": "rig profile signature == accepted skeleton signature; 6 technical poses valid",
+   "status": "PASS",
+   "detail": null,
+   "suite": "python_cli"
+  }
+ ],
+ "negative_tests": {
+  "E_UNKNOWN_BONE": {
+   "status": "REJECTED",
+   "codes": [
+    "E_UNKNOWN_BONE"
+   ],
+   "detected": true
+  },
+  "E_TRACK_TYPE": {
+   "status": "REJECTED",
+   "codes": [
+    "E_TRACK_TYPE"
+   ],
+   "detected": true
+  },
+  "E_NONFINITE": {
+   "status": "REJECTED",
+   "codes": [
+    "E_NONFINITE"
+   ],
+   "detected": true
+  },
+  "E_NONFINITE#nan": {
+   "status": "REJECTED",
+   "codes": [
+    "E_NONFINITE"
+   ],
+   "detected": true
+  },
+  "E_NONFINITE#string": {
+   "status": "REJECTED",
+   "codes": [
+    "E_NONFINITE"
+   ],
+   "detected": true
+  },
+  "E_NEG_TIME": {
+   "status": "REJECTED",
+   "codes": [
+    "E_NEG_TIME"
+   ],
+   "detected": true
+  },
+  "E_TIME_OUT_OF_RANGE": {
+   "status": "REJECTED",
+   "codes": [
+    "E_TIME_OUT_OF_RANGE"
+   ],
+   "detected": true
+  },
+  "E_DUPLICATE_KEY": {
+   "status": "REJECTED",
+   "codes": [
+    "E_DUPLICATE_KEY"
+   ],
+   "detected": true
+  },
+  "E_BAD_INTERP": {
+   "status": "REJECTED",
+   "codes": [
+    "E_BAD_INTERP"
+   ],
+   "detected": true
+  },
+  "E_EVENT": {
+   "status": "REJECTED",
+   "codes": [
+    "E_EVENT"
+   ],
+   "detected": true
+  },
+  "E_EVENT_TIME": {
+   "status": "REJECTED",
+   "codes": [
+    "E_EVENT_TIME"
+   ],
+   "detected": true
+  },
+  "E_EVENT_DUPLICATE": {
+   "status": "REJECTED",
+   "codes": [
+    "E_EVENT_DUPLICATE"
+   ],
+   "detected": true
+  },
+  "E_EVENT_BONE": {
+   "status": "REJECTED",
+   "codes": [
+    "E_EVENT_BONE"
+   ],
+   "detected": true
+  },
+  "E_EVENT_LOOP_END": {
+   "status": "REJECTED",
+   "codes": [
+    "E_EVENT_LOOP_END"
+   ],
+   "detected": true
+  },
+  "E_TRANSLATION_NOT_ALLOWED": {
+   "status": "REJECTED",
+   "codes": [
+    "E_TRANSLATION_NOT_ALLOWED"
+   ],
+   "detected": true
+  },
+  "E_TRANSLATION_RANGE": {
+   "status": "REJECTED",
+   "codes": [
+    "E_TRANSLATION_RANGE"
+   ],
+   "detected": true
+  },
+  "E_SCALE_NOT_ALLOWED": {
+   "status": "REJECTED",
+   "codes": [
+    "E_SCALE_NOT_ALLOWED"
+   ],
+   "detected": true
+  },
+  "E_SCHEMA_VERSION": {
+   "status": "REJECTED",
+   "codes": [
+    "E_SCHEMA_VERSION"
+   ],
+   "detected": true
+  },
+  "E_RIG_FAMILY": {
+   "status": "REJECTED",
+   "codes": [
+    "E_RIG_FAMILY"
+   ],
+   "detected": true
+  },
+  "E_DURATION": {
+   "status": "REJECTED",
+   "codes": [
+    "E_DURATION"
+   ],
+   "detected": true
+  },
+  "E_FPS": {
+   "status": "REJECTED",
+   "codes": [
+    "E_FPS"
+   ],
+   "detected": true
+  },
+  "E_LOOP_MODE": {
+   "status": "REJECTED",
+   "codes": [
+    "E_LOOP_MODE"
+   ],
+   "detected": true
+  },
+  "E_ROOT_MODE": {
+   "status": "REJECTED",
+   "codes": [
+    "E_ROOT_MODE"
+   ],
+   "detected": true
+  },
+  "E_LIMIT_INVALID": {
+   "status": "REJECTED",
+   "codes": [
+    "E_LIMIT_INVALID"
+   ],
+   "detected": true
+  },
+  "E_APPROVED_WITHOUT_RECORD": {
+   "status": "REJECTED",
+   "codes": [
+    "E_APPROVED_WITHOUT_RECORD"
+   ],
+   "detected": true
+  },
+  "E_MISSING_FIELD": {
+   "status": "REJECTED",
+   "codes": [
+    "E_MISSING_FIELD"
+   ],
+   "detected": true
+  },
+  "E_LOOP_DISCONTINUITY": {
+   "status": "REJECTED",
+   "codes": [
+    "E_LOOP_DISCONTINUITY"
+   ],
+   "detected": true
+  },
+  "E_ROOT_DRIFT": {
+   "status": "REJECTED",
+   "codes": [
+    "E_LOOP_DISCONTINUITY",
+    "E_ROOT_DRIFT"
+   ],
+   "detected": true
+  }
+ },
+ "probe_validation": [
+  {
+   "clip": "assets/animations/probes/blend_transition_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS"
+  },
+  {
+   "clip": "assets/animations/probes/rest_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS"
+  },
+  {
+   "clip": "assets/animations/probes/idle_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS"
+  },
+  {
+   "clip": "assets/animations/probes/elbow_bend_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS"
+  },
+  {
+   "clip": "assets/animations/probes/knee_bend_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS"
+  },
+  {
+   "clip": "assets/animations/probes/shoulder_swing_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS"
+  },
+  {
+   "clip": "assets/animations/probes/neck_tilt_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS"
+  },
+  {
+   "clip": "assets/animations/probes/run_cycle_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS"
+  },
+  {
+   "clip": "assets/animations/probes/kick_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS"
+  },
+  {
+   "clip": "assets/animations/probes/ik_target_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS"
+  },
+  {
+   "clip": "assets/animations/probes/event_marker_probe.json",
+   "python_validation": "VALIDATED",
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS"
+  }
+ ]
+}

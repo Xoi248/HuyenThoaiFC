@@ -1,0 +1,261 @@
+{
+ "gifs": [
+  {
+   "file": "review/module07/gifs/editor_pose_control.gif",
+   "label": "editor interaction preview",
+   "stored_frames": 48,
+   "distinct_frames": 48,
+   "distinct_content_frames": 25,
+   "frame_duration_ms": [
+    80
+   ],
+   "total_seconds": 3.84,
+   "size": [
+    1056,
+    759
+   ],
+   "bytes": 4134479,
+   "sha256": "57bd1bdd2b57c89af724a747ba7c41f333c9b8b721f5f8e872d9b504a2a3e79e",
+   "readable": true,
+   "status": "PASS",
+   "min_frames": 48,
+   "min_distinct": 24
+  },
+  {
+   "file": "review/module07/gifs/timeline_scrubbing.gif",
+   "label": "editor interaction preview",
+   "stored_frames": 48,
+   "distinct_frames": 48,
+   "distinct_content_frames": 48,
+   "frame_duration_ms": [
+    80
+   ],
+   "total_seconds": 3.84,
+   "size": [
+    1000,
+    625
+   ],
+   "bytes": 5884052,
+   "sha256": "a24efcb41f5f4c01372ec4ad5bc2150b3e1085c149ef388ff2b4ecab561cfabe",
+   "readable": true,
+   "status": "PASS",
+   "min_frames": 48,
+   "min_distinct": 24
+  },
+  {
+   "file": "review/module07/gifs/arm_ik_probe.gif",
+   "label": "runtime IK probe",
+   "stored_frames": 48,
+   "distinct_frames": 48,
+   "distinct_content_frames": 48,
+   "frame_duration_ms": [
+    40
+   ],
+   "total_seconds": 1.92,
+   "size": [
+    400,
+    440
+   ],
+   "bytes": 2607712,
+   "sha256": "b0e5f21702a453338801f291b29dca0460ea7b2b3ce32f23417b6b8999805151",
+   "readable": true,
+   "status": "PASS",
+   "min_frames": 48,
+   "min_distinct": 24,
+   "ik": {
+    "frames_reachable": 43,
+    "frames_clamped": 0,
+    "max_error_reachable_unclamped_px": 9.6505056717433e-05,
+    "max_step_deg_all": 66.8069322818976,
+    "max_step_deg_between_reachable_frames": 4.56845365440324,
+    "unreachable_frames": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "note": "the large steps happen only when the target crosses the reach boundary (chain snaps straight toward the target, no stretching)"
+   }
+  },
+  {
+   "file": "review/module07/gifs/leg_ik_probe.gif",
+   "label": "runtime IK probe",
+   "stored_frames": 48,
+   "distinct_frames": 48,
+   "distinct_content_frames": 48,
+   "frame_duration_ms": [
+    40
+   ],
+   "total_seconds": 1.92,
+   "size": [
+    400,
+    440
+   ],
+   "bytes": 1870076,
+   "sha256": "25a56f15a076d6c7cd03023164c5c2b7ce6158aa3752178ff7d0d482e260a06b",
+   "readable": true,
+   "status": "PASS",
+   "min_frames": 48,
+   "min_distinct": 24,
+   "ik": {
+    "frames_reachable": 43,
+    "frames_clamped": 0,
+    "max_error_reachable_unclamped_px": 7.86419986980036e-05,
+    "max_step_deg_all": 64.1697004582738,
+    "max_step_deg_between_reachable_frames": 5.22108671455171,
+    "unreachable_frames": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "note": "the large steps happen only when the target crosses the reach boundary (chain snaps straight toward the target, no stretching)"
+   }
+  },
+  {
+   "file": "review/module07/gifs/idle_probe.gif",
+   "label": "runtime probe playback",
+   "stored_frames": 60,
+   "distinct_frames": 60,
+   "distinct_content_frames": 40,
+   "frame_duration_ms": [
+    30
+   ],
+   "total_seconds": 1.8,
+   "size": [
+    360,
+    500
+   ],
+   "bytes": 2417683,
+   "sha256": "a23ce26e5f2446697e0110e52aa77b3df2e499d84216474811e473eabd853bb6",
+   "readable": true,
+   "status": "PASS",
+   "min_frames": 48,
+   "min_distinct": 24,
+   "events": []
+  },
+  {
+   "file": "review/module07/gifs/run_cycle_probe.gif",
+   "label": "runtime probe playback",
+   "stored_frames": 48,
+   "distinct_frames": 48,
+   "distinct_content_frames": 43,
+   "frame_duration_ms": [
+    30
+   ],
+   "total_seconds": 1.44,
+   "size": [
+    360,
+    500
+   ],
+   "bytes": 1859985,
+   "sha256": "e306785b4cbc4f32153f66c64e5d7a176a6011f53cb354eb4e02bf62640cb551",
+   "readable": true,
+   "status": "PASS",
+   "min_frames": 48,
+   "min_distinct": 24,
+   "events": [
+    {
+     "event": "foot_contact_near",
+     "frame": 24,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "file": "review/module07/gifs/kick_probe.gif",
+   "label": "runtime probe playback",
+   "stored_frames": 48,
+   "distinct_frames": 48,
+   "distinct_content_frames": 47,
+   "frame_duration_ms": [
+    30
+   ],
+   "total_seconds": 1.44,
+   "size": [
+    360,
+    500
+   ],
+   "bytes": 1911201,
+   "sha256": "a816221bc7d84a287de0391532b03de585e73961d65c4898ca848f717f846cd7",
+   "readable": true,
+   "status": "PASS",
+   "min_frames": 48,
+   "min_distinct": 24,
+   "events": [
+    {
+     "event": "ball_contact",
+     "frame": 19,
+     "t": 0.55
+    },
+    {
+     "event": "impact",
+     "frame": 19,
+     "t": 0.55
+    },
+    {
+     "event": "animation_peak",
+     "frame": 27,
+     "t": 0.8
+    },
+    {
+     "event": "animation_finished",
+     "frame": 47,
+     "t": 1.4
+    }
+   ]
+  },
+  {
+   "file": "review/module07/gifs/blend_transition_probe.gif",
+   "label": "runtime crossfade (AnimPlayer.play(blend_seconds=0.3))",
+   "stored_frames": 96,
+   "distinct_frames": 96,
+   "distinct_content_frames": 91,
+   "frame_duration_ms": [
+    30
+   ],
+   "total_seconds": 2.88,
+   "size": [
+    360,
+    500
+   ],
+   "bytes": 3834489,
+   "sha256": "aa08d888706e8684fc8eda7b6536b194713b50b263ff78e6931ebe32b50f7937",
+   "readable": true,
+   "status": "PASS",
+   "min_frames": 48,
+   "min_distinct": 24,
+   "switches": {
+    "18": "run_cycle_probe (blend 0.3 s)",
+    "54": "kick_probe (blend 0.3 s)"
+   }
+  },
+  {
+   "file": "review/module07/gifs/multi_instance_animation.gif",
+   "label": "22 instances",
+   "stored_frames": 48,
+   "distinct_frames": 48,
+   "distinct_content_frames": 48,
+   "frame_duration_ms": [
+    40
+   ],
+   "total_seconds": 1.92,
+   "size": [
+    960,
+    540
+   ],
+   "bytes": 3168715,
+   "sha256": "610dcfa30a6331007bdbc78bce5d1fd858f0ffa9911d03050d5bbc2da56785de",
+   "readable": true,
+   "status": "PASS",
+   "min_frames": 48,
+   "min_distinct": 24
+  }
+ ],
+ "count": 9,
+ "all_pass": true,
+ "rule": ">= 48 stored frames, >= 24 distinct CONTENT frames (measured on the Godot source frames before any label / frame counter is drawn), every frame duration > 0, file re-opened and decoded",
+ "note": "editor_pose_control / timeline_scrubbing are editor interaction previews (scripted input into the real editor), not gameplay animation"
+}

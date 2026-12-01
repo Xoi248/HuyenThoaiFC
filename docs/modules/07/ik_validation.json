@@ -1,0 +1,151 @@
+{
+ "module": "07",
+ "group": "ik_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E13",
+   "name": "arm IK reachable: 300 production targets (near+far) solved, max error 9.650505671743304e-05 px",
+   "status": "PASS",
+   "detail": {
+    "arm_near": {
+     "reachable_max_error_px": 9.650505671743304e-05,
+     "bone_length_error_px": 4.57763671875e-05,
+     "unreachable_flag": true,
+     "unreachable_residual_px": 1806.6815185546875,
+     "expected_residual_px": 1806.681396484375
+    },
+    "arm_far": {
+     "reachable_max_error_px": 9.281559323426336e-05,
+     "bone_length_error_px": 7.62939453125e-05,
+     "unreachable_flag": true,
+     "unreachable_residual_px": 1827.60205078125,
+     "expected_residual_px": 1827.6020812988281
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E14",
+   "name": "arm IK unreachable: reachable=false, chain straightened toward the target, residual == distance - reach (no stretching)",
+   "status": "PASS",
+   "detail": {
+    "arm_near": {
+     "reachable_max_error_px": 9.650505671743304e-05,
+     "bone_length_error_px": 4.57763671875e-05,
+     "unreachable_flag": true,
+     "unreachable_residual_px": 1806.6815185546875,
+     "expected_residual_px": 1806.681396484375
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E15",
+   "name": "leg IK reachable: 300 production targets (near+far) solved, max error 0.00011108566104667261 px",
+   "status": "PASS",
+   "detail": {
+    "leg_near": {
+     "reachable_max_error_px": 0.00011108566104667261,
+     "bone_length_error_px": 3.0517578125e-05,
+     "unreachable_flag": true,
+     "unreachable_residual_px": 1682.7933349609375,
+     "expected_residual_px": 1682.7933807373047
+    },
+    "leg_far": {
+     "reachable_max_error_px": 9.281559323426336e-05,
+     "bone_length_error_px": 3.814697265625e-05,
+     "unreachable_flag": true,
+     "unreachable_residual_px": 1688.905029296875,
+     "expected_residual_px": 1688.9050674438477
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E16",
+   "name": "leg IK unreachable: reachable=false, residual == distance - reach (lengths preserved)",
+   "status": "PASS",
+   "detail": {
+    "leg_far": {
+     "reachable_max_error_px": 9.281559323426336e-05,
+     "bone_length_error_px": 3.814697265625e-05,
+     "unreachable_flag": true,
+     "unreachable_residual_px": 1688.905029296875,
+     "expected_residual_px": 1688.9050674438477
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E17",
+   "name": "near/far independence: solving arm_near writes only upper_arm_near + forearm_near; far bones / other chains untouched",
+   "status": "PASS",
+   "detail": {
+    "upper_arm_near": -0.6287413921542644,
+    "forearm_near": -26.480571491066563
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E18",
+   "name": "bone length preservation (max 7.62939453125e-05 px) + singularity sweep through full reach (flexion monotonic, no flip; largest step 9.25 deg at the singular point) + natural/reverse bend",
+   "status": "PASS",
+   "detail": {
+    "max_step_jump_deg": 9.2535992488224,
+    "monotonic": true,
+    "natural": {
+     "upper_arm_near": 9.999983206453853,
+     "forearm_near": -59.99997311345074
+    },
+    "reverse": {
+     "upper_arm_near": -43.29353426433819,
+     "forearm_near": 66.84962490807281
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "P06",
+   "name": "Python IK: 1200 production targets max error 4.26e-13 px, bone length error 1.14e-13 px, unreachable flagged",
+   "status": "PASS",
+   "detail": {
+    "max_error": 4.263256414560601e-13,
+    "length_error": 1.1368683772161603e-13
+   },
+   "suite": "python_cli"
+  }
+ ],
+ "ik_gifs": {
+  "review/module07/gifs/arm_ik_probe.gif": {
+   "frames_reachable": 43,
+   "frames_clamped": 0,
+   "max_error_reachable_unclamped_px": 9.6505056717433e-05,
+   "max_step_deg_all": 66.8069322818976,
+   "max_step_deg_between_reachable_frames": 4.56845365440324,
+   "unreachable_frames": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "note": "the large steps happen only when the target crosses the reach boundary (chain snaps straight toward the target, no stretching)"
+  },
+  "review/module07/gifs/leg_ik_probe.gif": {
+   "frames_reachable": 43,
+   "frames_clamped": 0,
+   "max_error_reachable_unclamped_px": 7.86419986980036e-05,
+   "max_step_deg_all": 64.1697004582738,
+   "max_step_deg_between_reachable_frames": 5.22108671455171,
+   "unreachable_frames": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "note": "the large steps happen only when the target crosses the reach boundary (chain snaps straight toward the target, no stretching)"
+  }
+ }
+}

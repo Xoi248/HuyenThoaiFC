@@ -1,0 +1,121 @@
+{
+ "schema": "huyen_thoai_fc.animation_clip",
+ "schema_version": 1,
+ "animation_id": "neck_tilt_probe",
+ "animation_name": "neck_tilt_probe",
+ "category": "probe",
+ "rig_family_id": "base_body_v2",
+ "compatible_rig_version": "06.2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "duration_seconds": 2.0,
+ "authoring_fps": 30,
+ "loop_mode": "loop",
+ "root_motion_mode": "in_place",
+ "quality_status": "DRAFT",
+ "tracks": {
+  "neck": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.25,
+     "value": 7.071068
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.5,
+     "value": 10.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.75,
+     "value": 7.071068
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.25,
+     "value": -7.071068
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.5,
+     "value": -10.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.75,
+     "value": -7.071068
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 2.0,
+     "value": 0.0
+    }
+   ]
+  },
+  "head": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.25,
+     "value": 10.606602
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.5,
+     "value": 15.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.75,
+     "value": 10.606602
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.25,
+     "value": -10.606602
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.5,
+     "value": -15.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.75,
+     "value": -10.606602
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 2.0,
+     "value": 0.0
+    }
+   ]
+  }
+ },
+ "events": [],
+ "metadata": {
+  "generated_from_spec": "neck_tilt_probe",
+  "purpose": "neck -10..+10 with head -15..+15 (production limits); the neck wedge is the accepted 06.2 limitation TD-24",
+  "units_in_spec": "anatomical"
+ }
+}

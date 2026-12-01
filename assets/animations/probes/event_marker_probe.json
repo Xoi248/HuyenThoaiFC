@@ -1,0 +1,97 @@
+{
+ "schema": "huyen_thoai_fc.animation_clip",
+ "schema_version": 1,
+ "animation_id": "event_marker_probe",
+ "animation_name": "event_marker_probe",
+ "category": "probe",
+ "rig_family_id": "base_body_v2",
+ "compatible_rig_version": "06.2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "duration_seconds": 1.0,
+ "authoring_fps": 30,
+ "loop_mode": "loop",
+ "root_motion_mode": "in_place",
+ "quality_status": "DRAFT",
+ "tracks": {
+  "spine": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.125,
+     "value": 4.242641
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.25,
+     "value": 6.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.375,
+     "value": 4.242641
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.5,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.625,
+     "value": -4.242641
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.75,
+     "value": -6.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.875,
+     "value": -4.242641
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.0,
+     "value": 0.0
+    }
+   ]
+  }
+ },
+ "events": [
+  {
+   "bone_id": "foot_near",
+   "event_id": "foot_contact_near",
+   "time_seconds": 0.0
+  },
+  {
+   "event_id": "animation_peak",
+   "payload": {
+    "note": "peak"
+   },
+   "time_seconds": 0.25
+  },
+  {
+   "bone_id": "foot_far",
+   "event_id": "foot_contact_far",
+   "time_seconds": 0.5
+  },
+  {
+   "event_id": "impact",
+   "payload": {
+    "strength": 0.5
+   },
+   "time_seconds": 0.75
+  }
+ ],
+ "metadata": {
+  "generated_from_spec": "event_marker_probe",
+  "purpose": "event dispatch: loop, seek, pause, speed",
+  "units_in_spec": "anatomical"
+ }
+}

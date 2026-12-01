@@ -1,0 +1,24 @@
+{
+ "comment": "AI batch: build every probe from its spec, validate in Python + Godot, evaluate parity, export runtime resources",
+ "specs": [
+  "assets/animations/specs/rest_probe.spec.json",
+  "assets/animations/specs/idle_probe.spec.json",
+  "assets/animations/specs/elbow_bend_probe.spec.json",
+  "assets/animations/specs/knee_bend_probe.spec.json",
+  "assets/animations/specs/shoulder_swing_probe.spec.json",
+  "assets/animations/specs/neck_tilt_probe.spec.json",
+  "assets/animations/specs/run_cycle_probe.spec.json",
+  "assets/animations/specs/kick_probe.spec.json",
+  "assets/animations/specs/ik_target_probe.spec.json",
+  "assets/animations/specs/event_marker_probe.spec.json"
+ ],
+ "clips": [
+  "assets/animations/probes/blend_transition_probe.json"
+ ],
+ "steps": [
+  "validate",
+  "evaluate",
+  "export"
+ ],
+ "out_dir": "tests/animation/results/batch"
+}

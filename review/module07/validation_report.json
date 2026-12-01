@@ -1,0 +1,114 @@
+{
+ "module": "07",
+ "rig_integrity": {
+  "files_checked": 47,
+  "changed": [],
+  "missing": [],
+  "status": "PASS",
+  "manifest": "tests/animation/baseline/accepted_rig_manifest.json",
+  "accepted_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454"
+ },
+ "probes": {
+  "blend_transition_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "NEEDS_REVIEW",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [
+    "W_GROUND_PENETRATION"
+   ],
+   "quality_status": "DRAFT"
+  },
+  "rest_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "VALIDATED",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [],
+   "quality_status": "DRAFT"
+  },
+  "idle_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "VALIDATED",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [],
+   "quality_status": "DRAFT"
+  },
+  "elbow_bend_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "VALIDATED",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [],
+   "quality_status": "DRAFT"
+  },
+  "knee_bend_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "VALIDATED",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [],
+   "quality_status": "DRAFT"
+  },
+  "shoulder_swing_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "VALIDATED",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [],
+   "quality_status": "DRAFT"
+  },
+  "neck_tilt_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "VALIDATED",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [],
+   "quality_status": "DRAFT"
+  },
+  "run_cycle_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "VALIDATED",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [],
+   "quality_status": "DRAFT"
+  },
+  "kick_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "NEEDS_REVIEW",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [
+    "W_GROUND_PENETRATION"
+   ],
+   "quality_status": "DRAFT"
+  },
+  "ik_target_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "VALIDATED",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [],
+   "quality_status": "DRAFT"
+  },
+  "event_marker_probe": {
+   "python_validation": "VALIDATED",
+   "godot_runtime_validation": "VALIDATED",
+   "evaluate_parity": "PASS",
+   "export_parity": "PASS",
+   "warnings": [],
+   "quality_status": "DRAFT"
+  }
+ },
+ "summary": {
+  "probes": 11,
+  "rejected": 0,
+  "needs_review": [
+   "blend_transition_probe",
+   "kick_probe"
+  ]
+ },
+ "note": "VALIDATED = automatic checks only. No probe is APPROVED (needs the owner's visual approval record)."
+}

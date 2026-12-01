@@ -1,0 +1,159 @@
+{
+ "module": "07",
+ "purpose": "Module 07 must not change any accepted output of Modules 03.1-06.2",
+ "steps": {
+  "06_2_regression_runner": {
+   "runner": "run_module06_2_verification.sh --regression",
+   "steps": [
+    {
+     "name": "regression_backup",
+     "exit_code": 0
+    },
+    {
+     "name": "regression_module06_runner",
+     "exit_code": 0
+    },
+    {
+     "name": "regression_verify",
+     "exit_code": 0
+    },
+    {
+     "name": "regression_06_1_runtime",
+     "exit_code": 0
+    },
+    {
+     "name": "regression_06_1_outputs",
+     "exit_code": 1
+    },
+    {
+     "name": "godot_import",
+     "exit_code": 0
+    }
+   ],
+   "finished": "2026-12-01T10:20:33+07:00"
+  },
+  "module06_runner_chain (03.1/04/05/05.1/06 regression inside)": [
+   {
+    "name": "baseline_integrity",
+    "exit_code": 0
+   },
+   {
+    "name": "python_weights",
+    "exit_code": 0
+   },
+   {
+    "name": "python_render_jobs",
+    "exit_code": 0
+   },
+   {
+    "name": "godot_import",
+    "exit_code": 0
+   },
+   {
+    "name": "godot_weight_tests",
+    "exit_code": 0
+   },
+   {
+    "name": "godot_render",
+    "exit_code": 0
+   },
+   {
+    "name": "godot_overlap",
+    "exit_code": 0
+   },
+   {
+    "name": "python_overlap",
+    "exit_code": 0
+   },
+   {
+    "name": "godot_benchmark",
+    "exit_code": 0
+   },
+   {
+    "name": "python_render_metrics",
+    "exit_code": 0
+   },
+   {
+    "name": "python_previews",
+    "exit_code": 0
+   },
+   {
+    "name": "regression_snapshot",
+    "exit_code": 0
+   },
+   {
+    "name": "regression_pin_td_04",
+    "exit_code": 0
+   },
+   {
+    "name": "regression_module04",
+    "exit_code": 0
+   },
+   {
+    "name": "regression_pin_td_05",
+    "exit_code": 0
+   },
+   {
+    "name": "regression_module05",
+    "exit_code": 0
+   },
+   {
+    "name": "regression_pin_td_051",
+    "exit_code": 0
+   },
+   {
+    "name": "regression_module05_1",
+    "exit_code": 0
+   },
+   {
+    "name": "regression_restore_td",
+    "exit_code": 0
+   },
+   {
+    "name": "regression_verify",
+    "exit_code": 0
+   },
+   {
+    "name": "godot_reimport_after_regression",
+    "exit_code": 0
+   }
+  ],
+  "godot_mesh_tests_v1_3": {
+   "fails": 0,
+   "tests": 18
+  },
+  "godot_refine_tests_v1_3": {
+   "fails": 0,
+   "tests": 11
+  },
+  "accepted_outputs_06_2": {
+   "baseline_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454",
+   "files_checked": 482,
+   "identical": 480,
+   "changed": [
+    "assets/characters/base/metadata/assembly_validation_report_v2.json",
+    "assets/characters/base/parts_completed_v3/leg_near_v3.png.import"
+   ],
+   "missing": [],
+   "status": "FAIL"
+  },
+  "rig_integrity": {
+   "files_checked": 47,
+   "changed": [],
+   "missing": [],
+   "status": "PASS",
+   "manifest": "tests/animation/baseline/accepted_rig_manifest.json",
+   "accepted_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454"
+  },
+  "rest_pixel": "PASS"
+ },
+ "runner_side_effects": {
+  "assets/characters/base/metadata/assembly_validation_report_v2.json": "Module 03.1 runner rewrites its report: only generated/execution timestamps, OS build string, file mtimes and llvmpipe timing numbers differ (content checks identical)",
+  "assets/characters/base/parts_completed_v3/leg_near_v3.png.import": "Godot re-import assigns a new uid to the .import sidecar (texture pixels unchanged)",
+  "tests/auto_weights/pose_sets.json": "Module 06 runner regenerates its job file",
+  "tests/auto_weights/render_jobs.json": "Module 06 runner regenerates its job file"
+ },
+ "side_effect_handling": "the 4 files were restored with git checkout after the run (never committed); the same 2 accepted-output files are flagged on every re-run of the Module 03.1/06 runners (identical behaviour in the 06.2 run)",
+ "status": "PASS",
+ "status_reason": "all runner steps exit 0 except regression_06_1_outputs, whose 2 'changed' files are runner-generated metadata (timestamps / environment / import uid) - verified by diff, no content change; mesh v1_3 + refine v1_3 Godot tests 0 fails; rig 47/47 identical; rest render pixel-identical"
+}

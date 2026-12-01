@@ -1,0 +1,23 @@
+{
+ "reference": "tests/deformation_refine/results/rest_render/rest__v13__tex.png",
+ "reference_sha256": "be6fd4cff27bd3c356c7e09a8ce12ac647ab8ac6c7cb24ace858573eb6203605",
+ "comparisons": {
+  "direct": {
+   "changed_px_vs_06_2": 0,
+   "max_channel_diff": 0,
+   "alpha_bbox_identical": true
+  },
+  "runtime_rest_probe": {
+   "changed_px_vs_06_2": 0,
+   "max_channel_diff": 0,
+   "alpha_bbox_identical": true
+  },
+  "runtime_reset": {
+   "changed_px_vs_06_2": 0,
+   "max_channel_diff": 0,
+   "alpha_bbox_identical": true
+  }
+ },
+ "runtime_vs_direct_changed_px": 0,
+ "status": "PASS"
+}

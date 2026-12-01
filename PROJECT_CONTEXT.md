@@ -30,8 +30,9 @@ Tài liệu này đủ để một AI khác (ví dụ ChatGPT) review dự án *
 | 06 | auto weight painting (anatomical fields + pose-aware L-BFGS), weights v1 |
 | 06.1 | deformation refinement: mesh v1.2, weights v2 (FAIL – A10 cổ) |
 | 06.2 | targeted texture repair (neck_v3), per-part variant selection, final rig validation — **ACCEPTED_WITH_CONDITIONS** (`review/module06_2/USER_ACCEPTANCE.md`) |
-| 07 | Animation Editor & AI animation authoring (branch `module/07`, chờ nghiệm thu) |
-| 08 | Football Animation Library sản xuất bằng AI (**chưa bắt đầu – chỉ khi 07 được nghiệm thu**) |
+| 07 | Animation Editor & AI animation authoring — **ACCEPTED_WITH_CONDITIONS** (`review/module07/USER_ACCEPTANCE.md`, merge vào `main`) |
+| 08 | Football Animation Library & Motion Quality System (branch `module/08`, đang triển khai / chờ nghiệm thu) |
+| 09 | Character variants (khuôn mặt, áo đấu, trang phục thủ môn) — **chưa bắt đầu, chỉ khi 08 được nghiệm thu** |
 
 ## 5. Quyết định kỹ thuật đã được phê duyệt
 

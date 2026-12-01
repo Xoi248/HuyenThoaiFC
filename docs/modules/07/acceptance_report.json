@@ -1,0 +1,490 @@
+{
+ "module": "07",
+ "title": "Animation Editor & Automated Animation Authoring System",
+ "status": "IMPLEMENTED_AWAITING_REVIEW",
+ "approved": false,
+ "recommendation": "READY_WITH_ACCEPTANCE_REQUIRED",
+ "git": {
+  "branch": "module/07",
+  "head_at_report": "a6efef36979a454ae0322fcced3116895916ab04"
+ },
+ "status_legend": [
+  "PASS",
+  "FAIL",
+  "NEEDS_REVIEW",
+  "NOT_TESTED",
+  "ACCEPTED_BASELINE_LIMITATION"
+ ],
+ "counts": {
+  "PASS": 70,
+  "NEEDS_REVIEW": 2,
+  "ACCEPTED_BASELINE_LIMITATION": 1,
+  "NOT_TESTED": 1
+ },
+ "fails": [],
+ "tests": [
+  {
+   "id": "E00",
+   "status": "PASS",
+   "name": "accepted rig loads unchanged: profile signature == skeleton signature, 22 bones, rig errors none",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E01",
+   "status": "PASS",
+   "name": "skeleton compatibility: runtime Bone2D rest locals == AnimRig rest data for all 22 bones; foreign rig signature rejected",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E02",
+   "status": "PASS",
+   "name": "valid clip parsing: all 11 probes parse + validate (not REJECTED)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E03",
+   "status": "PASS",
+   "name": "invalid clip rejection: 28 negative cases each REJECTED with its own code; STRESS -> NEEDS_REVIEW (not clamped)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E04",
+   "status": "PASS",
+   "name": "stable serialization: save -> load -> save byte-identical for all probes, no lost keys / events",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E05",
+   "status": "PASS",
+   "name": "round trip export/import: .tres saved + reloaded (tracks 25, loop, length) and sampled values match the canonical clip (max 0.0462 deg)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E06",
+   "status": "PASS",
+   "name": "FK correctness: 40 random production poses, runtime Bone2D world transforms == AnimRig FK (max 0.000245 px)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E07",
+   "status": "PASS",
+   "name": "rest pose reset: equal to the accepted rest locals (max 2.9802322387695313e-08 px+rad, BonePoseController rebuild) and bit-identical after 50 further pose/reset cycles (no drift)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E08",
+   "status": "PASS",
+   "name": "bone local transform convention: Bone2D.rotation = rest + deg_to_rad(delta), root.position = rest_origin + offset px (no double transform)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E09",
+   "status": "PASS",
+   "name": "parent-child propagation: upper_arm rotation moves its 2 descendants only (pivot fixed); child rotation leaves the parent untouched",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E10",
+   "status": "PASS",
+   "name": "repeated evaluation: 2000 irregular advances (27 loops) then seek(0.37) -> identical pose (drift 0)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E11",
+   "status": "PASS",
+   "name": "joint limits from skeleton_definition: soft edge PRODUCTION, +0.1 STRESS, beyond stress INVALID for all 21 limited bones; validation never clamps the data",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E12",
+   "status": "PASS",
+   "name": "unauthorized transforms: thigh translation refused by API + validator, scale tracks refused, root offset allowed within policy",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E13",
+   "status": "PASS",
+   "name": "arm IK reachable: 300 production targets (near+far) solved, max error 9.650505671743304e-05 px",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E14",
+   "status": "PASS",
+   "name": "arm IK unreachable: reachable=false, chain straightened toward the target, residual == distance - reach (no stretching)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E15",
+   "status": "PASS",
+   "name": "leg IK reachable: 300 production targets (near+far) solved, max error 0.00011108566104667261 px",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E16",
+   "status": "PASS",
+   "name": "leg IK unreachable: reachable=false, residual == distance - reach (lengths preserved)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E17",
+   "status": "PASS",
+   "name": "near/far independence: solving arm_near writes only upper_arm_near + forearm_near; far bones / other chains untouched",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E18",
+   "status": "PASS",
+   "name": "bone length preservation (max 7.62939453125e-05 px) + singularity sweep through full reach (flexion monotonic, no flip; largest step 9.25 deg at the singular point) + natural/reverse bend",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E19",
+   "status": "PASS",
+   "name": "add / update / delete keyframe",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E20",
+   "status": "PASS",
+   "name": "move keyframe (0.5 -> 0.7 s); moving onto an existing key is refused (no duplicate timestamps)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E21",
+   "status": "PASS",
+   "name": "multiple tracks: spine/chest/neck rotation + root position evaluated together",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E22",
+   "status": "PASS",
+   "name": "copy/paste keyframes keep relative timing (chest 0.2 -> 0.5, neck 0.4 -> 0.7)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E23",
+   "status": "PASS",
+   "name": "undo/redo: 10 operations undone back to the empty clip and redone to the same final clip (no data loss)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E24",
+   "status": "PASS",
+   "name": "auto keyframe: OFF never writes the clip (edit + scrub), ON writes one key at the playhead",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E25",
+   "status": "PASS",
+   "name": "deterministic evaluation: 200 samples identical across two independent loads and repeated calls",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E26",
+   "status": "PASS",
+   "name": "step interpolation holds the left key until the next key",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E27",
+   "status": "PASS",
+   "name": "linear interpolation exact (0.25 -> 2.5, 0.5 -> 5.0)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E28",
+   "status": "PASS",
+   "name": "smooth interpolation: zero-tangent cubic, monotonic, never overshoots the keys (1001 samples), midpoint 5.0",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E29",
+   "status": "PASS",
+   "name": "rotation continuity: deltas are never wrapped (170 -> -170 passes through 0, mid 0.0) and a > 180 deg jump between keys is flagged",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E30",
+   "status": "PASS",
+   "name": "loop continuity: 5 loop probes first == last pose (rotation, root position), seam velocity measured; a broken loop is rejected",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E31",
+   "status": "PASS",
+   "name": "playback speed 0.25/0.5/1/2x: after 2.0 s of real time, clip time = 2.0*speed mod duration and cycle counts exact (frame-rate independent)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E32",
+   "status": "PASS",
+   "name": "in-place root: 600 frames (12 loops) never move the character node (gameplay position); root offset returns exactly to its start; drift rejected (E_ROOT_DRIFT)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E33",
+   "status": "PASS",
+   "name": "ground anchor stability: rest probe keeps root at the Character Origin; 6 animated characters with root bounce keep their CharacterDepthSorter order / z bands for 90 frames",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E34",
+   "status": "PASS",
+   "name": "event dispatch: one pass fires each marker exactly once, in time order",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E35",
+   "status": "PASS",
+   "name": "loop events: 3 s at 1x -> start marker x4 (t=0 at each cycle start, incl. the 4th start), others x3, never duplicated at the wrap; 8x speed keeps the order",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E36",
+   "status": "PASS",
+   "name": "seek / pause / stop policy: pause fires nothing, seek() silent, seek(dispatch=true) fires only the skipped markers, stop/reset fire nothing",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E37",
+   "status": "PASS",
+   "name": "headless clip generation (Godot API, no UI): 7 programmatic poses + event -> saved -> VALIDATED",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E38",
+   "status": "PASS",
+   "name": "programmatic pose creation: save / load / rename / apply to timeline / delete + the 6 technical pose files load",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E39",
+   "status": "PASS",
+   "name": "headless validation: all probes validated in the Godot runtime with continuous sampling",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E40",
+   "status": "PASS",
+   "name": "runtime resource export: 11 generated .tres resources load, carry source id + rig signature, >= 22 tracks",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E41",
+   "status": "PASS",
+   "name": "runtime playback parity: exported Animation (AnimationPlayer) vs canonical AnimPlayer, 97 samples x 22 bones per probe, max 0.164 deg / 1.132 px (tolerance 0.5 deg / 2 px: 120 Hz bake)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E42",
+   "status": "PASS",
+   "name": "batch processing: 10 specs + 1 clip -> create, Python + Godot validation, evaluate parity, runtime export in one CLI call (9.2 s)",
+   "suite": "python_cli"
+  },
+  {
+   "id": "E43",
+   "status": "PASS",
+   "name": "production deformation: every probe sample (frames + key boundaries + subframes) on the accepted Godot skinning - 0 inverted / 0 degenerate triangles",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E44",
+   "status": "PASS",
+   "name": "continuous motion validation: kick ground contact is within tolerance on all 46 authoring-frame samples (max 1.50 px) but the subframe sampling (136 samples) finds 3.83 px at t=0.5222 s (toe_near.end) BETWEEN frames",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E45",
+   "status": "PASS",
+   "name": "animation blending: runtime crossfade idle -> run -> kick (0.3 s) matches the baked reference clip at 108 frames (max 0.0002 deg), no snap at transition start, no INVALID intermediate pose, origin unchanged",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E46",
+   "status": "PASS",
+   "name": "22 instances: shared immutable clips (2 file parses for 22 players), pause / seek / speed on one player leave the other 21 unchanged",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E47",
+   "status": "PASS",
+   "name": "CharacterDepthSorter regression with animation (order + z bands from the ground position only, root bounce ignored) - see E33; pixel-level overlap test runs in the regression suite",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E48",
+   "status": "PASS",
+   "name": "accepted base rig: rest_probe through the runtime player leaves every Bone2D at its accepted rest transform (pixel-exact render comparison: render suite)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E49",
+   "status": "PASS",
+   "name": "editor scene loads (accepted production renderer, 1283 vertices, 11 probe clips, 393 ms)",
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E50",
+   "status": "PASS",
+   "name": "bone selection: viewport segment picking 21/21 bones (near/far separated), real GUI click, tree, search, API",
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E50b",
+   "status": "PASS",
+   "name": "viewport gizmo drag rotates the selected bone (FK range -84.8..0.0 deg) and IK target drag solves the leg",
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E51",
+   "status": "PASS",
+   "name": "inspector: numeric rotation drives the bone (-60.00 deg), labels update, STRESS warning, no implicit key",
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E52",
+   "status": "PASS",
+   "name": "timeline scrubbing by mouse: t 0.000 -> 0.800 s, 47 distinct poses, clip unchanged",
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E52b",
+   "status": "PASS",
+   "name": "timeline key click + drag moves the key (0.8 -> 1.0 s), toolbar undo restores it",
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E53",
+   "status": "PASS",
+   "name": "save/open workflow: UI auto-key authoring (3 keys + event) -> save -> open -> identical; save->load->save byte-identical",
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E54",
+   "status": "PASS",
+   "name": "invalid data feedback: unknown bone rejected with message + validation list, broken JSON rejected, empty / one-key / missing-track / bad-duration safe",
+   "suite": "editor_ui"
+  },
+  {
+   "id": "M01",
+   "status": "PASS",
+   "name": "runtime memory: 100 clip reloads, 400 animation changes (no stale bone state), 10 x spawn/despawn of 22 animated characters (object / node counts return)",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "P01",
+   "status": "PASS",
+   "name": "CLI create: JSON spec -> canonical clip with no GUI (python validation VALIDATED)",
+   "suite": "python_cli"
+  },
+  {
+   "id": "P02",
+   "status": "PASS",
+   "name": "CLI exit codes: valid clip 0 (Python + Godot validation), invalid clip 1, missing file 2",
+   "suite": "python_cli"
+  },
+  {
+   "id": "P03",
+   "status": "PASS",
+   "name": "negative tests: 28 mutations rejected by the Python validator with the same codes as the Godot validator",
+   "suite": "python_cli"
+  },
+  {
+   "id": "P04",
+   "status": "PASS",
+   "name": "evaluator parity: Python canonical == Godot canonical == runtime Bone2D (FK) for every authoring frame of all 11 probes",
+   "suite": "python_cli"
+  },
+  {
+   "id": "P05",
+   "status": "PASS",
+   "name": "deterministic canonical JSON: every probe file is byte-identical to dumps(load(file)) and idempotent",
+   "suite": "python_cli"
+  },
+  {
+   "id": "P06",
+   "status": "PASS",
+   "name": "Python IK: 1200 production targets max error 4.26e-13 px, bone length error 1.14e-13 px, unreachable flagged",
+   "suite": "python_cli"
+  },
+  {
+   "id": "P07",
+   "status": "PASS",
+   "name": "authoring helpers: retime, reverse, resample, offset (wrap), duplicate, speed, pose blend",
+   "suite": "python_cli"
+  },
+  {
+   "id": "P08",
+   "status": "PASS",
+   "name": "rig profile signature == accepted skeleton signature; 6 technical poses valid",
+   "suite": "python_cli"
+  }
+ ],
+ "review_items": [
+  {
+   "id": "R01",
+   "status": "PASS",
+   "name": "9 GIFs: >= 48 stored / >= 24 distinct content frames, readable, sha256 recorded"
+  },
+  {
+   "id": "R02",
+   "status": "PASS",
+   "name": "rest pose pixel regression vs accepted 06.2 rest render (direct, runtime rest_probe, reset_to_rest)",
+   "detail": {
+    "direct": {
+     "changed_px_vs_06_2": 0,
+     "max_channel_diff": 0,
+     "alpha_bbox_identical": true
+    },
+    "runtime_rest_probe": {
+     "changed_px_vs_06_2": 0,
+     "max_channel_diff": 0,
+     "alpha_bbox_identical": true
+    },
+    "runtime_reset": {
+     "changed_px_vs_06_2": 0,
+     "max_channel_diff": 0,
+     "alpha_bbox_identical": true
+    }
+   }
+  },
+  {
+   "id": "R03",
+   "status": "PASS",
+   "name": "accepted rig hash check (47 files unchanged)"
+  },
+  {
+   "id": "R04",
+   "status": "PASS",
+   "name": "regression Modules 03.1-06.2 (06.2 regression runner + 06.2 Godot tests)"
+  },
+  {
+   "id": "R05",
+   "status": "NEEDS_REVIEW",
+   "name": "probe motion quality (visual): blend_transition_probe, kick_probe are NEEDS_REVIEW by the validator; all 11 probes stay DRAFT until the owner approves"
+  },
+  {
+   "id": "R06",
+   "status": "NEEDS_REVIEW",
+   "name": "editor usability by a human (all UI tests are scripted input into the real editor; no human session)"
+  },
+  {
+   "id": "R07",
+   "status": "ACCEPTED_BASELINE_LIMITATION",
+   "name": "texture seams / sock tearing at knee and elbow under large flexion are visible in the renders: accepted 06.2 rig limitation (TD-22 / TD-16), not changed by Module 07"
+  },
+  {
+   "id": "R08",
+   "status": "NOT_TESTED",
+   "name": "Windows runners (.ps1/.bat) and mobile performance"
+  }
+ ],
+ "remaining_issues": [
+  "blend_transition: linear crossfade keeps both clips' rest-relative deltas but not foot contact -> 21.2 px ground penetration during the blend (TD-28)",
+  "kick_probe: support-foot IK lock clamped by production limits on 9 frames (max 32 px), toe subframe penetration 3.83 px between frames (TD-29)",
+  "elbow_bend_probe min triangle area ratio 0.032 at full production flexion (no inverted / degenerate triangle, but close to the 0.01 threshold)",
+  "Editor: no curve editor, no event / pose rename-delete buttons (API only), no box select (TD-30)",
+  "tag module-06.2-accepted-conditional exists locally only (session proxy refuses tag push / release API)"
+ ],
+ "rule": "VALIDATED / PASS are automatic results. Only the owner can accept Module 07; no approved tag is created for 07."
+}
