@@ -203,18 +203,19 @@ def _jl(p):
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def gate() -> dict:
+def gate(result_dirs: dict | None = None, visual_json: Path | None = None, module: str = "08.2") -> dict:
+    """result_dirs: {animation_id: results dir} overrides (Module 08.3: refined sprint); visual_json: visual validator merge to use"""
     import ball_targets as BT
     rig = A.Rig()
     reg3 = entries("v3")
     cba = _jl(OUT / "contact_boundary_analysis.json")
     lv = _jl(OUT / "loop_velocity_validation.json")
-    vis = (_jl(RES / "visual_v3/visual_validation_v3.json") or {}).get("clips", {})
+    vis = (_jl(visual_json or (RES / "visual_v3/visual_validation_v3.json")) or {}).get("clips", {})
     specs = {m["motion_id"]: m for m in json.loads((ROOT / "assets/animations/football_v3/motion_specifications_v3.json").read_text())["motions"]}
     rows = {}
     for aid in GOLDEN:
         e = reg3[aid]
-        fb = RES / ("football" if aid == "idle" else "football_v3")
+        fb = (result_dirs or {}).get(aid) or RES / ("football" if aid == "idle" else "football_v3")
         py = _jl(fb / f"{aid}.python.json") or {}
         gv = _jl(fb / f"{aid}.godot_validation.json") or {}
         ex = _jl(fb / f"{aid}.export.json") or {}
@@ -288,7 +289,7 @@ def gate() -> dict:
         r["final_status"] = "REJECTED" if cls_a and any("REJECTED" in x for x in cls_a) else ("NEEDS_REVIEW" if cls_a or cls_b else "VALIDATED")
         r["visual_review_status"] = "PENDING_OWNER_REVIEW"
         rows[aid] = r
-    doc = {"schema": "huyen_thoai_fc.golden_six_validation", "module": "08.2",
+    doc = {"schema": "huyen_thoai_fc.golden_six_validation", "module": module,
            "rule": "VALIDATED only when every Class A check passes and the visual validator (v3) is PASS or ACCEPTED_BASELINE_LIMITATION; "
                    "APPROVED only by the owner. Golden status says nothing about the 24 frozen clips.",
            "counts": {s: sum(1 for r in rows.values() if r["final_status"] == s) for s in ("VALIDATED", "NEEDS_REVIEW", "REJECTED")}, "clips": rows}

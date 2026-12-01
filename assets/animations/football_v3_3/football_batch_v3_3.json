@@ -1,0 +1,8 @@
+{
+ "comment": "Module 08.3: locally refined Golden sprint (version 4, tools/animation_authoring/sprint_refine_083.py) - Godot runtime validation, evaluate parity, runtime export at 240 Hz (same tolerances as Module 08 / 08.1 / 08.2). Every other Golden clip keeps its Module 08.2 resource.",
+ "clips": ["assets/animations/football_v3_3/locomotion/sprint.json"],
+ "steps": ["validate", "evaluate", "export"],
+ "out_dir": "tests/animation/results/football_v3_3",
+ "resource_dir": "assets/animations/runtime/football_v3_3",
+ "bake_fps": 240
+}
