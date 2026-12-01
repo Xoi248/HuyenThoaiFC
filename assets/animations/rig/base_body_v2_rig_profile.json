@@ -1,0 +1,155 @@
+{
+ "schema": "huyen_thoai_fc.animation_rig_profile",
+ "schema_version": 1,
+ "rig_family_id": "base_idle_34",
+ "skeleton_id": "base_body_v2_skeleton",
+ "compatible_rig_version": "06.2",
+ "accepted_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "signature_rule": "sha256('|'.join(f'{id}:{parent}:{rest_rot:.9f}:{x:.6f},{y:.6f}'))",
+ "bones": [
+  {
+   "id": "root",
+   "parent_id": null
+  },
+  {
+   "id": "pelvis",
+   "parent_id": "root"
+  },
+  {
+   "id": "spine",
+   "parent_id": "pelvis"
+  },
+  {
+   "id": "chest",
+   "parent_id": "spine"
+  },
+  {
+   "id": "neck",
+   "parent_id": "chest"
+  },
+  {
+   "id": "head",
+   "parent_id": "neck"
+  },
+  {
+   "id": "shoulder_near",
+   "parent_id": "chest"
+  },
+  {
+   "id": "upper_arm_near",
+   "parent_id": "shoulder_near"
+  },
+  {
+   "id": "forearm_near",
+   "parent_id": "upper_arm_near"
+  },
+  {
+   "id": "hand_near",
+   "parent_id": "forearm_near"
+  },
+  {
+   "id": "shoulder_far",
+   "parent_id": "chest"
+  },
+  {
+   "id": "upper_arm_far",
+   "parent_id": "shoulder_far"
+  },
+  {
+   "id": "forearm_far",
+   "parent_id": "upper_arm_far"
+  },
+  {
+   "id": "hand_far",
+   "parent_id": "forearm_far"
+  },
+  {
+   "id": "thigh_near",
+   "parent_id": "pelvis"
+  },
+  {
+   "id": "shin_near",
+   "parent_id": "thigh_near"
+  },
+  {
+   "id": "foot_near",
+   "parent_id": "shin_near"
+  },
+  {
+   "id": "toe_near",
+   "parent_id": "foot_near"
+  },
+  {
+   "id": "thigh_far",
+   "parent_id": "pelvis"
+  },
+  {
+   "id": "shin_far",
+   "parent_id": "thigh_far"
+  },
+  {
+   "id": "foot_far",
+   "parent_id": "shin_far"
+  },
+  {
+   "id": "toe_far",
+   "parent_id": "foot_far"
+  }
+ ],
+ "rotation_unit": "degrees, delta relative to the Bone2D rest rotation (same unit as skeleton_definition.joint_limits)",
+ "limits_source": "skeleton_definition.json joint_limits (soft = PRODUCTION, stress = STRESS, beyond = INVALID); never widened here",
+ "translation_policy": {
+  "root": {
+   "x_px": [
+    -40.0,
+    40.0
+   ],
+   "y_px": [
+    -140.0,
+    80.0
+   ],
+   "meaning": "visual root offset (bounce, weight shift, jump); never the gameplay position; in-place loops must return to the start value"
+  }
+ },
+ "scale_policy": {},
+ "scale_note": "no bone may be scaled in schema v1 (bone length / proportions are part of the accepted rig)",
+ "ik_chains": {
+  "arm_near": [
+   "upper_arm_near",
+   "forearm_near",
+   "hand_near"
+  ],
+  "arm_far": [
+   "upper_arm_far",
+   "forearm_far",
+   "hand_far"
+  ],
+  "leg_near": [
+   "thigh_near",
+   "shin_near",
+   "foot_near"
+  ],
+  "leg_far": [
+   "thigh_far",
+   "shin_far",
+   "foot_far"
+  ]
+ },
+ "ground": {
+  "y_px": 0.0,
+  "contact_tolerance_px": 4.0,
+  "penetration_tolerance_px": 2.0,
+  "contact_points": {
+   "near": [
+    "foot_near",
+    "toe_near"
+   ],
+   "far": [
+    "foot_far",
+    "toe_far"
+   ]
+  }
+ },
+ "accepted_limitations_06_2": "review/module06_2/USER_ACCEPTANCE.md"
+}
