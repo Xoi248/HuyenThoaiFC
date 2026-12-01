@@ -1,0 +1,2411 @@
+{
+ "schema": "huyen_thoai_fc.animation_clip",
+ "schema_version": 1,
+ "animation_id": "run_start",
+ "animation_name": "run start",
+ "category": "locomotion",
+ "rig_family_id": "base_body_v2",
+ "compatible_rig_version": "06.2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "duration_seconds": 0.34,
+ "authoring_fps": 30,
+ "loop_mode": "once",
+ "root_motion_mode": "in_place",
+ "quality_status": "DRAFT",
+ "tracks": {
+  "root": {
+   "position_delta_px": [
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.0,
+     "value": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.008333,
+     "value": [
+      0.0,
+      0.1893
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.016667,
+     "value": [
+      0.0,
+      0.7137
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.01875,
+     "value": [
+      0.0,
+      0.9122
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019271,
+     "value": [
+      0.0,
+      0.9618
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019401,
+     "value": [
+      0.0,
+      0.9742
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019434,
+     "value": [
+      0.0,
+      0.9773
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019466,
+     "value": [
+      0.0,
+      0.9804
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019499,
+     "value": [
+      0.0,
+      0.9835
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019532,
+     "value": [
+      0.0,
+      0.9866
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019662,
+     "value": [
+      0.0,
+      0.999
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019792,
+     "value": [
+      0.0,
+      1.0114
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020313,
+     "value": [
+      0.0,
+      1.0611
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020834,
+     "value": [
+      0.0,
+      1.1107
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.022917,
+     "value": [
+      0.0,
+      1.3092
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.025,
+     "value": [
+      0.0,
+      1.5077
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.033333,
+     "value": [
+      0.0,
+      2.5058
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.041667,
+     "value": [
+      0.0,
+      3.6428
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.05,
+     "value": [
+      0.0,
+      4.853
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.058333,
+     "value": [
+      0.0,
+      6.071
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.066667,
+     "value": [
+      0.0,
+      7.2315
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.075,
+     "value": [
+      0.0,
+      8.2689
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.083333,
+     "value": [
+      0.0,
+      9.1178
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.091667,
+     "value": [
+      0.0,
+      9.7129
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.1,
+     "value": [
+      0.0,
+      9.9886
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.108333,
+     "value": [
+      0.0,
+      9.9414
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.116667,
+     "value": [
+      0.0,
+      9.7023
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.125,
+     "value": [
+      0.0,
+      9.309
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.133333,
+     "value": [
+      0.0,
+      8.7938
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.141667,
+     "value": [
+      0.0,
+      8.1889
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.15,
+     "value": [
+      0.0,
+      7.527
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.158333,
+     "value": [
+      0.0,
+      6.8402
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.166667,
+     "value": [
+      0.0,
+      6.1608
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.175,
+     "value": [
+      0.0,
+      5.5214
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.183333,
+     "value": [
+      0.0,
+      4.9541
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.191667,
+     "value": [
+      0.0,
+      4.4914
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.2,
+     "value": [
+      0.0,
+      4.1656
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.208333,
+     "value": [
+      0.0,
+      4.0091
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.216667,
+     "value": [
+      0.0,
+      3.94
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.225,
+     "value": [
+      0.0,
+      7.3377
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.233333,
+     "value": [
+      0.0,
+      3.1936
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.241667,
+     "value": [
+      0.0,
+      2.5604
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.25,
+     "value": [
+      0.0,
+      1.797
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.258333,
+     "value": [
+      0.0,
+      0.9354
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.266667,
+     "value": [
+      0.0,
+      0.0077
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.275,
+     "value": [
+      0.0,
+      -0.9536
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.283333,
+     "value": [
+      0.0,
+      -1.9164
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.291667,
+     "value": [
+      0.0,
+      -2.8487
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.3,
+     "value": [
+      0.0,
+      -3.718
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.308333,
+     "value": [
+      0.0,
+      -4.4923
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.316667,
+     "value": [
+      0.0,
+      -5.1394
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.325,
+     "value": [
+      0.0,
+      -5.6269
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.333333,
+     "value": [
+      0.0,
+      -5.9229
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.34,
+     "value": [
+      0.0,
+      -6.0
+     ]
+    }
+   ]
+  },
+  "pelvis": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.102,
+     "value": 8.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2108,
+     "value": 7.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.34,
+     "value": 5.0
+    }
+   ]
+  },
+  "spine": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 1.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.102,
+     "value": 10.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2108,
+     "value": 10.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.34,
+     "value": 7.0
+    }
+   ]
+  },
+  "chest": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.102,
+     "value": 6.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2108,
+     "value": 6.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.34,
+     "value": 4.0
+    }
+   ]
+  },
+  "head": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.102,
+     "value": -6.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2108,
+     "value": -6.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.34,
+     "value": -4.0
+    }
+   ]
+  },
+  "upper_arm_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 2.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.102,
+     "value": -14.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2108,
+     "value": -22.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.34,
+     "value": -24.0
+    }
+   ]
+  },
+  "forearm_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": -12.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.102,
+     "value": -60.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2108,
+     "value": -74.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.34,
+     "value": -72.0
+    }
+   ]
+  },
+  "upper_arm_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": -2.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.102,
+     "value": 16.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2108,
+     "value": 22.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.34,
+     "value": 20.0
+    }
+   ]
+  },
+  "forearm_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": -14.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.102,
+     "value": -50.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2108,
+     "value": -72.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.34,
+     "value": -84.0
+    }
+   ]
+  },
+  "thigh_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.008333,
+     "value": -0.07736
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.016667,
+     "value": -0.30044
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.01875,
+     "value": -0.30495
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019271,
+     "value": -0.31586
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019401,
+     "value": -0.31927
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019434,
+     "value": -0.32013
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019466,
+     "value": -8.47631
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019499,
+     "value": -8.4801
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019532,
+     "value": -8.48386
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019662,
+     "value": -8.49885
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019792,
+     "value": -8.51387
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020313,
+     "value": -8.57218
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020834,
+     "value": -8.62858
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.022917,
+     "value": -8.83623
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.025,
+     "value": -9.01738
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.033333,
+     "value": -10.11292
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.041667,
+     "value": -11.32435
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.05,
+     "value": -12.57882
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.058333,
+     "value": -13.81125
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.066667,
+     "value": -14.96168
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.075,
+     "value": -15.97287
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.083333,
+     "value": -16.78965
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.091667,
+     "value": -17.35694
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.1,
+     "value": -17.61836
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.108333,
+     "value": -17.52353
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.116667,
+     "value": -17.07501
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.125,
+     "value": -16.25937
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.133333,
+     "value": -14.9532
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.141667,
+     "value": -12.11917
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.15,
+     "value": -11.1792
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.158333,
+     "value": -11.26159
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.166667,
+     "value": -11.3457
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.175,
+     "value": -11.43549
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.183333,
+     "value": -11.51183
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.191667,
+     "value": -11.57839
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.2,
+     "value": -11.6312
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.208333,
+     "value": -11.6507
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.216667,
+     "value": -11.66344
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.225,
+     "value": -11.65696
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.233333,
+     "value": -18.75024
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.241667,
+     "value": -17.73802
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.25,
+     "value": -16.30519
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.258333,
+     "value": -14.06117
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.266667,
+     "value": -10.94621
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.275,
+     "value": -10.88756
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.283333,
+     "value": -10.84275
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.291667,
+     "value": -10.80351
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.3,
+     "value": -10.7681
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.308333,
+     "value": -10.40671
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.316667,
+     "value": -4.6915
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.325,
+     "value": 5.28083
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.333333,
+     "value": 15.74216
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.34,
+     "value": 21.89261
+    }
+   ]
+  },
+  "shin_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.008333,
+     "value": -0.13003
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.016667,
+     "value": -0.47378
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.01875,
+     "value": -0.71205
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019271,
+     "value": -0.75792
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019401,
+     "value": -0.76841
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019434,
+     "value": -0.77101
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019466,
+     "value": 13.77887
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019499,
+     "value": 13.78144
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019532,
+     "value": 13.78399
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019662,
+     "value": 13.79399
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019792,
+     "value": 13.80395
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020313,
+     "value": 13.83976
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020834,
+     "value": 13.87076
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.022917,
+     "value": 13.94915
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.025,
+     "value": 13.95973
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.033333,
+     "value": 14.50842
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.041667,
+     "value": 15.07299
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.05,
+     "value": 15.61712
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.058333,
+     "value": 16.11674
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.066667,
+     "value": 16.55562
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.075,
+     "value": 16.92185
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.083333,
+     "value": 17.20558
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.091667,
+     "value": 17.39678
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.1,
+     "value": 17.48336
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.108333,
+     "value": 17.31117
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.116667,
+     "value": 16.5627
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.125,
+     "value": 15.19253
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.133333,
+     "value": 12.97331
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.141667,
+     "value": 8.04649
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.15,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.158333,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.166667,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.175,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.183333,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.191667,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.2,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.208333,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.216667,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.225,
+     "value": 8.55224
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.233333,
+     "value": 19.5326
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.241667,
+     "value": 17.90665
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.25,
+     "value": 15.56713
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.258333,
+     "value": 11.80765
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.266667,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.275,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.283333,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.291667,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.3,
+     "value": 6.5118
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.308333,
+     "value": 6.6578
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.316667,
+     "value": 9.16831
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.325,
+     "value": 13.60655
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.333333,
+     "value": 18.30058
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.34,
+     "value": 21.05909
+    }
+   ]
+  },
+  "foot_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.008333,
+     "value": 0.05593
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.016667,
+     "value": 0.20322
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.01875,
+     "value": 0.30538
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019271,
+     "value": 0.325
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019401,
+     "value": 0.32948
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019434,
+     "value": 0.33059
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019466,
+     "value": -6.06548
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019499,
+     "value": -6.06664
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019532,
+     "value": -6.06779
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019662,
+     "value": -6.07231
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019792,
+     "value": -6.07681
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020313,
+     "value": -6.09302
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020834,
+     "value": -6.10708
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.022917,
+     "value": -6.14294
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.025,
+     "value": -6.14852
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.033333,
+     "value": -6.40017
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.041667,
+     "value": -6.66289
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.05,
+     "value": -6.92067
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.058333,
+     "value": -7.16225
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.066667,
+     "value": -7.37914
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.075,
+     "value": -7.56408
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.083333,
+     "value": -7.71018
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.091667,
+     "value": -7.81018
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.1,
+     "value": -7.85589
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.108333,
+     "value": -7.77788
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.116667,
+     "value": -7.43807
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.125,
+     "value": -6.81799
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.133333,
+     "value": -5.81906
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.141667,
+     "value": -3.62548
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.15,
+     "value": -2.92043
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.158333,
+     "value": -2.20794
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.166667,
+     "value": -1.49497
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.175,
+     "value": -0.78299
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.183333,
+     "value": -0.1668
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.191667,
+     "value": 0.35188
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.2,
+     "value": 0.74024
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.208333,
+     "value": 0.90301
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.216667,
+     "value": 0.99958
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.225,
+     "value": -3.82812
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.233333,
+     "value": -4.59764
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.241667,
+     "value": -3.85728
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.25,
+     "value": -2.7979
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.258333,
+     "value": -1.11012
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.266667,
+     "value": 1.25631
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.275,
+     "value": 1.71804
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.283333,
+     "value": 2.24079
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.291667,
+     "value": 2.76301
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.3,
+     "value": 3.25302
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.308333,
+     "value": 3.79079
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.316667,
+     "value": 5.48621
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.325,
+     "value": 7.89565
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.333333,
+     "value": 10.23383
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.34,
+     "value": 11.54995
+    }
+   ]
+  },
+  "thigh_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.008333,
+     "value": -1.91993
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.016667,
+     "value": -5.1914
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.01875,
+     "value": -6.10208
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019271,
+     "value": -6.32463
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019401,
+     "value": -6.37994
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019434,
+     "value": -6.39374
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019466,
+     "value": -6.40757
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019499,
+     "value": -6.4214
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019532,
+     "value": -6.43519
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019662,
+     "value": -6.49033
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019792,
+     "value": -6.54547
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020313,
+     "value": -6.76471
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020834,
+     "value": -6.98245
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.022917,
+     "value": -7.84045
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.025,
+     "value": -8.68119
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.033333,
+     "value": -12.18624
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.041667,
+     "value": -15.60979
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.05,
+     "value": -18.87266
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.058333,
+     "value": -21.89968
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.066667,
+     "value": -24.61364
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.075,
+     "value": -26.93227
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.083333,
+     "value": -28.76856
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.091667,
+     "value": -30.0
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.1,
+     "value": -26.6662
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.108333,
+     "value": -26.62964
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.116667,
+     "value": -26.37573
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.125,
+     "value": -30.0
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.133333,
+     "value": -30.0
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.141667,
+     "value": -30.0
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.15,
+     "value": -28.7763
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.158333,
+     "value": -26.61883
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.166667,
+     "value": -27.02238
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.175,
+     "value": -27.40405
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.183333,
+     "value": -27.72985
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.191667,
+     "value": -27.98606
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.2,
+     "value": -28.16097
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.208333,
+     "value": -28.24333
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.216667,
+     "value": -28.21465
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.225,
+     "value": -29.18482
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.233333,
+     "value": -27.79459
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.241667,
+     "value": -27.43254
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.25,
+     "value": -26.98889
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.258333,
+     "value": -26.47871
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.266667,
+     "value": -25.91788
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.275,
+     "value": -25.48607
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.283333,
+     "value": -25.77492
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.291667,
+     "value": -26.0546
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.3,
+     "value": -26.3154
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.308333,
+     "value": -26.54768
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.316667,
+     "value": -26.74181
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.325,
+     "value": -26.88808
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.333333,
+     "value": -26.97686
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.34,
+     "value": -27.0
+    }
+   ]
+  },
+  "shin_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.008333,
+     "value": 2.94313
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.016667,
+     "value": 7.68868
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.01875,
+     "value": 8.96948
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019271,
+     "value": 9.27777
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019401,
+     "value": 9.35408
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019434,
+     "value": 9.37311
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019466,
+     "value": 9.39218
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019499,
+     "value": 9.41123
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019532,
+     "value": 9.43021
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019662,
+     "value": 9.50609
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019792,
+     "value": 9.58188
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020313,
+     "value": 9.88203
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020834,
+     "value": 10.17842
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.022917,
+     "value": 11.32998
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.025,
+     "value": 12.43402
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.033333,
+     "value": 16.92423
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.041667,
+     "value": 21.08257
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.05,
+     "value": 24.8639
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.058333,
+     "value": 28.23132
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.066667,
+     "value": 31.14669
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.075,
+     "value": 33.56599
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.083333,
+     "value": 35.4384
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.091667,
+     "value": 36.7011
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.1,
+     "value": 32.39016
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.108333,
+     "value": 32.33084
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.116667,
+     "value": 31.97878
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.125,
+     "value": 40.3474
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.133333,
+     "value": 51.2497
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.141667,
+     "value": 61.06479
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.15,
+     "value": 65.18636
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.158333,
+     "value": 66.09474
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.166667,
+     "value": 66.69354
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.175,
+     "value": 67.20623
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.183333,
+     "value": 67.61863
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.191667,
+     "value": 67.92509
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.2,
+     "value": 68.12449
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.208333,
+     "value": 68.21544
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.216667,
+     "value": 68.1944
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.225,
+     "value": 70.28439
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.233333,
+     "value": 67.85754
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.241667,
+     "value": 67.55663
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.25,
+     "value": 67.17509
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.258333,
+     "value": 66.71957
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.266667,
+     "value": 66.19904
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.275,
+     "value": 65.94427
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.283333,
+     "value": 67.09966
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.291667,
+     "value": 68.2184
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.3,
+     "value": 69.26158
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.308333,
+     "value": 70.19071
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.316667,
+     "value": 70.96723
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.325,
+     "value": 71.55231
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.333333,
+     "value": 71.90744
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.34,
+     "value": 72.0
+    }
+   ]
+  },
+  "foot_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.008333,
+     "value": -1.17466
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.016667,
+     "value": -3.06828
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.01875,
+     "value": -3.57903
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019271,
+     "value": -3.70193
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019401,
+     "value": -3.73234
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019434,
+     "value": -3.73993
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019466,
+     "value": -3.74753
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019499,
+     "value": -3.75512
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019532,
+     "value": -3.76269
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019662,
+     "value": -3.79293
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.019792,
+     "value": -3.82314
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020313,
+     "value": -3.94276
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.020834,
+     "value": -4.06087
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.022917,
+     "value": -4.51956
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.025,
+     "value": -4.959
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.033333,
+     "value": -6.74266
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.041667,
+     "value": -8.38704
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.05,
+     "value": -9.87361
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.058333,
+     "value": -11.18841
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.066667,
+     "value": -12.31824
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.075,
+     "value": -13.24882
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.083333,
+     "value": -13.96409
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.091667,
+     "value": -14.47143
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.1,
+     "value": -16.71486
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.108333,
+     "value": -16.69143
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.116667,
+     "value": -16.55343
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.125,
+     "value": -16.31877
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.133333,
+     "value": -19.48719
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.141667,
+     "value": -18.42823
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.15,
+     "value": -13.20418
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.158333,
+     "value": -10.13336
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.166667,
+     "value": -8.71301
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.175,
+     "value": -7.35201
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.183333,
+     "value": -6.11506
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.191667,
+     "value": -5.0856
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.2,
+     "value": -4.34997
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.208333,
+     "value": -3.99337
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.216667,
+     "value": -3.90176
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.225,
+     "value": -4.66298
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.233333,
+     "value": -3.01462
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.241667,
+     "value": -2.25262
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.25,
+     "value": -1.32224
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.258333,
+     "value": -0.25682
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.266667,
+     "value": 0.90881
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.275,
+     "value": 1.98142
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.283333,
+     "value": 2.36655
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.291667,
+     "value": 2.73947
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.3,
+     "value": 3.08719
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.308333,
+     "value": 3.3969
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.316667,
+     "value": 3.65574
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.325,
+     "value": 3.85077
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.333333,
+     "value": 3.96915
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.34,
+     "value": 4.0
+    }
+   ]
+  }
+ },
+ "events": [
+  {
+   "bone_id": "foot_far",
+   "event_id": "foot_release_far",
+   "payload": {
+    "contact_side": "far"
+   },
+   "time_seconds": 0.119
+  },
+  {
+   "event_id": "foot_release_far",
+   "payload": {
+    "action_id": "run_start"
+   },
+   "time_seconds": 0.1224
+  },
+  {
+   "event_id": "animation_peak",
+   "payload": {
+    "action_id": "run_start"
+   },
+   "time_seconds": 0.2108
+  },
+  {
+   "bone_id": "foot_near",
+   "event_id": "foot_release_near",
+   "payload": {
+    "contact_side": "near"
+   },
+   "time_seconds": 0.306
+  },
+  {
+   "event_id": "animation_finished",
+   "payload": {
+    "action_id": "run_start"
+   },
+   "time_seconds": 0.34
+  }
+ ],
+ "metadata": {
+  "contacts": [
+   {
+    "side": "near",
+    "from": 0.0,
+    "to": 0.306,
+    "type": "PLANTED",
+    "lock": true
+   },
+   {
+    "side": "far",
+    "from": 0.0,
+    "to": 0.119,
+    "type": "PLANTED",
+    "lock": true
+   }
+  ],
+  "generator": "motion.py v1 (Module 08)",
+  "interrupt": {
+   "anticipation": "interruptible",
+   "push_off": "interruptible",
+   "to_locomotion": "interruptible"
+  },
+  "motion_type": "action",
+  "phases": [
+   {
+    "name": "anticipation",
+    "from": 0.0,
+    "to": 0.102,
+    "from_norm": 0.0,
+    "to_norm": 0.3
+   },
+   {
+    "name": "push_off",
+    "from": 0.102,
+    "to": 0.306,
+    "from_norm": 0.3,
+    "to_norm": 0.9
+   },
+   {
+    "name": "to_locomotion",
+    "from": 0.306,
+    "to": 0.34,
+    "from_norm": 0.9,
+    "to_norm": 1.0
+   }
+  ],
+  "priority": "P0",
+  "recommended_speed_range": [
+   0.8,
+   1.25
+  ],
+  "root_motion": {
+   "mode": "in_place",
+   "visual_offset_px": "root offset keys only (visual); logical position untouched"
+  },
+  "solver": {
+   "lock_fps": 120,
+   "ramp_s": 0.04,
+   "virtual_speed_px_s": 0.0,
+   "samples": 42,
+   "locked_samples": 54,
+   "status": {
+    "OK": 57,
+    "ROLL_HEEL": 3,
+    "ROLL_TOE": 16
+   },
+   "max_residual_px": {
+    "near": 0.4974,
+    "far": 0.1413
+   },
+   "root_comp_px": [
+    0.0,
+    3.674
+   ],
+   "root_comp_samples": 1,
+   "swing_lift_samples": 18,
+   "root_raise_samples": 0,
+   "refined_samples": 12
+  },
+  "spec_id": "run_start",
+  "spec_sha256": "067c1d0ea02a974693f29a65c9d73a6730301841316c625098141bd695662ce5",
+  "supported_directions": [
+   "right_3_4",
+   "mirrored_left_3_4 (preview, horizontal flip)"
+  ],
+  "transition_profile": "locomotion_start"
+ }
+}
