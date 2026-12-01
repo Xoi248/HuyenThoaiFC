@@ -1,0 +1,5803 @@
+{
+ "thresholds": {
+  "pen": 2.0,
+  "lock": 5.0,
+  "slide": 5.0
+ },
+ "counts": {
+  "VALIDATED": 1,
+  "NEEDS_REVIEW": 30
+ },
+ "clips": [
+  {
+   "animation_id": "idle",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 2.0,
+   "frame_count": 60,
+   "loop_mode": "loop",
+   "events": 1,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 1201,
+     "classes": {
+      "PRODUCTION": 1201,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 6.28
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       0.0,
+       1.5
+      ]
+     }
+    },
+    "ground": 301,
+    "godot": {
+     "sample_count": 721,
+     "classes": {
+      "PRODUCTION": 721,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 6.280267698584101
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 721,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.7670896837264886,
+    "max_edge_stretch": 1.1579000000000002,
+    "worst": {
+     "min_area_ratio": 0.7670896837264886,
+     "time_seconds": 0.502778,
+     "triangle": {
+      "part": "arm_far",
+      "triangle": 203,
+      "area_ratio": 0.7670896837264886
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.002,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 0.029,
+    "foot_slide_world_px": 0.009,
+    "worst": {
+     "px": 0.002,
+     "t": 0.046666667,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "OK": 964
+    },
+    "max_residual_px": {
+     "near": 0.0304,
+     "far": 0.0
+    },
+    "root_comp_px": [
+     0.0,
+     0.0
+    ],
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "ACCEPTED_BASELINE_LIMITATION",
+    "max": {
+     "excess_px": 15,
+     "largest_component_px": 8,
+     "rec_unexpected_excess": 15,
+     "interior_outline_excess": 193,
+     "boundary_fill_excess": 47,
+     "rec_expected_px": 7,
+     "opaque_ratio_range": [
+      0.9976,
+      1.0019
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 20,
+     "NEEDS_REVIEW": 2,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.6,
+     "why": "frame_10hz",
+     "frame_png": "idle__006__full",
+     "diag_png": "idle__006__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "elbow_near": {
+       "gap_px": 33,
+       "excess_px": 7,
+       "largest_component_px": 3,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 22,
+       "excess_px": 15,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 3,
+      "interior_outline_excess": 157,
+      "boundary_fill_excess": 41
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "VALIDATED",
+   "reasons": [],
+   "worst_t": 0.6,
+   "worst_reason": "visual ACCEPTED_BASELINE_LIMITATION",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner",
+   "carried_over_from": "Module 08 (v1)"
+  },
+  {
+   "animation_id": "walk",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 1.0,
+   "frame_count": 30,
+   "loop_mode": "loop",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 1201,
+     "classes": {
+      "PRODUCTION": 1201,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 178.123
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       -6.427,
+       6.942
+      ]
+     }
+    },
+    "ground": 151,
+    "godot": {
+     "sample_count": 721,
+     "classes": {
+      "PRODUCTION": 721,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 178.12264346052325
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 721,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.21496595599598228,
+    "max_edge_stretch": 1.7527000000000001,
+    "worst": {
+     "min_area_ratio": 0.21496595599598228,
+     "time_seconds": 0.504167,
+     "triangle": {
+      "part": "leg_far",
+      "triangle": 239,
+      "area_ratio": 0.21496595599598228
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.004,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.048,
+    "worst": {
+     "px": 0.004,
+     "t": 0.386666667,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 259,
+     "LIFT": 97,
+     "OK": 32
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 32,
+     "largest_component_px": 28,
+     "rec_unexpected_excess": 67,
+     "interior_outline_excess": 202,
+     "boundary_fill_excess": 88,
+     "rec_expected_px": 6,
+     "opaque_ratio_range": [
+      0.9225,
+      0.9987
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 1,
+     "NEEDS_REVIEW": 16,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.52,
+     "why": "event:animation_peak",
+     "frame_png": "walk__008__full",
+     "diag_png": "walk__008__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "elbow_near": {
+       "gap_px": 32,
+       "excess_px": 6,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 16,
+       "excess_px": 3,
+       "largest_component_px": 5,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_far": {
+       "gap_px": 32,
+       "excess_px": 32,
+       "largest_component_px": 28,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 36,
+      "interior_outline_excess": -34,
+      "boundary_fill_excess": 35
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire near t=0.25: step change 5.068 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.52 (elbow_near, knee_near, knee_far)"
+   ],
+   "worst_t": 0.52,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "run",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.7,
+   "frame_count": 21,
+   "loop_mode": "loop",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 841,
+     "classes": {
+      "PRODUCTION": 841,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 267.048
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       -1.961,
+       21.42
+      ]
+     }
+    },
+    "ground": 106,
+    "godot": {
+     "sample_count": 505,
+     "classes": {
+      "PRODUCTION": 505,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 267.0477378929685
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 505,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.08108481338122382,
+    "max_edge_stretch": 1.9788000000000001,
+    "worst": {
+     "min_area_ratio": 0.08108481338122382,
+     "time_seconds": 0.525,
+     "triangle": {
+      "part": "arm_far",
+      "triangle": 85,
+      "area_ratio": 0.08108481338122382
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.021,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.122,
+    "worst": {
+     "px": 0.021,
+     "t": 0.22,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 75,
+     "ROLL_HEEL": 2,
+     "OK": 32,
+     "LIFT": 39
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.4531
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 85,
+     "largest_component_px": 104,
+     "rec_unexpected_excess": 97,
+     "interior_outline_excess": -189,
+     "boundary_fill_excess": 114,
+     "rec_expected_px": 47,
+     "opaque_ratio_range": [
+      0.8931,
+      0.9584
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 15,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.2,
+     "why": "frame_10hz",
+     "frame_png": "run__004__full",
+     "diag_png": "run__004__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 131,
+       "excess_px": 84,
+       "largest_component_px": 104,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 23,
+       "excess_px": 13,
+       "largest_component_px": 6,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "elbow_near": {
+       "gap_px": 92,
+       "excess_px": 66,
+       "largest_component_px": 68,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "elbow_far": {
+       "gap_px": 32,
+       "excess_px": 25,
+       "largest_component_px": 16,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_far": {
+       "gap_px": 15,
+       "excess_px": 15,
+       "largest_component_px": 2,
+       "outline_components": 3,
+       "outline_breaks": 2,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 61,
+      "interior_outline_excess": -1291,
+      "boundary_fill_excess": 101
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_near, elbow_far, knee_far)"
+   ],
+   "worst_t": 0.2,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "sprint",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.52,
+   "frame_count": 16,
+   "loop_mode": "loop",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 626,
+     "classes": {
+      "PRODUCTION": 626,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 415.315
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       -10.195,
+       30.951
+      ]
+     }
+    },
+    "ground": 77,
+    "godot": {
+     "sample_count": 376,
+     "classes": {
+      "PRODUCTION": 376,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 415.3147007199418
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 376,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.019173891543595997,
+    "max_edge_stretch": 2.0499,
+    "worst": {
+     "min_area_ratio": 0.019173891543595997,
+     "time_seconds": 0.125,
+     "triangle": {
+      "part": "leg_far",
+      "triangle": 221,
+      "area_ratio": 0.019173891543595997
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.021,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.606,
+    "worst": {
+     "px": 0.021,
+     "t": 0.413333333,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 62,
+     "ROLL_HEEL": 2,
+     "OK": 2,
+     "LIFT": 20
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.335
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 54,
+     "largest_component_px": 54,
+     "rec_unexpected_excess": 114,
+     "interior_outline_excess": 265,
+     "boundary_fill_excess": 146,
+     "rec_expected_px": 116,
+     "opaque_ratio_range": [
+      0.9073,
+      0.952
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 14,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.39,
+     "why": "contact_acquisition",
+     "frame_png": "sprint__009__full",
+     "diag_png": "sprint__009__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 82,
+       "excess_px": 35,
+       "largest_component_px": 54,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 28,
+       "excess_px": 18,
+       "largest_component_px": 1,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 76,
+       "excess_px": 50,
+       "largest_component_px": 49,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "ankle_far": {
+       "gap_px": 19,
+       "excess_px": 18,
+       "largest_component_px": 18,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 114,
+      "interior_outline_excess": 200,
+      "boundary_fill_excess": 53
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "FAIL",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "python W_LOOP_VELOCITY",
+    "godot W_LOOP_VELOCITY",
+    "loop seam velocity 415.3 deg/s > 360 (F27 rule)",
+    "visual NEEDS_REVIEW at t=0.39 (neck, shoulder_far, elbow_near, ankle_far)"
+   ],
+   "worst_t": 0.39,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "run_start",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.34,
+   "frame_count": 11,
+   "loop_mode": "once",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 206,
+     "classes": {
+      "PRODUCTION": 206,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 70.0,
+      "position_delta_px": 0.8,
+      "seam_velocity_jump_deg_s": 803.784
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -0.8
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       -0.8,
+       9.989
+      ]
+     }
+    },
+    "ground": 52,
+    "godot": {
+     "sample_count": 124,
+     "classes": {
+      "PRODUCTION": 124,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 70.0,
+      "position_delta_px": 0.800000011920929,
+      "seam_velocity_jump_deg_s": 803.7844386762453
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -0.800000011920929
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 124,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.08107848459136753,
+    "max_edge_stretch": 1.9788000000000001,
+    "worst": {
+     "min_area_ratio": 0.08107848459136753,
+     "time_seconds": 0.33999999999999997,
+     "triangle": {
+      "part": "arm_far",
+      "triangle": 85,
+      "area_ratio": 0.08107848459136753
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.021,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.11,
+    "worst": {
+     "px": 0.021,
+     "t": 0.053333333,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 45,
+     "OK": 7,
+     "LIFT": 18
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 87,
+     "largest_component_px": 107,
+     "rec_unexpected_excess": 71,
+     "interior_outline_excess": 44,
+     "boundary_fill_excess": 57,
+     "rec_expected_px": 41,
+     "opaque_ratio_range": [
+      0.9395,
+      1.0002
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 10,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.119,
+     "why": "contact_release",
+     "frame_png": "run_start__003__full",
+     "diag_png": "run_start__003__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 134,
+       "excess_px": 87,
+       "largest_component_px": 107,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 23,
+       "excess_px": 13,
+       "largest_component_px": 6,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "elbow_near": {
+       "gap_px": 53,
+       "excess_px": 27,
+       "largest_component_px": 8,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 39,
+       "excess_px": 32,
+       "largest_component_px": 20,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 21,
+       "excess_px": 8,
+       "largest_component_px": 5,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 18,
+       "excess_px": 17,
+       "largest_component_px": 9,
+       "outline_components": 2,
+       "outline_breaks": 1,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 47,
+      "interior_outline_excess": 5,
+      "boundary_fill_excess": 43
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact release near t=0.306: step change 8.846 px > 4.753 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.119 (neck, shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ],
+   "worst_t": 0.119,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "run_stop",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.42,
+   "frame_count": 14,
+   "loop_mode": "once",
+   "events": 4,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 256,
+     "classes": {
+      "PRODUCTION": 256,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 70.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 219.598
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       0.0,
+       9.998
+      ]
+     }
+    },
+    "ground": 62,
+    "godot": {
+     "sample_count": 154,
+     "classes": {
+      "PRODUCTION": 154,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 70.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 219.5983156587473
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 154,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.08107623406588935,
+    "max_edge_stretch": 1.9788000000000001,
+    "worst": {
+     "min_area_ratio": 0.08107623406588935,
+     "time_seconds": 0.0,
+     "triangle": {
+      "part": "arm_far",
+      "triangle": 85,
+      "area_ratio": 0.08107623406588935
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.012,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 0.071,
+    "worst": {
+     "px": 0.012,
+     "t": 0.073333333,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 52,
+     "LIFT": 17,
+     "OK": 29
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 53,
+     "largest_component_px": 54,
+     "rec_unexpected_excess": 73,
+     "interior_outline_excess": 429,
+     "boundary_fill_excess": 96,
+     "rec_expected_px": 22,
+     "opaque_ratio_range": [
+      0.9013,
+      0.9991
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 9,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.0,
+     "why": "frame_10hz",
+     "frame_png": "run_stop__000__full",
+     "diag_png": "run_stop__000__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 100,
+       "excess_px": 53,
+       "largest_component_px": 54,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 58,
+       "excess_px": 48,
+       "largest_component_px": 38,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "elbow_near": {
+       "gap_px": 46,
+       "excess_px": 20,
+       "largest_component_px": 4,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 22,
+      "interior_outline_excess": -2221,
+      "boundary_fill_excess": 96
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.0 (neck, shoulder_far, elbow_near)"
+   ],
+   "worst_t": 0.0,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "dribble_run",
+   "category": "ball_control",
+   "priority": "P0",
+   "duration_seconds": 0.74,
+   "frame_count": 22,
+   "loop_mode": "loop",
+   "events": 6,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 891,
+     "classes": {
+      "PRODUCTION": 891,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 206.314
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       2.375,
+       29.85
+      ]
+     }
+    },
+    "ground": 112,
+    "godot": {
+     "sample_count": 535,
+     "classes": {
+      "PRODUCTION": 535,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 206.31445170480285
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 535,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.12078732553041388,
+    "max_edge_stretch": 1.9117000000000002,
+    "worst": {
+     "min_area_ratio": 0.12078732553041388,
+     "time_seconds": 0.391667,
+     "triangle": {
+      "part": "leg_far",
+      "triangle": 239,
+      "area_ratio": 0.12078732553041388
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.0,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.147,
+    "worst": {
+     "px": 0.0
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 114,
+     "LIFT": 58,
+     "OK": 15
+    },
+    "max_residual_px": {
+     "near": 0.2687,
+     "far": 0.2833
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 55,
+     "largest_component_px": 63,
+     "rec_unexpected_excess": 100,
+     "interior_outline_excess": 72,
+     "boundary_fill_excess": 65,
+     "rec_expected_px": 2,
+     "opaque_ratio_range": [
+      0.9312,
+      0.983
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 17,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.6,
+     "why": "frame_10hz",
+     "frame_png": "dribble_run__013__full",
+     "diag_png": "dribble_run__013__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "shoulder_far": {
+       "gap_px": 23,
+       "excess_px": 13,
+       "largest_component_px": 2,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 43,
+       "excess_px": 17,
+       "largest_component_px": 10,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 44,
+       "excess_px": 37,
+       "largest_component_px": 32,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 68,
+       "excess_px": 55,
+       "largest_component_px": 63,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "ankle_far": {
+       "gap_px": 16,
+       "excess_px": 15,
+       "largest_component_px": 7,
+       "outline_components": 2,
+       "outline_breaks": 1,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 100,
+      "interior_outline_excess": -501,
+      "boundary_fill_excess": 17
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.6 (shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ],
+   "worst_t": 0.6,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "receive_ball",
+   "category": "ball_control",
+   "priority": "P0",
+   "duration_seconds": 0.5,
+   "frame_count": 16,
+   "loop_mode": "once",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 301,
+     "classes": {
+      "PRODUCTION": 301,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 14.36827,
+      "position_delta_px": 2.0,
+      "seam_velocity_jump_deg_s": 97.902
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       2.0
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       0.0,
+       8.0
+      ]
+     }
+    },
+    "ground": 76,
+    "godot": {
+     "sample_count": 181,
+     "classes": {
+      "PRODUCTION": 181,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 14.368269999999999,
+      "position_delta_px": 2.0,
+      "seam_velocity_jump_deg_s": 97.90176923446124
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       2.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 181,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.44382591457467746,
+    "max_edge_stretch": 1.6863000000000001,
+    "worst": {
+     "min_area_ratio": 0.44382591457467746,
+     "time_seconds": 0.216667,
+     "triangle": {
+      "part": "neck",
+      "triangle": 125,
+      "area_ratio": 0.44382591457467746
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.002,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 0.0,
+    "worst": {
+     "px": 0.002,
+     "t": 0.08,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 21,
+     "OK": 61
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 24,
+     "largest_component_px": 23,
+     "rec_unexpected_excess": 69,
+     "interior_outline_excess": 468,
+     "boundary_fill_excess": 79,
+     "rec_expected_px": 15,
+     "opaque_ratio_range": [
+      0.9997,
+      1.0046
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 10,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.15,
+     "why": "phase:contact",
+     "frame_png": "receive_ball__003__full",
+     "diag_png": "receive_ball__003__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "shoulder_far": {
+       "gap_px": 16,
+       "excess_px": 6,
+       "largest_component_px": 3,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 15,
+       "excess_px": 8,
+       "largest_component_px": 1,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 16,
+       "excess_px": 3,
+       "largest_component_px": 5,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 25,
+       "excess_px": 24,
+       "largest_component_px": 23,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 62,
+      "interior_outline_excess": 325,
+      "boundary_fill_excess": 79
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.15 (shoulder_far, elbow_far, knee_near, ankle_far)"
+   ],
+   "worst_t": 0.15,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "short_pass",
+   "category": "passing",
+   "priority": "P0",
+   "duration_seconds": 0.55,
+   "frame_count": 17,
+   "loop_mode": "once",
+   "events": 8,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 356,
+     "classes": {
+      "PRODUCTION": 356,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 9.21807,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 252.661
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       3.992
+      ],
+      "y_range_px": [
+       -1.948,
+       7.987
+      ]
+     }
+    },
+    "ground": 82,
+    "godot": {
+     "sample_count": 214,
+     "classes": {
+      "PRODUCTION": 214,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 9.21807,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 252.66097357811373
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 214,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.24049120786826395,
+    "max_edge_stretch": 1.6348,
+    "worst": {
+     "min_area_ratio": 0.24049120786826395,
+     "time_seconds": 0.19999999999999998,
+     "triangle": {
+      "part": "leg_near",
+      "triangle": 97,
+      "area_ratio": 0.24049120786826395
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.003,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 0.623,
+    "worst": {
+     "px": 0.003,
+     "t": 0.386666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 72,
+     "OK": 3,
+     "ROLL_HEEL": 1,
+     "LIFT": 28
+    },
+    "max_residual_px": {
+     "near": 0.375,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 5
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 45,
+     "largest_component_px": 36,
+     "rec_unexpected_excess": 56,
+     "interior_outline_excess": 399,
+     "boundary_fill_excess": 103,
+     "rec_expected_px": 15,
+     "opaque_ratio_range": [
+      0.9864,
+      1.0023
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 1,
+     "NEEDS_REVIEW": 14,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.2,
+     "why": "frame_10hz",
+     "frame_png": "short_pass__006__full",
+     "diag_png": "short_pass__006__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 51,
+       "excess_px": 4,
+       "largest_component_px": 24,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "shoulder_far": {
+       "gap_px": 16,
+       "excess_px": 6,
+       "largest_component_px": 3,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 45,
+       "excess_px": 38,
+       "largest_component_px": 36,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "knee_near": {
+       "gap_px": 24,
+       "excess_px": 11,
+       "largest_component_px": 15,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 18,
+       "excess_px": 17,
+       "largest_component_px": 12,
+       "outline_components": 2,
+       "outline_breaks": 1,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 56,
+      "interior_outline_excess": 31,
+      "boundary_fill_excess": 102
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire far t=0.11: step change 6.44 px > 3.0 px (F11/F12 rule)",
+    "contact release far t=0.033: step change 9.881 px > 3.506 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_far, knee_near, ankle_far)"
+   ],
+   "worst_t": 0.2,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "long_pass",
+   "category": "passing",
+   "priority": "P0",
+   "duration_seconds": 0.8,
+   "frame_count": 25,
+   "loop_mode": "once",
+   "events": 8,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 481,
+     "classes": {
+      "PRODUCTION": 481,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 9.496,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 118.2
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       3.999
+      ],
+      "y_range_px": [
+       -1.995,
+       7.999
+      ]
+     }
+    },
+    "ground": 121,
+    "godot": {
+     "sample_count": 289,
+     "classes": {
+      "PRODUCTION": 289,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 9.495999999999999,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 118.20015388768897
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 289,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.08065695983670723,
+    "max_edge_stretch": 2.1419,
+    "worst": {
+     "min_area_ratio": 0.08065695983670723,
+     "time_seconds": 0.35,
+     "triangle": {
+      "part": "leg_near",
+      "triangle": 98,
+      "area_ratio": 0.08065695983670723
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.046,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 0.351,
+    "worst": {
+     "px": 0.046,
+     "t": 0.446666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 80,
+     "OK": 22,
+     "LIFT": 51
+    },
+    "max_residual_px": {
+     "near": 0.3673,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 38,
+     "largest_component_px": 26,
+     "rec_unexpected_excess": 84,
+     "interior_outline_excess": 289,
+     "boundary_fill_excess": 134,
+     "rec_expected_px": 15,
+     "opaque_ratio_range": [
+      0.953,
+      1.0088
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 1,
+     "NEEDS_REVIEW": 15,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.208,
+     "why": "contact_acquisition",
+     "frame_png": "long_pass__005__full",
+     "diag_png": "long_pass__005__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 35,
+       "excess_px": 0,
+       "largest_component_px": 5,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "shoulder_far": {
+       "gap_px": 19,
+       "excess_px": 9,
+       "largest_component_px": 1,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 33,
+       "excess_px": 7,
+       "largest_component_px": 1,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 42,
+       "excess_px": 35,
+       "largest_component_px": 26,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 26,
+       "excess_px": 13,
+       "largest_component_px": 16,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 14,
+       "excess_px": 13,
+       "largest_component_px": 13,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 43,
+      "interior_outline_excess": 118,
+      "boundary_fill_excess": 111
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire near t=0.688: step change 5.81 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.208 (neck, shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ],
+   "worst_t": 0.208,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "normal_shot",
+   "category": "shooting",
+   "priority": "P0",
+   "duration_seconds": 0.72,
+   "frame_count": 23,
+   "loop_mode": "once",
+   "events": 8,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 436,
+     "classes": {
+      "PRODUCTION": 436,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 14.64164,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 241.919
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       5.983
+      ],
+      "y_range_px": [
+       0.0,
+       7.999
+      ]
+     }
+    },
+    "ground": 107,
+    "godot": {
+     "sample_count": 262,
+     "classes": {
+      "PRODUCTION": 262,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 14.641639999999999,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 241.91852970962333
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 262,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.05326108404660702,
+    "max_edge_stretch": 2.2117,
+    "worst": {
+     "min_area_ratio": 0.05326108404660702,
+     "time_seconds": 0.3,
+     "triangle": {
+      "part": "leg_near",
+      "triangle": 98,
+      "area_ratio": 0.05326108404660702
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.016,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 4.109,
+    "worst": {
+     "px": 0.016,
+     "t": 0.693333333,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 22,
+     "OK": 70,
+     "ROLL_HEEL": 3,
+     "LIFT": 42
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.1814
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 58,
+     "largest_component_px": 66,
+     "rec_unexpected_excess": 91,
+     "interior_outline_excess": 417,
+     "boundary_fill_excess": 124,
+     "rec_expected_px": 16,
+     "opaque_ratio_range": [
+      0.9709,
+      1.009
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 17,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.2,
+     "why": "frame_10hz",
+     "frame_png": "normal_shot__005__full",
+     "diag_png": "normal_shot__005__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "shoulder_far": {
+       "gap_px": 19,
+       "excess_px": 9,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 38,
+       "excess_px": 12,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 38,
+       "excess_px": 31,
+       "largest_component_px": 19,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 71,
+       "excess_px": 58,
+       "largest_component_px": 66,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "ankle_far": {
+       "gap_px": 29,
+       "excess_px": 28,
+       "largest_component_px": 22,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 62,
+      "interior_outline_excess": 158,
+      "boundary_fill_excess": 101
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.2 (shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ],
+   "worst_t": 0.2,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "power_shot",
+   "category": "shooting",
+   "priority": "P0",
+   "duration_seconds": 0.96,
+   "frame_count": 30,
+   "loop_mode": "once",
+   "events": 8,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 581,
+     "classes": {
+      "PRODUCTION": 581,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 15.25695,
+      "position_delta_px": 6.0,
+      "seam_velocity_jump_deg_s": 100.768
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -6.0
+      ],
+      "x_range_px": [
+       0.0,
+       13.997
+      ],
+      "y_range_px": [
+       -6.0,
+       8.325
+      ]
+     }
+    },
+    "ground": 142,
+    "godot": {
+     "sample_count": 349,
+     "classes": {
+      "PRODUCTION": 349,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 15.256950000000002,
+      "position_delta_px": 6.0,
+      "seam_velocity_jump_deg_s": 100.76797956737144
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -6.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 349,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.05334130711850371,
+    "max_edge_stretch": 2.2656,
+    "worst": {
+     "min_area_ratio": 0.05334130711850371,
+     "time_seconds": 0.475,
+     "triangle": {
+      "part": "leg_near",
+      "triangle": 98,
+      "area_ratio": 0.05334130711850371
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.011,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.058,
+    "foot_slide_world_px": 0.108,
+    "worst": {
+     "px": 0.011,
+     "t": 0.546666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 80,
+     "OK": 32,
+     "ROLL_HEEL": 7,
+     "LIFT": 54
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 43,
+     "largest_component_px": 40,
+     "rec_unexpected_excess": 110,
+     "interior_outline_excess": 621,
+     "boundary_fill_excess": 151,
+     "rec_expected_px": 14,
+     "opaque_ratio_range": [
+      0.9658,
+      1.0113
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 3,
+     "NEEDS_REVIEW": 16,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.48,
+     "why": "event:animation_peak",
+     "frame_png": "power_shot__008__full",
+     "diag_png": "power_shot__008__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 52,
+       "excess_px": 5,
+       "largest_component_px": 25,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "shoulder_near": {
+       "gap_px": 10,
+       "excess_px": 2,
+       "largest_component_px": 7,
+       "outline_components": 3,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 23,
+       "excess_px": 13,
+       "largest_component_px": 1,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 50,
+       "excess_px": 43,
+       "largest_component_px": 40,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 110,
+      "interior_outline_excess": -88,
+      "boundary_fill_excess": 151
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.48 (neck, shoulder_near, shoulder_far, elbow_far)"
+   ],
+   "worst_t": 0.48,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "standing_tackle",
+   "category": "defending",
+   "priority": "P0",
+   "duration_seconds": 0.6,
+   "frame_count": 19,
+   "loop_mode": "once",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 361,
+     "classes": {
+      "PRODUCTION": 361,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 6.0,
+      "position_delta_px": 8.0,
+      "seam_velocity_jump_deg_s": 124.205
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -8.0
+      ],
+      "x_range_px": [
+       0.0,
+       8.0
+      ],
+      "y_range_px": [
+       -9.542,
+       6.0
+      ]
+     }
+    },
+    "ground": 91,
+    "godot": {
+     "sample_count": 217,
+     "classes": {
+      "PRODUCTION": 217,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 6.0,
+      "position_delta_px": 8.0,
+      "seam_velocity_jump_deg_s": 124.20479793616519
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -8.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 217,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.3729046201748324,
+    "max_edge_stretch": 1.7139,
+    "worst": {
+     "min_area_ratio": 0.3729046201748324,
+     "time_seconds": 0.383333,
+     "triangle": {
+      "part": "leg_near",
+      "triangle": 97,
+      "area_ratio": 0.3729046201748324
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.029,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.962,
+    "foot_slide_world_px": 0.069,
+    "worst": {
+     "px": 0.029,
+     "t": 0.44,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 44,
+     "OK": 51,
+     "LIFT": 30
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 36,
+     "largest_component_px": 26,
+     "rec_unexpected_excess": 88,
+     "interior_outline_excess": 210,
+     "boundary_fill_excess": 90,
+     "rec_expected_px": 10,
+     "opaque_ratio_range": [
+      0.9555,
+      1.0031
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 2,
+     "NEEDS_REVIEW": 11,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.15,
+     "why": "phase:weight_shift",
+     "frame_png": "standing_tackle__003__full",
+     "diag_png": "standing_tackle__003__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 54,
+       "excess_px": 7,
+       "largest_component_px": 15,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "shoulder_far": {
+       "gap_px": 19,
+       "excess_px": 9,
+       "largest_component_px": 1,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 48,
+       "excess_px": 22,
+       "largest_component_px": 12,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 43,
+       "excess_px": 36,
+       "largest_component_px": 26,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 20,
+       "excess_px": 7,
+       "largest_component_px": 6,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 20,
+       "excess_px": 19,
+       "largest_component_px": 13,
+       "outline_components": 2,
+       "outline_breaks": 1,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 15,
+      "interior_outline_excess": -95,
+      "boundary_fill_excess": 28
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact release near t=0.108: step change 9.702 px > 8.908 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.15 (neck, shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ],
+   "worst_t": 0.15,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "jump",
+   "category": "aerial",
+   "priority": "P0",
+   "duration_seconds": 0.62,
+   "frame_count": 20,
+   "loop_mode": "once",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 376,
+     "classes": {
+      "PRODUCTION": 376,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 19.17889,
+      "position_delta_px": 6.32,
+      "seam_velocity_jump_deg_s": 162.738
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -6.32
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       -119.62,
+       9.955
+      ]
+     }
+    },
+    "ground": 92,
+    "godot": {
+     "sample_count": 226,
+     "classes": {
+      "PRODUCTION": 226,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 19.178890000000003,
+      "position_delta_px": 6.319999694824219,
+      "seam_velocity_jump_deg_s": 162.73770023998102
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -6.319999694824219
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 226,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.350598672528785,
+    "max_edge_stretch": 1.7439,
+    "worst": {
+     "min_area_ratio": 0.350598672528785,
+     "time_seconds": 0.16666699999999998,
+     "triangle": {
+      "part": "pelvis",
+      "triangle": 185,
+      "area_ratio": 0.350598672528785
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.054,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 24.608,
+    "foot_slide_world_px": 0.244,
+    "worst": {
+     "px": 0.054,
+     "t": 0.186666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 31,
+     "OK": 14,
+     "ROLL_HEEL": 10,
+     "UNREACHABLE": 5,
+     "LIFT": 9
+    },
+    "max_residual_px": {
+     "near": 17.9486,
+     "far": 16.6589
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 57,
+     "largest_component_px": 68,
+     "rec_unexpected_excess": 68,
+     "interior_outline_excess": 380,
+     "boundary_fill_excess": 90,
+     "rec_expected_px": 60,
+     "opaque_ratio_range": [
+      0.9572,
+      0.9991
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 12,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.2,
+     "why": "frame_10hz",
+     "frame_png": "jump__003__full",
+     "diag_png": "jump__003__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 101,
+       "excess_px": 54,
+       "largest_component_px": 68,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 20,
+       "excess_px": 10,
+       "largest_component_px": 3,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 42,
+       "excess_px": 16,
+       "largest_component_px": 7,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 17,
+       "excess_px": 10,
+       "largest_component_px": 1,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 7,
+       "excess_px": 6,
+       "largest_component_px": 5,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 8,
+      "interior_outline_excess": -294,
+      "boundary_fill_excess": 41
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 24.61 px",
+    "contact release near t=0.248: step change 15.385 px > 8.328 px (F11/F12 rule)",
+    "contact release far t=0.248: step change 11.405 px > 10.355 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_near, elbow_far, ankle_far)"
+   ],
+   "worst_t": 0.2,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "landing",
+   "category": "aerial",
+   "priority": "P0",
+   "duration_seconds": 0.36,
+   "frame_count": 12,
+   "loop_mode": "once",
+   "events": 6,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 221,
+     "classes": {
+      "PRODUCTION": 221,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 39.87448,
+      "position_delta_px": 22.08,
+      "seam_velocity_jump_deg_s": 559.788
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -22.08
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       -33.787,
+       -0.38
+      ]
+     }
+    },
+    "ground": 52,
+    "godot": {
+     "sample_count": 133,
+     "classes": {
+      "PRODUCTION": 133,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 39.87448,
+      "position_delta_px": 22.080001831054688,
+      "seam_velocity_jump_deg_s": 559.7881717422606
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -22.080001831054688
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 133,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.2772391187371577,
+    "max_edge_stretch": 1.7439,
+    "worst": {
+     "min_area_ratio": 0.2772391187371577,
+     "time_seconds": 0.0,
+     "triangle": {
+      "part": "leg_far",
+      "triangle": 239,
+      "area_ratio": 0.2772391187371577
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.035,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 10.743,
+    "foot_slide_world_px": 0.141,
+    "worst": {
+     "px": 0.035,
+     "t": 0.186666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "LIFT": 7,
+     "ROLL_TOE": 54,
+     "OK": 2,
+     "ROLL_HEEL": 5,
+     "UNREACHABLE": 15
+    },
+    "max_residual_px": {
+     "near": 6.8517,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 80,
+     "largest_component_px": 83,
+     "rec_unexpected_excess": 73,
+     "interior_outline_excess": 424,
+     "boundary_fill_excess": 100,
+     "rec_expected_px": 60,
+     "opaque_ratio_range": [
+      0.9637,
+      1.004
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 8,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.2,
+     "why": "frame_10hz",
+     "frame_png": "landing__004__full",
+     "diag_png": "landing__004__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 127,
+       "excess_px": 80,
+       "largest_component_px": 83,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 16,
+       "excess_px": 6,
+       "largest_component_px": 0,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 33,
+       "excess_px": 7,
+       "largest_component_px": 0,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 16,
+       "excess_px": 9,
+       "largest_component_px": 3,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 57,
+      "interior_outline_excess": -104,
+      "boundary_fill_excess": 56
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 10.74 px",
+    "contact acquire far t=0.0576: step change 6.681 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_near, elbow_far)"
+   ],
+   "worst_t": 0.2,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "celebration",
+   "category": "reaction",
+   "priority": "P0",
+   "duration_seconds": 1.6,
+   "frame_count": 49,
+   "loop_mode": "once",
+   "events": 9,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 961,
+     "classes": {
+      "PRODUCTION": 961,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 19.15231,
+      "position_delta_px": 0.64,
+      "seam_velocity_jump_deg_s": 233.383
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.64
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       -59.999,
+       6.0
+      ]
+     }
+    },
+    "ground": 241,
+    "godot": {
+     "sample_count": 577,
+     "classes": {
+      "PRODUCTION": 577,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 19.15231,
+      "position_delta_px": 0.6399999856948853,
+      "seam_velocity_jump_deg_s": 233.38266364290854
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.6399999856948853
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 577,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.10253002009241485,
+    "max_edge_stretch": 1.8010000000000002,
+    "worst": {
+     "min_area_ratio": 0.10253002009241485,
+     "time_seconds": 1.375,
+     "triangle": {
+      "part": "arm_near",
+      "triangle": 167,
+      "area_ratio": 0.10253002009241485
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.039,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 18.373,
+    "foot_slide_world_px": 1.493,
+    "worst": {
+     "px": 0.039,
+     "t": 0.26,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 194,
+     "OK": 77,
+     "ROLL_HEEL": 3,
+     "UNREACHABLE": 4
+    },
+    "max_residual_px": {
+     "near": 13.1822,
+     "far": 7.3145
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 78,
+     "largest_component_px": 98,
+     "rec_unexpected_excess": 100,
+     "interior_outline_excess": 1102,
+     "boundary_fill_excess": 164,
+     "rec_expected_px": 132,
+     "opaque_ratio_range": [
+      0.9489,
+      1.012
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 22,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.3,
+     "why": "frame_10hz",
+     "frame_png": "celebration__004__full",
+     "diag_png": "celebration__004__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 125,
+       "excess_px": 78,
+       "largest_component_px": 98,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 17,
+       "excess_px": 7,
+       "largest_component_px": 0,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 46,
+       "excess_px": 20,
+       "largest_component_px": 8,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 41,
+       "excess_px": 34,
+       "largest_component_px": 24,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 70,
+      "interior_outline_excess": -48,
+      "boundary_fill_excess": 114
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 18.37 px",
+    "visual NEEDS_REVIEW at t=0.3 (neck, shoulder_far, elbow_near, elbow_far)"
+   ],
+   "worst_t": 0.3,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "gk_ready",
+   "category": "goalkeeper",
+   "priority": "P0",
+   "duration_seconds": 1.4,
+   "frame_count": 42,
+   "loop_mode": "loop",
+   "events": 1,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 841,
+     "classes": {
+      "PRODUCTION": 841,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 20.737
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       -3.0,
+       3.0
+      ],
+      "y_range_px": [
+       -6.0,
+       -2.0
+      ]
+     }
+    },
+    "ground": 211,
+    "godot": {
+     "sample_count": 505,
+     "classes": {
+      "PRODUCTION": 505,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 20.73661383489327
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 505,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.40390236083151265,
+    "max_edge_stretch": 1.72,
+    "worst": {
+     "min_area_ratio": 0.40390236083151265,
+     "time_seconds": 0.6,
+     "triangle": {
+      "part": "pelvis",
+      "triangle": 308,
+      "area_ratio": 0.40390236083151265
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.0,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.0,
+    "worst": {
+     "px": 0.0,
+     "t": 1.4,
+     "side": "far",
+     "on_frame": true
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 169,
+     "OK": 169
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 41,
+     "largest_component_px": 49,
+     "rec_unexpected_excess": 61,
+     "interior_outline_excess": -36,
+     "boundary_fill_excess": 124,
+     "rec_expected_px": 97,
+     "opaque_ratio_range": [
+      0.972,
+      0.9789
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 17,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.0,
+     "why": "frame_10hz",
+     "frame_png": "gk_ready__000__full",
+     "diag_png": "gk_ready__000__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 80,
+       "excess_px": 33,
+       "largest_component_px": 49,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "elbow_near": {
+       "gap_px": 45,
+       "excess_px": 19,
+       "largest_component_px": 6,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 38,
+       "excess_px": 31,
+       "largest_component_px": 21,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 21,
+       "excess_px": 20,
+       "largest_component_px": 19,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 44,
+      "interior_outline_excess": -67,
+      "boundary_fill_excess": 123
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.0 (neck, elbow_near, elbow_far, ankle_far)"
+   ],
+   "worst_t": 0.0,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "gk_catch",
+   "category": "goalkeeper",
+   "priority": "P0",
+   "duration_seconds": 0.6,
+   "frame_count": 19,
+   "loop_mode": "once",
+   "events": 3,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 361,
+     "classes": {
+      "PRODUCTION": 361,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 34.0,
+      "position_delta_px": 18.0,
+      "seam_velocity_jump_deg_s": 198.003
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -18.0
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       -20.0,
+       -2.0
+      ]
+     }
+    },
+    "ground": 91,
+    "godot": {
+     "sample_count": 217,
+     "classes": {
+      "PRODUCTION": 217,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 34.0,
+      "position_delta_px": 18.0,
+      "seam_velocity_jump_deg_s": 198.00299402447797
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -18.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 217,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.0641636977075445,
+    "max_edge_stretch": 2.0028,
+    "worst": {
+     "min_area_ratio": 0.0641636977075445,
+     "time_seconds": 0.375,
+     "triangle": {
+      "part": "arm_far",
+      "triangle": 85,
+      "area_ratio": 0.0641636977075445
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.027,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.055,
+    "worst": {
+     "px": 0.027,
+     "t": 0.053333333,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 141,
+     "OK": 5
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 68,
+     "largest_component_px": 72,
+     "rec_unexpected_excess": 62,
+     "interior_outline_excess": 245,
+     "boundary_fill_excess": 130,
+     "rec_expected_px": 97,
+     "opaque_ratio_range": [
+      0.9634,
+      0.9851
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 11,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.252,
+     "why": "event:catch_contact",
+     "frame_png": "gk_catch__004__full",
+     "diag_png": "gk_catch__004__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 104,
+       "excess_px": 57,
+       "largest_component_px": 72,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 18,
+       "excess_px": 8,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 20,
+       "excess_px": 13,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 48,
+      "interior_outline_excess": 146,
+      "boundary_fill_excess": 110
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.252 (neck, shoulder_far, elbow_far)"
+   ],
+   "worst_t": 0.252,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "dribble_walk",
+   "category": "ball_control",
+   "priority": "P1",
+   "duration_seconds": 1.0,
+   "frame_count": 30,
+   "loop_mode": "loop",
+   "events": 6,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 1201,
+     "classes": {
+      "PRODUCTION": 1201,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 144.798
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       6.382,
+       13.255
+      ]
+     }
+    },
+    "ground": 151,
+    "godot": {
+     "sample_count": 721,
+     "classes": {
+      "PRODUCTION": 721,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 0.0,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 144.79753791696703
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 721,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.16692696737165333,
+    "max_edge_stretch": 1.8412000000000002,
+    "worst": {
+     "min_area_ratio": 0.16692696737165333,
+     "time_seconds": 0.5083329999999999,
+     "triangle": {
+      "part": "leg_far",
+      "triangle": 239,
+      "area_ratio": 0.16692696737165333
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.015,
+    "runtime_60hz_penetration_px": 0.012,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.688,
+    "worst": {
+     "px": 0.015,
+     "t": 0.093333333,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "OK": 135,
+     "LIFT": 148,
+     "ROLL_TOE": 155,
+     "ROLL_HEEL": 1
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.4602
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 27,
+     "largest_component_px": 22,
+     "rec_unexpected_excess": 68,
+     "interior_outline_excess": 242,
+     "boundary_fill_excess": 53,
+     "rec_expected_px": 2,
+     "opaque_ratio_range": [
+      0.9527,
+      0.9972
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 18,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.52,
+     "why": "event:animation_peak",
+     "frame_png": "dribble_walk__009__full",
+     "diag_png": "dribble_walk__009__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "shoulder_far": {
+       "gap_px": 22,
+       "excess_px": 12,
+       "largest_component_px": 0,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 16,
+       "excess_px": 9,
+       "largest_component_px": 0,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 23,
+       "excess_px": 10,
+       "largest_component_px": 10,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_far": {
+       "gap_px": 27,
+       "excess_px": 27,
+       "largest_component_px": 22,
+       "outline_components": 2,
+       "outline_breaks": 1,
+       "status": "NEEDS_REVIEW"
+      },
+      "ankle_far": {
+       "gap_px": 23,
+       "excess_px": 22,
+       "largest_component_px": 21,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 56,
+      "interior_outline_excess": -62,
+      "boundary_fill_excess": 19
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.52 (shoulder_far, elbow_far, knee_near, knee_far, ankle_far)"
+   ],
+   "worst_t": 0.52,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "trap_ball",
+   "category": "ball_control",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "frame_count": 16,
+   "loop_mode": "once",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 301,
+     "classes": {
+      "PRODUCTION": 301,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 14.36136,
+      "position_delta_px": 2.0,
+      "seam_velocity_jump_deg_s": 83.957
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       2.0
+      ],
+      "x_range_px": [
+       -2.0,
+       0.0
+      ],
+      "y_range_px": [
+       0.0,
+       6.0
+      ]
+     }
+    },
+    "ground": 76,
+    "godot": {
+     "sample_count": 181,
+     "classes": {
+      "PRODUCTION": 181,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 14.36136,
+      "position_delta_px": 2.0,
+      "seam_velocity_jump_deg_s": 83.95677854571636
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       2.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 181,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.25639020699535575,
+    "max_edge_stretch": 1.8314000000000001,
+    "worst": {
+     "min_area_ratio": 0.25639020699535575,
+     "time_seconds": 0.22499999999999998,
+     "triangle": {
+      "part": "leg_near",
+      "triangle": 97,
+      "area_ratio": 0.25639020699535575
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.004,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 0.042,
+    "worst": {
+     "px": 0.004,
+     "t": 0.18,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "OK": 43,
+     "ROLL_TOE": 36,
+     "LIFT": 18
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 14,
+     "largest_component_px": 14,
+     "rec_unexpected_excess": 94,
+     "interior_outline_excess": 275,
+     "boundary_fill_excess": 127,
+     "rec_expected_px": 22,
+     "opaque_ratio_range": [
+      1.0013,
+      1.0071
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 11,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.41,
+     "why": "contact_acquisition",
+     "frame_png": "trap_ball__009__full",
+     "diag_png": "trap_ball__009__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 46,
+       "excess_px": 0,
+       "largest_component_px": 14,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 33,
+       "excess_px": 7,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 14,
+       "excess_px": 13,
+       "largest_component_px": 12,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 52,
+      "interior_outline_excess": 67,
+      "boundary_fill_excess": 39
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.41 (neck, elbow_near, ankle_far)"
+   ],
+   "worst_t": 0.41,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "turn_with_ball",
+   "category": "ball_control",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "frame_count": 16,
+   "loop_mode": "once",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 301,
+     "classes": {
+      "PRODUCTION": 301,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 21.13812,
+      "position_delta_px": 14.64,
+      "seam_velocity_jump_deg_s": 90.865
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       14.64
+      ],
+      "x_range_px": [
+       -11.959,
+       0.0
+      ],
+      "y_range_px": [
+       -4.857,
+       10.02
+      ]
+     }
+    },
+    "ground": 76,
+    "godot": {
+     "sample_count": 181,
+     "classes": {
+      "PRODUCTION": 181,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 21.13812,
+      "position_delta_px": 14.639999389648438,
+      "seam_velocity_jump_deg_s": 90.8647469162467
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       14.639999389648438
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 181,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.23322893366050487,
+    "max_edge_stretch": 1.7156,
+    "worst": {
+     "min_area_ratio": 0.23322893366050487,
+     "time_seconds": 0.241667,
+     "triangle": {
+      "part": "leg_near",
+      "triangle": 97,
+      "area_ratio": 0.23322893366050487
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.019,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.112,
+    "foot_slide_world_px": 4.458,
+    "worst": {
+     "px": 0.019,
+     "t": 0.453333333,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "OK": 54,
+     "ROLL_TOE": 24,
+     "ROLL_HEEL": 1,
+     "LIFT": 16
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 50,
+     "largest_component_px": 42,
+     "rec_unexpected_excess": 63,
+     "interior_outline_excess": 213,
+     "boundary_fill_excess": 48,
+     "rec_expected_px": 14,
+     "opaque_ratio_range": [
+      0.9496,
+      0.9988
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 1,
+     "NEEDS_REVIEW": 10,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.2,
+     "why": "frame_10hz",
+     "frame_png": "turn_with_ball__004__full",
+     "diag_png": "turn_with_ball__004__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "elbow_far": {
+       "gap_px": 57,
+       "excess_px": 50,
+       "largest_component_px": 42,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 38,
+      "interior_outline_excess": -361,
+      "boundary_fill_excess": 21
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.2 (elbow_far)"
+   ],
+   "worst_t": 0.2,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "through_pass",
+   "category": "passing",
+   "priority": "P1",
+   "duration_seconds": 0.56,
+   "frame_count": 18,
+   "loop_mode": "once",
+   "events": 8,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 381,
+     "classes": {
+      "PRODUCTION": 381,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 15.63938,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 555.006
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       0.0,
+       9.912
+      ],
+      "y_range_px": [
+       0.0,
+       7.999
+      ]
+     }
+    },
+    "ground": 82,
+    "godot": {
+     "sample_count": 229,
+     "classes": {
+      "PRODUCTION": 229,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 15.63938,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 555.0057246147817
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 229,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.16824449523978063,
+    "max_edge_stretch": 1.8045,
+    "worst": {
+     "min_area_ratio": 0.16824449523978063,
+     "time_seconds": 0.183333,
+     "triangle": {
+      "part": "leg_near",
+      "triangle": 97,
+      "area_ratio": 0.16824449523978063
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.074,
+    "runtime_60hz_penetration_px": 0.013,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 4.94,
+    "worst": {
+     "px": 0.074,
+     "t": 0.026666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 65,
+     "ROLL_HEEL": 2,
+     "LIFT": 31,
+     "OK": 14
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.3345
+    },
+    "root_comp_px": null,
+    "refined_samples": 8
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 59,
+     "largest_component_px": 63,
+     "rec_unexpected_excess": 75,
+     "interior_outline_excess": 542,
+     "boundary_fill_excess": 94,
+     "rec_expected_px": 14,
+     "opaque_ratio_range": [
+      0.9925,
+      1.008
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 15,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.1848,
+     "why": "event:animation_peak",
+     "frame_png": "through_pass__005__full",
+     "diag_png": "through_pass__005__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 59,
+       "excess_px": 12,
+       "largest_component_px": 21,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "shoulder_far": {
+       "gap_px": 19,
+       "excess_px": 9,
+       "largest_component_px": 1,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 32,
+       "excess_px": 6,
+       "largest_component_px": 1,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 47,
+       "excess_px": 40,
+       "largest_component_px": 28,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 72,
+       "excess_px": 59,
+       "largest_component_px": 63,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "ankle_far": {
+       "gap_px": 15,
+       "excess_px": 14,
+       "largest_component_px": 9,
+       "outline_components": 2,
+       "outline_breaks": 1,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 75,
+      "interior_outline_excess": 203,
+      "boundary_fill_excess": 93
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire far t=0.1008: step change 8.685 px > 3.291 px (F11/F12 rule)",
+    "contact acquire near t=0.4368: step change 4.391 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.1848 (neck, shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ],
+   "worst_t": 0.1848,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "volley",
+   "category": "shooting",
+   "priority": "P1",
+   "duration_seconds": 0.8,
+   "frame_count": 25,
+   "loop_mode": "once",
+   "events": 9,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 481,
+     "classes": {
+      "PRODUCTION": 481,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 5.05331,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 149.311
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ],
+      "x_range_px": [
+       -5.975,
+       3.999
+      ],
+      "y_range_px": [
+       0.0,
+       11.979
+      ]
+     }
+    },
+    "ground": 121,
+    "godot": {
+     "sample_count": 289,
+     "classes": {
+      "PRODUCTION": 289,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 5.05331,
+      "position_delta_px": 0.0,
+      "seam_velocity_jump_deg_s": 149.3106382289416
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 289,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.05324687113845596,
+    "max_edge_stretch": 1.6976,
+    "worst": {
+     "min_area_ratio": 0.05324687113845596,
+     "time_seconds": 0.333333,
+     "triangle": {
+      "part": "leg_near",
+      "triangle": 98,
+      "area_ratio": 0.05324687113845596
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.023,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 1.338,
+    "worst": {
+     "px": 0.023,
+     "t": 0.62,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 77,
+     "OK": 25,
+     "LIFT": 61
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 46,
+     "largest_component_px": 49,
+     "rec_unexpected_excess": 101,
+     "interior_outline_excess": 283,
+     "boundary_fill_excess": 111,
+     "rec_expected_px": 17,
+     "opaque_ratio_range": [
+      0.937,
+      1.0043
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 17,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.384,
+     "why": "phase:acceleration",
+     "frame_png": "volley__008__full",
+     "diag_png": "volley__008__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "elbow_near": {
+       "gap_px": 37,
+       "excess_px": 11,
+       "largest_component_px": 4,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 39,
+       "excess_px": 32,
+       "largest_component_px": 20,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 54,
+       "excess_px": 41,
+       "largest_component_px": 49,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 40,
+      "interior_outline_excess": 115,
+      "boundary_fill_excess": 111
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire near t=0.688: step change 8.554 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.384 (elbow_near, elbow_far, knee_near)"
+   ],
+   "worst_t": 0.384,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "sliding_tackle",
+   "category": "defending",
+   "priority": "P1",
+   "duration_seconds": 1.0,
+   "frame_count": 31,
+   "loop_mode": "once",
+   "events": 9,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 601,
+     "classes": {
+      "PRODUCTION": 601,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 58.7963,
+      "position_delta_px": 30.72,
+      "seam_velocity_jump_deg_s": 115.476
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       30.72
+      ],
+      "x_range_px": [
+       -34.0,
+       0.0
+      ],
+      "y_range_px": [
+       -43.621,
+       21.697
+      ]
+     }
+    },
+    "ground": 151,
+    "godot": {
+     "sample_count": 361,
+     "classes": {
+      "PRODUCTION": 361,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 58.796299999999995,
+      "position_delta_px": 30.719999313354492,
+      "seam_velocity_jump_deg_s": 115.47641562275018
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       30.719999313354492
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 361,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.01907359737987803,
+    "max_edge_stretch": 1.7211,
+    "worst": {
+     "min_area_ratio": 0.01907359737987803,
+     "time_seconds": 0.555555,
+     "triangle": {
+      "part": "leg_far",
+      "triangle": 221,
+      "area_ratio": 0.01907359737987803
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.006,
+    "runtime_60hz_penetration_px": 0.003,
+    "foot_lock_error_px": 30.68,
+    "foot_slide_world_px": 22.334,
+    "worst": {
+     "px": 0.006,
+     "t": 0.08,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "LIMIT_REACHED": 9,
+     "UNREACHABLE": 22,
+     "ROLL_HEEL": 6,
+     "LIFT": 7,
+     "ROLL_TOE": 23
+    },
+    "max_residual_px": {
+     "near": 18.026,
+     "far": 21.0186
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 36,
+     "largest_component_px": 32,
+     "rec_unexpected_excess": 70,
+     "interior_outline_excess": 383,
+     "boundary_fill_excess": 138,
+     "rec_expected_px": 17,
+     "opaque_ratio_range": [
+      0.9,
+      1.0018
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 1,
+     "NEEDS_REVIEW": 17,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.9,
+     "why": "frame_10hz",
+     "frame_png": "sliding_tackle__015__full",
+     "diag_png": "sliding_tackle__015__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 64,
+       "excess_px": 17,
+       "largest_component_px": 32,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 23,
+       "excess_px": 16,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 23,
+       "excess_px": 10,
+       "largest_component_px": 9,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 22,
+       "excess_px": 21,
+       "largest_component_px": 18,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 62,
+      "interior_outline_excess": 256,
+      "boundary_fill_excess": 64
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 30.68 px",
+    "planted foot world slide 22.33 px",
+    "contact release far t=0.18: step change 57.585 px > 16.164 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.9 (neck, elbow_far, knee_near, ankle_far)"
+   ],
+   "worst_t": 0.9,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "block",
+   "category": "defending",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "frame_count": 16,
+   "loop_mode": "once",
+   "events": 3,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 301,
+     "classes": {
+      "PRODUCTION": 301,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 10.0,
+      "position_delta_px": 12.0,
+      "seam_velocity_jump_deg_s": 289.703
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -12.0
+      ],
+      "x_range_px": [
+       -7.993,
+       0.0
+      ],
+      "y_range_px": [
+       -8.0,
+       11.998
+      ]
+     }
+    },
+    "ground": 76,
+    "godot": {
+     "sample_count": 181,
+     "classes": {
+      "PRODUCTION": 181,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 10.0,
+      "position_delta_px": 12.0,
+      "seam_velocity_jump_deg_s": 289.7027934125271
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -12.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 181,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.06413137079532893,
+    "max_edge_stretch": 2.0029,
+    "worst": {
+     "min_area_ratio": 0.06413137079532893,
+     "time_seconds": 0.15,
+     "triangle": {
+      "part": "arm_far",
+      "triangle": 85,
+      "area_ratio": 0.06413137079532893
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.07,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 0.061,
+    "worst": {
+     "px": 0.07,
+     "t": 0.32,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "OK": 79,
+     "ROLL_TOE": 43
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 85,
+     "largest_component_px": 98,
+     "rec_unexpected_excess": 89,
+     "interior_outline_excess": 338,
+     "boundary_fill_excess": 199,
+     "rec_expected_px": 121,
+     "opaque_ratio_range": [
+      0.9691,
+      1.0114
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 1,
+     "NEEDS_REVIEW": 7,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.3,
+     "why": "frame_10hz",
+     "frame_png": "block__005__full",
+     "diag_png": "block__005__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 132,
+       "excess_px": 85,
+       "largest_component_px": 98,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "elbow_near": {
+       "gap_px": 47,
+       "excess_px": 21,
+       "largest_component_px": 5,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 39,
+       "excess_px": 32,
+       "largest_component_px": 30,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 21,
+       "excess_px": 20,
+       "largest_component_px": 19,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 53,
+      "interior_outline_excess": -194,
+      "boundary_fill_excess": 131
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.3 (neck, elbow_near, elbow_far, ankle_far)"
+   ],
+   "worst_t": 0.3,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "interception",
+   "category": "defending",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "frame_count": 16,
+   "loop_mode": "once",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 301,
+     "classes": {
+      "PRODUCTION": 301,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 15.27918,
+      "position_delta_px": 6.0,
+      "seam_velocity_jump_deg_s": 295.843
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -6.0
+      ],
+      "x_range_px": [
+       0.0,
+       14.0
+      ],
+      "y_range_px": [
+       -4.0,
+       16.0
+      ]
+     }
+    },
+    "ground": 76,
+    "godot": {
+     "sample_count": 181,
+     "classes": {
+      "PRODUCTION": 181,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 15.27918,
+      "position_delta_px": 6.0,
+      "seam_velocity_jump_deg_s": 295.84335203983676
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -6.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 181,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.3513896447988361,
+    "max_edge_stretch": 1.7215,
+    "worst": {
+     "min_area_ratio": 0.3513896447988361,
+     "time_seconds": 0.22499999999999998,
+     "triangle": {
+      "part": "leg_near",
+      "triangle": 97,
+      "area_ratio": 0.3513896447988361
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.014,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.107,
+    "foot_slide_world_px": 0.043,
+    "worst": {
+     "px": 0.014,
+     "t": 0.446666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 38,
+     "OK": 49,
+     "LIFT": 27
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 19,
+     "largest_component_px": 14,
+     "rec_unexpected_excess": 86,
+     "interior_outline_excess": 414,
+     "boundary_fill_excess": 117,
+     "rec_expected_px": 5,
+     "opaque_ratio_range": [
+      0.9726,
+      1.0054
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 1,
+     "NEEDS_REVIEW": 10,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.43,
+     "why": "contact_acquisition",
+     "frame_png": "interception__009__full",
+     "diag_png": "interception__009__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "shoulder_far": {
+       "gap_px": 19,
+       "excess_px": 9,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 24,
+       "excess_px": 17,
+       "largest_component_px": 1,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 20,
+       "excess_px": 19,
+       "largest_component_px": 14,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 38,
+      "interior_outline_excess": 225,
+      "boundary_fill_excess": 42
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.43 (shoulder_far, elbow_far, ankle_far)"
+   ],
+   "worst_t": 0.43,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "header",
+   "category": "aerial",
+   "priority": "P1",
+   "duration_seconds": 0.72,
+   "frame_count": 23,
+   "loop_mode": "once",
+   "events": 5,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 436,
+     "classes": {
+      "PRODUCTION": 436,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 13.42189,
+      "position_delta_px": 10.08,
+      "seam_velocity_jump_deg_s": 160.755
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -10.08
+      ],
+      "x_range_px": [
+       0.0,
+       4.0
+      ],
+      "y_range_px": [
+       -103.978,
+       7.911
+      ]
+     }
+    },
+    "ground": 107,
+    "godot": {
+     "sample_count": 262,
+     "classes": {
+      "PRODUCTION": 262,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 13.421890000000001,
+      "position_delta_px": 10.079999923706055,
+      "seam_velocity_jump_deg_s": 160.75499937604997
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -10.079999923706055
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 262,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.05316143559554939,
+    "max_edge_stretch": 1.8621,
+    "worst": {
+     "min_area_ratio": 0.05316143559554939,
+     "time_seconds": 0.375,
+     "triangle": {
+      "part": "neck",
+      "triangle": 194,
+      "area_ratio": 0.05316143559554939
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.038,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 22.102,
+    "foot_slide_world_px": 0.068,
+    "worst": {
+     "px": 0.038,
+     "t": 0.186666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 37,
+     "OK": 21,
+     "UNREACHABLE": 6,
+     "LIFT": 13
+    },
+    "max_residual_px": {
+     "near": 10.7744,
+     "far": 21.0763
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 48,
+     "largest_component_px": 56,
+     "rec_unexpected_excess": 139,
+     "interior_outline_excess": 474,
+     "boundary_fill_excess": 184,
+     "rec_expected_px": 154,
+     "opaque_ratio_range": [
+      0.9639,
+      1.0085
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 14,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.4,
+     "why": "frame_10hz",
+     "frame_png": "header__007__full",
+     "diag_png": "header__007__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 86,
+       "excess_px": 39,
+       "largest_component_px": 56,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 17,
+       "excess_px": 7,
+       "largest_component_px": 0,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 43,
+       "excess_px": 17,
+       "largest_component_px": 6,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 52,
+       "excess_px": 45,
+       "largest_component_px": 35,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 62,
+      "interior_outline_excess": 432,
+      "boundary_fill_excess": 135
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 22.10 px",
+    "visual NEEDS_REVIEW at t=0.4 (neck, shoulder_far, elbow_near, elbow_far)"
+   ],
+   "worst_t": 0.4,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "disappointed",
+   "category": "reaction",
+   "priority": "P1",
+   "duration_seconds": 1.2,
+   "frame_count": 37,
+   "loop_mode": "once",
+   "events": 3,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 721,
+     "classes": {
+      "PRODUCTION": 721,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 14.16578,
+      "position_delta_px": 2.0,
+      "seam_velocity_jump_deg_s": 17.427
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       2.0
+      ],
+      "x_range_px": [
+       0.0,
+       0.0
+      ],
+      "y_range_px": [
+       0.0,
+       8.0
+      ]
+     }
+    },
+    "ground": 181,
+    "godot": {
+     "sample_count": 433,
+     "classes": {
+      "PRODUCTION": 433,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 14.16578,
+      "position_delta_px": 2.0,
+      "seam_velocity_jump_deg_s": 17.426631869450535
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       2.0
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 433,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.15694903253783746,
+    "max_edge_stretch": 1.9353,
+    "worst": {
+     "min_area_ratio": 0.15694903253783746,
+     "time_seconds": 0.7166669999999999,
+     "triangle": {
+      "part": "neck",
+      "triangle": 125,
+      "area_ratio": 0.15694903253783746
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.003,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 0.481,
+    "foot_slide_world_px": 0.156,
+    "worst": {
+     "px": 0.003,
+     "t": 0.046666667,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 37,
+     "OK": 253
+    },
+    "max_residual_px": {
+     "near": 0.4996,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 28,
+     "largest_component_px": 22,
+     "rec_unexpected_excess": 85,
+     "interior_outline_excess": -79,
+     "boundary_fill_excess": 90,
+     "rec_expected_px": 43,
+     "opaque_ratio_range": [
+      0.9379,
+      0.995
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 16,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.7,
+     "why": "frame_10hz",
+     "frame_png": "disappointed__008__full",
+     "diag_png": "disappointed__008__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "shoulder_far": {
+       "gap_px": 35,
+       "excess_px": 25,
+       "largest_component_px": 8,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "elbow_near": {
+       "gap_px": 38,
+       "excess_px": 12,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 15,
+       "excess_px": 2,
+       "largest_component_px": 6,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 24,
+       "excess_px": 23,
+       "largest_component_px": 22,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 85,
+      "interior_outline_excess": -2487,
+      "boundary_fill_excess": 90
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.7 (shoulder_far, elbow_near, knee_near, ankle_far)"
+   ],
+   "worst_t": 0.7,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "hit_reaction",
+   "category": "reaction",
+   "priority": "P1",
+   "duration_seconds": 0.4,
+   "frame_count": 13,
+   "loop_mode": "once",
+   "events": 3,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 241,
+     "classes": {
+      "PRODUCTION": 241,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 12.0,
+      "position_delta_px": 5.44,
+      "seam_velocity_jump_deg_s": 277.423
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -5.44
+      ],
+      "x_range_px": [
+       -13.843,
+       0.0
+      ],
+      "y_range_px": [
+       -6.0,
+       3.993
+      ]
+     }
+    },
+    "ground": 61,
+    "godot": {
+     "sample_count": 145,
+     "classes": {
+      "PRODUCTION": 145,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 12.0,
+      "position_delta_px": 5.440000057220459,
+      "seam_velocity_jump_deg_s": 277.42346615070795
+     },
+     "root": {
+      "end_minus_start_px": [
+       0.0,
+       -5.440000057220459
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 145,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.2163366869411413,
+    "max_edge_stretch": 1.6826,
+    "worst": {
+     "min_area_ratio": 0.2163366869411413,
+     "time_seconds": 0.005555,
+     "triangle": {
+      "part": "neck",
+      "triangle": 194,
+      "area_ratio": 0.2163366869411413
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.025,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 0.069,
+    "worst": {
+     "px": 0.025,
+     "t": 0.26,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "OK": 37,
+     "ROLL_HEEL": 6,
+     "ROLL_TOE": 55
+    },
+    "max_residual_px": {
+     "near": 0.0,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 0
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 34,
+     "largest_component_px": 52,
+     "rec_unexpected_excess": 106,
+     "interior_outline_excess": 659,
+     "boundary_fill_excess": 170,
+     "rec_expected_px": 141,
+     "opaque_ratio_range": [
+      0.9624,
+      1.0095
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 7,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.1,
+     "why": "frame_10hz",
+     "frame_png": "hit_reaction__002__full",
+     "diag_png": "hit_reaction__002__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 81,
+       "excess_px": 34,
+       "largest_component_px": 52,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 21,
+       "excess_px": 11,
+       "largest_component_px": 0,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 33,
+       "excess_px": 7,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 64,
+      "interior_outline_excess": 577,
+      "boundary_fill_excess": 152
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.1 (neck, shoulder_far, elbow_near)"
+   ],
+   "worst_t": 0.1,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "gk_dive",
+   "category": "goalkeeper",
+   "priority": "P1",
+   "duration_seconds": 1.0,
+   "frame_count": 31,
+   "loop_mode": "once",
+   "events": 6,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 761,
+     "classes": {
+      "PRODUCTION": 761,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 80.0,
+      "position_delta_px": 40.0,
+      "seam_velocity_jump_deg_s": 62.472
+     },
+     "root": {
+      "end_minus_start_px": [
+       40.0,
+       -22.8269
+      ],
+      "x_range_px": [
+       -5.986,
+       40.0
+      ],
+      "y_range_px": [
+       -119.623,
+       -2.016
+      ]
+     }
+    },
+    "ground": 151,
+    "godot": {
+     "sample_count": 457,
+     "classes": {
+      "PRODUCTION": 457,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 80.0,
+      "position_delta_px": 40.0,
+      "seam_velocity_jump_deg_s": 62.472092104631656
+     },
+     "root": {
+      "end_minus_start_px": [
+       40.0,
+       -22.826900482177734
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 457,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.06412631036520747,
+    "max_edge_stretch": 2.0028,
+    "worst": {
+     "min_area_ratio": 0.06412631036520747,
+     "time_seconds": 1.0,
+     "triangle": {
+      "part": "arm_far",
+      "triangle": 85,
+      "area_ratio": 0.06412631036520747
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 0.166,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 12.057,
+    "foot_slide_world_px": 9.493,
+    "worst": {
+     "px": 0.166,
+     "t": 0.28,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "ROLL_TOE": 27,
+     "OK": 14,
+     "ROLL_HEEL": 1,
+     "LIFT": 7,
+     "LIMIT_REACHED": 1,
+     "UNREACHABLE": 3
+    },
+    "max_residual_px": {
+     "near": 9.9864,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 32
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 78,
+     "largest_component_px": 98,
+     "rec_unexpected_excess": 99,
+     "interior_outline_excess": 635,
+     "boundary_fill_excess": 398,
+     "rec_expected_px": 123,
+     "opaque_ratio_range": [
+      0.8963,
+      1.0078
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 16,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.5,
+     "why": "frame_10hz",
+     "frame_png": "gk_dive__009__full",
+     "diag_png": "gk_dive__009__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 125,
+       "excess_px": 78,
+       "largest_component_px": 98,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 17,
+       "excess_px": 7,
+       "largest_component_px": 4,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 36,
+       "excess_px": 10,
+       "largest_component_px": 1,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 23,
+       "excess_px": 16,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_far": {
+       "gap_px": 7,
+       "excess_px": 7,
+       "largest_component_px": 3,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 66,
+      "interior_outline_excess": 217,
+      "boundary_fill_excess": 135
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 12.06 px",
+    "planted foot world slide 9.49 px",
+    "visual NEEDS_REVIEW at t=0.5 (neck, shoulder_far, elbow_near, elbow_far, knee_far)"
+   ],
+   "worst_t": 0.5,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner"
+  },
+  {
+   "animation_id": "gk_recover",
+   "category": "goalkeeper",
+   "priority": "P1",
+   "duration_seconds": 0.9,
+   "frame_count": 28,
+   "loop_mode": "once",
+   "events": 4,
+   "evaluated_samples": {
+    "python": {
+     "sample_count": 1026,
+     "classes": {
+      "PRODUCTION": 1026,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 80.0,
+      "position_delta_px": 40.0,
+      "seam_velocity_jump_deg_s": 66.322
+     },
+     "root": {
+      "end_minus_start_px": [
+       -40.0,
+       20.8723
+      ],
+      "x_range_px": [
+       0.0,
+       40.0
+      ],
+      "y_range_px": [
+       -26.872,
+       69.996
+      ]
+     }
+    },
+    "ground": 136,
+    "godot": {
+     "sample_count": 616,
+     "classes": {
+      "PRODUCTION": 616,
+      "STRESS": 0,
+      "INVALID": 0
+     },
+     "non_production_samples": [],
+     "loop": {
+      "pose_delta_deg": 80.0,
+      "position_delta_px": 40.0,
+      "seam_velocity_jump_deg_s": 66.32165615550761
+     },
+     "root": {
+      "end_minus_start_px": [
+       -40.0,
+       20.872299194335938
+      ]
+     }
+    }
+   },
+   "joint_limit": {
+    "errors": [],
+    "stress_warnings": []
+   },
+   "geometry": {
+    "samples": 616,
+    "production_samples_with_inversion_or_degenerate": 0,
+    "stress_samples_with_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.05462569071250799,
+    "max_edge_stretch": 2.0078,
+    "worst": {
+     "min_area_ratio": 0.05462569071250799,
+     "time_seconds": 0.27499999999999997,
+     "triangle": {
+      "part": "leg_far",
+      "triangle": 221,
+      "area_ratio": 0.05462569071250799
+     }
+    }
+   },
+   "ground": {
+    "max_penetration_px": 1.113,
+    "runtime_60hz_penetration_px": null,
+    "foot_lock_error_px": 9.362,
+    "foot_slide_world_px": 0.057,
+    "worst": {
+     "px": 1.113,
+     "t": 0.706666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "foot_lock_solver": {
+    "status": {
+     "UNREACHABLE": 1,
+     "ROLL_TOE": 23,
+     "ROLL_HEEL": 2,
+     "OK": 14
+    },
+    "max_residual_px": {
+     "near": 4.5814,
+     "far": 0.0
+    },
+    "root_comp_px": null,
+    "refined_samples": 97
+   },
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "max": {
+     "excess_px": 83,
+     "largest_component_px": 105,
+     "rec_unexpected_excess": 93,
+     "interior_outline_excess": 107,
+     "boundary_fill_excess": 425,
+     "rec_expected_px": 97,
+     "opaque_ratio_range": [
+      0.9024,
+      0.9751
+     ]
+    },
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 14,
+     "REJECTED": 0
+    },
+    "worst_frame": {
+     "t": 0.5,
+     "why": "frame_10hz",
+     "frame_png": "gk_recover__006__full",
+     "diag_png": "gk_recover__006__diag",
+     "status": "NEEDS_REVIEW",
+     "joints": {
+      "neck": {
+       "gap_px": 130,
+       "excess_px": 83,
+       "largest_component_px": 105,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      },
+      "shoulder_far": {
+       "gap_px": 16,
+       "excess_px": 6,
+       "largest_component_px": 1,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_near": {
+       "gap_px": 36,
+       "excess_px": 10,
+       "largest_component_px": 5,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "elbow_far": {
+       "gap_px": 33,
+       "excess_px": 26,
+       "largest_component_px": 14,
+       "outline_components": 2,
+       "outline_breaks": 0,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_near": {
+       "gap_px": 26,
+       "excess_px": 13,
+       "largest_component_px": 18,
+       "outline_components": 2,
+       "outline_breaks": 1,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "knee_far": {
+       "gap_px": 12,
+       "excess_px": 12,
+       "largest_component_px": 2,
+       "outline_components": 2,
+       "outline_breaks": 1,
+       "status": "ACCEPTED_BASELINE_LIMITATION"
+      },
+      "ankle_far": {
+       "gap_px": 18,
+       "excess_px": 17,
+       "largest_component_px": 15,
+       "outline_components": 1,
+       "outline_breaks": 0,
+       "status": "NEEDS_REVIEW"
+      }
+     },
+     "diag_excess": {
+      "rec_unexpected_excess": 64,
+      "interior_outline_excess": -508,
+      "boundary_fill_excess": 97
+     }
+    },
+    "not_integrated": []
+   },
+   "export_parity": "PASS",
+   "evaluate_parity": "PASS",
+   "loop_validation": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 9.36 px",
+    "visual NEEDS_REVIEW at t=0.5 (neck, shoulder_far, elbow_near, elbow_far, knee_near, knee_far, ankle_far)"
+   ],
+   "worst_t": 0.5,
+   "worst_reason": "visual NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status_rule": "APPROVED only by the owner",
+   "supporting_for": "gk_dive -> gk_recover -> gk_ready (TD-33): starts at the exact gk_dive end pose, ends at the exact gk_ready start pose"
+  }
+ ]
+}

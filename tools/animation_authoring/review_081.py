@@ -163,12 +163,12 @@ def data_images(meta):
             r = tr.get(k)
             if not r or r.get("missing"):
                 continue
-            ex = max(0.0, float(r["by_speed"]["1"]["max_excess_step_px"]))
+            ex = max(0.0, float(r["by_speed"]["1.0"]["max_excess_step_px"]))
             raw = float(r["max_step_px"])
             yy = y + 4 + 11 * j
             dr.rectangle([260, yy, 260 + raw / mx * 900, yy + 8], fill=(80, 80, 86))
             dr.rectangle([260, yy, 260 + ex / mx * 900, yy + 8], fill=col)
-            dr.text((1180, yy - 3), f"excess {ex:.2f}  raw {raw:.1f}  pen {float(r['by_speed']['1']['max_pen']):.2f}", fill=col, font=RV.R.font(10))
+            dr.text((1180, yy - 3), f"excess {ex:.2f}  raw {raw:.1f}  pen {float(r['by_speed']['1.0']['max_pen']):.2f}", fill=col, font=RV.R.font(10))
     im.save(IMG / "transition_discontinuity_comparison.png")
     kr = json.loads((ROOT / "tests/animation/results/football_v2/kick_regression.json").read_text())["summary"]
     im = Image.new("RGB", (1200, 260), (24, 26, 30))
@@ -295,15 +295,75 @@ def clip_gifs():
     return rep
 
 
+def rest_regression():
+    defn = json.loads((ROOT / "assets/characters/base/metadata/character_definition_v4.json").read_text())
+    ox, oy = defn["character_origin"]["source"]
+    views = [{"name": "rest_static", "w": 1254, "h": 1254, "bg": None, "chars": [{"x": ox, "y": oy, "scale": 1.0, "pose": {}, "pos": {}}]},
+             {"name": "rest_idle_t0", "w": 1254, "h": 1254, "bg": None, "chars": [{"x": ox, "y": oy, "scale": 1.0, "actions": [{"frame": 0, "play": "res://assets/animations/probes/rest_probe.json"}]}]}]
+    R.run(views, TMP / "rest", TMP / "rest.log")
+    ref = np.asarray(Image.open(ROOT / "tests/deformation_refine/results/rest_render/rest__v13__tex.png").convert("RGBA")).astype(int)
+    rr, tiles = {}, []
+    for nme in ("rest_static", "rest_idle_t0"):
+        im = np.asarray(Image.open(TMP / "rest" / f"{nme}.png").convert("RGBA")).astype(int)
+        dm = np.abs(im - ref).max(axis=2)
+        rr[nme] = {"changed_px_vs_06_2": int((dm > 0).sum()), "max_channel_diff": int(dm.max())}
+        vis = np.where((dm > 0)[..., None], np.array([255, 0, 255]), ref[..., :3] // 3).astype(np.uint8)
+        t_ = Image.fromarray(vis).crop((330, 20, 1000, 1240)).resize((335, 610))
+        R.label(t_, f"{nme}: {rr[nme]['changed_px_vs_06_2']} px differ", (4, 4), size=11, color=R.OK if rr[nme]["changed_px_vs_06_2"] == 0 else R.BAD)
+        tiles.append(t_)
+    st = "PASS" if all(v["changed_px_vs_06_2"] == 0 for v in rr.values()) else "FAIL"
+    out = {"reference": "tests/deformation_refine/results/rest_render/rest__v13__tex.png", "comparisons": rr, "status": st}
+    (ROOT / "tests/animation/results/m081").mkdir(parents=True, exist_ok=True)
+    (ROOT / "tests/animation/results/m081/rest_pose_regression.json").write_text(json.dumps(out, indent=1) + "\n")
+    (OUT / "rest_pose_regression.json").write_text(json.dumps(out, indent=1) + "\n")
+    R.stack([R.header(700, f"Rest pose regression vs accepted 06.2 rest render ({st})", "magenta = any channel differs"), R.row(tiles)]).save(IMG / "rest_pose_regression.png")
+
+
+def scale_and_crowd():
+    """gameplay-scale comparison (64..256 px character height) and 22-instance preview of the candidate"""
+    H = 1170.0
+    ids = ["v2:run", "v2:sprint", "v2:normal_shot", "v2:sliding_tackle", "v2:header", "v2:gk_dive"]
+    views = []
+    for hpx in (64, 96, 128, 192, 256):
+        sc = hpx / H
+        for a in ids:
+            c = A.load(ROOT / ENT[a]["source_clip"])
+            t = c["duration_seconds"] * 0.5
+            views.append({"name": f"s{hpx}_{a.split(':')[1]}", "w": int(hpx * 1.4) + 20, "h": int(hpx * 1.25) + 20, "bg": R.DARK,
+                          "chars": [{"x": int(hpx * 0.7) + 10, "y": int(hpx * 1.1) + 10, "scale": sc, "clip": R.res(ENT[a]["source_clip"]), "t0": t}]})
+    R.run(views, TMP / "scale", TMP / "scale.log")
+    rows = []
+    for hpx in (64, 96, 128, 192, 256):
+        cells = [Image.open(TMP / "scale" / f"s{hpx}_{a.split(':')[1]}.png").convert("RGB") for a in ids]
+        r = RV.R.row(cells)
+        RV.R.label(r, f"{hpx} px", (2, 2), size=10)
+        rows.append(r)
+    w = max(r.width for r in rows)
+    RV.R.stack([RV.R.header(w, "Gameplay scale (character height 64 / 96 / 128 / 192 / 256 px), 08.1: run, sprint, normal shot, sliding tackle, header, gk dive (mid-clip)")] + rows).save(IMG / "gameplay_scale_comparison.png")
+    chars = []
+    for i in range(22):
+        a = MAIN[i % len(MAIN)]
+        c = A.load(ROOT / ENT["v2:" + a]["source_clip"])
+        chars.append({"x": 70 + 120 * (i % 11), "y": 230 + 230 * (i // 11), "scale": 0.17, "clip": R.res(ENT["v2:" + a]["source_clip"]), "t0": c["duration_seconds"] * ((i * 0.37) % 1.0),
+                      "mirror": i >= 11})
+    R.run([{"name": "crowd", "w": 1360, "h": 500, "bg": R.PITCH if hasattr(R, "PITCH") else [0.2, 0.42, 0.22], "chars": chars}], TMP / "crowd", TMP / "crowd.log")
+    im = Image.open(TMP / "crowd" / "crowd.png").convert("RGB")
+    RV.R.stack([RV.R.header(im.width, "22 independent characters (08.1 library, each its own clip / time; team B mirrored), CharacterDepthSorter unchanged"), im]).save(IMG / "multi_instance_preview.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default="data,validator,sheets,gifs,clips")
+    ap.add_argument("--only", default="rest,scale,data,validator,sheets,gifs,clips")
     a = ap.parse_args()
     IMG.mkdir(parents=True, exist_ok=True)
     (GIF / "clips").mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
     todo = a.only.split(",")
     rep = {}
+    if "rest" in todo:
+        rest_regression()
+    if "scale" in todo:
+        scale_and_crowd()
     if "data" in todo:
         data_images({})
     if "validator" in todo:

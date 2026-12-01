@@ -1,0 +1,2385 @@
+{
+ "gating_rule": "per-clip visual status = max(Module 08 gap metric (unchanged), exposure core v2.0: whole-image reconstruction-unexpected excess <= 25 px and boundary-fill excess <= 150 px). interior line-art excess is reported (status_v2_0_full) but not gating: proven non-discriminating (occlusion; see visual_exposure_v2_1.json CTRL_stride / idle).",
+ "metric_versions": [
+  "Module 08 gap metric (unchanged)",
+  "visual_metrics_v2",
+  "visual_metrics_v2.1"
+ ],
+ "clips": {
+  "idle": {
+   "status": "ACCEPTED_BASELINE_LIMITATION",
+   "gap_status": "ACCEPTED_BASELINE_LIMITATION",
+   "exposure_core_status": "PASS",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 15,
+    "largest_component_px": 8,
+    "rec_unexpected_excess": 15,
+    "interior_outline_excess": 193,
+    "boundary_fill_excess": 47,
+    "rec_expected_px": 7,
+    "opaque_ratio_range": [
+     0.9976,
+     1.0019
+    ],
+    "outline_breaks": 0
+   },
+   "worst_frame": {
+    "t": 0.6,
+    "why": "frame_10hz",
+    "frame_png": "idle__006__full",
+    "diag_png": "idle__006__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "elbow_near": {
+      "gap_px": 33,
+      "excess_px": 7,
+      "largest_component_px": 3,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 22,
+      "excess_px": 15,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 3,
+     "interior_outline_excess": 157,
+     "boundary_fill_excess": 41
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 20,
+    "NEEDS_REVIEW": 2,
+    "REJECTED": 0
+   }
+  },
+  "run": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 85,
+    "largest_component_px": 104,
+    "rec_unexpected_excess": 97,
+    "interior_outline_excess": -189,
+    "boundary_fill_excess": 114,
+    "rec_expected_px": 47,
+    "opaque_ratio_range": [
+     0.8931,
+     0.9584
+    ],
+    "outline_breaks": 2
+   },
+   "worst_frame": {
+    "t": 0.2,
+    "why": "frame_10hz",
+    "frame_png": "run__004__full",
+    "diag_png": "run__004__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 131,
+      "excess_px": 84,
+      "largest_component_px": 104,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 23,
+      "excess_px": 13,
+      "largest_component_px": 6,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "elbow_near": {
+      "gap_px": 92,
+      "excess_px": 66,
+      "largest_component_px": 68,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "elbow_far": {
+      "gap_px": 32,
+      "excess_px": 25,
+      "largest_component_px": 16,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_far": {
+      "gap_px": 15,
+      "excess_px": 15,
+      "largest_component_px": 2,
+      "outline_components": 3,
+      "outline_breaks": 2,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 61,
+     "interior_outline_excess": -1291,
+     "boundary_fill_excess": 101
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 15,
+    "REJECTED": 0
+   }
+  },
+  "run_start": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 87,
+    "largest_component_px": 107,
+    "rec_unexpected_excess": 71,
+    "interior_outline_excess": 44,
+    "boundary_fill_excess": 57,
+    "rec_expected_px": 41,
+    "opaque_ratio_range": [
+     0.9395,
+     1.0002
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.119,
+    "why": "contact_release",
+    "frame_png": "run_start__003__full",
+    "diag_png": "run_start__003__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 134,
+      "excess_px": 87,
+      "largest_component_px": 107,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 23,
+      "excess_px": 13,
+      "largest_component_px": 6,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "elbow_near": {
+      "gap_px": 53,
+      "excess_px": 27,
+      "largest_component_px": 8,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 39,
+      "excess_px": 32,
+      "largest_component_px": 20,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 21,
+      "excess_px": 8,
+      "largest_component_px": 5,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 18,
+      "excess_px": 17,
+      "largest_component_px": 9,
+      "outline_components": 2,
+      "outline_breaks": 1,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 47,
+     "interior_outline_excess": 5,
+     "boundary_fill_excess": 43
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 10,
+    "REJECTED": 0
+   }
+  },
+  "dribble_run": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 55,
+    "largest_component_px": 63,
+    "rec_unexpected_excess": 100,
+    "interior_outline_excess": 72,
+    "boundary_fill_excess": 65,
+    "rec_expected_px": 2,
+    "opaque_ratio_range": [
+     0.9312,
+     0.983
+    ],
+    "outline_breaks": 2
+   },
+   "worst_frame": {
+    "t": 0.6,
+    "why": "frame_10hz",
+    "frame_png": "dribble_run__013__full",
+    "diag_png": "dribble_run__013__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "shoulder_far": {
+      "gap_px": 23,
+      "excess_px": 13,
+      "largest_component_px": 2,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 43,
+      "excess_px": 17,
+      "largest_component_px": 10,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 44,
+      "excess_px": 37,
+      "largest_component_px": 32,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 68,
+      "excess_px": 55,
+      "largest_component_px": 63,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "ankle_far": {
+      "gap_px": 16,
+      "excess_px": 15,
+      "largest_component_px": 7,
+      "outline_components": 2,
+      "outline_breaks": 1,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 100,
+     "interior_outline_excess": -501,
+     "boundary_fill_excess": 17
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 17,
+    "REJECTED": 0
+   }
+  },
+  "short_pass": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 45,
+    "largest_component_px": 36,
+    "rec_unexpected_excess": 56,
+    "interior_outline_excess": 399,
+    "boundary_fill_excess": 103,
+    "rec_expected_px": 15,
+    "opaque_ratio_range": [
+     0.9864,
+     1.0023
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.2,
+    "why": "frame_10hz",
+    "frame_png": "short_pass__006__full",
+    "diag_png": "short_pass__006__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 51,
+      "excess_px": 4,
+      "largest_component_px": 24,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "shoulder_far": {
+      "gap_px": 16,
+      "excess_px": 6,
+      "largest_component_px": 3,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 45,
+      "excess_px": 38,
+      "largest_component_px": 36,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "knee_near": {
+      "gap_px": 24,
+      "excess_px": 11,
+      "largest_component_px": 15,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 18,
+      "excess_px": 17,
+      "largest_component_px": 12,
+      "outline_components": 2,
+      "outline_breaks": 1,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 56,
+     "interior_outline_excess": 31,
+     "boundary_fill_excess": 102
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 1,
+    "NEEDS_REVIEW": 14,
+    "REJECTED": 0
+   }
+  },
+  "normal_shot": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 58,
+    "largest_component_px": 66,
+    "rec_unexpected_excess": 91,
+    "interior_outline_excess": 417,
+    "boundary_fill_excess": 124,
+    "rec_expected_px": 16,
+    "opaque_ratio_range": [
+     0.9709,
+     1.009
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.2,
+    "why": "frame_10hz",
+    "frame_png": "normal_shot__005__full",
+    "diag_png": "normal_shot__005__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "shoulder_far": {
+      "gap_px": 19,
+      "excess_px": 9,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 38,
+      "excess_px": 12,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 38,
+      "excess_px": 31,
+      "largest_component_px": 19,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 71,
+      "excess_px": 58,
+      "largest_component_px": 66,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "ankle_far": {
+      "gap_px": 29,
+      "excess_px": 28,
+      "largest_component_px": 22,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 62,
+     "interior_outline_excess": 158,
+     "boundary_fill_excess": 101
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 17,
+    "REJECTED": 0
+   }
+  },
+  "standing_tackle": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 36,
+    "largest_component_px": 26,
+    "rec_unexpected_excess": 88,
+    "interior_outline_excess": 210,
+    "boundary_fill_excess": 90,
+    "rec_expected_px": 10,
+    "opaque_ratio_range": [
+     0.9555,
+     1.0031
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.15,
+    "why": "phase:weight_shift",
+    "frame_png": "standing_tackle__003__full",
+    "diag_png": "standing_tackle__003__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 54,
+      "excess_px": 7,
+      "largest_component_px": 15,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "shoulder_far": {
+      "gap_px": 19,
+      "excess_px": 9,
+      "largest_component_px": 1,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 48,
+      "excess_px": 22,
+      "largest_component_px": 12,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 43,
+      "excess_px": 36,
+      "largest_component_px": 26,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 20,
+      "excess_px": 7,
+      "largest_component_px": 6,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 20,
+      "excess_px": 19,
+      "largest_component_px": 13,
+      "outline_components": 2,
+      "outline_breaks": 1,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 15,
+     "interior_outline_excess": -95,
+     "boundary_fill_excess": 28
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 2,
+    "NEEDS_REVIEW": 11,
+    "REJECTED": 0
+   }
+  },
+  "landing": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 80,
+    "largest_component_px": 83,
+    "rec_unexpected_excess": 73,
+    "interior_outline_excess": 424,
+    "boundary_fill_excess": 100,
+    "rec_expected_px": 60,
+    "opaque_ratio_range": [
+     0.9637,
+     1.004
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.2,
+    "why": "frame_10hz",
+    "frame_png": "landing__004__full",
+    "diag_png": "landing__004__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 127,
+      "excess_px": 80,
+      "largest_component_px": 83,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 16,
+      "excess_px": 6,
+      "largest_component_px": 0,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 33,
+      "excess_px": 7,
+      "largest_component_px": 0,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 16,
+      "excess_px": 9,
+      "largest_component_px": 3,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 57,
+     "interior_outline_excess": -104,
+     "boundary_fill_excess": 56
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 8,
+    "REJECTED": 0
+   }
+  },
+  "gk_ready": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 41,
+    "largest_component_px": 49,
+    "rec_unexpected_excess": 61,
+    "interior_outline_excess": -36,
+    "boundary_fill_excess": 124,
+    "rec_expected_px": 97,
+    "opaque_ratio_range": [
+     0.972,
+     0.9789
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.0,
+    "why": "frame_10hz",
+    "frame_png": "gk_ready__000__full",
+    "diag_png": "gk_ready__000__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 80,
+      "excess_px": 33,
+      "largest_component_px": 49,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "elbow_near": {
+      "gap_px": 45,
+      "excess_px": 19,
+      "largest_component_px": 6,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 38,
+      "excess_px": 31,
+      "largest_component_px": 21,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 21,
+      "excess_px": 20,
+      "largest_component_px": 19,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 44,
+     "interior_outline_excess": -67,
+     "boundary_fill_excess": 123
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 17,
+    "REJECTED": 0
+   }
+  },
+  "dribble_walk": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 27,
+    "largest_component_px": 22,
+    "rec_unexpected_excess": 68,
+    "interior_outline_excess": 242,
+    "boundary_fill_excess": 53,
+    "rec_expected_px": 2,
+    "opaque_ratio_range": [
+     0.9527,
+     0.9972
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.52,
+    "why": "event:animation_peak",
+    "frame_png": "dribble_walk__009__full",
+    "diag_png": "dribble_walk__009__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "shoulder_far": {
+      "gap_px": 22,
+      "excess_px": 12,
+      "largest_component_px": 0,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 16,
+      "excess_px": 9,
+      "largest_component_px": 0,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 23,
+      "excess_px": 10,
+      "largest_component_px": 10,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_far": {
+      "gap_px": 27,
+      "excess_px": 27,
+      "largest_component_px": 22,
+      "outline_components": 2,
+      "outline_breaks": 1,
+      "status": "NEEDS_REVIEW"
+     },
+     "ankle_far": {
+      "gap_px": 23,
+      "excess_px": 22,
+      "largest_component_px": 21,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 56,
+     "interior_outline_excess": -62,
+     "boundary_fill_excess": 19
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 18,
+    "REJECTED": 0
+   }
+  },
+  "turn_with_ball": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 50,
+    "largest_component_px": 42,
+    "rec_unexpected_excess": 63,
+    "interior_outline_excess": 213,
+    "boundary_fill_excess": 48,
+    "rec_expected_px": 14,
+    "opaque_ratio_range": [
+     0.9496,
+     0.9988
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.2,
+    "why": "frame_10hz",
+    "frame_png": "turn_with_ball__004__full",
+    "diag_png": "turn_with_ball__004__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "elbow_far": {
+      "gap_px": 57,
+      "excess_px": 50,
+      "largest_component_px": 42,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 38,
+     "interior_outline_excess": -361,
+     "boundary_fill_excess": 21
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 1,
+    "NEEDS_REVIEW": 10,
+    "REJECTED": 0
+   }
+  },
+  "volley": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 46,
+    "largest_component_px": 49,
+    "rec_unexpected_excess": 101,
+    "interior_outline_excess": 283,
+    "boundary_fill_excess": 111,
+    "rec_expected_px": 17,
+    "opaque_ratio_range": [
+     0.937,
+     1.0043
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.384,
+    "why": "phase:acceleration",
+    "frame_png": "volley__008__full",
+    "diag_png": "volley__008__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "elbow_near": {
+      "gap_px": 37,
+      "excess_px": 11,
+      "largest_component_px": 4,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 39,
+      "excess_px": 32,
+      "largest_component_px": 20,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 54,
+      "excess_px": 41,
+      "largest_component_px": 49,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 40,
+     "interior_outline_excess": 115,
+     "boundary_fill_excess": 111
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 17,
+    "REJECTED": 0
+   }
+  },
+  "block": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 85,
+    "largest_component_px": 98,
+    "rec_unexpected_excess": 89,
+    "interior_outline_excess": 338,
+    "boundary_fill_excess": 199,
+    "rec_expected_px": 121,
+    "opaque_ratio_range": [
+     0.9691,
+     1.0114
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.3,
+    "why": "frame_10hz",
+    "frame_png": "block__005__full",
+    "diag_png": "block__005__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 132,
+      "excess_px": 85,
+      "largest_component_px": 98,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "elbow_near": {
+      "gap_px": 47,
+      "excess_px": 21,
+      "largest_component_px": 5,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 39,
+      "excess_px": 32,
+      "largest_component_px": 30,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 21,
+      "excess_px": 20,
+      "largest_component_px": 19,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 53,
+     "interior_outline_excess": -194,
+     "boundary_fill_excess": 131
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 1,
+    "NEEDS_REVIEW": 7,
+    "REJECTED": 0
+   }
+  },
+  "header": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 48,
+    "largest_component_px": 56,
+    "rec_unexpected_excess": 139,
+    "interior_outline_excess": 474,
+    "boundary_fill_excess": 184,
+    "rec_expected_px": 154,
+    "opaque_ratio_range": [
+     0.9639,
+     1.0085
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.4,
+    "why": "frame_10hz",
+    "frame_png": "header__007__full",
+    "diag_png": "header__007__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 86,
+      "excess_px": 39,
+      "largest_component_px": 56,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 17,
+      "excess_px": 7,
+      "largest_component_px": 0,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 43,
+      "excess_px": 17,
+      "largest_component_px": 6,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 52,
+      "excess_px": 45,
+      "largest_component_px": 35,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 62,
+     "interior_outline_excess": 432,
+     "boundary_fill_excess": 135
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 14,
+    "REJECTED": 0
+   }
+  },
+  "hit_reaction": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 34,
+    "largest_component_px": 52,
+    "rec_unexpected_excess": 106,
+    "interior_outline_excess": 659,
+    "boundary_fill_excess": 170,
+    "rec_expected_px": 141,
+    "opaque_ratio_range": [
+     0.9624,
+     1.0095
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.1,
+    "why": "frame_10hz",
+    "frame_png": "hit_reaction__002__full",
+    "diag_png": "hit_reaction__002__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 81,
+      "excess_px": 34,
+      "largest_component_px": 52,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 21,
+      "excess_px": 11,
+      "largest_component_px": 0,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 33,
+      "excess_px": 7,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 64,
+     "interior_outline_excess": 577,
+     "boundary_fill_excess": 152
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 7,
+    "REJECTED": 0
+   }
+  },
+  "gk_recover": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 83,
+    "largest_component_px": 105,
+    "rec_unexpected_excess": 93,
+    "interior_outline_excess": 107,
+    "boundary_fill_excess": 425,
+    "rec_expected_px": 97,
+    "opaque_ratio_range": [
+     0.9024,
+     0.9751
+    ],
+    "outline_breaks": 3
+   },
+   "worst_frame": {
+    "t": 0.5,
+    "why": "frame_10hz",
+    "frame_png": "gk_recover__006__full",
+    "diag_png": "gk_recover__006__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 130,
+      "excess_px": 83,
+      "largest_component_px": 105,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 16,
+      "excess_px": 6,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 36,
+      "excess_px": 10,
+      "largest_component_px": 5,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 33,
+      "excess_px": 26,
+      "largest_component_px": 14,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 26,
+      "excess_px": 13,
+      "largest_component_px": 18,
+      "outline_components": 2,
+      "outline_breaks": 1,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_far": {
+      "gap_px": 12,
+      "excess_px": 12,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 1,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 18,
+      "excess_px": 17,
+      "largest_component_px": 15,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 64,
+     "interior_outline_excess": -508,
+     "boundary_fill_excess": 97
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 14,
+    "REJECTED": 0
+   }
+  },
+  "walk": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 32,
+    "largest_component_px": 28,
+    "rec_unexpected_excess": 67,
+    "interior_outline_excess": 202,
+    "boundary_fill_excess": 88,
+    "rec_expected_px": 6,
+    "opaque_ratio_range": [
+     0.9225,
+     0.9987
+    ],
+    "outline_breaks": 0
+   },
+   "worst_frame": {
+    "t": 0.52,
+    "why": "event:animation_peak",
+    "frame_png": "walk__008__full",
+    "diag_png": "walk__008__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "elbow_near": {
+      "gap_px": 32,
+      "excess_px": 6,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 16,
+      "excess_px": 3,
+      "largest_component_px": 5,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_far": {
+      "gap_px": 32,
+      "excess_px": 32,
+      "largest_component_px": 28,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 36,
+     "interior_outline_excess": -34,
+     "boundary_fill_excess": 35
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 1,
+    "NEEDS_REVIEW": 16,
+    "REJECTED": 0
+   }
+  },
+  "sprint": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 54,
+    "largest_component_px": 54,
+    "rec_unexpected_excess": 114,
+    "interior_outline_excess": 265,
+    "boundary_fill_excess": 146,
+    "rec_expected_px": 116,
+    "opaque_ratio_range": [
+     0.9073,
+     0.952
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.39,
+    "why": "contact_acquisition",
+    "frame_png": "sprint__009__full",
+    "diag_png": "sprint__009__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 82,
+      "excess_px": 35,
+      "largest_component_px": 54,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 28,
+      "excess_px": 18,
+      "largest_component_px": 1,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 76,
+      "excess_px": 50,
+      "largest_component_px": 49,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "ankle_far": {
+      "gap_px": 19,
+      "excess_px": 18,
+      "largest_component_px": 18,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 114,
+     "interior_outline_excess": 200,
+     "boundary_fill_excess": 53
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 14,
+    "REJECTED": 0
+   }
+  },
+  "run_stop": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 53,
+    "largest_component_px": 54,
+    "rec_unexpected_excess": 73,
+    "interior_outline_excess": 429,
+    "boundary_fill_excess": 96,
+    "rec_expected_px": 22,
+    "opaque_ratio_range": [
+     0.9013,
+     0.9991
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.0,
+    "why": "frame_10hz",
+    "frame_png": "run_stop__000__full",
+    "diag_png": "run_stop__000__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 100,
+      "excess_px": 53,
+      "largest_component_px": 54,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 58,
+      "excess_px": 48,
+      "largest_component_px": 38,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "elbow_near": {
+      "gap_px": 46,
+      "excess_px": 20,
+      "largest_component_px": 4,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 22,
+     "interior_outline_excess": -2221,
+     "boundary_fill_excess": 96
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 9,
+    "REJECTED": 0
+   }
+  },
+  "receive_ball": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 24,
+    "largest_component_px": 23,
+    "rec_unexpected_excess": 69,
+    "interior_outline_excess": 468,
+    "boundary_fill_excess": 79,
+    "rec_expected_px": 15,
+    "opaque_ratio_range": [
+     0.9997,
+     1.0046
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.15,
+    "why": "phase:contact",
+    "frame_png": "receive_ball__003__full",
+    "diag_png": "receive_ball__003__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "shoulder_far": {
+      "gap_px": 16,
+      "excess_px": 6,
+      "largest_component_px": 3,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 15,
+      "excess_px": 8,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 16,
+      "excess_px": 3,
+      "largest_component_px": 5,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 25,
+      "excess_px": 24,
+      "largest_component_px": 23,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 62,
+     "interior_outline_excess": 325,
+     "boundary_fill_excess": 79
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 10,
+    "REJECTED": 0
+   }
+  },
+  "long_pass": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 38,
+    "largest_component_px": 26,
+    "rec_unexpected_excess": 84,
+    "interior_outline_excess": 289,
+    "boundary_fill_excess": 134,
+    "rec_expected_px": 15,
+    "opaque_ratio_range": [
+     0.953,
+     1.0088
+    ],
+    "outline_breaks": 0
+   },
+   "worst_frame": {
+    "t": 0.208,
+    "why": "contact_acquisition",
+    "frame_png": "long_pass__005__full",
+    "diag_png": "long_pass__005__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 35,
+      "excess_px": 0,
+      "largest_component_px": 5,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "shoulder_far": {
+      "gap_px": 19,
+      "excess_px": 9,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 33,
+      "excess_px": 7,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 42,
+      "excess_px": 35,
+      "largest_component_px": 26,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 26,
+      "excess_px": 13,
+      "largest_component_px": 16,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 14,
+      "excess_px": 13,
+      "largest_component_px": 13,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 43,
+     "interior_outline_excess": 118,
+     "boundary_fill_excess": 111
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 1,
+    "NEEDS_REVIEW": 15,
+    "REJECTED": 0
+   }
+  },
+  "power_shot": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 43,
+    "largest_component_px": 40,
+    "rec_unexpected_excess": 110,
+    "interior_outline_excess": 621,
+    "boundary_fill_excess": 151,
+    "rec_expected_px": 14,
+    "opaque_ratio_range": [
+     0.9658,
+     1.0113
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.48,
+    "why": "event:animation_peak",
+    "frame_png": "power_shot__008__full",
+    "diag_png": "power_shot__008__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 52,
+      "excess_px": 5,
+      "largest_component_px": 25,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "shoulder_near": {
+      "gap_px": 10,
+      "excess_px": 2,
+      "largest_component_px": 7,
+      "outline_components": 3,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 23,
+      "excess_px": 13,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 50,
+      "excess_px": 43,
+      "largest_component_px": 40,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 110,
+     "interior_outline_excess": -88,
+     "boundary_fill_excess": 151
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 3,
+    "NEEDS_REVIEW": 16,
+    "REJECTED": 0
+   }
+  },
+  "jump": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 57,
+    "largest_component_px": 68,
+    "rec_unexpected_excess": 68,
+    "interior_outline_excess": 380,
+    "boundary_fill_excess": 90,
+    "rec_expected_px": 60,
+    "opaque_ratio_range": [
+     0.9572,
+     0.9991
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.2,
+    "why": "frame_10hz",
+    "frame_png": "jump__003__full",
+    "diag_png": "jump__003__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 101,
+      "excess_px": 54,
+      "largest_component_px": 68,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 20,
+      "excess_px": 10,
+      "largest_component_px": 3,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 42,
+      "excess_px": 16,
+      "largest_component_px": 7,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 17,
+      "excess_px": 10,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 7,
+      "excess_px": 6,
+      "largest_component_px": 5,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 8,
+     "interior_outline_excess": -294,
+     "boundary_fill_excess": 41
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 12,
+    "REJECTED": 0
+   }
+  },
+  "celebration": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 78,
+    "largest_component_px": 98,
+    "rec_unexpected_excess": 100,
+    "interior_outline_excess": 1102,
+    "boundary_fill_excess": 164,
+    "rec_expected_px": 132,
+    "opaque_ratio_range": [
+     0.9489,
+     1.012
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.3,
+    "why": "frame_10hz",
+    "frame_png": "celebration__004__full",
+    "diag_png": "celebration__004__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 125,
+      "excess_px": 78,
+      "largest_component_px": 98,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 17,
+      "excess_px": 7,
+      "largest_component_px": 0,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 46,
+      "excess_px": 20,
+      "largest_component_px": 8,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 41,
+      "excess_px": 34,
+      "largest_component_px": 24,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 70,
+     "interior_outline_excess": -48,
+     "boundary_fill_excess": 114
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 22,
+    "REJECTED": 0
+   }
+  },
+  "gk_catch": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 68,
+    "largest_component_px": 72,
+    "rec_unexpected_excess": 62,
+    "interior_outline_excess": 245,
+    "boundary_fill_excess": 130,
+    "rec_expected_px": 97,
+    "opaque_ratio_range": [
+     0.9634,
+     0.9851
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.252,
+    "why": "event:catch_contact",
+    "frame_png": "gk_catch__004__full",
+    "diag_png": "gk_catch__004__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 104,
+      "excess_px": 57,
+      "largest_component_px": 72,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 18,
+      "excess_px": 8,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 20,
+      "excess_px": 13,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 48,
+     "interior_outline_excess": 146,
+     "boundary_fill_excess": 110
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 11,
+    "REJECTED": 0
+   }
+  },
+  "trap_ball": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 14,
+    "largest_component_px": 14,
+    "rec_unexpected_excess": 94,
+    "interior_outline_excess": 275,
+    "boundary_fill_excess": 127,
+    "rec_expected_px": 22,
+    "opaque_ratio_range": [
+     1.0013,
+     1.0071
+    ],
+    "outline_breaks": 0
+   },
+   "worst_frame": {
+    "t": 0.41,
+    "why": "contact_acquisition",
+    "frame_png": "trap_ball__009__full",
+    "diag_png": "trap_ball__009__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 46,
+      "excess_px": 0,
+      "largest_component_px": 14,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 33,
+      "excess_px": 7,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 14,
+      "excess_px": 13,
+      "largest_component_px": 12,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 52,
+     "interior_outline_excess": 67,
+     "boundary_fill_excess": 39
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 11,
+    "REJECTED": 0
+   }
+  },
+  "through_pass": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 59,
+    "largest_component_px": 63,
+    "rec_unexpected_excess": 75,
+    "interior_outline_excess": 542,
+    "boundary_fill_excess": 94,
+    "rec_expected_px": 14,
+    "opaque_ratio_range": [
+     0.9925,
+     1.008
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.1848,
+    "why": "event:animation_peak",
+    "frame_png": "through_pass__005__full",
+    "diag_png": "through_pass__005__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 59,
+      "excess_px": 12,
+      "largest_component_px": 21,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "shoulder_far": {
+      "gap_px": 19,
+      "excess_px": 9,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 32,
+      "excess_px": 6,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 47,
+      "excess_px": 40,
+      "largest_component_px": 28,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 72,
+      "excess_px": 59,
+      "largest_component_px": 63,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "ankle_far": {
+      "gap_px": 15,
+      "excess_px": 14,
+      "largest_component_px": 9,
+      "outline_components": 2,
+      "outline_breaks": 1,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 75,
+     "interior_outline_excess": 203,
+     "boundary_fill_excess": 93
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 15,
+    "REJECTED": 0
+   }
+  },
+  "sliding_tackle": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 36,
+    "largest_component_px": 32,
+    "rec_unexpected_excess": 70,
+    "interior_outline_excess": 383,
+    "boundary_fill_excess": 138,
+    "rec_expected_px": 17,
+    "opaque_ratio_range": [
+     0.9,
+     1.0018
+    ],
+    "outline_breaks": 3
+   },
+   "worst_frame": {
+    "t": 0.9,
+    "why": "frame_10hz",
+    "frame_png": "sliding_tackle__015__full",
+    "diag_png": "sliding_tackle__015__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 64,
+      "excess_px": 17,
+      "largest_component_px": 32,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 23,
+      "excess_px": 16,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 23,
+      "excess_px": 10,
+      "largest_component_px": 9,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 22,
+      "excess_px": 21,
+      "largest_component_px": 18,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 62,
+     "interior_outline_excess": 256,
+     "boundary_fill_excess": 64
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 1,
+    "NEEDS_REVIEW": 17,
+    "REJECTED": 0
+   }
+  },
+  "interception": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 19,
+    "largest_component_px": 14,
+    "rec_unexpected_excess": 86,
+    "interior_outline_excess": 414,
+    "boundary_fill_excess": 117,
+    "rec_expected_px": 5,
+    "opaque_ratio_range": [
+     0.9726,
+     1.0054
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.43,
+    "why": "contact_acquisition",
+    "frame_png": "interception__009__full",
+    "diag_png": "interception__009__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "shoulder_far": {
+      "gap_px": 19,
+      "excess_px": 9,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 24,
+      "excess_px": 17,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 20,
+      "excess_px": 19,
+      "largest_component_px": 14,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 38,
+     "interior_outline_excess": 225,
+     "boundary_fill_excess": 42
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 1,
+    "NEEDS_REVIEW": 10,
+    "REJECTED": 0
+   }
+  },
+  "disappointed": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 28,
+    "largest_component_px": 22,
+    "rec_unexpected_excess": 85,
+    "interior_outline_excess": -79,
+    "boundary_fill_excess": 90,
+    "rec_expected_px": 43,
+    "opaque_ratio_range": [
+     0.9379,
+     0.995
+    ],
+    "outline_breaks": 0
+   },
+   "worst_frame": {
+    "t": 0.7,
+    "why": "frame_10hz",
+    "frame_png": "disappointed__008__full",
+    "diag_png": "disappointed__008__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "shoulder_far": {
+      "gap_px": 35,
+      "excess_px": 25,
+      "largest_component_px": 8,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "elbow_near": {
+      "gap_px": 38,
+      "excess_px": 12,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_near": {
+      "gap_px": 15,
+      "excess_px": 2,
+      "largest_component_px": 6,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "ankle_far": {
+      "gap_px": 24,
+      "excess_px": 23,
+      "largest_component_px": 22,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 85,
+     "interior_outline_excess": -2487,
+     "boundary_fill_excess": 90
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 16,
+    "REJECTED": 0
+   }
+  },
+  "gk_dive": {
+   "status": "NEEDS_REVIEW",
+   "gap_status": "NEEDS_REVIEW",
+   "exposure_core_status": "NEEDS_REVIEW",
+   "status_v2_0_full": "NEEDS_REVIEW",
+   "max": {
+    "excess_px": 78,
+    "largest_component_px": 98,
+    "rec_unexpected_excess": 99,
+    "interior_outline_excess": 635,
+    "boundary_fill_excess": 398,
+    "rec_expected_px": 123,
+    "opaque_ratio_range": [
+     0.8963,
+     1.0078
+    ],
+    "outline_breaks": 1
+   },
+   "worst_frame": {
+    "t": 0.5,
+    "why": "frame_10hz",
+    "frame_png": "gk_dive__009__full",
+    "diag_png": "gk_dive__009__diag",
+    "status": "NEEDS_REVIEW",
+    "joints": {
+     "neck": {
+      "gap_px": 125,
+      "excess_px": 78,
+      "largest_component_px": 98,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "NEEDS_REVIEW"
+     },
+     "shoulder_far": {
+      "gap_px": 17,
+      "excess_px": 7,
+      "largest_component_px": 4,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_near": {
+      "gap_px": 36,
+      "excess_px": 10,
+      "largest_component_px": 1,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "elbow_far": {
+      "gap_px": 23,
+      "excess_px": 16,
+      "largest_component_px": 2,
+      "outline_components": 2,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     },
+     "knee_far": {
+      "gap_px": 7,
+      "excess_px": 7,
+      "largest_component_px": 3,
+      "outline_components": 1,
+      "outline_breaks": 0,
+      "status": "ACCEPTED_BASELINE_LIMITATION"
+     }
+    },
+    "diag_excess": {
+     "rec_unexpected_excess": 66,
+     "interior_outline_excess": 217,
+     "boundary_fill_excess": 135
+    }
+   },
+   "counts": {
+    "PASS": 0,
+    "ACCEPTED_BASELINE_LIMITATION": 0,
+    "NEEDS_REVIEW": 16,
+    "REJECTED": 0
+   }
+  }
+ },
+ "v2_1_joint_local": {
+  "idle": {
+   "status_v2_1": "ACCEPTED_BASELINE_LIMITATION",
+   "exposure_status_v2_1": "ACCEPTED_BASELINE_LIMITATION"
+  },
+  "run": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "run_start": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "ACCEPTED_BASELINE_LIMITATION"
+  },
+  "dribble_run": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "short_pass": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "normal_shot": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "standing_tackle": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "landing": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "gk_ready": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "ACCEPTED_BASELINE_LIMITATION"
+  },
+  "dribble_walk": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "ACCEPTED_BASELINE_LIMITATION"
+  },
+  "turn_with_ball": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "volley": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "block": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "header": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "hit_reaction": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "gk_recover": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "walk": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "ACCEPTED_BASELINE_LIMITATION"
+  },
+  "sprint": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "run_stop": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "receive_ball": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "long_pass": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "power_shot": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "jump": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "celebration": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "gk_catch": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "trap_ball": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "through_pass": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "ACCEPTED_BASELINE_LIMITATION"
+  },
+  "sliding_tackle": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "interception": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "disappointed": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  },
+  "gk_dive": {
+   "status_v2_1": "NEEDS_REVIEW",
+   "exposure_status_v2_1": "NEEDS_REVIEW"
+  }
+ }
+}

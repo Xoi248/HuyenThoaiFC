@@ -1,0 +1,138 @@
+{
+ "seed": 8101,
+ "method": "fresh holdout (Module 08.1): random contact windows (boundary +- U(0, 30 ms)), F11 rule over 13 samples at 1/240 s; random seam step h in [1/120, 1/30] s. Never used to tune the solver (generated after the last build).",
+ "results": {
+  "module08_v1": {
+   "contact_windows": 400,
+   "windows_over_f11_rule": 80,
+   "worst": [
+    [
+     "gk_dive",
+     "far",
+     0.1333,
+     169.15
+    ],
+    [
+     "gk_dive",
+     "far",
+     0.0987,
+     168.24
+    ],
+    [
+     "sprint",
+     "far",
+     0.3888,
+     140.12
+    ],
+    [
+     "sprint",
+     "far",
+     0.3945,
+     139.75
+    ],
+    [
+     "sprint",
+     "far",
+     0.3666,
+     133.88
+    ],
+    [
+     "gk_dive",
+     "far",
+     0.1408,
+     130.31
+    ],
+    [
+     "dribble_run",
+     "far",
+     0.5582,
+     129.42
+    ],
+    [
+     "dribble_run",
+     "far",
+     0.5519,
+     128.7
+    ]
+   ],
+   "median_snap_px": 0.229,
+   "loop_seam_velocity_jump_deg_s_random_h": {
+    "idle": 5.2,
+    "walk": 88.4,
+    "run": 76.7,
+    "sprint": 11026.3,
+    "dribble_run": 258.2,
+    "gk_ready": 6.9,
+    "dribble_walk": 34.2
+   }
+  },
+  "module08_1_v2": {
+   "contact_windows": 400,
+   "windows_over_f11_rule": 21,
+   "worst": [
+    [
+     "sliding_tackle",
+     "far",
+     0.1875,
+     71.73
+    ],
+    [
+     "jump",
+     "near",
+     0.2368,
+     24.74
+    ],
+    [
+     "jump",
+     "near",
+     0.2656,
+     22.02
+    ],
+    [
+     "jump",
+     "near",
+     0.2761,
+     21.87
+    ],
+    [
+     "jump",
+     "near",
+     0.2606,
+     15.86
+    ],
+    [
+     "jump",
+     "near",
+     0.2309,
+     15.79
+    ],
+    [
+     "jump",
+     "far",
+     0.2695,
+     14.77
+    ],
+    [
+     "run_start",
+     "near",
+     0.2883,
+     12.69
+    ]
+   ],
+   "median_snap_px": 0.228,
+   "loop_seam_velocity_jump_deg_s_random_h": {
+    "idle": 6.2,
+    "walk": 163.4,
+    "run": 360.3,
+    "sprint": 403.5,
+    "dribble_run": 171.1,
+    "gk_ready": 19.5,
+    "dribble_walk": 152.7
+   }
+  }
+ },
+ "previous_holdouts": {
+  "godot_H01_seed_4242": "re-run in football_godot_tests_v2.json (transitions, 48 cases)",
+  "module08_python_holdout_seed_808": "kept in review/module08 (geometry)"
+ }
+}

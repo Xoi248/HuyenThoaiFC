@@ -1,0 +1,456 @@
+{
+ "tests": [
+  {
+   "detail": null,
+   "id": "R44",
+   "name": "event ownership during the 19 transitions x 6 phases x 5 speeds: duplicate gameplay events 0",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "0.5": 8,
+    "1.0": 8,
+    "2.0": 8
+   },
+   "id": "R43",
+   "name": "playback speed / variable delta: normal_shot fires the same events at 0.5x / 1x / 2x with mixed 1/240..1/15 s frames",
+   "status": "PASS"
+  },
+  {
+   "id": "R18",
+   "name": "loop event consistency: no loop event at t = duration (an event at 0 fires once per cycle)",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "id": "R38",
+   "name": "ball contact consistency: 18 clips with ball_contact - event/timestamp consistent, ground-contact height, kick speed peak at contact; flagged ['dribble_walk']",
+   "status": "FAIL",
+   "detail": {
+    "dribble_run": {
+     "socket_height_above_ground_px": 59.3,
+     "peak_socket_speed_offset_s": 0.0333,
+     "event_consistent": true
+    },
+    "receive_ball": {
+     "socket_height_above_ground_px": 59.9,
+     "peak_socket_speed_offset_s": 0.15,
+     "event_consistent": true
+    },
+    "short_pass": {
+     "socket_height_above_ground_px": 50.4,
+     "peak_socket_speed_offset_s": -0.0333,
+     "event_consistent": true
+    },
+    "long_pass": {
+     "socket_height_above_ground_px": 56.0,
+     "peak_socket_speed_offset_s": -0.0417,
+     "event_consistent": true
+    },
+    "normal_shot": {
+     "socket_height_above_ground_px": 53.9,
+     "peak_socket_speed_offset_s": -0.0417,
+     "event_consistent": true
+    },
+    "power_shot": {
+     "socket_height_above_ground_px": 61.4,
+     "peak_socket_speed_offset_s": -0.0417,
+     "event_consistent": true
+    },
+    "standing_tackle": {
+     "socket_height_above_ground_px": 57.8,
+     "peak_socket_speed_offset_s": -0.1417,
+     "event_consistent": true
+    },
+    "gk_catch": {
+     "socket_height_above_ground_px": null,
+     "peak_socket_speed_offset_s": 0.1083,
+     "event_consistent": true
+    },
+    "dribble_walk": {
+     "socket_height_above_ground_px": 46.5,
+     "peak_socket_speed_offset_s": -0.1667,
+     "event_consistent": true
+    },
+    "trap_ball": {
+     "socket_height_above_ground_px": 29.2,
+     "peak_socket_speed_offset_s": -0.0333,
+     "event_consistent": true
+    },
+    "turn_with_ball": {
+     "socket_height_above_ground_px": 31.2,
+     "peak_socket_speed_offset_s": -0.1583,
+     "event_consistent": true
+    },
+    "through_pass": {
+     "socket_height_above_ground_px": 68.5,
+     "peak_socket_speed_offset_s": -0.025,
+     "event_consistent": true
+    },
+    "volley": {
+     "socket_height_above_ground_px": 46.8,
+     "peak_socket_speed_offset_s": -0.0583,
+     "event_consistent": true
+    },
+    "sliding_tackle": {
+     "socket_height_above_ground_px": 79.1,
+     "peak_socket_speed_offset_s": -0.1333,
+     "event_consistent": true
+    },
+    "block": {
+     "socket_height_above_ground_px": null,
+     "peak_socket_speed_offset_s": -0.0417,
+     "event_consistent": true
+    },
+    "interception": {
+     "socket_height_above_ground_px": 54.5,
+     "peak_socket_speed_offset_s": -0.0917,
+     "event_consistent": true
+    },
+    "header": {
+     "socket_height_above_ground_px": null,
+     "peak_socket_speed_offset_s": -0.0333,
+     "event_consistent": true
+    },
+    "gk_dive": {
+     "socket_height_above_ground_px": null,
+     "peak_socket_speed_offset_s": -0.1917,
+     "event_consistent": true
+    }
+   }
+  },
+  {
+   "detail": {
+    "events": [
+     "foot_release_far",
+     "foot_release_near",
+     "foot_contact_far",
+     "animation_peak",
+     "ball_contact",
+     "foot_contact_near",
+     "recovery_start"
+    ],
+    "policies": {
+     "acceleration": {
+      "allowed": false,
+      "phase": "acceleration",
+      "reason": "after_contact"
+     },
+     "anticipation": {
+      "allowed": false,
+      "phase": "anticipation",
+      "reason": "on_force"
+     },
+     "backswing": {
+      "allowed": false,
+      "phase": "backswing",
+      "reason": "after_contact"
+     },
+     "contact": {
+      "allowed": false,
+      "phase": "contact",
+      "reason": "after_contact"
+     },
+     "follow_through": {
+      "allowed": true,
+      "phase": "follow_through",
+      "reason": "interruptible"
+     },
+     "plant": {
+      "allowed": false,
+      "phase": "plant",
+      "reason": "on_force"
+     },
+     "recovery": {
+      "allowed": true,
+      "phase": "recovery",
+      "reason": "interruptible"
+     }
+    },
+    "refused": {
+     "error": "interrupt refused by clip policy (pass force=true when the match simulation requires it)",
+     "phase": "anticipation"
+    }
+   },
+   "id": "F21",
+   "name": "interrupt + event ownership: phase policies [\"anticipation\", \"plant\", \"backswing\", \"acceleration\", \"contact\", \"follow_through\", \"recovery\"]; non-forced interrupt during anticipation/contact refused=true; during the run->short_pass blend only target events fire (leaked 0); fast_forward_to(recovery)=true",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "block": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "celebration": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "disappointed": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "dribble_run": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "dribble_walk": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "gk_catch": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "gk_dive": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "gk_ready": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "header": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "hit_reaction": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "idle": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "interception": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "jump": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "landing": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "long_pass": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "normal_shot": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "power_shot": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "receive_ball": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "run": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "run_start": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "run_stop": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "short_pass": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "sliding_tackle": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "sprint": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "standing_tackle": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "through_pass": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "trap_ball": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "turn_with_ball": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "volley": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "walk": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    }
+   },
+   "id": "F30",
+   "name": "foot contact events: every clip with a declared stance acquisition (PLANTED interval starting after t = 0) emits foot_contact_*",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F31",
+   "name": "ball contact events: gameplay-equivalent event time == metadata.ball_contact.time_seconds for every ball clip",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dribble_run": {
+     "expected": 6,
+     "got": {
+      "speed0.5_dt0.033": 6,
+      "speed1.0_dt0.017": 6,
+      "speed1.0_dt0.250": 6,
+      "speed1.0_dt0.710": 6,
+      "speed2.0_dt0.017": 6
+     }
+    },
+    "gk_catch": {
+     "expected": 3,
+     "got": {
+      "speed0.5_dt0.033": 3,
+      "speed1.0_dt0.017": 3,
+      "speed1.0_dt0.250": 3,
+      "speed1.0_dt0.710": 3,
+      "speed2.0_dt0.017": 3
+     }
+    },
+    "header": {
+     "expected": 5,
+     "got": {
+      "speed0.5_dt0.033": 5,
+      "speed1.0_dt0.017": 5,
+      "speed1.0_dt0.250": 5,
+      "speed1.0_dt0.710": 5,
+      "speed2.0_dt0.017": 5
+     }
+    },
+    "normal_shot": {
+     "expected": 8,
+     "got": {
+      "speed0.5_dt0.033": 8,
+      "speed1.0_dt0.017": 8,
+      "speed1.0_dt0.250": 8,
+      "speed1.0_dt0.710": 8,
+      "speed2.0_dt0.017": 8
+     }
+    },
+    "power_shot": {
+     "expected": 8,
+     "got": {
+      "speed0.5_dt0.033": 8,
+      "speed1.0_dt0.017": 8,
+      "speed1.0_dt0.250": 8,
+      "speed1.0_dt0.710": 8,
+      "speed2.0_dt0.017": 8
+     }
+    },
+    "run": {
+     "expected": 5,
+     "got": {
+      "speed0.5_dt0.033": 5,
+      "speed1.0_dt0.017": 5,
+      "speed1.0_dt0.250": 5,
+      "speed1.0_dt0.710": 5,
+      "speed2.0_dt0.017": 5
+     }
+    },
+    "short_pass": {
+     "expected": 8,
+     "got": {
+      "speed0.5_dt0.033": 8,
+      "speed1.0_dt0.017": 8,
+      "speed1.0_dt0.250": 8,
+      "speed1.0_dt0.710": 8,
+      "speed2.0_dt0.017": 8
+     }
+    }
+   },
+   "id": "F32",
+   "name": "event timing: one cycle at speed 0.5 / 1 / 2 and dt 1/60 .. 0.71 s (several markers inside one update) dispatches exactly the clip's event set",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "animation_peak": 4,
+    "foot_contact_far": 4,
+    "foot_contact_near": 4,
+    "foot_release_far": 4,
+    "foot_release_near": 4
+   },
+   "id": "F33",
+   "name": "event loop behaviour: 4 run cycles -> every event exactly 4 times ({ \"foot_release_far\": 4, \"foot_contact_near\": 4, \"animation_peak\": 4, \"foot_release_near\": 4, \"foot_contact_far\": 4 })",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F34",
+   "name": "variable delta time: pose at clip time 0.4 s identical through dt 1/60, 0.1, 0.013 (max deviation 0 deg)",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F35",
+   "name": "variable playback speed 0.5x / 2x reaches the same pose at the same clip time (included in F34 paths)",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F36",
+   "name": "in-place behaviour: all 30 clips keep the visual root offset inside the translation policy (max |x| 40.0, |y| 118.8 px)",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F37",
+   "name": "logical position isolation: character node stays at its logical position (321.0, 654.0) after playing all clips (now (321.0, 654.0))",
+   "status": "PASS"
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "total_duration_s": 24.01,
+ "visual_samples": 440,
+ "module08_visual_samples": 404,
+ "per_clip": {
+  "idle": {
+   "duration_s": 2.0,
+   "visual_samples": 22,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 0,
+   "loop": true,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "run": {
+   "duration_s": 0.7,
+   "visual_samples": 15,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 4,
+   "loop": true,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "run_start": {
+   "duration_s": 0.34,
+   "visual_samples": 10,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 2,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "dribble_run": {
+   "duration_s": 0.74,
+   "visual_samples": 17,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 5,
+   "loop": true,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "short_pass": {
+   "duration_s": 0.55,
+   "visual_samples": 15,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 5,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "normal_shot": {
+   "duration_s": 0.72,
+   "visual_samples": 17,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 5,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "standing_tackle": {
+   "duration_s": 0.6,
+   "visual_samples": 13,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 2,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "landing": {
+   "duration_s": 0.36,
+   "visual_samples": 8,
+   "largest_unsampled_interval_s": 0.06,
+   "contact_boundary_samples": 2,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "gk_ready": {
+   "duration_s": 1.4,
+   "visual_samples": 17,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 0,
+   "loop": true,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "dribble_walk": {
+   "duration_s": 1.0,
+   "visual_samples": 18,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 4,
+   "loop": true,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "turn_with_ball": {
+   "duration_s": 0.5,
+   "visual_samples": 11,
+   "largest_unsampled_interval_s": 0.08,
+   "contact_boundary_samples": 2,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "volley": {
+   "duration_s": 0.8,
+   "visual_samples": 17,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 4,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "block": {
+   "duration_s": 0.5,
+   "visual_samples": 8,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 0,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "header": {
+   "duration_s": 0.72,
+   "visual_samples": 14,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 1,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "hit_reaction": {
+   "duration_s": 0.4,
+   "visual_samples": 7,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 0,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "gk_recover": {
+   "duration_s": 0.9,
+   "visual_samples": 14,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 1,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "walk": {
+   "duration_s": 1.0,
+   "visual_samples": 17,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 4,
+   "loop": true,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "sprint": {
+   "duration_s": 0.52,
+   "visual_samples": 14,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 5,
+   "loop": true,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "run_stop": {
+   "duration_s": 0.42,
+   "visual_samples": 9,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 2,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "receive_ball": {
+   "duration_s": 0.5,
+   "visual_samples": 10,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 1,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "long_pass": {
+   "duration_s": 0.8,
+   "visual_samples": 16,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 4,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "power_shot": {
+   "duration_s": 0.96,
+   "visual_samples": 19,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 5,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "jump": {
+   "duration_s": 0.62,
+   "visual_samples": 12,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 1,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "celebration": {
+   "duration_s": 1.6,
+   "visual_samples": 22,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 2,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "gk_catch": {
+   "duration_s": 0.6,
+   "visual_samples": 11,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 0,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "trap_ball": {
+   "duration_s": 0.5,
+   "visual_samples": 11,
+   "largest_unsampled_interval_s": 0.09,
+   "contact_boundary_samples": 2,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "through_pass": {
+   "duration_s": 0.56,
+   "visual_samples": 15,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 5,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "sliding_tackle": {
+   "duration_s": 1.0,
+   "visual_samples": 18,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 5,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "interception": {
+   "duration_s": 0.5,
+   "visual_samples": 11,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 2,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "disappointed": {
+   "duration_s": 1.2,
+   "visual_samples": 16,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 0,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  },
+  "gk_dive": {
+   "duration_s": 1.0,
+   "visual_samples": 16,
+   "largest_unsampled_interval_s": 0.1,
+   "contact_boundary_samples": 2,
+   "loop": false,
+   "method": "10 Hz frames + contact edges + events + phase starts + loop seam"
+  }
+ },
+ "geometry_samples": "Godot AnimValidator: every authoring frame + key boundaries + subframes (per clip godot_validation.json)",
+ "selection": "10 Hz frames + every contact acquisition / release + every event + phase starts + loop seam; worst frames = max status then largest gap component"
+}

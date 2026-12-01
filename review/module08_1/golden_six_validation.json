@@ -1,0 +1,404 @@
+{
+ "clips": {
+  "idle": {
+   "final_status": "VALIDATED",
+   "reasons": [],
+   "ground": {
+    "max_penetration_px": 0.002,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 0.029,
+    "foot_slide_world_px": 0.009,
+    "worst": {
+     "px": 0.002,
+     "t": 0.046666667,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "visual": "ACCEPTED_BASELINE_LIMITATION",
+   "contact_boundaries_failing": [],
+   "loop": true
+  },
+  "walk": {
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire near t=0.25: step change 5.068 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.52 (elbow_near, knee_near, knee_far)"
+   ],
+   "ground": {
+    "max_penetration_px": 0.004,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.048,
+    "worst": {
+     "px": 0.004,
+     "t": 0.386666667,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "visual": "NEEDS_REVIEW",
+   "contact_boundaries_failing": [
+    {
+     "animation_id": "walk",
+     "edge": "acquire",
+     "side": "near",
+     "boundary_s": 0.25,
+     "measured_point": "ankle (foot_near start)",
+     "f11_snap_px": 5.068,
+     "f11_median_step_px": 1.198,
+     "f11_threshold_px": 3.0,
+     "f11_fail": true,
+     "convergence": {
+      "1/240": {
+       "max_step_px": 5.431,
+       "median_step_px": 1.198
+      },
+      "1/960": {
+       "max_step_px": 1.361,
+       "median_step_px": 0.299
+      },
+      "1/3840": {
+       "max_step_px": 0.34,
+       "median_step_px": 0.075
+      }
+     },
+     "jump": {
+      "segment_s": [
+       0.245833,
+       0.25
+      ],
+      "segment_len_s": 0.004167,
+      "ankle_displacement_px": 5.432,
+      "segment_speed_px_s": 1303.5,
+      "neighbour_speed_px_s": 138.1,
+      "speed_ratio": 9.44,
+      "left_limit_ankle": [
+       -100.99,
+       -116.36
+      ],
+      "right_limit_ankle": [
+       -95.9,
+       -114.48
+      ],
+      "raw_fk_ankle": [
+       [
+        -96.39,
+        -94.15
+       ],
+       [
+        -95.9,
+        -94.13
+       ]
+      ],
+      "raw_fk_displacement_px": 0.497,
+      "root_final": [
+       [
+        0.0,
+        -6.3361
+       ],
+       [
+        0.0,
+        -6.4043
+       ]
+      ],
+      "root_authored": [
+       [
+        0.0,
+        7.591352202088084
+       ],
+       [
+        0.0,
+        7.573
+       ]
+      ],
+      "root_final_delta_px": 0.068,
+      "root_authored_delta_px": 0.018,
+      "leg_rotation_delta_deg": {
+       "thigh_near": 0.592,
+       "shin_near": -2.74,
+       "foot_near": 2.017
+      },
+      "lock_weight": [
+       0.0,
+       1.0
+      ],
+      "causes": [
+       "C_HARD_CONTACT_STATE_SWITCH"
+      ]
+     }
+    }
+   ],
+   "loop": true
+  },
+  "run": {
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_near, elbow_far, knee_far)"
+   ],
+   "ground": {
+    "max_penetration_px": 0.021,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.122,
+    "worst": {
+     "px": 0.021,
+     "t": 0.22,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "visual": "NEEDS_REVIEW",
+   "contact_boundaries_failing": [],
+   "loop": true
+  },
+  "sprint": {
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "python W_LOOP_VELOCITY",
+    "godot W_LOOP_VELOCITY",
+    "loop seam velocity 415.3 deg/s > 360 (F27 rule)",
+    "visual NEEDS_REVIEW at t=0.39 (neck, shoulder_far, elbow_near, ankle_far)"
+   ],
+   "ground": {
+    "max_penetration_px": 0.021,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.606,
+    "worst": {
+     "px": 0.021,
+     "t": 0.413333333,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "visual": "NEEDS_REVIEW",
+   "contact_boundaries_failing": [],
+   "loop": false
+  },
+  "short_pass": {
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire far t=0.11: step change 6.44 px > 3.0 px (F11/F12 rule)",
+    "contact release far t=0.033: step change 9.881 px > 3.506 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_far, knee_near, ankle_far)"
+   ],
+   "ground": {
+    "max_penetration_px": 0.003,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 0.623,
+    "worst": {
+     "px": 0.003,
+     "t": 0.386666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "visual": "NEEDS_REVIEW",
+   "contact_boundaries_failing": [
+    {
+     "animation_id": "short_pass",
+     "edge": "acquire",
+     "side": "far",
+     "boundary_s": 0.11,
+     "measured_point": "ankle (foot_far start)",
+     "f11_snap_px": 6.44,
+     "f11_median_step_px": 0.545,
+     "f11_threshold_px": 3.0,
+     "f11_fail": true,
+     "convergence": {
+      "1/240": {
+       "max_step_px": 16.472,
+       "median_step_px": 5.424
+      },
+      "1/960": {
+       "max_step_px": 4.314,
+       "median_step_px": 0.018
+      },
+      "1/3840": {
+       "max_step_px": 1.09,
+       "median_step_px": 0.004
+      }
+     },
+     "jump": {
+      "segment_s": [
+       0.095834,
+       0.1
+      ],
+      "segment_len_s": 0.004166,
+      "ankle_displacement_px": 17.063,
+      "segment_speed_px_s": 4095.7,
+      "neighbour_speed_px_s": 3250.6,
+      "speed_ratio": 1.26,
+      "left_limit_ankle": [
+       -20.98,
+       -133.32
+      ],
+      "right_limit_ankle": [
+       -8.35,
+       -121.85
+      ],
+      "raw_fk_ankle": [
+       [
+        -19.72,
+        -124.57
+       ],
+       [
+        -7.65,
+        -118.14
+       ]
+      ],
+      "raw_fk_displacement_px": 13.674,
+      "root_final": [
+       [
+        1.3003,
+        4.8929
+       ],
+       [
+        1.5491,
+        5.324
+       ]
+      ],
+      "root_authored": [
+       [
+        1.3002948661946478,
+        4.893001730469218
+       ],
+       [
+        1.54914,
+        5.32402
+       ]
+      ],
+      "root_final_delta_px": 0.498,
+      "root_authored_delta_px": 0.498,
+      "leg_rotation_delta_deg": {
+       "thigh_far": 3.214,
+       "shin_far": -9.297,
+       "foot_far": 0.472
+      },
+      "lock_weight": [
+       0.0,
+       0.0
+      ],
+      "causes": [
+       "A_RAW_AUTHORED_POSE_DISCONTINUITY"
+      ]
+     }
+    },
+    {
+     "animation_id": "short_pass",
+     "edge": "release",
+     "side": "far",
+     "boundary_s": 0.033,
+     "measured_point": "ankle (foot_far start)",
+     "f11_snap_px": 9.881,
+     "f11_median_step_px": 1.402,
+     "f11_threshold_px": 3.506,
+     "f11_fail": true,
+     "convergence": {
+      "1/240": {
+       "max_step_px": 19.938,
+       "median_step_px": 9.517
+      },
+      "1/960": {
+       "max_step_px": 5.236,
+       "median_step_px": 1.819
+      },
+      "1/3840": {
+       "max_step_px": 1.317,
+       "median_step_px": 0.094
+      }
+     },
+     "jump": {
+      "segment_s": [
+       0.041667,
+       0.045833
+      ],
+      "segment_len_s": 0.004166,
+      "ankle_displacement_px": 20.698,
+      "segment_speed_px_s": 4968.3,
+      "neighbour_speed_px_s": 336.0,
+      "speed_ratio": 14.79,
+      "left_limit_ankle": [
+       19.85,
+       -119.68
+      ],
+      "right_limit_ankle": [
+       2.61,
+       -131.15
+      ],
+      "raw_fk_ankle": [
+       [
+        -42.42,
+        -136.13
+       ],
+       [
+        -49.35,
+        -142.16
+       ]
+      ],
+      "raw_fk_displacement_px": 9.188,
+      "root_final": [
+       [
+        0.0,
+        0.9289
+       ],
+       [
+        0.0,
+        1.1007
+       ]
+      ],
+      "root_authored": [
+       [
+        0.0,
+        0.92887
+       ],
+       [
+        0.0,
+        1.1007043765750628
+       ]
+      ],
+      "root_final_delta_px": 0.172,
+      "root_authored_delta_px": 0.172,
+      "leg_rotation_delta_deg": {
+       "thigh_far": -2.666,
+       "shin_far": 10.153,
+       "foot_far": -1.652
+      },
+      "lock_weight": [
+       0.0,
+       0.0
+      ],
+      "causes": [
+       "B_IK_TARGET_OR_BRANCH_DISCONTINUITY"
+      ]
+     }
+    }
+   ],
+   "loop": null
+  },
+  "normal_shot": {
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.2 (shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ],
+   "ground": {
+    "max_penetration_px": 0.016,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.0,
+    "foot_slide_world_px": 4.109,
+    "worst": {
+     "px": 0.016,
+     "t": 0.693333333,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "visual": "NEEDS_REVIEW",
+   "contact_boundaries_failing": [],
+   "loop": null
+  }
+ },
+ "gate": "golden gate (spec 32): NOT passed - see reasons; the remaining clips were refined with the SAME general solver (no per-clip template copied from an unvalidated clip); visual acceptance is the owner's"
+}

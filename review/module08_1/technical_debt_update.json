@@ -1,0 +1,39 @@
+{
+ "module": "08.1",
+ "changes": {
+  "TD-28": {
+   "status": "PARTIALLY_RESOLVED",
+   "evidence": "ground penetration <= 2 px kept (R24); transitions still have excess steps / root pop (R21, R23 FAIL)"
+  },
+  "TD-29": {
+   "status": "RESOLVED_PENDING_ACCEPTANCE",
+   "evidence": "kick_probe_v3: support lock 2.0 px (Module 08 3.0), slide 0.14 px, 0 LIMIT / UNREACHABLE"
+  },
+  "TD-31": {
+   "status": "OPEN",
+   "evidence": "library gate: {'VALIDATED': 1, 'NEEDS_REVIEW': 29, 'REJECTED': 0}"
+  },
+  "TD-32": {
+   "status": "PARTIALLY_RESOLVED",
+   "evidence": "reconstruction visibility + texture exposure integrated (diagnostic pass); 2 fixtures (elbow -175, spine -60) still missed"
+  },
+  "TD-33": {
+   "status": "RESOLVED_PENDING_ACCEPTANCE",
+   "evidence": "gk_recover supporting clip + dive_recovery / recovery_to_ready profiles (R39 PASS); owner visual review"
+  },
+  "TD-34": {
+   "status": "PARTIALLY_RESOLVED",
+   "evidence": null
+  }
+ },
+ "unchanged_open": [
+  "TD-10",
+  "TD-17",
+  "TD-22",
+  "TD-24",
+  "TD-25",
+  "TD-26",
+  "TD-27",
+  "TD-30"
+ ]
+}

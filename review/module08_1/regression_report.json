@@ -1,0 +1,32 @@
+{
+ "accepted_rig": {
+  "files_checked": 47,
+  "changed": [],
+  "missing": [],
+  "status": "PASS",
+  "manifest": "tests/animation/baseline/accepted_rig_manifest.json",
+  "accepted_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454"
+ },
+ "rest_pose": {
+  "reference": "tests/deformation_refine/results/rest_render/rest__v13__tex.png",
+  "comparisons": {
+   "rest_static": {
+    "changed_px_vs_06_2": 0,
+    "max_channel_diff": 0
+   },
+   "rest_idle_t0": {
+    "changed_px_vs_06_2": 0,
+    "max_channel_diff": 0
+   }
+  },
+  "status": "PASS"
+ },
+ "isolated_module_03_1_to_06_2": null,
+ "module07_suite_rerun": null,
+ "historical_states": {
+  "module05_1_C07": "ACCEPTED_WITH_TOLERANCE",
+  "module06_2": "ACCEPTED_WITH_CONDITIONS",
+  "module07": "ACCEPTED_WITH_CONDITIONS",
+  "module08": "NEEDS_ANIMATION_REFINEMENT"
+ }
+}

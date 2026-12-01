@@ -87,3 +87,12 @@ annotated tag `module-<id>-accepted` after acceptance, rollback with `git checko
 | 06.2 | ACCEPTED_WITH_CONDITIONS by the owner (not PASS; merged to `main`, see `review/module06_2/USER_ACCEPTANCE.md`) | `review/module06_2/module06_2_report.md`, `docs/modules/06.2/` |
 | 07 | ACCEPTED_WITH_CONDITIONS by the owner (merged to `main`, see `review/module07/USER_ACCEPTANCE.md`) | `review/module07/module07_report.md`, `docs/modules/07/` |
 | 08 | implemented on branch `module/08`, awaiting owner review (NOT approved, not merged) | `review/module08/module08_report.md`, `docs/modules/08/` |
+
+## Module 08.1 - Football Motion Refinement & Contact Continuity (candidate, chua nghiem thu)
+
+* Thu vien v2 (versioned): `assets/animations/football_v2/` (clip canonical + `motion_specifications_v2.json`), runtime
+  `assets/animations/runtime/football_v2/`, registry `assets/animations/registry/football_animation_registry_v2.json` (30 clip chinh + 1 supporting
+  `gk_recover`). Module 08 (v1) giu nguyen; Godot doc v2 mac dinh, `--football-registry=v1` de so sanh.
+* Solver tiep xuc v2: `docs/animation/CONTACT_CONTINUITY_V2.md`. Validator v2: `docs/animation/ANIMATION_VALIDATION_GUIDE.md`.
+* Chay kiem chung: `./run_module08_1_verification.sh --all` (hoac `--audit --contact --library --visual --tests --regression --benchmark --render --package`).
+* Bao cao: `review/module08_1/module08_1_report.md`, tieu chi: `review/module08_1/acceptance_report.json`.
