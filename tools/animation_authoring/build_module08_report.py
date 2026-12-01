@@ -161,8 +161,12 @@ def main():
         "fails": [t["id"] for t in m7.get("tests", []) + m7py.get("tests", []) if t["status"] == "FAIL"]},
         "isolated_module_03_1_to_06_2": iso, "character_depth_sorter": tests.get("F51"), "independent_states": tests.get("F49"),
         "runtime_resource_compatibility": {"module07_probes_export": "re-validated by the Module 07 suite (E39/E41)", "football": tests.get("F26")},
-        "status": "PASS" if rig_i.get("status") == "PASS" and rest.get("status") == "PASS" and not [t for t in m7.get("tests", []) if t["status"] == "FAIL"]
-        and (iso or {}).get("status") == "PASS" else ("NOT_RUN" if iso is None else "FAIL")})
+        "module06_2_godot_tests_main_tree": {"mesh_v1_3": jl(ROOT / "tests/deformation_refine/results_06_2/mesh_tests_v1_3/godot_mesh_test_results.json", {}).get("fails"),
+                                             "refine_v1_3": jl(ROOT / "tests/deformation_refine/results_06_2/godot_refine_tests_v1_3.json", {}).get("fail_count")},
+        "status": ("PASS_WITH_NOTES" if (iso or {}).get("chain_status", "").startswith("FAIL") else "PASS") if rig_i.get("status") == "PASS" and rest.get("status") == "PASS"
+        and not [t for t in m7.get("tests", []) if t["status"] == "FAIL"] and (iso or {}).get("status") == "PASS" else ("NOT_RUN" if iso is None else "FAIL"),
+        "notes": "isolation PASS (no runner output leaked into the main tree); the old chain itself fails inside a clean worktree for environment reasons (TD-34); "
+                 "06.2 Godot mesh / refine tests re-run in the main tree: fails listed above"})
     # ---- benchmark
     def run(b, n, s):
         return next((r for r in b.get("runs", []) if r["instances"] == n and r["scenario"] == s), {})
@@ -233,9 +237,12 @@ def main():
                   "issue": "3/4-right rig only: sliding tackle and goalkeeper dive rotate the whole visual root (no side / back view); the dive ends lying with no get-up clip",
                   "evidence": {"clips": ["sliding_tackle", "gk_dive"]}, "proposal": "dedicated view sprites / get-up clip in a later module",
                   "status": "OPEN", "history": [{"module": "08", "status": "OPEN", "note": "limitation documented"}]})
-    if iso is None or iso.get("status") != "PASS":
-        newtd.append({"id": "TD-34", "area": "regression_runner", "module_to_resolve": "08", "severity": "low",
-                      "issue": "isolated regression not completed in this run", "status": "OPEN", "history": [{"module": "08", "status": "OPEN", "note": ""}]})
+    if iso is None or iso.get("chain_status", "").startswith("FAIL"):
+        newtd.append({"id": "TD-34", "area": "regression_runner_relocatability", "module_to_resolve": "08.x / tooling", "severity": "low",
+                      "issue": "the Module 03.1-06.2 runners write absolute texture paths into mesh_definition*.json and read untracked result folders; "
+                               "in a clean worktree their verify steps fail although nothing changed (isolation itself works: no output leaks into the main tree)",
+                      "evidence": {"report": "tests/animation/results/regression_isolation_08.json"}, "proposal": "relative paths + tracked baselines in the old runners",
+                      "status": "OPEN", "history": [{"module": "08", "status": "OPEN", "note": (iso or {}).get("chain_status_reason", "isolated run missing")[:300]}]})
     for t in newtd:
         if t["id"] not in byid:
             td.append(t)

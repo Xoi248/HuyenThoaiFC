@@ -245,8 +245,10 @@ def main():
         bl is not None and all(r.get("export") == "PASS" and r.get("evaluate") == "PASS" and r.get("validate") != "REJECTED" for r in bl["results"]),
         {r["clip"].split("/")[-1]: {k: r.get(k) for k in ("validate", "evaluate", "export")} for r in (bl or {}).get("results", [])})
     iso = jl(RES / "regression_isolation_08.json")
-    rec("F58", "regression runner isolation: old runners executed in a temporary git worktree; working-tree accepted assets byte-identical before / after",
-        "NOT_TESTED" if iso is None else iso.get("status") == "PASS", iso and {k: iso.get(k) for k in ("status", "worktree", "changed_in_repo", "generated_in_worktree")})
+    rec("F58", "regression runner isolation: old runners (03.1-06.2 chain) executed in a temporary git worktree; none of the files they regenerate "
+        "appears changed in the working tree; accepted rig verifies",
+        "NOT_TESTED" if iso is None else iso.get("status") == "PASS",
+        iso and {k: iso.get(k) for k in ("status", "worktree", "runner_outputs_leaked_into_repo", "generated_in_worktree", "changed_in_repo_by_author_during_run", "runner_steps")})
     snap = jl(ROOT / "tests/animation/baseline/module08_start_rig_snapshot.json")
     ok59 = snap is not None and all(hashlib.sha256((ROOT / f["path"]).read_bytes()).hexdigest() == f["sha256"] for f in snap.get("files", []))
     rec("F59", f"accepted assets integrity: {len((snap or {}).get('files', []))} files of the Module 08 start snapshot unchanged", ok59)
