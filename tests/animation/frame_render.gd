@@ -71,6 +71,24 @@ func _run() -> void:
 			c.position = Vector2(float(cd["x"]), float(cd["y"]))
 			if cd.has("modulate"):
 				c.modulate = Color(float(cd["modulate"][0]), float(cd["modulate"][1]), float(cd["modulate"][2]))
+			if cd.has("diag_textures"):           # Module 08.1: diagnostic texture pass (production files untouched): every Polygon2D /
+				# Sprite2D whose texture resource_path is a key gets the diagnostic image (same size, same UVs) for this render only
+				var dmap: Dictionary = cd["diag_textures"]
+				for n: Node in c.find_children("*", "", true, false):
+					var tex: Texture2D = null
+					if n is Polygon2D:
+						tex = (n as Polygon2D).texture
+					elif n is Sprite2D:
+						tex = (n as Sprite2D).texture
+					var key := tex.resource_path.get_file() if tex != null else ""
+					if tex != null and dmap.has(key):
+						var img := Image.load_from_file(String(dmap[key]))
+						var it := ImageTexture.create_from_image(img)
+						if n is Polygon2D:
+							(n as Polygon2D).texture = it
+						else:
+							(n as Sprite2D).texture = it
+						(n as CanvasItem).texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			if cd.has("visible_parts"):           # Module 08E: render only the joined parts of a joint (Module 06 seam-gap method)
 				var keep: Array = cd["visible_parts"]
 				for n: Node in c.find_children("*", "", true, false):
