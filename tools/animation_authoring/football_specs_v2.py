@@ -75,8 +75,17 @@ def supporting_specs() -> list:
     ready = next(x for x in FS.specs() + FS.p1_specs() if x["motion_id"] == "gk_ready")
     end = sorted(dive["keys"], key=lambda k: k["t"])[-1]
     start = sorted(ready["keys"], key=lambda k: k["t"])[0]
+    end_pose, end_root = dict(end["pose"]), list(end["root"])
+    baked = ROOT / "assets/animations/football_v2/goalkeeper/gk_dive.json"
+    if baked.exists():          # the BAKED gk_dive end pose (solver v2 may raise the root / move the legs): no step at dive -> recover
+        import anim_core as A
+        rig = A.Rig()
+        c = A.load(baked)
+        ev = A.evaluate(c, c["duration_seconds"])
+        end_pose = {b: round(rig.raw_to_anat(b, v) if b != "root" else v, 4) for b, v in ev["rotation_delta_degrees"].items()}
+        end_root = [round(x, 4) for x in ev["position_delta_px"].get("root", end_root)]
     keys = [
-        {"t": 0.0, "pose": dict(end["pose"]), "root": list(end["root"])},                                   # exactly the gk_dive end pose
+        {"t": 0.0, "pose": end_pose, "root": end_root},                                                     # exactly the (baked) gk_dive end pose
         {"t": 0.3, "pose": {"thigh_near": 28, "shin_near": 90, "foot_near": 6, "thigh_far": 30, "shin_far": 96, "foot_far": 6, "pelvis": 10,
                             "spine": 14, "chest": 8, "head": 2, "upper_arm_near": 30, "upper_arm_far": 12, "forearm_near": 58, "forearm_far": 80,
                             "root": 52}, "root": [30, 70]},                                                # roll onto the knees, near arm pushes

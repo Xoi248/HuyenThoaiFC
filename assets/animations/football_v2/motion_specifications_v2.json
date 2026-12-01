@@ -7706,25 +7706,30 @@
     {
      "t": 0.0,
      "pose": {
-      "thigh_near": 10,
-      "shin_near": 40,
-      "foot_near": 0,
-      "thigh_far": 22,
-      "shin_far": 60,
-      "foot_far": 0,
-      "pelvis": 6,
-      "spine": 8,
-      "chest": 6,
-      "head": 8,
-      "upper_arm_near": 6,
-      "upper_arm_far": 10,
-      "forearm_near": 88,
-      "forearm_far": 86,
-      "root": 80
+      "root": 80.0,
+      "pelvis": 6.0,
+      "spine": 8.0,
+      "chest": 6.0,
+      "neck": 2.0,
+      "head": 8.0,
+      "shoulder_near": 0.0,
+      "upper_arm_near": 6.0,
+      "forearm_near": 88.0,
+      "hand_near": 10.0,
+      "shoulder_far": -0.0,
+      "upper_arm_far": 10.0,
+      "forearm_far": 86.0,
+      "hand_far": 10.0,
+      "thigh_near": 10.0,
+      "shin_near": 40.0,
+      "foot_near": -0.0,
+      "thigh_far": 22.0,
+      "shin_far": 60.0,
+      "foot_far": -0.0
      },
      "root": [
-      40,
-      60
+      40.0,
+      -27.8669
      ]
     },
     {

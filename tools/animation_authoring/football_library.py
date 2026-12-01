@@ -120,7 +120,7 @@ def build_one(spec: dict) -> dict:
     A.save(clip, p)
     v = A.validate(clip, rig, 4)
     vs = (clip["metadata"].get("locomotion") or {}).get("virtual_speed_px_s", 0.0)
-    g = C.measure(clip, rig, 4, vs)
+    g = C.measure(clip, rig, 4, vs, None, float(clip["metadata"].get("virtual_accel_px_s2", 0.0) or 0.0))
     rep = {"animation_id": spec["motion_id"], "clip": str(p.relative_to(ROOT)), "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
            "python_validation": {"status": v["status"], "errors": v["errors"], "warnings": v["warnings"], "samples": v["samples"]},
            "ground": {k: g[k] for k in g if k != "timeline"}, "ground_timeline": g["timeline"], "solver": clip["metadata"]["solver"]}

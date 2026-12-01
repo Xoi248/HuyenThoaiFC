@@ -20,6 +20,23 @@ ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "tests/animation/results"
 FB = RES / "football"
 REG = ROOT / "assets/animations/registry/football_animation_registry.json"
+V2 = __import__("os").environ.get("FOOTBALL_LIB_VERSION") == "2"      # Module 08.1 candidate: versioned paths + contact / loop continuity gate
+VIS_PATH = RES / "visual/visual_validation.json"
+RT_PATH = RES / "football_godot_tests.json"
+OUT_PATH = ROOT / "review/module08/per_clip_metrics.json"
+CONT = {}
+if V2:
+    FB = RES / "football_v2"
+    REG = ROOT / "assets/animations/registry/football_animation_registry_v2.json"
+    VIS_PATH = RES / "visual_v2/visual_validation_v2.json"
+    RT_PATH = RES / "m081/football_godot_tests_v2.json"
+    OUT_PATH = ROOT / "review/module08_1/per_clip_metrics.json"
+    _c = ROOT / "review/module08_1/audit/contact_candidate_v2.json"
+    _l = ROOT / "review/module08_1/audit/loop_candidate_v2.json"
+    if _c.exists():
+        for r_ in json.loads(_c.read_text())["boundaries"]:
+            CONT.setdefault(r_["animation_id"], []).append(r_)
+    LOOPS = json.loads(_l.read_text()) if _l.exists() else {}
 TH = {"pen": 2.0, "lock": 5.0, "slide": 5.0}
 
 
@@ -28,11 +45,12 @@ def jl(p):
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def gate(aid: str, entry: dict, vis: dict, rt: dict) -> dict:
-    py = jl(FB / f"{aid}.python.json") or {}
-    gv = jl(FB / f"{aid}.godot_validation.json")
-    ex = jl(FB / f"{aid}.export.json")
-    ev = jl(FB / f"{aid}.evaluate.json")
+def gate(aid: str, entry: dict, vis: dict, rt: dict, fb: Path | None = None) -> dict:
+    fb = fb or FB          # carried-over clips keep their Module 08 evidence (same bytes)
+    py = jl(fb / f"{aid}.python.json") or {}
+    gv = jl(fb / f"{aid}.godot_validation.json")
+    ex = jl(fb / f"{aid}.export.json")
+    ev = jl(fb / f"{aid}.evaluate.json")
     reasons, rej = [], []
     pyv = py.get("python_validation", {})
     if pyv.get("status") == "REJECTED":
@@ -75,6 +93,15 @@ def gate(aid: str, entry: dict, vis: dict, rt: dict) -> dict:
         reasons.append(f"planted foot lock error {lock:.2f} px")
     if slide > TH["slide"]:
         reasons.append(f"planted foot world slide {slide:.2f} px")
+    if V2:          # Module 08.1: the F11 / F12 contact-continuity criterion and the F27 loop criterion are part of the per-clip gate
+        bad = [r_ for r_ in CONT.get(aid, []) if r_["f11_fail"]]
+        if not CONT:
+            reasons.append("contact continuity audit missing")
+        for r_ in bad:
+            reasons.append(f"contact {r_['edge']} {r_['side']} t={r_['boundary_s']}: step change {r_['f11_snap_px']} px > {r_['f11_threshold_px']} px (F11/F12 rule)")
+        lp = LOOPS.get(aid)
+        if lp and not lp["f27_pass"]:
+            reasons.append(f"loop seam velocity {lp['seam']['1/30']['seam_max_velocity_jump_deg_s']} deg/s > 360 (F27 rule)")
     vv = (vis or {}).get(aid)
     vstat = vv["status"] if vv else "NOT_RUN"
     if vv is None:
@@ -110,19 +137,24 @@ def gate(aid: str, entry: dict, vis: dict, rt: dict) -> dict:
 
 def main():
     reg = json.loads(REG.read_text())
-    visd = jl(RES / "visual/visual_validation.json") or {}
+    visd = jl(VIS_PATH) or {}
     vis = visd.get("clips", {})
-    rtd = jl(RES / "football_godot_tests.json") or {}
+    rtd = jl(RT_PATH) or {}
     rt = (rtd.get("extra") or {}).get("runtime_penetration_60hz", {})
     rows = []
-    for e in reg["animations"]:
-        r = gate(e["animation_id"], e, vis, rt)
+    for e in reg["animations"] + reg.get("supporting", []):
+        fb = RES / "football" if e.get("carried_over_from") else FB
+        r = gate(e["animation_id"], e, vis, rt, fb)
+        if e.get("supporting_for"):
+            r["supporting_for"] = e["supporting_for"]
+        if e.get("carried_over_from"):
+            r["carried_over_from"] = e["carried_over_from"]
         (FB / f"{e['animation_id']}.final.json").write_text(json.dumps(r, indent=1) + "\n")
         rows.append(r)
     counts = {}
     for r in rows:
         counts[r["final_status"]] = counts.get(r["final_status"], 0) + 1
-    out = ROOT / "review/module08/per_clip_metrics.json"
+    out = OUT_PATH
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"thresholds": TH, "counts": counts, "clips": rows}, indent=1) + "\n")
     for r in rows:
