@@ -35,6 +35,7 @@ import anim_core as A  # noqa: E402
 import contacts as C  # noqa: E402
 
 GENERATOR = "motion.py v1 (Module 08)"
+GENERATOR_V2 = "motion.py v2 + contact_v2.py (Module 08.1)"
 LEG = {"near": ("thigh_near", "shin_near", "foot_near"), "far": ("thigh_far", "shin_far", "foot_far")}
 BALL_DEF = ROOT / "assets/animations/rig/ball_contact_definition.json"
 
@@ -90,6 +91,118 @@ def authored_clip(spec: dict, rig: A.Rig) -> dict:
                 for tt in (0.0, d):
                     if not any(abs(k["time_seconds"] - tt) < 1e-9 for k in ks):
                         A.set_key(clip, b, tt, v, ty, k0.get("interpolation", "linear"))
+    return clip
+
+
+def _pchip_tangents(ts, vs, period=None):
+    """monotone cubic (Fritsch-Carlson) tangents; periodic when `period` is given (loop clips: the curve wraps, no seam key-stop)"""
+    n = len(ts)
+    if n < 2:
+        return [0.0] * n
+    if period is not None:
+        T = list(ts) + [ts[0] + period]
+        V = list(vs) + [vs[0]]
+        sec = [(V[i + 1] - V[i]) / max(T[i + 1] - T[i], 1e-9) for i in range(n)]       # sec[i]: key i -> i+1 (wrapping)
+        prev = [sec[i - 1] for i in range(n)]
+        nxt = sec
+    else:
+        sec = [(vs[i + 1] - vs[i]) / max(ts[i + 1] - ts[i], 1e-9) for i in range(n - 1)]
+        prev = [0.0] + sec
+        nxt = sec + [0.0]
+    out = []
+    for i in range(n):
+        a, b = prev[i], nxt[i]
+        if a * b <= 0.0:
+            out.append(0.0)                              # local extremum (or end of a once-clip): zero velocity, no overshoot
+        else:
+            if period is not None:
+                h0 = (ts[i] - ts[i - 1]) % period or period
+                h1 = ((ts[(i + 1) % n] - ts[i]) % period) or period
+            else:
+                h0 = ts[i] - ts[i - 1] if i > 0 else 1.0
+                h1 = ts[i + 1] - ts[i] if i < n - 1 else 1.0
+            w1, w2 = 2 * h1 + h0, h1 + 2 * h0
+            out.append((w1 + w2) / (w1 / a + w2 / b))     # weighted harmonic mean (monotone, C1)
+    return out
+
+
+def _hermite(v0, v1, m0, m1, h, u):
+    u2, u3 = u * u, u * u * u
+    return (2 * u3 - 3 * u2 + 1) * v0 + (u3 - 2 * u2 + u) * h * m0 + (-2 * u3 + 3 * u2) * v1 + (u3 - u2) * h * m1
+
+
+def authored_clip_v2(spec: dict, rig: A.Rig) -> dict:
+    """Module 08.1 authoring interpolation: spec keys -> monotone cubic Hermite (PCHIP) curves, periodic for loops, baked to linear keys at
+    spec.bake_authored_fps (default 120 Hz). Module 08 'smooth' keys were per-segment smoothstep = ZERO velocity at EVERY key (the body
+    stopped at each authored key, and at the loop seam key added by cyclic closure). 'linear' / 'step' segments keep their meaning
+    (contact keys with interp=linear stay linear). No overshoot: PCHIP is monotone between keys and values are clamped to the bone's
+    production range."""
+    d = float(spec["duration_seconds"])
+    loop = bool(spec.get("loop", False))
+    fps_b = int(spec.get("bake_authored_fps", 120))
+    clip = A.new_clip(spec["motion_id"], d, int(spec.get("fps", 30)), loop, spec.get("display_name"), spec.get("category", "action"), rig)
+    interp = spec.get("interpolation", "smooth")
+    tracks = {}
+    for k in sorted(spec["keys"], key=lambda k: k["t"]):
+        tn = float(k["t"]) % 1.0 if loop else float(k["t"])
+        ip = k.get("interp", interp)
+        for b, v in k.get("pose", {}).items():
+            tracks.setdefault((b, "rotation_delta_degrees", 0), {})[round(tn * d, 6)] = (rig.anat_to_raw(b, float(v)) if b != "root" else float(v), ip)
+        r = k.get("root")
+        if r is not None:
+            for ax in (0, 1):
+                tracks.setdefault(("root", "position_delta_px", ax), {})[round(tn * d, 6)] = (float(r[ax]), ip)
+    times = sorted({round(i / fps_b, 6) for i in range(int(math.floor(d * fps_b + 1e-9)) + 1)} | {round(d, 6)})
+    baked = {}
+    for (b, ty, ax), kv in tracks.items():
+        if loop and d in kv and 0.0 in kv:
+            kv.pop(d)
+        ts = sorted(kv)
+        vs = [kv[t][0] for t in ts]
+        ips = [kv[t][1] for t in ts]
+        m = _pchip_tangents(ts, vs, d if loop and len(ts) > 1 else None)
+        lim = rig.limits.get(b, {}).get("soft_deg") if ty == "rotation_delta_degrees" else None
+        out = []
+        for t in times:
+            if len(ts) == 1:
+                out.append(vs[0])
+                continue
+            if loop:
+                i = max([j for j in range(len(ts)) if ts[j] <= t + 1e-9] or [len(ts) - 1])
+                j = (i + 1) % len(ts)
+                t0 = ts[i] if ts[i] <= t + 1e-9 else ts[i] - d
+                h = (ts[j] - ts[i]) % d or d
+            else:
+                if t <= ts[0]:
+                    out.append(vs[0]); continue
+                if t >= ts[-1]:
+                    out.append(vs[-1]); continue
+                i = max(j for j in range(len(ts)) if ts[j] <= t + 1e-9)
+                j = i + 1
+                t0, h = ts[i], ts[j] - ts[i]
+            u = min(max((t - t0) / h, 0.0), 1.0) if h > 0 else 0.0
+            if ips[i] == "step":
+                val = vs[i]
+            elif ips[i] == "linear":
+                val = vs[i] + (vs[j] - vs[i]) * u
+            else:
+                val = _hermite(vs[i], vs[j], m[i], m[j], h, u)
+            if lim:
+                val = min(max(val, min(lim[0], min(vs))), max(lim[1], max(vs)))     # never beyond the range the keys themselves use
+            out.append(val)
+        baked[(b, ty, ax)] = out
+    for (b, ty, ax), out in baked.items():
+        if ty == "position_delta_px":
+            if ax == 1:
+                xs = baked.get((b, ty, 0), [0.0] * len(times))
+                clip["tracks"].setdefault(b, {})[ty] = [{"time_seconds": t, "value": [round(xs[i], 5), round(out[i], 5)], "interpolation": "linear"} for i, t in enumerate(times)]
+            continue
+        clip["tracks"].setdefault(b, {})[ty] = [{"time_seconds": t, "value": round(out[i], 5), "interpolation": "linear"} for i, t in enumerate(times)]
+    if loop:
+        for b, tr in clip["tracks"].items():
+            for ty, ks in tr.items():
+                ks[-1]["value"] = copy.deepcopy(ks[0]["value"])
+    clip["metadata"]["authoring_interpolation"] = {"method": "PCHIP (monotone cubic Hermite)" + (", periodic" if loop else ""), "bake_fps": fps_b}
     return clip
 
 
@@ -223,7 +336,7 @@ def _solve_side(rig, side, rot, pos, target, foot_tilt=0.0, ref=None, deep=True,
     return upd, err, st
 
 
-def foot_lock(clip: dict, spec: dict, rig: A.Rig) -> dict:
+def foot_lock(clip: dict, spec: dict, rig: A.Rig, refine: bool = True) -> dict:
     d = clip["duration_seconds"]
     loop = clip["loop_mode"] == "loop"
     sv = spec.get("solver", {})
@@ -427,7 +540,7 @@ def foot_lock(clip: dict, spec: dict, rig: A.Rig) -> dict:
     # adaptive refinement: linear interpolation between baked samples can dip a fast foot below its ground line between keys.
     # Probe each key interval at 1/4, 1/2, 3/4; where a foot penetrates > 0.25 px, solve that time exactly and insert it (<= 4 passes).
     log["refined_samples"] = 0
-    for _ in range(4):
+    for _ in range(4 if refine else 0):
         ts = sorted(samples)
         add = []
         for a, b in zip(ts, ts[1:]):
@@ -465,7 +578,20 @@ def generate_clip(spec: dict, rig: A.Rig | None = None) -> dict:
     orig = spec
     d = float(spec["duration_seconds"])
     loop = bool(spec.get("loop", False))
-    clip = authored_clip(spec, rig)
+    edge_fit = None
+    if int(spec.get("solver", {}).get("version", 1)) >= 2 and spec.get("solver", {}).get("edge_key_fit") and not loop:
+        import contact_v2
+        if spec.get("virtual_accel_px_s2") == "auto":     # constant body acceleration that brings the planted foot to its authored push-off
+            c0 = max([c for c in spec["contacts"] if c.get("type", "PLANTED") == "PLANTED"], key=lambda c: c["to"] - c["from"])
+            rc = authored_clip_v2(spec, rig)
+            rot0, pos0 = _eval(rc, c0["from"] * d)
+            rot1, pos1 = _eval(rc, c0["to"] * d)
+            x_a = A.Rig.joint_positions(rig, rot0, pos0)[LEG[c0["side"]][2]]["start"][0] if c0.get("anchor") != "rest" else rig.joint_positions({})[LEG[c0["side"]][2]]["start"][0]
+            x_b = rig.joint_positions(rot1, pos1)[LEG[c0["side"]][2]]["start"][0]
+            t0_, t1_ = c0["from"] * d, c0["to"] * d
+            spec = dict(spec, virtual_accel_px_s2=round(max(0.0, 2.0 * (x_a - x_b) / max(t1_ * t1_ - t0_ * t0_, 1e-6)), 3))
+        spec, edge_fit = contact_v2.fit_edge_keys(spec, rig)
+    clip = authored_clip_v2(spec, rig) if int(spec.get("solver", {}).get("version", 1)) >= 2 else authored_clip(spec, rig)
     if spec.get("virtual_speed_px_s") == "auto":        # stride implied by the authored stance poses of the first PLANTED near contact
         c = next(c for c in spec["contacts"] if c["side"] == "near" and c.get("type", "PLANTED") == "PLANTED")
         x = []
@@ -474,7 +600,14 @@ def generate_clip(spec: dict, rig: A.Rig | None = None) -> dict:
             x.append(rig.joint_positions(rot, pos)["foot_near"]["start"][0])
         span = ((c["to"] - c["from"]) % 1.0 or 1.0) * d
         spec = dict(spec, virtual_speed_px_s=round(max(0.0, (x[0] - x[1]) / span), 3))
-    solver = foot_lock(clip, spec, rig) if spec.get("solver", {}).get("enabled", True) else {"disabled": True}
+    sver = int(spec.get("solver", {}).get("version", 1))
+    if not spec.get("solver", {}).get("enabled", True):
+        solver = {"disabled": True}
+    elif sver >= 2:                                    # Module 08.1 contact-continuity solver (contact_v2.py)
+        import contact_v2
+        solver = contact_v2.foot_lock_v2(clip, spec, rig)
+    else:
+        solver = foot_lock(clip, spec, rig)
     # ---- events
     ev_ids = []
     def add(eid, tn, bone=None, payload=None):
@@ -503,7 +636,7 @@ def generate_clip(spec: dict, rig: A.Rig | None = None) -> dict:
         add("animation_finished", 1.0, None, {"action_id": spec.get("action_id", spec["motion_id"])})
     # ---- metadata
     md = clip["metadata"]
-    md["generator"] = GENERATOR
+    md["generator"] = GENERATOR if sver < 2 else GENERATOR_V2
     md["spec_id"] = spec["motion_id"]
     md["spec_sha256"] = spec_hash(orig)
     md["motion_type"] = spec.get("motion_type")
@@ -532,6 +665,10 @@ def generate_clip(spec: dict, rig: A.Rig | None = None) -> dict:
         b["contact_position"] = socket_world(rig, clip, tb, b["socket"])
         md["ball_contact"] = b
     md["solver"] = solver
+    if edge_fit is not None:
+        md["edge_key_fit"] = edge_fit
+    if spec.get("virtual_accel_px_s2"):
+        md["virtual_accel_px_s2"] = spec["virtual_accel_px_s2"]
     md["transition_profile"] = spec.get("transition_profile")
     md["supported_directions"] = ["right_3_4", "mirrored_left_3_4 (preview, horizontal flip)"]
     md["recommended_speed_range"] = spec.get("speed_range", [0.8, 1.25])

@@ -34,12 +34,12 @@ def other(side: str) -> str:
 # ----------------------------------------------------------------------------------------------------------- locomotion
 def gait(motion_id, duration, *, tf, tb, shin_contact, shin_stance, shin_toeoff, shin_heel, shin_drive, drive_thigh, contact,
          spine, chest, pelvis, head, arm_amp, arm_bias, forearm, forearm_amp, bounce_down, bounce_up, shoulder=0.0, double_support=False, crouch=0.0,
-         speed="auto", category="locomotion", display=None, priority="P0", extra_events=None, ball=None, hand_extra=None, dribble=None):
+         speed="auto", category="locomotion", display=None, priority="P0", extra_events=None, ball=None, hand_extra=None, dribble=None, swing_peak=None):
     """bipedal cycle: near foot strikes at 0.0, far foot at 0.5. Stance (PLANTED, locked by the solver) lasts `contact` of the cycle."""
     keys = []
     def leg(side, off):
         pts = [(0.0, tf, shin_contact, 8.0), (contact * 0.45, (tf + tb) * 0.45, shin_stance, None), (contact, tb, shin_toeoff, -12.0),
-               (contact + (0.5 - contact) * 0.55 + 0.1, tb * 0.35, shin_heel, -18.0), (0.78, drive_thigh, shin_drive, -4.0), (0.93, tf * 0.98, shin_contact + 10, 6.0)]
+               (contact + (0.5 - contact) * 0.55 + 0.1 if swing_peak is None else swing_peak, tb * 0.35, shin_heel, -18.0), (0.78, drive_thigh, shin_drive, -4.0), (0.93, tf * 0.98, shin_contact + 10, 6.0)]
         for t, th, sh, ft in pts:
             keys.append({"t": round((t + off) % 1.0, 4), "pose": side_pose(side, th, sh, ft)})
     leg("near", 0.0)
