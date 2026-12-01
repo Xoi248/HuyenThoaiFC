@@ -385,9 +385,18 @@ def foot_lock_v2(clip: dict, spec: dict, rig: A.Rig) -> dict:
                     st_.append((e, {b: u[b] for b in LEG[c["side"]]}, err, reach))
                 grid.append(st_)
 
+            ank_rng = (sv.get("ankle_comfort") or {}).get(c["side"])      # Module 08.2 Golden opt-in (absent for every other clip)
+            ank_w = float(sv.get("ankle_comfort_weight", 0.05))
+            fbone = LEG[c["side"]][2]
+
             def unary(x):
                 e, u, err, reach = x
-                return ROLL_COST * abs(e) + (0.0 if err <= 0.5 else 1000.0 + 100.0 * err)
+                cst = ROLL_COST * abs(e) + (0.0 if err <= 0.5 else 1000.0 + 100.0 * err)
+                if ank_rng:              # ankle comfort range (anatomical deg): prefer heel-off / toe roll over a deep sock-boot fold
+                    a_ = rig.raw_to_anat(fbone, u[fbone])
+                    ex_ = max(0.0, a_ - ank_rng[1], ank_rng[0] - a_)
+                    cst += ank_w * ex_ * ex_
+                return cst
 
             def pair(x, y):
                 dq = max(abs(x[1][b] - y[1][b]) for b in LEG[c["side"]])
