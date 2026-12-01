@@ -215,6 +215,18 @@ def write_registry(specs: list) -> dict:
            "motion_specifications": str(SPECS.relative_to(ROOT)), "count": len(entries), "animations": entries,
            "rule": "the ONLY list of football animation paths; runtime (FootballAnimLibrary) and tools read this file"}
     if VERSION >= 2:
+        tp = json.loads(json.dumps(TRANSITIONS))
+        tp["schema_version"] = 2
+        tp["module"] = "Module 08.1 (candidate): Module 08 profiles + goalkeeper recovery chain (TD-33)"
+        for pr in tp["profiles"]:
+            if pr["id"] == "dive_recovery":
+                pr.update({"from": "gk_dive", "to": "gk_recover", "blend_seconds": 0.05,
+                           "note": "gk_recover starts at the exact gk_dive end pose (supporting clip); no snap to the ready pose"})
+        tp["profiles"].insert(0, {"id": "recovery_to_ready", "from": "gk_recover", "to": "gk_ready|idle", "blend_seconds": 0.05, "ground_policy": "ground_aware",
+                                  "phase_match": False, "event_ownership": "target", "note": "gk_recover ends at the exact gk_ready start pose"})
+        tp["recovery_chains"] = {"gk_dive": ["gk_recover", "gk_ready"]}
+        (REG / "animation_transition_profiles_v2.json").write_text(json.dumps(tp, indent=1) + "\n")
+        doc["transition_profiles"] = "assets/animations/registry/animation_transition_profiles_v2.json"
         doc.update({"schema_version": 2, "library": "Football Animation Library V1.1 (Module 08.1 candidate)",
                     "baseline_registry": "assets/animations/registry/football_animation_registry.json (Module 08, unchanged)",
                     "supporting_count": len(support), "supporting": support,

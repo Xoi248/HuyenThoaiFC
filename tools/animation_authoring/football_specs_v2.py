@@ -69,6 +69,37 @@ def _apply(spec: dict, ch: dict) -> None:
             spec[k] = v
 
 
+def supporting_specs() -> list:
+    """supporting clips: complete a transition of a main clip, NOT part of the 30-clip main library"""
+    dive = next(x for x in FS.specs() + FS.p1_specs() if x["motion_id"] == "gk_dive")
+    ready = next(x for x in FS.specs() + FS.p1_specs() if x["motion_id"] == "gk_ready")
+    end = sorted(dive["keys"], key=lambda k: k["t"])[-1]
+    start = sorted(ready["keys"], key=lambda k: k["t"])[0]
+    keys = [
+        {"t": 0.0, "pose": dict(end["pose"]), "root": list(end["root"])},                                   # exactly the gk_dive end pose
+        {"t": 0.3, "pose": {"thigh_near": 28, "shin_near": 90, "foot_near": 6, "thigh_far": 30, "shin_far": 96, "foot_far": 6, "pelvis": 10,
+                            "spine": 14, "chest": 8, "head": 2, "upper_arm_near": 30, "upper_arm_far": 12, "forearm_near": 58, "forearm_far": 80,
+                            "root": 52}, "root": [30, 70]},                                                # roll onto the knees, near arm pushes
+        {"t": 0.55, "pose": {"thigh_near": 26, "shin_near": 80, "foot_near": 8, "thigh_far": 28, "shin_far": 84, "foot_far": 8, "pelvis": 12,
+                             "spine": 13, "chest": 7, "neck": -2, "head": -4, "upper_arm_near": 20, "upper_arm_far": 18, "forearm_near": 52,
+                             "forearm_far": 56, "root": 20}, "root": [12, 58]},                            # rise from the knees
+        {"t": 0.8, "pose": {"thigh_near": 18, "shin_near": 46, "foot_near": 8, "thigh_far": 18, "shin_far": 46, "foot_far": 8, "pelvis": 12,
+                            "spine": 10, "chest": 6, "neck": -4, "head": -8, "upper_arm_near": 15, "upper_arm_far": 18, "forearm_near": 46,
+                            "forearm_far": 50, "root": 4}, "root": [3, 32]},                               # crouch, weight over the feet
+        {"t": 1.0, "pose": dict(start["pose"], root=0), "root": list(start["root"])}]                       # exactly the gk_ready start pose
+    s = FS.action("gk_recover", 0.9, "goalkeeper", keys, FS.both_planted(0.82, 1.0),
+                  [{"name": "get_up", "from": 0.0, "to": 0.55}, {"name": "rise", "from": 0.55, "to": 0.8}, {"name": "ready", "from": 0.8, "to": 1.0}],
+                  [{"id": "recovery_complete", "t": 0.98, "payload": {"note": "presentation only: the goalkeeper is back in the ready pose"}}],
+                  priority="P1", transition="goalkeeper_recovery",
+                  solver={"lock_fps": 120, "ramp_s": 0.04, "airborne_body_ground": True, "version": 2, "edge_key_fit": True},
+                  interrupt={"get_up": "on_force", "rise": "interruptible", "ready": "interruptible"})
+    for c in s["contacts"]:
+        c["anchor"] = "rest"
+    s["supporting"] = "gk_dive -> gk_recover -> gk_ready (TD-33): starts at the exact gk_dive end pose, ends at the exact gk_ready start pose"
+    s["v2_changes"] = ["new supporting clip (Module 08.1, TD-33)"]
+    return [s]
+
+
 def specs_v2() -> list:
     out = []
     for s in FS.specs():
@@ -89,7 +120,7 @@ def specs_v2() -> list:
             notes.append(why)
         s["v2_changes"] = notes
         out.append(s)
-    return out
+    return out + supporting_specs()
 
 
 def build() -> dict:

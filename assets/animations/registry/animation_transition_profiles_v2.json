@@ -1,0 +1,123 @@
+{
+ "schema": "huyen_thoai_fc.animation_transition_profiles",
+ "schema_version": 2,
+ "rule": "presentation only: the match simulation decides WHICH action plays and WHEN; these profiles only decide HOW the switch looks",
+ "ground_policy_values": {
+  "ground_aware": "visual-root correction during the crossfade only (no penetration; planted foot of both clips kept down)",
+  "none": "plain linear crossfade (Module 07 behaviour)",
+  "authored": "use the transition clip instead of a crossfade"
+ },
+ "default": {
+  "blend_seconds": 0.15,
+  "ground_policy": "ground_aware",
+  "phase_match": false,
+  "event_ownership": "target",
+  "interrupt": "respect_clip_policy"
+ },
+ "matching": "a token matches a clip's animation_id or its metadata.transition_profile ('*' = any); the FIRST matching profile wins",
+ "profiles": [
+  {
+   "id": "recovery_to_ready",
+   "from": "gk_recover",
+   "to": "gk_ready|idle",
+   "blend_seconds": 0.05,
+   "ground_policy": "ground_aware",
+   "phase_match": false,
+   "event_ownership": "target",
+   "note": "gk_recover ends at the exact gk_ready start pose"
+  },
+  {
+   "id": "aerial_to_landing",
+   "from": "aerial",
+   "to": "landing",
+   "blend_seconds": 0.06,
+   "ground_policy": "ground_aware",
+   "phase_match": false,
+   "event_ownership": "target",
+   "note": "jump / header end airborne; landing starts from the matching pose (authored continuity)"
+  },
+  {
+   "id": "goalkeeper_save",
+   "from": "gk_ready|idle",
+   "to": "gk_catch|gk_dive",
+   "blend_seconds": 0.08,
+   "ground_policy": "ground_aware",
+   "phase_match": false,
+   "event_ownership": "target"
+  },
+  {
+   "id": "dive_recovery",
+   "from": "gk_dive",
+   "to": "gk_recover",
+   "blend_seconds": 0.05,
+   "ground_policy": "ground_aware",
+   "phase_match": false,
+   "event_ownership": "target",
+   "note": "gk_recover starts at the exact gk_dive end pose (supporting clip); no snap to the ready pose"
+  },
+  {
+   "id": "locomotion_to_locomotion",
+   "from": "locomotion",
+   "to": "locomotion",
+   "blend_seconds": 0.25,
+   "ground_policy": "ground_aware",
+   "phase_match": true,
+   "event_ownership": "target"
+  },
+  {
+   "id": "idle_to_locomotion",
+   "from": "idle|gk_ready|locomotion_start",
+   "to": "locomotion|locomotion_start",
+   "blend_seconds": 0.2,
+   "ground_policy": "ground_aware",
+   "phase_match": false,
+   "event_ownership": "target",
+   "optional_transition_clip": "run_start"
+  },
+  {
+   "id": "locomotion_to_idle",
+   "from": "locomotion|locomotion_stop",
+   "to": "idle|locomotion_stop|gk_ready",
+   "blend_seconds": 0.25,
+   "ground_policy": "ground_aware",
+   "phase_match": false,
+   "event_ownership": "target",
+   "optional_transition_clip": "run_stop"
+  },
+  {
+   "id": "to_action",
+   "from": "locomotion|idle|locomotion_start|locomotion_stop|gk_ready",
+   "to": "action|aerial",
+   "blend_seconds": 0.12,
+   "ground_policy": "ground_aware",
+   "phase_match": false,
+   "event_ownership": "target"
+  },
+  {
+   "id": "action_to_base",
+   "from": "action|landing|reaction",
+   "to": "idle|locomotion|gk_ready|action|aerial",
+   "blend_seconds": 0.18,
+   "ground_policy": "ground_aware",
+   "phase_match": false,
+   "event_ownership": "target",
+   "interrupt": "recovery may be shortened by the gameplay request (AnimPlayer.fast_forward_to('recovery'))"
+  },
+  {
+   "id": "to_reaction",
+   "from": "*",
+   "to": "reaction",
+   "blend_seconds": 0.1,
+   "ground_policy": "ground_aware",
+   "phase_match": false,
+   "event_ownership": "target"
+  }
+ ],
+ "module": "Module 08.1 (candidate): Module 08 profiles + goalkeeper recovery chain (TD-33)",
+ "recovery_chains": {
+  "gk_dive": [
+   "gk_recover",
+   "gk_ready"
+  ]
+ }
+}

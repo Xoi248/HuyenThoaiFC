@@ -326,7 +326,7 @@ def foot_lock_v2(clip: dict, spec: dict, rig: A.Rig) -> dict:
     def post_dist(c, t):
         return (t - c["b"]) % d if loop else (t - c["b"] if t >= c["b"] else 1e9)
 
-    for pas in range(3):
+    for pas in range(6):
         log["passes"] = pas + 1
         tot = [[need[i][0] + extra_need[i][0], need[i][1] + extra_need[i][1]] for i in range(len(times))]
         ex = _envelope(times, [x[0] for x in tot], env_r, d, loop, pol["x_px"][0], pol["x_px"][1]) if any(abs(x[0]) > 1e-9 for x in tot) else [0.0] * len(times)
@@ -566,7 +566,7 @@ def foot_lock_v2(clip: dict, spec: dict, rig: A.Rig) -> dict:
                 pen = fp[s]["penetration_px"]
                 if s in full or pen <= 1e-6:
                     continue
-                if body:
+                if body and not full:          # body-low motion with no planted foot: raise the root (next pass), never fold a lying leg
                     resid = max(resid, pen)
                     continue
                 f = LEG[s][2]
