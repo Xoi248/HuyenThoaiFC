@@ -55,6 +55,7 @@ var size_btn: OptionButton
 var dur_spin: SpinBox
 var fps_btn: OptionButton
 var file_dialog: FileDialog
+var library: LibraryBrowser = null       # Module 08 Animation Library Browser panel
 
 
 func _ready() -> void:
@@ -163,9 +164,14 @@ func _build_ui() -> void:
 	vp.disable_3d = true
 	vp.handle_input_locally = false
 	vpc.add_child(vp)
+	var right_scroll := ScrollContainer.new()          # Module 08: inspector + library panel scroll instead of pushing the timeline off-screen
+	right_scroll.custom_minimum_size = Vector2(330, 0)
+	right_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	center_right.add_child(right_scroll)
 	var right := VBoxContainer.new()
 	right.custom_minimum_size = Vector2(310, 0)
-	center_right.add_child(right)
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_scroll.add_child(right)
 	_build_inspector(right)
 	# ---- bottom: timeline + validation
 	var bottom := HSplitContainer.new()
@@ -315,6 +321,9 @@ func _build_inspector(right: VBoxContainer) -> void:
 		authoring.save_pose(POSES_DIR + "user_pose.json", "user_pose")
 		_load_pose_list())
 	_load_pose_list()
+	library = LibraryBrowser.new()          # Module 08: registry browser (extension of this editor, not a new one)
+	right.add_child(library)
+	library.setup(self)
 
 
 func _load_pose_list() -> void:
@@ -876,6 +885,8 @@ class OverlayView extends Node2D:
 			var t: Vector2 = xf.call(e.ik_target)
 			draw_circle(t, 7.0 * px, Color(0.2, 1, 0.3))
 			draw_arc(t, 12.0 * px, 0, TAU, 24, Color(0.2, 1, 0.3), 2.0 * px)
+		if e.library != null:
+			e.library.draw_overlay(self, xf, px)
 
 
 # =============================================================================================== timeline
