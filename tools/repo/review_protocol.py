@@ -38,12 +38,15 @@ MODULES = [
     {"id": "06.1", "name": "Deformation refinement, corrective skinning & optimisation", "status": "FAILED_NEEDS_MODULE_06_2", "deps": ["06"],
      "reports": ["docs/modules/06.1/module06_1_report.md", "docs/modules/06.1/acceptance_report.json"], "runner": "run_module06_1_verification.sh",
      "acceptance": "docs/modules/06.1/acceptance_report.json"},
-    {"id": "06.2", "name": "Targeted texture repair & final rig validation", "status": "IMPLEMENTED_AWAITING_REVIEW", "deps": ["06.1"],
-     "reports": ["review/module06_2/module06_2_report.md", "review/module06_2/acceptance_report.json"], "runner": "run_module06_2_verification.sh",
+    {"id": "06.2", "name": "Targeted texture repair & final rig validation", "status": "ACCEPTED_WITH_CONDITIONS", "deps": ["06.1"],
+     "reports": ["review/module06_2/module06_2_report.md", "review/module06_2/acceptance_report.json", "review/module06_2/USER_ACCEPTANCE.md"],
+     "runner": "run_module06_2_verification.sh", "user_acceptance": "review/module06_2/USER_ACCEPTANCE.md",
      "acceptance": "review/module06_2/acceptance_report.json", "review_dir": "review/module06_2", "manifest": "review/module06_2/review_manifest.json",
      "branch": "module/06.2", "baseline": BASE_06_2},
-    {"id": "07", "name": "Animation editor", "status": "NOT_STARTED", "deps": ["06.2"], "reports": [], "runner": None,
-     "note": "must not start before the owner accepts Module 06.2"},
+    {"id": "07", "name": "Animation editor & automated animation authoring", "status": "M07_STATUS", "deps": ["06.2"], "reports": [], "runner": None,
+     "branch": "module/07", "note": "not merged to main and not approved before the owner's acceptance"},
+    {"id": "08", "name": "Football animation library (AI-produced)", "status": "NOT_STARTED", "deps": ["07"], "reports": [], "runner": None,
+     "note": "must not start before the owner accepts Module 07"},
 ]
 
 
@@ -51,50 +54,70 @@ def exists(p: str | None) -> bool:
     return p is None or (ROOT / p).exists()
 
 
+STATE = ROOT / "tools/repo/project_state.json"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--impl-sha", default=None)
-    ap.add_argument("--release-url", default=None)
-    ap.add_argument("--pr-url", default=None)
+    ap.add_argument("--set", action="append", default=[], help="key=value stored in tools/repo/project_state.json (SHAs, URLs, statuses)")
     a = ap.parse_args()
+    S = json.loads(STATE.read_text()) if STATE.exists() else {}
+    for kv in a.set:
+        k, v = kv.split("=", 1)
+        S[k] = v or None
+    STATE.write_text(json.dumps(S, indent=1, sort_keys=True) + "\n")
     td = json.loads((ROOT / MD / "technical_debt.json").read_text())
     acc = ROOT / "review/module06_2/acceptance_report.json"
     acc = json.loads(acc.read_text()) if acc.exists() else {}
+    m7 = S.get("m07_status", "IN_PROGRESS")
     index = {"schema": "huyen_thoai_fc.review_index.v1", "repository": "https://github.com/Xoi248/HuyenThoaiFC",
              "rule": "status APPROVED is only ever set from the owner's explicit acceptance; paths are repository-relative and must exist",
              "modules": []}
     missing = []
     for m in MODULES:
+        m = dict(m)
+        if m["status"] == "M07_STATUS":
+            m["status"] = m7
+        if m["id"] == "07" and S.get("m07_review"):
+            m.update(review_dir="review/module07", manifest="review/module07/review_manifest.json", acceptance="review/module07/acceptance_report.json",
+                     reports=["review/module07/module07_report.md", "review/module07/acceptance_report.json"], runner="run_module07_verification.sh")
         accepted = m["status"] == "ACCEPTED"
-        e = {"module_id": m["id"], "name": m["name"], "status": m["status"], "dependencies": m["deps"],
+        mid = m["id"]
+        e = {"module_id": mid, "name": m["name"], "status": m["status"], "dependencies": m["deps"],
              "branch": m.get("branch", "main"),
-             "implementation_commit": (a.impl_sha if m["id"] == "06.2" else (BASELINE_SHA if m["id"] != "07" else None)),
-             "approved_commit": BASELINE_SHA if accepted else None,
-             "approved_tag": BASELINE_TAG if accepted else None,
-             "baseline_commit": m.get("baseline", BASELINE_SHA if m["id"] not in ("07",) else None),
+             "implementation_commit": {"06.2": S.get("m06_2_impl"), "07": S.get("m07_impl"), "08": None}.get(mid, BASELINE_SHA),
+             "review_head_commit": {"06.2": S.get("m06_2_review_head"), "07": S.get("m07_handover")}.get(mid),
+             "approved_commit": BASELINE_SHA if accepted else (S.get("m06_2_accepted") if mid == "06.2" else None),
+             "approved_tag": BASELINE_TAG if accepted else (S.get("m06_2_tag") if mid == "06.2" else None),
+             "user_acceptance": m.get("user_acceptance"),
+             "baseline_commit": {"06.2": BASE_06_2, "07": S.get("m06_2_accepted"), "08": None}.get(mid, BASELINE_SHA),
              "review_dir": m.get("review_dir"), "review_manifest": m.get("manifest"),
              "acceptance_criteria": m.get("acceptance"), "reports": m["reports"], "runner": m["runner"],
-             "release_url": a.release_url if m["id"] == "06.2" else None,
-             "pr_url": a.pr_url if m["id"] == "06.2" else None,
-             "technical_debt_refs": sorted({t["id"] for t in td if any(h.get("module") == m["id"] for h in t.get("history", []))}),
+             "release_url": {"06.2": S.get("m06_2_release"), "07": S.get("m07_release")}.get(mid),
+             "pr_url": {"06.2": S.get("m06_2_pr"), "07": S.get("m07_pr")}.get(mid),
+             "technical_debt_refs": sorted({t["id"] for t in td if any(h.get("module") == mid for h in t.get("history", []))}),
              "note": m.get("note") or ("pre-Git review package (images/GIFs) not in the repository; reproduce with the runner" if accepted else None)}
-        for p in [e["review_dir"], e["review_manifest"], e["acceptance_criteria"], e["runner"], *e["reports"]]:
+        for p in [e["review_dir"], e["review_manifest"], e["acceptance_criteria"], e["runner"], e["user_acceptance"], *e["reports"]]:
             if not exists(p):
-                missing.append(f"{m['id']}: {p}")
+                missing.append(f"{mid}: {p}")
         index["modules"].append(e)
     status = {"schema": "huyen_thoai_fc.project_status.v1", "repository": "https://github.com/Xoi248/HuyenThoaiFC",
-              "current_module": "06.2", "current_module_status": "IMPLEMENTED_AWAITING_REVIEW",
-              "recommendation_06_2": acc.get("recommendation"),
-              "latest_implementation_commit": a.impl_sha, "latest_implementation_branch": "module/06.2",
+              "current_module": "07", "current_module_status": m7, "current_branch": "module/07",
+              "module_06_2": {"status": "ACCEPTED_WITH_CONDITIONS", "user_acceptance": "review/module06_2/USER_ACCEPTANCE.md",
+                              "test_result_recommendation": acc.get("recommendation"), "implementation_commit": S.get("m06_2_impl"),
+                              "accepted_commit": S.get("m06_2_accepted"), "accepted_tag": S.get("m06_2_tag"), "pr": S.get("m06_2_pr"),
+                              "release": S.get("m06_2_release"), "conditions_and_remaining_issues": acc.get("remaining_issues", [])},
+              "accepted_rig_baseline": {"commit": S.get("m06_2_accepted"), "tag": S.get("m06_2_tag"),
+                                        "manifest": "tests/animation/baseline/accepted_rig_manifest.json"},
+              "module_07": {"status": m7, "branch": "module/07", "implementation_commit": S.get("m07_impl"), "handover_commit": S.get("m07_handover"),
+                            "pr": S.get("m07_pr"), "release": S.get("m07_release"), "recommendation": S.get("m07_recommendation")},
               "latest_approved_commit": BASELINE_SHA, "latest_approved_tag": BASELINE_TAG,
-              "approved_baseline": {"modules": "01-06", "commit": BASELINE_SHA},
-              "baseline_commit_06_2": BASE_06_2,
-              "modules": {m["id"]: m["status"] for m in MODULES},
-              "pending_issues": acc.get("remaining_issues", []),
+              "latest_conditionally_accepted": {"module": "06.2", "commit": S.get("m06_2_accepted"), "tag": S.get("m06_2_tag")},
+              "modules": {m["id"]: (m7 if m["status"] == "M07_STATUS" else m["status"]) for m in MODULES},
               "technical_debt_open": [t["id"] for t in td if t["status"] in ("OPEN", "PARTIALLY_RESOLVED")],
-              "next_module": "07 (blocked until the owner accepts 06.2)",
-              "release_06_2": a.release_url, "pr_06_2": a.pr_url,
-              "approval_rule": "no module is APPROVED without the owner's explicit decision"}
+              "next_module": "08 (blocked until the owner accepts Module 07)",
+              "github_blockers": [x for x in (S.get("blockers") or "").split("|") if x],
+              "approval_rule": "no module is APPROVED without the owner's explicit decision; ACCEPTED_WITH_CONDITIONS is not PASS"}
     if missing:
         print("MISSING PATHS:", missing)
         return 1

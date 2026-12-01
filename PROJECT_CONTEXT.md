@@ -12,7 +12,7 @@ Tài liệu này đủ để một AI khác (ví dụ ChatGPT) review dự án *
 - **Python 3.11+** (numpy, scipy, Pillow) cho pipeline offline.
 - Kiểm thử render chạy Godot thật (Linux CI dùng Mesa llvmpipe + Xvfb — số hiệu năng chỉ so sánh tương đối, **không phải FPS mobile**).
 
-## 3. Kiến trúc nhân vật (đã nghiệm thu đến Module 06)
+## 3. Kiến trúc nhân vật (accepted rig = Module 06.2, ACCEPTED_WITH_CONDITIONS)
 - **Skeleton2D 22 Bone2D** (`metadata/skeleton_definition.json`), joint limits production (`soft_deg`) / stress (`stress_deg`).
 - **10 bộ phận lớn**: 7 **Polygon2D** biến dạng (neck, torso, arm_near, arm_far, pelvis, leg_near, leg_far) + 3 **Sprite2D** cứng (head, boot_near, boot_far).
 - Skinning: Godot Polygon2D **linear blend skinning**, ≤ 4 influences/vertex, weights xuất **unorm16 Godot-exact** (`auto_weights/weight_exporter.py`) ⇒ rest pose pixel-identical.
@@ -29,10 +29,13 @@ Tài liệu này đủ để một AI khác (ví dụ ChatGPT) review dự án *
 | 05 / 05.1 | auto mesh (constrained Delaunay, padding); 05.1 = sửa coverage khớp hip_near, mesh v1.1, leg_near_v3 |
 | 06 | auto weight painting (anatomical fields + pose-aware L-BFGS), weights v1 |
 | 06.1 | deformation refinement: mesh v1.2, weights v2 (FAIL – A10 cổ) |
-| 06.2 | targeted texture repair (neck_v3), per-part variant selection, final rig validation |
-| 07 | Animation Editor (**chưa bắt đầu – chỉ khi 06.2 được nghiệm thu**) |
+| 06.2 | targeted texture repair (neck_v3), per-part variant selection, final rig validation — **ACCEPTED_WITH_CONDITIONS** (`review/module06_2/USER_ACCEPTANCE.md`) |
+| 07 | Animation Editor & AI animation authoring (branch `module/07`, chờ nghiệm thu) |
+| 08 | Football Animation Library sản xuất bằng AI (**chưa bắt đầu – chỉ khi 07 được nghiệm thu**) |
 
 ## 5. Quyết định kỹ thuật đã được phê duyệt
+
+- Module 06.2 nghiệm thu **có điều kiện** (phương án A); không triển khai 06.3. Các lỗi còn lại của 06.2 vẫn là Technical Debt và giới hạn production animation. Tolerance rest pose (1178 px, ≤3/255) chỉ áp dụng cho candidate 06.2.
 - 10 bộ phận lớn + Skeleton2D + mesh deformation (không quay lại 20 bộ phận).
 - Head/boots là Sprite2D cứng; không sửa head texture để che khe cổ.
 - Weights là dữ liệu sinh tự động, có version; định nghĩa (mesh, weights, character) **versioned file**, file cũ không bao giờ bị ghi đè.

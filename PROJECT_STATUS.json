@@ -1,18 +1,49 @@
 {
  "schema": "huyen_thoai_fc.project_status.v1",
  "repository": "https://github.com/Xoi248/HuyenThoaiFC",
- "current_module": "06.2",
- "current_module_status": "IMPLEMENTED_AWAITING_REVIEW",
- "recommendation_06_2": "READY_WITH_ACCEPTANCE_REQUIRED",
- "latest_implementation_commit": "a1206e296e3e8ffb274f7c5b71f699b879fa4a65",
- "latest_implementation_branch": "module/06.2",
+ "current_module": "07",
+ "current_module_status": "IN_PROGRESS",
+ "current_branch": "module/07",
+ "module_06_2": {
+  "status": "ACCEPTED_WITH_CONDITIONS",
+  "user_acceptance": "review/module06_2/USER_ACCEPTANCE.md",
+  "test_result_recommendation": "READY_WITH_ACCEPTANCE_REQUIRED",
+  "implementation_commit": "a1206e296e3e8ffb274f7c5b71f699b879fa4a65",
+  "accepted_commit": null,
+  "accepted_tag": "module-06.2-accepted-conditional",
+  "pr": "https://github.com/Xoi248/HuyenThoaiFC/pull/1",
+  "release": "https://github.com/Xoi248/HuyenThoaiFC/releases/tag/module-06.2-review-1",
+  "conditions_and_remaining_issues": [
+   "P0 A10/B03 neck: -10 48/46 px (target 19/19), -5 21/18 (target 8/4); Module 06 98/95 and 41/20",
+   "B02 rest pose: 1178 px differ by <= 3 levels (neck_v3 under TD-08 alpha); bbox/ground identical",
+   "A08 elbow_far +45/+60 worse than Module 06: {45: {'m06': [13, 2], 'v12_w2': [37, 27], 'v13': [38, 30]}, 60: {'m06': [24, 7], 'v12_w2': [37, 32], 'v13': [39, 34]}}",
+   "A09/B06 knee_far +60: 24/3 px (target 12/3)",
+   "A15 motions above Module 06 (24f sampling): {'idle': [151, 169]}",
+   "A21 stress inversions (beyond production): {'m06': 12, 'v12_w2': 37, 'v13': 40}",
+   "A11 outline breaks per job max: {'m06': 4, 'v12_w2': 5, 'v13': 5}"
+  ]
+ },
+ "accepted_rig_baseline": {
+  "commit": null,
+  "tag": "module-06.2-accepted-conditional",
+  "manifest": "tests/animation/baseline/accepted_rig_manifest.json"
+ },
+ "module_07": {
+  "status": "IN_PROGRESS",
+  "branch": "module/07",
+  "implementation_commit": null,
+  "handover_commit": null,
+  "pr": null,
+  "release": null,
+  "recommendation": null
+ },
  "latest_approved_commit": "850783e",
  "latest_approved_tag": "baseline-modules-01-06-accepted",
- "approved_baseline": {
-  "modules": "01-06",
-  "commit": "850783e"
+ "latest_conditionally_accepted": {
+  "module": "06.2",
+  "commit": null,
+  "tag": "module-06.2-accepted-conditional"
  },
- "baseline_commit_06_2": "b4fa70d",
  "modules": {
   "01": "ACCEPTED",
   "02": "ACCEPTED",
@@ -24,18 +55,10 @@
   "05.1": "ACCEPTED",
   "06": "ACCEPTED",
   "06.1": "FAILED_NEEDS_MODULE_06_2",
-  "06.2": "IMPLEMENTED_AWAITING_REVIEW",
-  "07": "NOT_STARTED"
+  "06.2": "ACCEPTED_WITH_CONDITIONS",
+  "07": "IN_PROGRESS",
+  "08": "NOT_STARTED"
  },
- "pending_issues": [
-  "P0 A10/B03 neck: -10 48/46 px (target 19/19), -5 21/18 (target 8/4); Module 06 98/95 and 41/20",
-  "B02 rest pose: 1178 px differ by <= 3 levels (neck_v3 under TD-08 alpha); bbox/ground identical",
-  "A08 elbow_far +45/+60 worse than Module 06: {45: {'m06': [13, 2], 'v12_w2': [37, 27], 'v13': [38, 30]}, 60: {'m06': [24, 7], 'v12_w2': [37, 32], 'v13': [39, 34]}}",
-  "A09/B06 knee_far +60: 24/3 px (target 12/3)",
-  "A15 motions above Module 06 (24f sampling): {'idle': [151, 169]}",
-  "A21 stress inversions (beyond production): {'m06': 12, 'v12_w2': 37, 'v13': 40}",
-  "A11 outline breaks per job max: {'m06': 4, 'v12_w2': 5, 'v13': 5}"
- ],
  "technical_debt_open": [
   "TD-01",
   "TD-02",
@@ -56,8 +79,7 @@
   "TD-26",
   "TD-27"
  ],
- "next_module": "07 (blocked until the owner accepts 06.2)",
- "release_06_2": "https://github.com/Xoi248/HuyenThoaiFC/releases/tag/module-06.2-review-1",
- "pr_06_2": "https://github.com/Xoi248/HuyenThoaiFC/pull/1",
- "approval_rule": "no module is APPROVED without the owner's explicit decision"
+ "next_module": "08 (blocked until the owner accepts Module 07)",
+ "github_blockers": [],
+ "approval_rule": "no module is APPROVED without the owner's explicit decision; ACCEPTED_WITH_CONDITIONS is not PASS"
 }
