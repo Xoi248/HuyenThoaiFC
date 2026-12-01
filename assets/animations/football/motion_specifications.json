@@ -1,0 +1,7678 @@
+{
+ "schema": "huyen_thoai_fc.motion_specifications",
+ "schema_version": 1,
+ "rig_family_id": "base_body_v2",
+ "angles": "anatomical degrees (positive = positive_anatomical_motion of skeleton_definition.joint_limits); 'root' = whole-body rotation",
+ "times": "normalized 0..1",
+ "generator": "tools/animation_authoring/football_specs.py",
+ "motions": [
+  {
+   "motion_id": "idle",
+   "display_name": "idle",
+   "motion_type": "idle_cycle",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 2.0,
+   "loop": true,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "root": [
+      0.0,
+      0.0
+     ],
+     "pose": {
+      "chest": -1.2,
+      "spine": 1.452,
+      "pelvis": 0.5,
+      "neck": -0.0,
+      "head": 1.398,
+      "shoulder_near": 0.0,
+      "shoulder_far": 0.0,
+      "upper_arm_near": -1.416,
+      "upper_arm_far": 2.584,
+      "forearm_near": 12.0,
+      "forearm_far": 14.0,
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      1.5
+     ],
+     "pose": {
+      "chest": 0.4,
+      "spine": 1.66,
+      "pelvis": 0.5,
+      "neck": -0.6,
+      "head": 0.544,
+      "shoulder_near": 1.2,
+      "shoulder_far": 1.2,
+      "upper_arm_near": -0.618,
+      "upper_arm_far": 3.382,
+      "forearm_near": 14.0,
+      "forearm_far": 16.0,
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0
+     }
+    },
+    {
+     "t": 0.5,
+     "root": [
+      0.0,
+      0.0
+     ],
+     "pose": {
+      "chest": -1.2,
+      "spine": 0.548,
+      "pelvis": 0.5,
+      "neck": -0.0,
+      "head": -1.398,
+      "shoulder_near": 0.0,
+      "shoulder_far": 0.0,
+      "upper_arm_near": -2.584,
+      "upper_arm_far": 1.416,
+      "forearm_near": 12.0,
+      "forearm_far": 14.0,
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0
+     }
+    },
+    {
+     "t": 0.75,
+     "root": [
+      0.0,
+      1.5
+     ],
+     "pose": {
+      "chest": -2.8,
+      "spine": 0.34,
+      "pelvis": 0.5,
+      "neck": 0.6,
+      "head": -0.544,
+      "shoulder_near": -1.2,
+      "shoulder_far": -1.2,
+      "upper_arm_near": -3.382,
+      "upper_arm_far": 0.618,
+      "forearm_near": 10.0,
+      "forearm_far": 12.0,
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0
+     }
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "idle",
+     "from": 0.0,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.25,
+     "payload": {
+      "note": "inhale peak"
+     }
+    }
+   ],
+   "transition_profile": "idle",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "interrupt": {
+    "idle": "interruptible"
+   }
+  },
+  {
+   "motion_id": "walk",
+   "display_name": "walk",
+   "motion_type": "locomotion_cycle",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 1.0,
+   "loop": true,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.25,
+     "pose": {
+      "thigh_near": 15,
+      "shin_near": 4,
+      "foot_near": 8.0
+     }
+    },
+    {
+     "t": 0.52,
+     "pose": {
+      "thigh_near": 0.45,
+      "shin_near": 10
+     }
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "thigh_near": -14,
+      "shin_near": 12,
+      "foot_near": -12.0
+     }
+    },
+    {
+     "t": 0.895,
+     "pose": {
+      "thigh_near": -4.8999999999999995,
+      "shin_near": 48,
+      "foot_near": -18.0
+     }
+    },
+    {
+     "t": 0.03,
+     "pose": {
+      "thigh_near": 17,
+      "shin_near": 40,
+      "foot_near": -4.0
+     }
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "thigh_near": 14.7,
+      "shin_near": 14,
+      "foot_near": 6.0
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "thigh_far": 15,
+      "shin_far": 4,
+      "foot_far": 8.0
+     }
+    },
+    {
+     "t": 0.02,
+     "pose": {
+      "thigh_far": 0.45,
+      "shin_far": 10
+     }
+    },
+    {
+     "t": 0.35,
+     "pose": {
+      "thigh_far": -14,
+      "shin_far": 12,
+      "foot_far": -12.0
+     }
+    },
+    {
+     "t": 0.395,
+     "pose": {
+      "thigh_far": -4.8999999999999995,
+      "shin_far": 48,
+      "foot_far": -18.0
+     }
+    },
+    {
+     "t": 0.53,
+     "pose": {
+      "thigh_far": 17,
+      "shin_far": 40,
+      "foot_far": -4.0
+     }
+    },
+    {
+     "t": 0.68,
+     "pose": {
+      "thigh_far": 14.7,
+      "shin_far": 14,
+      "foot_far": 6.0
+     }
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "upper_arm_near": -12.0,
+      "upper_arm_far": 12.0,
+      "forearm_near": 28.0,
+      "forearm_far": 18.0,
+      "shoulder_near": -2.0,
+      "shoulder_far": 2.0
+     }
+    },
+    {
+     "t": 0.375,
+     "pose": {
+      "upper_arm_near": -8.485,
+      "upper_arm_far": 8.485,
+      "forearm_near": 25.071,
+      "forearm_far": 18.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "upper_arm_near": -0.0,
+      "upper_arm_far": 0.0,
+      "forearm_near": 18.0,
+      "forearm_far": 18.0,
+      "shoulder_near": -0.0,
+      "shoulder_far": 0.0
+     }
+    },
+    {
+     "t": 0.625,
+     "pose": {
+      "upper_arm_near": 8.485,
+      "upper_arm_far": -8.485,
+      "forearm_near": 18.0,
+      "forearm_far": 25.071,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "upper_arm_near": 12.0,
+      "upper_arm_far": -12.0,
+      "forearm_near": 18.0,
+      "forearm_far": 28.0,
+      "shoulder_near": 2.0,
+      "shoulder_far": -2.0
+     }
+    },
+    {
+     "t": 0.875,
+     "pose": {
+      "upper_arm_near": 8.485,
+      "upper_arm_far": -8.485,
+      "forearm_near": 18.0,
+      "forearm_far": 25.071,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.0,
+     "pose": {
+      "upper_arm_near": 0.0,
+      "upper_arm_far": -0.0,
+      "forearm_near": 18.0,
+      "forearm_far": 18.0,
+      "shoulder_near": 0.0,
+      "shoulder_far": -0.0
+     }
+    },
+    {
+     "t": 0.125,
+     "pose": {
+      "upper_arm_near": -8.485,
+      "upper_arm_far": 8.485,
+      "forearm_near": 25.071,
+      "forearm_far": 18.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      7.573
+     ],
+     "pose": {
+      "pelvis": -0.214,
+      "spine": 1.191,
+      "chest": -0.75,
+      "neck": -0.4,
+      "head": 0.647
+     }
+    },
+    {
+     "t": 0.375,
+     "root": [
+      0.0,
+      8.237
+     ],
+     "pose": {
+      "pelvis": 0.118,
+      "spine": 1.412,
+      "chest": -0.53,
+      "neck": -0.4,
+      "head": 0.47
+     }
+    },
+    {
+     "t": 0.5,
+     "root": [
+      0.0,
+      10.809
+     ],
+     "pose": {
+      "pelvis": 2.214,
+      "spine": 2.809,
+      "chest": -0.0,
+      "neck": -0.4,
+      "head": -0.647
+     }
+    },
+    {
+     "t": 0.625,
+     "root": [
+      0.0,
+      10.588
+     ],
+     "pose": {
+      "pelvis": 1.882,
+      "spine": 2.588,
+      "chest": 0.53,
+      "neck": -0.4,
+      "head": -0.47
+     }
+    },
+    {
+     "t": 0.75,
+     "root": [
+      0.0,
+      7.573
+     ],
+     "pose": {
+      "pelvis": -0.214,
+      "spine": 1.191,
+      "chest": 0.75,
+      "neck": -0.4,
+      "head": 0.647
+     }
+    },
+    {
+     "t": 0.875,
+     "root": [
+      0.0,
+      8.237
+     ],
+     "pose": {
+      "pelvis": 0.118,
+      "spine": 1.412,
+      "chest": 0.53,
+      "neck": -0.4,
+      "head": 0.47
+     }
+    },
+    {
+     "t": 0.0,
+     "root": [
+      0.0,
+      10.809
+     ],
+     "pose": {
+      "pelvis": 2.214,
+      "spine": 2.809,
+      "chest": 0.0,
+      "neck": -0.4,
+      "head": -0.647
+     }
+    },
+    {
+     "t": 0.125,
+     "root": [
+      0.0,
+      10.588
+     ],
+     "pose": {
+      "pelvis": 1.882,
+      "spine": 2.588,
+      "chest": -0.53,
+      "neck": -0.4,
+      "head": -0.47
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      7.573
+     ],
+     "pose": {
+      "pelvis": -0.214,
+      "spine": 1.191,
+      "chest": -0.75,
+      "neck": -0.4,
+      "head": 0.647
+     }
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.25,
+     "to": 0.85,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.75,
+     "to": 0.35,
+     "type": "PLANTED"
+    }
+   ],
+   "virtual_speed_px_s": "auto",
+   "phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.5,
+     "to": 1.0
+    }
+   ],
+   "interrupt": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.52,
+     "payload": {
+      "note": "near mid-stance"
+     }
+    }
+   ],
+   "transition_profile": "locomotion",
+   "solver": {
+    "lock_fps": 240,
+    "ramp_s": 0.06,
+    "lift_margin_px": 1.5
+   }
+  },
+  {
+   "motion_id": "run",
+   "display_name": "run",
+   "motion_type": "locomotion_cycle",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.7,
+   "loop": true,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.25,
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 14,
+      "foot_near": 8.0
+     }
+    },
+    {
+     "t": 0.394,
+     "pose": {
+      "thigh_near": -3.6,
+      "shin_near": 34
+     }
+    },
+    {
+     "t": 0.57,
+     "pose": {
+      "thigh_near": -24,
+      "shin_near": 22,
+      "foot_near": -12.0
+     }
+    },
+    {
+     "t": 0.769,
+     "pose": {
+      "thigh_near": -8.399999999999999,
+      "shin_near": 92,
+      "foot_near": -18.0
+     }
+    },
+    {
+     "t": 0.03,
+     "pose": {
+      "thigh_near": 27,
+      "shin_near": 72,
+      "foot_near": -4.0
+     }
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "thigh_near": 15.68,
+      "shin_near": 24,
+      "foot_near": 6.0
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "thigh_far": 16,
+      "shin_far": 14,
+      "foot_far": 8.0
+     }
+    },
+    {
+     "t": 0.894,
+     "pose": {
+      "thigh_far": -3.6,
+      "shin_far": 34
+     }
+    },
+    {
+     "t": 0.07,
+     "pose": {
+      "thigh_far": -24,
+      "shin_far": 22,
+      "foot_far": -12.0
+     }
+    },
+    {
+     "t": 0.269,
+     "pose": {
+      "thigh_far": -8.399999999999999,
+      "shin_far": 92,
+      "foot_far": -18.0
+     }
+    },
+    {
+     "t": 0.53,
+     "pose": {
+      "thigh_far": 27,
+      "shin_far": 72,
+      "foot_far": -4.0
+     }
+    },
+    {
+     "t": 0.68,
+     "pose": {
+      "thigh_far": 15.68,
+      "shin_far": 24,
+      "foot_far": 6.0
+     }
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "upper_arm_near": -20.0,
+      "upper_arm_far": 24.0,
+      "forearm_near": 84.0,
+      "forearm_far": 72.0,
+      "shoulder_near": -2.0,
+      "shoulder_far": 2.0
+     }
+    },
+    {
+     "t": 0.375,
+     "pose": {
+      "upper_arm_near": -13.556,
+      "upper_arm_far": 17.556,
+      "forearm_near": 80.485,
+      "forearm_far": 72.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "upper_arm_near": 2.0,
+      "upper_arm_far": 2.0,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": -0.0,
+      "shoulder_far": 0.0
+     }
+    },
+    {
+     "t": 0.625,
+     "pose": {
+      "upper_arm_near": 17.556,
+      "upper_arm_far": -13.556,
+      "forearm_near": 72.0,
+      "forearm_far": 80.485,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "upper_arm_near": 24.0,
+      "upper_arm_far": -20.0,
+      "forearm_near": 72.0,
+      "forearm_far": 84.0,
+      "shoulder_near": 2.0,
+      "shoulder_far": -2.0
+     }
+    },
+    {
+     "t": 0.875,
+     "pose": {
+      "upper_arm_near": 17.556,
+      "upper_arm_far": -13.556,
+      "forearm_near": 72.0,
+      "forearm_far": 80.485,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.0,
+     "pose": {
+      "upper_arm_near": 2.0,
+      "upper_arm_far": 2.0,
+      "forearm_near": 72.0,
+      "forearm_far": 72.0,
+      "shoulder_near": 0.0,
+      "shoulder_far": -0.0
+     }
+    },
+    {
+     "t": 0.125,
+     "pose": {
+      "upper_arm_near": -13.556,
+      "upper_arm_far": 17.556,
+      "forearm_near": 80.485,
+      "forearm_far": 72.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      29.742
+     ],
+     "pose": {
+      "pelvis": 4.361,
+      "spine": 6.574,
+      "chest": 3.25,
+      "neck": -2.2,
+      "head": -3.659
+     }
+    },
+    {
+     "t": 0.375,
+     "root": [
+      0.0,
+      39.429
+     ],
+     "pose": {
+      "pelvis": 6.357,
+      "spine": 7.905,
+      "chest": 3.47,
+      "neck": -2.2,
+      "head": -4.724
+     }
+    },
+    {
+     "t": 0.5,
+     "root": [
+      0.0,
+      36.555
+     ],
+     "pose": {
+      "pelvis": 5.639,
+      "spine": 7.426,
+      "chest": 4.0,
+      "neck": -2.2,
+      "head": -4.341
+     }
+    },
+    {
+     "t": 0.625,
+     "root": [
+      0.0,
+      24.952
+     ],
+     "pose": {
+      "pelvis": 3.643,
+      "spine": 6.095,
+      "chest": 4.53,
+      "neck": -2.2,
+      "head": -3.276
+     }
+    },
+    {
+     "t": 0.75,
+     "root": [
+      0.0,
+      29.742
+     ],
+     "pose": {
+      "pelvis": 4.361,
+      "spine": 6.574,
+      "chest": 4.75,
+      "neck": -2.2,
+      "head": -3.659
+     }
+    },
+    {
+     "t": 0.875,
+     "root": [
+      0.0,
+      39.429
+     ],
+     "pose": {
+      "pelvis": 6.357,
+      "spine": 7.905,
+      "chest": 4.53,
+      "neck": -2.2,
+      "head": -4.724
+     }
+    },
+    {
+     "t": 0.0,
+     "root": [
+      0.0,
+      36.555
+     ],
+     "pose": {
+      "pelvis": 5.639,
+      "spine": 7.426,
+      "chest": 4.0,
+      "neck": -2.2,
+      "head": -4.341
+     }
+    },
+    {
+     "t": 0.125,
+     "root": [
+      0.0,
+      24.952
+     ],
+     "pose": {
+      "pelvis": 3.643,
+      "spine": 6.095,
+      "chest": 3.47,
+      "neck": -2.2,
+      "head": -3.276
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      29.742
+     ],
+     "pose": {
+      "pelvis": 4.361,
+      "spine": 6.574,
+      "chest": 3.25,
+      "neck": -2.2,
+      "head": -3.659
+     }
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.25,
+     "to": 0.57,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.75,
+     "to": 0.07,
+     "type": "PLANTED"
+    }
+   ],
+   "virtual_speed_px_s": "auto",
+   "phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.5,
+     "to": 1.0
+    }
+   ],
+   "interrupt": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.394,
+     "payload": {
+      "note": "near mid-stance"
+     }
+    }
+   ],
+   "transition_profile": "locomotion",
+   "solver": {
+    "lock_fps": 240,
+    "ramp_s": 0.055999999999999994,
+    "lift_margin_px": 1.5
+   }
+  },
+  {
+   "motion_id": "sprint",
+   "display_name": "sprint",
+   "motion_type": "locomotion_cycle",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.52,
+   "loop": true,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.25,
+     "pose": {
+      "thigh_near": 19,
+      "shin_near": 18,
+      "foot_near": 8.0
+     }
+    },
+    {
+     "t": 0.367,
+     "pose": {
+      "thigh_near": -3.15,
+      "shin_near": 40
+     }
+    },
+    {
+     "t": 0.51,
+     "pose": {
+      "thigh_near": -26,
+      "shin_near": 20,
+      "foot_near": -12.0
+     }
+    },
+    {
+     "t": 0.742,
+     "pose": {
+      "thigh_near": -9.1,
+      "shin_near": 100,
+      "foot_near": -18.0
+     }
+    },
+    {
+     "t": 0.03,
+     "pose": {
+      "thigh_near": 30,
+      "shin_near": 88,
+      "foot_near": -4.0
+     }
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "thigh_near": 18.62,
+      "shin_near": 28,
+      "foot_near": 6.0
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "thigh_far": 19,
+      "shin_far": 18,
+      "foot_far": 8.0
+     }
+    },
+    {
+     "t": 0.867,
+     "pose": {
+      "thigh_far": -3.15,
+      "shin_far": 40
+     }
+    },
+    {
+     "t": 0.01,
+     "pose": {
+      "thigh_far": -26,
+      "shin_far": 20,
+      "foot_far": -12.0
+     }
+    },
+    {
+     "t": 0.242,
+     "pose": {
+      "thigh_far": -9.1,
+      "shin_far": 100,
+      "foot_far": -18.0
+     }
+    },
+    {
+     "t": 0.53,
+     "pose": {
+      "thigh_far": 30,
+      "shin_far": 88,
+      "foot_far": -4.0
+     }
+    },
+    {
+     "t": 0.68,
+     "pose": {
+      "thigh_far": 18.62,
+      "shin_far": 28,
+      "foot_far": 6.0
+     }
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "upper_arm_near": -23.0,
+      "upper_arm_far": 29.0,
+      "forearm_near": 90.0,
+      "forearm_far": 86.0,
+      "shoulder_near": 0.0,
+      "shoulder_far": 4.0
+     }
+    },
+    {
+     "t": 0.375,
+     "pose": {
+      "upper_arm_near": -15.385,
+      "upper_arm_far": 21.385,
+      "forearm_near": 88.828,
+      "forearm_far": 86.0,
+      "shoulder_near": 0.586,
+      "shoulder_far": 3.414
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "upper_arm_near": 3.0,
+      "upper_arm_far": 3.0,
+      "forearm_near": 86.0,
+      "forearm_far": 86.0,
+      "shoulder_near": 2.0,
+      "shoulder_far": 2.0
+     }
+    },
+    {
+     "t": 0.625,
+     "pose": {
+      "upper_arm_near": 21.385,
+      "upper_arm_far": -15.385,
+      "forearm_near": 86.0,
+      "forearm_far": 88.828,
+      "shoulder_near": 3.414,
+      "shoulder_far": 0.586
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "upper_arm_near": 29.0,
+      "upper_arm_far": -23.0,
+      "forearm_near": 86.0,
+      "forearm_far": 90.0,
+      "shoulder_near": 4.0,
+      "shoulder_far": 0.0
+     }
+    },
+    {
+     "t": 0.875,
+     "pose": {
+      "upper_arm_near": 21.385,
+      "upper_arm_far": -15.385,
+      "forearm_near": 86.0,
+      "forearm_far": 88.828,
+      "shoulder_near": 3.414,
+      "shoulder_far": 0.586
+     }
+    },
+    {
+     "t": 0.0,
+     "pose": {
+      "upper_arm_near": 3.0,
+      "upper_arm_far": 3.0,
+      "forearm_near": 86.0,
+      "forearm_far": 86.0,
+      "shoulder_near": 2.0,
+      "shoulder_far": 2.0
+     }
+    },
+    {
+     "t": 0.125,
+     "pose": {
+      "upper_arm_near": -15.385,
+      "upper_arm_far": 21.385,
+      "forearm_near": 88.828,
+      "forearm_far": 86.0,
+      "shoulder_near": 0.586,
+      "shoulder_far": 3.414
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      42.995
+     ],
+     "pose": {
+      "pelvis": 8.906,
+      "spine": 12.937,
+      "chest": 7.25,
+      "neck": -4.2,
+      "head": -9.95
+     }
+    },
+    {
+     "t": 0.375,
+     "root": [
+      0.0,
+      50.986
+     ],
+     "pose": {
+      "pelvis": 10.497,
+      "spine": 13.998,
+      "chest": 7.47,
+      "neck": -4.2,
+      "head": -10.798
+     }
+    },
+    {
+     "t": 0.5,
+     "root": [
+      0.0,
+      44.44
+     ],
+     "pose": {
+      "pelvis": 9.094,
+      "spine": 13.063,
+      "chest": 8.0,
+      "neck": -4.2,
+      "head": -10.05
+     }
+    },
+    {
+     "t": 0.625,
+     "root": [
+      0.0,
+      28.032
+     ],
+     "pose": {
+      "pelvis": 7.503,
+      "spine": 12.002,
+      "chest": 8.53,
+      "neck": -4.2,
+      "head": -9.202
+     }
+    },
+    {
+     "t": 0.75,
+     "root": [
+      0.0,
+      42.995
+     ],
+     "pose": {
+      "pelvis": 8.906,
+      "spine": 12.937,
+      "chest": 8.75,
+      "neck": -4.2,
+      "head": -9.95
+     }
+    },
+    {
+     "t": 0.875,
+     "root": [
+      0.0,
+      50.986
+     ],
+     "pose": {
+      "pelvis": 10.497,
+      "spine": 13.998,
+      "chest": 8.53,
+      "neck": -4.2,
+      "head": -10.798
+     }
+    },
+    {
+     "t": 0.0,
+     "root": [
+      0.0,
+      44.44
+     ],
+     "pose": {
+      "pelvis": 9.094,
+      "spine": 13.063,
+      "chest": 8.0,
+      "neck": -4.2,
+      "head": -10.05
+     }
+    },
+    {
+     "t": 0.125,
+     "root": [
+      0.0,
+      28.032
+     ],
+     "pose": {
+      "pelvis": 7.503,
+      "spine": 12.002,
+      "chest": 7.47,
+      "neck": -4.2,
+      "head": -9.202
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      42.995
+     ],
+     "pose": {
+      "pelvis": 8.906,
+      "spine": 12.937,
+      "chest": 7.25,
+      "neck": -4.2,
+      "head": -9.95
+     }
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.25,
+     "to": 0.51,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.75,
+     "to": 0.01,
+     "type": "PLANTED"
+    }
+   ],
+   "virtual_speed_px_s": "auto",
+   "phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.5,
+     "to": 1.0
+    }
+   ],
+   "interrupt": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.367,
+     "payload": {
+      "note": "near mid-stance"
+     }
+    }
+   ],
+   "transition_profile": "locomotion",
+   "solver": {
+    "lock_fps": 240,
+    "ramp_s": 0.041600000000000005,
+    "lift_margin_px": 1.5
+   }
+  },
+  {
+   "motion_id": "run_start",
+   "display_name": "run start",
+   "motion_type": "action",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.34,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0,
+      "spine": 1,
+      "chest": 0,
+      "pelvis": 0,
+      "upper_arm_near": -2,
+      "upper_arm_far": 2,
+      "forearm_near": 12,
+      "forearm_far": 14
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "thigh_near": 8,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 6,
+      "shin_far": 28,
+      "foot_far": 0,
+      "spine": 10,
+      "chest": 6,
+      "pelvis": 8,
+      "head": -6,
+      "upper_arm_near": 14,
+      "upper_arm_far": -16,
+      "forearm_near": 60,
+      "forearm_far": 50
+     },
+     "root": [
+      0,
+      10
+     ]
+    },
+    {
+     "t": 0.62,
+     "pose": {
+      "thigh_near": -20,
+      "shin_near": 18,
+      "foot_near": -12,
+      "thigh_far": 24,
+      "shin_far": 60,
+      "foot_far": 0,
+      "spine": 10,
+      "chest": 6,
+      "pelvis": 7,
+      "head": -6,
+      "upper_arm_near": 22,
+      "upper_arm_far": -22,
+      "forearm_near": 74,
+      "forearm_far": 72
+     },
+     "root": [
+      0,
+      4
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": -24,
+      "shin_near": 22,
+      "foot_near": -12,
+      "thigh_far": 27,
+      "shin_far": 72,
+      "foot_far": -4,
+      "spine": 7,
+      "chest": 4,
+      "pelvis": 5,
+      "head": -4,
+      "upper_arm_near": 24,
+      "upper_arm_far": -20,
+      "forearm_near": 72,
+      "forearm_far": 84
+     },
+     "root": [
+      0,
+      -6
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.9,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.35,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.3
+    },
+    {
+     "name": "push_off",
+     "from": 0.3,
+     "to": 0.9
+    },
+    {
+     "name": "to_locomotion",
+     "from": 0.9,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "foot_release_far",
+     "t": 0.36
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.62
+    }
+   ],
+   "transition_profile": "locomotion_start",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "interrupt": {
+    "anticipation": "interruptible",
+    "push_off": "interruptible",
+    "to_locomotion": "interruptible"
+   }
+  },
+  {
+   "motion_id": "run_stop",
+   "display_name": "run stop",
+   "motion_type": "action",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.42,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 14,
+      "foot_near": 8,
+      "thigh_far": -24,
+      "shin_far": 22,
+      "foot_far": -12,
+      "spine": 7,
+      "chest": 4,
+      "pelvis": 5,
+      "head": -4,
+      "upper_arm_near": -20,
+      "upper_arm_far": 24,
+      "forearm_near": 72,
+      "forearm_far": 84
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "thigh_near": 14,
+      "shin_near": 34,
+      "foot_near": 6,
+      "thigh_far": 10,
+      "shin_far": 50,
+      "foot_far": -6,
+      "spine": -4,
+      "chest": -3,
+      "pelvis": -4,
+      "head": 4,
+      "upper_arm_near": 10,
+      "upper_arm_far": 14,
+      "forearm_near": 50,
+      "forearm_far": 46
+     },
+     "root": [
+      0,
+      10
+     ]
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 22,
+      "foot_near": 0,
+      "thigh_far": 4,
+      "shin_far": 18,
+      "foot_far": 0,
+      "spine": -2,
+      "chest": -1,
+      "pelvis": -2,
+      "head": 2,
+      "upper_arm_near": 4,
+      "upper_arm_far": 4,
+      "forearm_near": 30,
+      "forearm_far": 30
+     },
+     "root": [
+      0,
+      6
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0,
+      "spine": 1,
+      "chest": 0,
+      "pelvis": 0,
+      "head": 0,
+      "upper_arm_near": -2,
+      "upper_arm_far": 2,
+      "forearm_near": 12,
+      "forearm_far": 14
+     },
+     "root": [
+      0,
+      0
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.45,
+     "to": 1.0,
+     "type": "PLANTED"
+    }
+   ],
+   "phases": [
+    {
+     "name": "braking",
+     "from": 0.0,
+     "to": 0.45
+    },
+    {
+     "name": "weight_transfer",
+     "from": 0.45,
+     "to": 0.7
+    },
+    {
+     "name": "recovery",
+     "from": 0.7,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.3,
+     "payload": {
+      "note": "max braking"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.7
+    }
+   ],
+   "transition_profile": "locomotion_stop",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "interrupt": {
+    "braking": "interruptible",
+    "weight_transfer": "interruptible",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "dribble_run",
+   "display_name": "dribble run",
+   "motion_type": "locomotion_cycle",
+   "category": "ball_control",
+   "priority": "P0",
+   "duration_seconds": 0.74,
+   "loop": true,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.25,
+     "pose": {
+      "thigh_near": 12,
+      "shin_near": 16,
+      "foot_near": 8.0
+     }
+    },
+    {
+     "t": 0.412,
+     "pose": {
+      "thigh_near": -2.7,
+      "shin_near": 34
+     }
+    },
+    {
+     "t": 0.61,
+     "pose": {
+      "thigh_near": -18,
+      "shin_near": 22,
+      "foot_near": -12.0
+     }
+    },
+    {
+     "t": 0.787,
+     "pose": {
+      "thigh_near": -6.3,
+      "shin_near": 70,
+      "foot_near": -18.0
+     }
+    },
+    {
+     "t": 0.03,
+     "pose": {
+      "thigh_near": 20,
+      "shin_near": 58,
+      "foot_near": -4.0
+     }
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "thigh_near": 11.76,
+      "shin_near": 26,
+      "foot_near": 6.0
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "thigh_far": 12,
+      "shin_far": 16,
+      "foot_far": 8.0
+     }
+    },
+    {
+     "t": 0.912,
+     "pose": {
+      "thigh_far": -2.7,
+      "shin_far": 34
+     }
+    },
+    {
+     "t": 0.11,
+     "pose": {
+      "thigh_far": -18,
+      "shin_far": 22,
+      "foot_far": -12.0
+     }
+    },
+    {
+     "t": 0.287,
+     "pose": {
+      "thigh_far": -6.3,
+      "shin_far": 70,
+      "foot_far": -18.0
+     }
+    },
+    {
+     "t": 0.53,
+     "pose": {
+      "thigh_far": 20,
+      "shin_far": 58,
+      "foot_far": -4.0
+     }
+    },
+    {
+     "t": 0.68,
+     "pose": {
+      "thigh_far": 11.76,
+      "shin_far": 26,
+      "foot_far": 6.0
+     }
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "upper_arm_near": -16.0,
+      "upper_arm_far": 12.0,
+      "forearm_near": 60.0,
+      "forearm_far": 50.0,
+      "shoulder_near": -2.0,
+      "shoulder_far": 2.0
+     }
+    },
+    {
+     "t": 0.375,
+     "pose": {
+      "upper_arm_near": -11.899,
+      "upper_arm_far": 7.899,
+      "forearm_near": 57.071,
+      "forearm_far": 50.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "upper_arm_near": -2.0,
+      "upper_arm_far": -2.0,
+      "forearm_near": 50.0,
+      "forearm_far": 50.0,
+      "shoulder_near": -0.0,
+      "shoulder_far": 0.0
+     }
+    },
+    {
+     "t": 0.625,
+     "pose": {
+      "upper_arm_near": 7.899,
+      "upper_arm_far": -11.899,
+      "forearm_near": 50.0,
+      "forearm_far": 57.071,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "upper_arm_near": 12.0,
+      "upper_arm_far": -16.0,
+      "forearm_near": 50.0,
+      "forearm_far": 60.0,
+      "shoulder_near": 2.0,
+      "shoulder_far": -2.0
+     }
+    },
+    {
+     "t": 0.875,
+     "pose": {
+      "upper_arm_near": 7.899,
+      "upper_arm_far": -11.899,
+      "forearm_near": 50.0,
+      "forearm_far": 57.071,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.0,
+     "pose": {
+      "upper_arm_near": -2.0,
+      "upper_arm_far": -2.0,
+      "forearm_near": 50.0,
+      "forearm_far": 50.0,
+      "shoulder_near": 0.0,
+      "shoulder_far": -0.0
+     }
+    },
+    {
+     "t": 0.125,
+     "pose": {
+      "upper_arm_near": -11.899,
+      "upper_arm_far": 7.899,
+      "forearm_near": 57.071,
+      "forearm_far": 50.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      32.813
+     ],
+     "pose": {
+      "pelvis": 5.044,
+      "spine": 9.363,
+      "chest": 5.25,
+      "neck": -3.2,
+      "head": 6.51
+     }
+    },
+    {
+     "t": 0.375,
+     "root": [
+      0.0,
+      39.853
+     ],
+     "pose": {
+      "pelvis": 7.156,
+      "spine": 10.771,
+      "chest": 5.47,
+      "neck": -3.2,
+      "head": 5.384
+     }
+    },
+    {
+     "t": 0.5,
+     "root": [
+      0.0,
+      39.187
+     ],
+     "pose": {
+      "pelvis": 6.956,
+      "spine": 10.637,
+      "chest": 6.0,
+      "neck": -3.2,
+      "head": 5.49
+     }
+    },
+    {
+     "t": 0.625,
+     "root": [
+      0.0,
+      32.147
+     ],
+     "pose": {
+      "pelvis": 4.844,
+      "spine": 9.229,
+      "chest": 6.53,
+      "neck": -3.2,
+      "head": 6.616
+     }
+    },
+    {
+     "t": 0.75,
+     "root": [
+      0.0,
+      32.813
+     ],
+     "pose": {
+      "pelvis": 5.044,
+      "spine": 9.363,
+      "chest": 6.75,
+      "neck": -3.2,
+      "head": 6.51
+     }
+    },
+    {
+     "t": 0.875,
+     "root": [
+      0.0,
+      39.853
+     ],
+     "pose": {
+      "pelvis": 7.156,
+      "spine": 10.771,
+      "chest": 6.53,
+      "neck": -3.2,
+      "head": 5.384
+     }
+    },
+    {
+     "t": 0.0,
+     "root": [
+      0.0,
+      39.187
+     ],
+     "pose": {
+      "pelvis": 6.956,
+      "spine": 10.637,
+      "chest": 6.0,
+      "neck": -3.2,
+      "head": 5.49
+     }
+    },
+    {
+     "t": 0.125,
+     "root": [
+      0.0,
+      32.147
+     ],
+     "pose": {
+      "pelvis": 4.844,
+      "spine": 9.229,
+      "chest": 5.47,
+      "neck": -3.2,
+      "head": 6.616
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      32.813
+     ],
+     "pose": {
+      "pelvis": 5.044,
+      "spine": 9.363,
+      "chest": 5.25,
+      "neck": -3.2,
+      "head": 6.51
+     }
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.25,
+     "to": 0.61,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.75,
+     "to": 0.11,
+     "type": "PLANTED"
+    }
+   ],
+   "virtual_speed_px_s": "auto",
+   "phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.5,
+     "to": 1.0
+    }
+   ],
+   "interrupt": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.412,
+     "payload": {
+      "note": "near mid-stance"
+     }
+    },
+    {
+     "id": "ball_contact",
+     "t": 0.15,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "dribble_touch",
+      "contact_side": "near",
+      "suggested_direction": [
+       1,
+       0
+      ]
+     }
+    }
+   ],
+   "transition_profile": "locomotion",
+   "solver": {
+    "lock_fps": 240,
+    "ramp_s": 0.0592,
+    "lift_margin_px": 1.5
+   },
+   "ball": {
+    "t": 0.15,
+    "socket": "instep_near",
+    "contact_type": "dribble_touch",
+    "suggested_direction": [
+     1,
+     0
+    ],
+    "touch_every_cycle": true
+   }
+  },
+  {
+   "motion_id": "receive_ball",
+   "display_name": "receive ball",
+   "motion_type": "action",
+   "category": "ball_control",
+   "priority": "P0",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 4,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 4,
+      "foot_far": 0,
+      "spine": 3,
+      "chest": 2,
+      "upper_arm_near": -2,
+      "upper_arm_far": 4,
+      "forearm_near": 14,
+      "forearm_far": 14
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "thigh_near": 18,
+      "shin_near": 30,
+      "foot_near": 12,
+      "thigh_far": 2,
+      "shin_far": 24,
+      "foot_far": 0,
+      "spine": 8,
+      "chest": 6,
+      "pelvis": 4,
+      "head": 10,
+      "neck": 4,
+      "upper_arm_near": -14,
+      "upper_arm_far": 18,
+      "forearm_near": 30,
+      "forearm_far": 34
+     },
+     "root": [
+      0,
+      6
+     ]
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "thigh_near": 14,
+      "shin_near": 34,
+      "foot_near": 16,
+      "spine": 9,
+      "head": 12
+     },
+     "root": [
+      0,
+      8
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.62,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 26,
+      "foot_near": 4,
+      "thigh_far": 4,
+      "shin_far": 28,
+      "foot_far": 0,
+      "spine": 7,
+      "chest": 5,
+      "head": 8,
+      "upper_arm_near": -6,
+      "upper_arm_far": 10,
+      "forearm_near": 24,
+      "forearm_far": 26
+     },
+     "root": [
+      0,
+      8
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 10,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 8,
+      "foot_far": 0,
+      "spine": 4,
+      "chest": 2,
+      "pelvis": 2,
+      "head": 4,
+      "neck": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18
+     },
+     "root": [
+      0,
+      2
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.12,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.8,
+     "to": 1.0,
+     "type": "PLANTED"
+    }
+   ],
+   "phases": [
+    {
+     "name": "preparation",
+     "from": 0.0,
+     "to": 0.3
+    },
+    {
+     "name": "contact",
+     "from": 0.3,
+     "to": 0.45
+    },
+    {
+     "name": "absorb",
+     "from": 0.45,
+     "to": 0.62
+    },
+    {
+     "name": "recovery",
+     "from": 0.62,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.45,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "receive",
+      "contact_side": "near",
+      "suggested_direction": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.62
+    }
+   ],
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "ball": {
+    "t": 0.45,
+    "socket": "instep_near",
+    "contact_type": "receive",
+    "suggested_direction": [
+     0,
+     0
+    ]
+   },
+   "interrupt": {
+    "preparation": "interruptible",
+    "contact": "after_contact",
+    "absorb": "interruptible",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "short_pass",
+   "display_name": "short pass",
+   "motion_type": "kick",
+   "category": "passing",
+   "priority": "P0",
+   "duration_seconds": 0.55,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.2,
+     "pose": {
+      "thigh_far": 6,
+      "shin_far": 22,
+      "foot_far": 0,
+      "pelvis": 0.0,
+      "spine": 0.5,
+      "chest": 0.0
+     },
+     "root": [
+      2.0,
+      6.0
+     ]
+    },
+    {
+     "t": 0.36,
+     "pose": {
+      "thigh_near": -14,
+      "shin_near": 58,
+      "foot_near": -6,
+      "thigh_far": 2,
+      "shin_far": 26,
+      "foot_far": 0,
+      "pelvis": 0,
+      "spine": 1,
+      "chest": 0,
+      "neck": 3,
+      "head": 4,
+      "upper_arm_near": -10,
+      "upper_arm_far": 16,
+      "forearm_near": 35,
+      "forearm_far": 55,
+      "shoulder_far": 6
+     },
+     "root": [
+      4.0,
+      8.0
+     ]
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "thigh_near": 12,
+      "shin_near": 14,
+      "foot_near": -8,
+      "thigh_far": -4,
+      "shin_far": 18,
+      "foot_far": 0,
+      "pelvis": 5,
+      "spine": 6,
+      "chest": 3,
+      "neck": 5,
+      "head": 8,
+      "upper_arm_near": -4,
+      "upper_arm_far": 18,
+      "forearm_near": 40,
+      "forearm_far": 40,
+      "shoulder_far": 2
+     },
+     "root": [
+      0.0,
+      0.0
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.64,
+     "pose": {
+      "thigh_near": 18,
+      "shin_near": 12,
+      "foot_near": -6,
+      "thigh_far": -8,
+      "shin_far": 20,
+      "foot_far": 0,
+      "pelvis": 4,
+      "spine": 5,
+      "chest": 3,
+      "neck": 3,
+      "head": 5,
+      "upper_arm_near": 0,
+      "upper_arm_far": 10,
+      "forearm_near": 45,
+      "forearm_far": 30
+     },
+     "root": [
+      0.0,
+      -2.0
+     ]
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 12,
+      "foot_far": 0,
+      "pelvis": 3,
+      "spine": 4,
+      "chest": 2,
+      "neck": 0,
+      "head": 2,
+      "upper_arm_near": 0,
+      "upper_arm_far": 6,
+      "forearm_near": 25,
+      "forearm_far": 25,
+      "shoulder_far": 0
+     },
+     "root": [
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.13,
+     "pose": {
+      "thigh_far": 12,
+      "shin_far": 55,
+      "foot_far": 4
+     }
+    },
+    {
+     "t": 0.12,
+     "pose": {
+      "thigh_near": 2,
+      "shin_near": 14,
+      "foot_near": 0,
+      "pelvis": 3,
+      "spine": 4,
+      "chest": 2,
+      "upper_arm_near": -6,
+      "upper_arm_far": 8,
+      "forearm_near": 30,
+      "forearm_far": 35
+     },
+     "root": [
+      0.0,
+      2.0
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.2,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.072,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.8,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.06,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.2
+    },
+    {
+     "name": "plant",
+     "from": 0.2,
+     "to": 0.36
+    },
+    {
+     "name": "backswing",
+     "from": 0.36,
+     "to": 0.43
+    },
+    {
+     "name": "acceleration",
+     "from": 0.43,
+     "to": 0.5
+    },
+    {
+     "name": "contact",
+     "from": 0.5,
+     "to": 0.52
+    },
+    {
+     "name": "follow_through",
+     "from": 0.52,
+     "to": 0.8
+    },
+    {
+     "name": "recovery",
+     "from": 0.8,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.5,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "pass",
+      "contact_side": "near",
+      "suggested_direction": [
+       1.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.36,
+     "payload": {
+      "note": "top of the backswing"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.8
+    }
+   ],
+   "kicking_leg": "near",
+   "support_leg": "far",
+   "ball": {
+    "t": 0.5,
+    "socket": "instep_near",
+    "contact_type": "pass",
+    "suggested_direction": [
+     1.0,
+     0.0
+    ]
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true
+   }
+  },
+  {
+   "motion_id": "long_pass",
+   "display_name": "long pass",
+   "motion_type": "kick",
+   "category": "passing",
+   "priority": "P0",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.26,
+     "pose": {
+      "thigh_far": 6,
+      "shin_far": 22,
+      "foot_far": 0,
+      "pelvis": -3.0,
+      "spine": -3.0,
+      "chest": -2.0
+     },
+     "root": [
+      2.0,
+      6.0
+     ]
+    },
+    {
+     "t": 0.44,
+     "pose": {
+      "thigh_near": -26,
+      "shin_near": 96,
+      "foot_near": -10,
+      "thigh_far": 2,
+      "shin_far": 26,
+      "foot_far": 0,
+      "pelvis": -6,
+      "spine": -6,
+      "chest": -4,
+      "neck": 3,
+      "head": 4,
+      "upper_arm_near": -24,
+      "upper_arm_far": 28,
+      "forearm_near": 35,
+      "forearm_far": 55,
+      "shoulder_far": 6
+     },
+     "root": [
+      4.0,
+      8.0
+     ]
+    },
+    {
+     "t": 0.56,
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 18,
+      "foot_near": -14,
+      "thigh_far": -4,
+      "shin_far": 18,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 2,
+      "chest": 1,
+      "neck": 5,
+      "head": 8,
+      "upper_arm_near": -14,
+      "upper_arm_far": 30,
+      "forearm_near": 40,
+      "forearm_far": 40,
+      "shoulder_far": 2
+     },
+     "root": [
+      0.0,
+      0.0
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.74,
+     "pose": {
+      "thigh_near": 30,
+      "shin_near": 22,
+      "foot_near": -10,
+      "thigh_far": -8,
+      "shin_far": 20,
+      "foot_far": 0,
+      "pelvis": -4,
+      "spine": -4,
+      "chest": -2,
+      "neck": 3,
+      "head": 5,
+      "upper_arm_near": 6,
+      "upper_arm_far": 12,
+      "forearm_near": 45,
+      "forearm_far": 30
+     },
+     "root": [
+      0.0,
+      -2.0
+     ]
+    },
+    {
+     "t": 0.86,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 12,
+      "foot_far": 0,
+      "pelvis": 3,
+      "spine": 4,
+      "chest": 2,
+      "neck": 0,
+      "head": 2,
+      "upper_arm_near": 0,
+      "upper_arm_far": 6,
+      "forearm_near": 25,
+      "forearm_far": 25,
+      "shoulder_far": 0
+     },
+     "root": [
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.165,
+     "pose": {
+      "thigh_far": 14,
+      "shin_far": 55,
+      "foot_far": 4
+     }
+    },
+    {
+     "t": 0.14,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 20,
+      "foot_near": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 1,
+      "upper_arm_near": -10,
+      "upper_arm_far": 16,
+      "forearm_near": 30,
+      "forearm_far": 35
+     },
+     "root": [
+      0.0,
+      2.0
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.26,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.084,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.86,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.07,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.26
+    },
+    {
+     "name": "plant",
+     "from": 0.26,
+     "to": 0.44
+    },
+    {
+     "name": "backswing",
+     "from": 0.44,
+     "to": 0.5
+    },
+    {
+     "name": "acceleration",
+     "from": 0.5,
+     "to": 0.56
+    },
+    {
+     "name": "contact",
+     "from": 0.56,
+     "to": 0.58
+    },
+    {
+     "name": "follow_through",
+     "from": 0.58,
+     "to": 0.86
+    },
+    {
+     "name": "recovery",
+     "from": 0.86,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.56,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "long_pass",
+      "contact_side": "near",
+      "suggested_direction": [
+       0.85,
+       -0.53
+      ],
+      "presentation_arc": {
+       "suggested_apex_px": 260
+      }
+     }
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.44,
+     "payload": {
+      "note": "top of the backswing"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.86
+    }
+   ],
+   "kicking_leg": "near",
+   "support_leg": "far",
+   "ball": {
+    "t": 0.56,
+    "socket": "instep_near",
+    "contact_type": "long_pass",
+    "suggested_direction": [
+     0.85,
+     -0.53
+    ]
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true
+   }
+  },
+  {
+   "motion_id": "normal_shot",
+   "display_name": "normal shot",
+   "motion_type": "kick",
+   "category": "shooting",
+   "priority": "P0",
+   "duration_seconds": 0.72,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.24,
+     "pose": {
+      "thigh_far": 6,
+      "shin_far": 22,
+      "foot_far": 0,
+      "pelvis": -1.0,
+      "spine": -1.5,
+      "chest": -1.0
+     },
+     "root": [
+      2.0,
+      6.0
+     ]
+    },
+    {
+     "t": 0.42,
+     "pose": {
+      "thigh_near": -28,
+      "shin_near": 100,
+      "foot_near": -14,
+      "thigh_far": 2,
+      "shin_far": 26,
+      "foot_far": 0,
+      "pelvis": -2,
+      "spine": -3,
+      "chest": -2,
+      "neck": 3,
+      "head": 4,
+      "upper_arm_near": -22,
+      "upper_arm_far": 28,
+      "forearm_near": 35,
+      "forearm_far": 55,
+      "shoulder_far": 6
+     },
+     "root": [
+      4.0,
+      8.0
+     ]
+    },
+    {
+     "t": 0.54,
+     "pose": {
+      "thigh_near": 14,
+      "shin_near": 14,
+      "foot_near": -16,
+      "thigh_far": -4,
+      "shin_far": 18,
+      "foot_far": 0,
+      "pelvis": 8,
+      "spine": 9,
+      "chest": 5,
+      "neck": 5,
+      "head": 8,
+      "upper_arm_near": -12,
+      "upper_arm_far": 26,
+      "forearm_near": 40,
+      "forearm_far": 40,
+      "shoulder_far": 2
+     },
+     "root": [
+      6.0,
+      4.0
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "thigh_near": 28,
+      "shin_near": 14,
+      "foot_near": -12,
+      "thigh_far": -8,
+      "shin_far": 20,
+      "foot_far": 0,
+      "pelvis": 6,
+      "spine": 8,
+      "chest": 4,
+      "neck": 3,
+      "head": 5,
+      "upper_arm_near": 4,
+      "upper_arm_far": 6,
+      "forearm_near": 45,
+      "forearm_far": 30
+     },
+     "root": [
+      3.5999999999999996,
+      2.0
+     ]
+    },
+    {
+     "t": 0.84,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 12,
+      "foot_far": 0,
+      "pelvis": 3,
+      "spine": 4,
+      "chest": 2,
+      "neck": 0,
+      "head": 2,
+      "upper_arm_near": 0,
+      "upper_arm_far": 6,
+      "forearm_near": 25,
+      "forearm_far": 25,
+      "shoulder_far": 0
+     },
+     "root": [
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.1525,
+     "pose": {
+      "thigh_far": 12,
+      "shin_far": 55,
+      "foot_far": 4
+     }
+    },
+    {
+     "t": 0.13,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 18,
+      "foot_near": 0,
+      "pelvis": 4,
+      "spine": 5,
+      "chest": 3,
+      "upper_arm_near": -10,
+      "upper_arm_far": 14,
+      "forearm_near": 30,
+      "forearm_far": 35
+     },
+     "root": [
+      0.0,
+      2.0
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.24,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.078,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.84,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.065,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.24
+    },
+    {
+     "name": "plant",
+     "from": 0.24,
+     "to": 0.42
+    },
+    {
+     "name": "backswing",
+     "from": 0.42,
+     "to": 0.48
+    },
+    {
+     "name": "acceleration",
+     "from": 0.48,
+     "to": 0.54
+    },
+    {
+     "name": "contact",
+     "from": 0.54,
+     "to": 0.56
+    },
+    {
+     "name": "follow_through",
+     "from": 0.56,
+     "to": 0.84
+    },
+    {
+     "name": "recovery",
+     "from": 0.84,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.54,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "shot",
+      "contact_side": "near",
+      "suggested_direction": [
+       1.0,
+       -0.1
+      ]
+     }
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.42,
+     "payload": {
+      "note": "top of the backswing"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.84
+    }
+   ],
+   "kicking_leg": "near",
+   "support_leg": "far",
+   "ball": {
+    "t": 0.54,
+    "socket": "instep_near",
+    "contact_type": "shot",
+    "suggested_direction": [
+     1.0,
+     -0.1
+    ]
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true
+   }
+  },
+  {
+   "motion_id": "power_shot",
+   "display_name": "power shot",
+   "motion_type": "kick",
+   "category": "shooting",
+   "priority": "P0",
+   "duration_seconds": 0.96,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "thigh_far": 6,
+      "shin_far": 22,
+      "foot_far": 0,
+      "pelvis": -6.0,
+      "spine": -5.0,
+      "chest": -4.0
+     },
+     "root": [
+      2.0,
+      6.0
+     ]
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "thigh_near": -30,
+      "shin_near": 100,
+      "foot_near": -18,
+      "thigh_far": 2,
+      "shin_far": 26,
+      "foot_far": 0,
+      "pelvis": -12,
+      "spine": -10,
+      "chest": -8,
+      "neck": 3,
+      "head": 4,
+      "upper_arm_near": -30,
+      "upper_arm_far": 30,
+      "forearm_near": 35,
+      "forearm_far": 55,
+      "shoulder_far": 6
+     },
+     "root": [
+      4.0,
+      8.0
+     ]
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "thigh_near": 18,
+      "shin_near": 10,
+      "foot_near": -18,
+      "thigh_far": -4,
+      "shin_far": 18,
+      "foot_far": 0,
+      "pelvis": 12,
+      "spine": 13,
+      "chest": 8,
+      "neck": 5,
+      "head": 8,
+      "upper_arm_near": -26,
+      "upper_arm_far": 30,
+      "forearm_near": 40,
+      "forearm_far": 40,
+      "shoulder_far": 2
+     },
+     "root": [
+      14.0,
+      10.0
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.78,
+     "pose": {
+      "thigh_near": 30,
+      "shin_near": 6,
+      "foot_near": -14,
+      "thigh_far": -8,
+      "shin_far": 20,
+      "foot_far": 0,
+      "pelvis": 10,
+      "spine": 12,
+      "chest": 7,
+      "neck": 3,
+      "head": 5,
+      "upper_arm_near": 10,
+      "upper_arm_far": -10,
+      "forearm_near": 45,
+      "forearm_far": 30
+     },
+     "root": [
+      8.4,
+      8.0
+     ]
+    },
+    {
+     "t": 0.88,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 12,
+      "foot_far": 0,
+      "pelvis": 3,
+      "spine": 4,
+      "chest": 2,
+      "neck": 0,
+      "head": 2,
+      "upper_arm_near": 0,
+      "upper_arm_far": 6,
+      "forearm_near": 25,
+      "forearm_far": 25,
+      "shoulder_far": 0
+     },
+     "root": [
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.19,
+     "pose": {
+      "thigh_far": 18,
+      "shin_far": 55,
+      "foot_far": 4
+     }
+    },
+    {
+     "t": 0.16,
+     "pose": {
+      "thigh_near": 8,
+      "shin_near": 30,
+      "foot_near": 0,
+      "pelvis": 6,
+      "spine": 8,
+      "chest": 5,
+      "upper_arm_near": -16,
+      "upper_arm_far": 22,
+      "forearm_near": 30,
+      "forearm_far": 35
+     },
+     "root": [
+      0.0,
+      2.0
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.3,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.096,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.88,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.08,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.3
+    },
+    {
+     "name": "plant",
+     "from": 0.3,
+     "to": 0.5
+    },
+    {
+     "name": "backswing",
+     "from": 0.5,
+     "to": 0.55
+    },
+    {
+     "name": "acceleration",
+     "from": 0.55,
+     "to": 0.6
+    },
+    {
+     "name": "contact",
+     "from": 0.6,
+     "to": 0.62
+    },
+    {
+     "name": "follow_through",
+     "from": 0.62,
+     "to": 0.88
+    },
+    {
+     "name": "recovery",
+     "from": 0.88,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.6,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "power_shot",
+      "contact_side": "near",
+      "suggested_direction": [
+       1.0,
+       -0.15
+      ]
+     }
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.5,
+     "payload": {
+      "note": "top of the backswing"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.88
+    }
+   ],
+   "kicking_leg": "near",
+   "support_leg": "far",
+   "ball": {
+    "t": 0.6,
+    "socket": "instep_near",
+    "contact_type": "power_shot",
+    "suggested_direction": [
+     1.0,
+     -0.15
+    ]
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true
+   }
+  },
+  {
+   "motion_id": "standing_tackle",
+   "display_name": "standing tackle",
+   "motion_type": "action",
+   "category": "defending",
+   "priority": "P0",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 8,
+      "foot_far": 0,
+      "spine": 6,
+      "chest": 4,
+      "pelvis": 4,
+      "upper_arm_near": -4,
+      "upper_arm_far": 6,
+      "forearm_near": 30,
+      "forearm_far": 30
+     },
+     "root": [
+      0,
+      4
+     ]
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 42,
+      "foot_near": 0,
+      "thigh_far": 10,
+      "shin_far": 36,
+      "foot_far": 0,
+      "spine": 12,
+      "chest": 8,
+      "pelvis": 10,
+      "head": -2,
+      "upper_arm_near": 10,
+      "upper_arm_far": -14,
+      "forearm_near": 50,
+      "forearm_far": 40
+     },
+     "root": [
+      0,
+      18
+     ]
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "thigh_near": 30,
+      "shin_near": 6,
+      "foot_near": 12,
+      "thigh_far": -6,
+      "shin_far": 46,
+      "foot_far": 0,
+      "spine": 4,
+      "chest": 2,
+      "pelvis": 2,
+      "head": 4,
+      "upper_arm_near": -20,
+      "upper_arm_far": 24,
+      "forearm_near": 40,
+      "forearm_far": 30
+     },
+     "root": [
+      8,
+      22
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.62,
+     "pose": {
+      "thigh_near": 26,
+      "shin_near": 10,
+      "foot_near": 10,
+      "thigh_far": -8,
+      "shin_far": 44,
+      "foot_far": 0,
+      "spine": 3,
+      "head": 4
+     },
+     "root": [
+      8,
+      22
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 10,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 10,
+      "foot_far": 0,
+      "spine": 5,
+      "chest": 3,
+      "pelvis": 3,
+      "head": 0,
+      "upper_arm_near": -2,
+      "upper_arm_far": 4,
+      "forearm_near": 24,
+      "forearm_far": 24
+     },
+     "root": [
+      0,
+      2
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.18,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.88,
+     "to": 1.0,
+     "type": "PLANTED"
+    }
+   ],
+   "phases": [
+    {
+     "name": "approach",
+     "from": 0.0,
+     "to": 0.25
+    },
+    {
+     "name": "weight_shift",
+     "from": 0.25,
+     "to": 0.38
+    },
+    {
+     "name": "reach",
+     "from": 0.38,
+     "to": 0.45
+    },
+    {
+     "name": "contact",
+     "from": 0.45,
+     "to": 0.62
+    },
+    {
+     "name": "recovery",
+     "from": 0.62,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "tackle_contact",
+     "t": 0.45,
+     "bone": "foot_near",
+     "socket": "toe_near",
+     "payload": {
+      "contact_type": "tackle",
+      "contact_side": "near"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.62
+    }
+   ],
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "ball": {
+    "t": 0.45,
+    "socket": "toe_near",
+    "contact_type": "tackle",
+    "suggested_direction": [
+     0.6,
+     0.0
+    ]
+   },
+   "interrupt": {
+    "approach": "on_force",
+    "weight_shift": "on_force",
+    "reach": "on_force",
+    "contact": "on_force",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "jump",
+   "display_name": "jump",
+   "motion_type": "action",
+   "category": "aerial",
+   "priority": "P0",
+   "duration_seconds": 0.62,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0,
+      "spine": 1,
+      "upper_arm_near": -2,
+      "upper_arm_far": 2,
+      "forearm_near": 12,
+      "forearm_far": 14
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.28,
+     "pose": {
+      "thigh_near": 20,
+      "shin_near": 56,
+      "foot_near": 10,
+      "thigh_far": 18,
+      "shin_far": 52,
+      "foot_far": 10,
+      "spine": 14,
+      "chest": 8,
+      "pelvis": 10,
+      "head": -8,
+      "upper_arm_near": -28,
+      "upper_arm_far": -26,
+      "forearm_near": 30,
+      "forearm_far": 30
+     },
+     "root": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 0.42,
+     "pose": {
+      "thigh_near": -4,
+      "shin_near": 6,
+      "foot_near": -18,
+      "thigh_far": -2,
+      "shin_far": 8,
+      "foot_far": -18,
+      "spine": 2,
+      "chest": 0,
+      "pelvis": 0,
+      "head": -2,
+      "upper_arm_near": 30,
+      "upper_arm_far": 28,
+      "forearm_near": 40,
+      "forearm_far": 40
+     },
+     "root": [
+      0,
+      -40
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.62,
+     "pose": {
+      "thigh_near": 8,
+      "shin_near": 24,
+      "foot_near": -8,
+      "thigh_far": 12,
+      "shin_far": 30,
+      "foot_far": -8,
+      "spine": 0,
+      "head": -4,
+      "upper_arm_near": 30,
+      "upper_arm_far": 30,
+      "forearm_near": 30,
+      "forearm_far": 32
+     },
+     "root": [
+      0,
+      -120
+     ]
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": -4,
+      "thigh_far": 12,
+      "shin_far": 32,
+      "foot_far": -4,
+      "spine": 2,
+      "upper_arm_near": 20,
+      "upper_arm_far": 22
+     },
+     "root": [
+      0,
+      -72
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 18,
+      "foot_near": -6,
+      "thigh_far": 8,
+      "shin_far": 20,
+      "foot_far": -6,
+      "spine": 4,
+      "chest": 2,
+      "upper_arm_near": 10,
+      "upper_arm_far": 12,
+      "forearm_near": 24,
+      "forearm_far": 26
+     },
+     "root": [
+      0,
+      -10
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.4,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.4,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "crouch",
+     "from": 0.0,
+     "to": 0.28
+    },
+    {
+     "name": "push_off",
+     "from": 0.28,
+     "to": 0.4
+    },
+    {
+     "name": "airborne",
+     "from": 0.4,
+     "to": 0.62
+    },
+    {
+     "name": "apex",
+     "from": 0.62,
+     "to": 0.7
+    },
+    {
+     "name": "descent",
+     "from": 0.7,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "takeoff",
+     "t": 0.4
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.62,
+     "payload": {
+      "note": "apex"
+     }
+    }
+   ],
+   "transition_profile": "aerial",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "interrupt": {
+    "crouch": "on_force",
+    "push_off": "on_force",
+    "airborne": "on_force",
+    "apex": "on_force",
+    "descent": "on_force"
+   }
+  },
+  {
+   "motion_id": "landing",
+   "display_name": "landing",
+   "motion_type": "action",
+   "category": "aerial",
+   "priority": "P0",
+   "duration_seconds": 0.36,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 18,
+      "foot_near": -6,
+      "thigh_far": 8,
+      "shin_far": 20,
+      "foot_far": -6,
+      "spine": 4,
+      "chest": 2,
+      "upper_arm_near": 10,
+      "upper_arm_far": 12,
+      "forearm_near": 24,
+      "forearm_far": 26
+     },
+     "root": [
+      0,
+      -10
+     ]
+    },
+    {
+     "t": 0.16,
+     "pose": {
+      "thigh_near": 8,
+      "shin_near": 22,
+      "foot_near": 0,
+      "thigh_far": 10,
+      "shin_far": 24,
+      "foot_far": 0,
+      "spine": 5
+     },
+     "root": [
+      0,
+      0
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.42,
+     "pose": {
+      "thigh_near": 22,
+      "shin_near": 60,
+      "foot_near": 8,
+      "thigh_far": 22,
+      "shin_far": 58,
+      "foot_far": 8,
+      "spine": 14,
+      "chest": 8,
+      "pelvis": 14,
+      "head": -8,
+      "upper_arm_near": 18,
+      "upper_arm_far": 16,
+      "forearm_near": 40,
+      "forearm_far": 40
+     },
+     "root": [
+      0,
+      44
+     ]
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 26,
+      "foot_near": 2,
+      "thigh_far": 10,
+      "shin_far": 26,
+      "foot_far": 2,
+      "spine": 6,
+      "chest": 3,
+      "pelvis": 5,
+      "head": -2,
+      "upper_arm_near": 4,
+      "upper_arm_far": 6,
+      "forearm_near": 24,
+      "forearm_far": 24
+     },
+     "root": [
+      0,
+      12
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0,
+      "spine": 1,
+      "chest": 0,
+      "pelvis": 0,
+      "head": 0,
+      "upper_arm_near": -2,
+      "upper_arm_far": 2,
+      "forearm_near": 12,
+      "forearm_far": 14
+     },
+     "root": [
+      0,
+      0
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.16,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.16,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "descent",
+     "from": 0.0,
+     "to": 0.16
+    },
+    {
+     "name": "impact",
+     "from": 0.16,
+     "to": 0.42
+    },
+    {
+     "name": "stabilization",
+     "from": 0.42,
+     "to": 0.7
+    },
+    {
+     "name": "recovery",
+     "from": 0.7,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "landing_contact",
+     "t": 0.16
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.42,
+     "payload": {
+      "note": "max compression"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.7
+    }
+   ],
+   "transition_profile": "landing",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "interrupt": {
+    "descent": "on_force",
+    "impact": "on_force",
+    "stabilization": "interruptible",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "celebration",
+   "display_name": "celebration",
+   "motion_type": "action",
+   "category": "reaction",
+   "priority": "P0",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0,
+      "spine": 1,
+      "upper_arm_near": -2,
+      "upper_arm_far": 2,
+      "forearm_near": 12,
+      "forearm_far": 14
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.14,
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 44,
+      "foot_near": 6,
+      "thigh_far": 14,
+      "shin_far": 40,
+      "foot_far": 6,
+      "spine": 10,
+      "chest": 6,
+      "pelvis": 10,
+      "head": 4,
+      "upper_arm_near": -20,
+      "upper_arm_far": -18,
+      "forearm_near": 70,
+      "forearm_far": 70
+     },
+     "root": [
+      0,
+      30
+     ]
+    },
+    {
+     "t": 0.26,
+     "pose": {
+      "thigh_near": -2,
+      "shin_near": 10,
+      "foot_near": -14,
+      "thigh_far": 0,
+      "shin_far": 12,
+      "foot_far": -14,
+      "spine": -8,
+      "chest": -10,
+      "pelvis": -4,
+      "neck": -6,
+      "head": -10,
+      "upper_arm_near": 30,
+      "upper_arm_far": 30,
+      "forearm_near": 10,
+      "forearm_far": 12,
+      "shoulder_near": 12,
+      "shoulder_far": 12
+     },
+     "root": [
+      0,
+      -60
+     ]
+    },
+    {
+     "t": 0.4,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 20,
+      "foot_near": -6,
+      "thigh_far": 6,
+      "shin_far": 22,
+      "foot_far": -6,
+      "spine": -6,
+      "chest": -10,
+      "head": -10,
+      "upper_arm_near": 30,
+      "upper_arm_far": 30,
+      "forearm_near": 14,
+      "forearm_far": 16
+     },
+     "root": [
+      0,
+      -24
+     ]
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 20,
+      "foot_near": 0,
+      "thigh_far": 6,
+      "shin_far": 20,
+      "foot_far": 0,
+      "spine": -4,
+      "chest": -8
+     },
+     "root": [
+      0,
+      6
+     ]
+    },
+    {
+     "t": 0.62,
+     "pose": {
+      "thigh_near": 2,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 8,
+      "foot_far": 0,
+      "spine": -6,
+      "chest": -12,
+      "neck": -6,
+      "head": -12,
+      "upper_arm_near": 30,
+      "upper_arm_far": 24,
+      "forearm_near": 80,
+      "forearm_far": 20,
+      "hand_near": 10,
+      "shoulder_near": 10
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.74,
+     "pose": {
+      "upper_arm_near": 26,
+      "forearm_near": 55,
+      "hand_near": -6,
+      "chest": -10
+     }
+    },
+    {
+     "t": 0.86,
+     "pose": {
+      "upper_arm_near": 30,
+      "forearm_near": 84,
+      "hand_near": 10,
+      "chest": -12
+     }
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0,
+      "spine": 1,
+      "chest": 0,
+      "pelvis": 0,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -2,
+      "upper_arm_far": 2,
+      "forearm_near": 12,
+      "forearm_far": 14,
+      "hand_near": 0,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0,
+      0
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.2,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.2,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.48,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.48,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.14
+    },
+    {
+     "name": "jump",
+     "from": 0.14,
+     "to": 0.48
+    },
+    {
+     "name": "fist_pump",
+     "from": 0.48,
+     "to": 0.9
+    },
+    {
+     "name": "recovery",
+     "from": 0.9,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "takeoff",
+     "t": 0.2
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.3,
+     "payload": {
+      "note": "arms up"
+     }
+    },
+    {
+     "id": "landing_contact",
+     "t": 0.48
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.9
+    }
+   ],
+   "transition_profile": "reaction",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "jump": "on_force",
+    "fist_pump": "on_force",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "gk_ready",
+   "display_name": "gk ready",
+   "motion_type": "idle_cycle",
+   "category": "goalkeeper",
+   "priority": "P0",
+   "duration_seconds": 1.4,
+   "loop": true,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "root": [
+      0.0,
+      26.0
+     ],
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 40,
+      "foot_near": 8,
+      "thigh_far": 16,
+      "shin_far": 40,
+      "foot_far": 8,
+      "pelvis": 12,
+      "spine": 10,
+      "chest": 6,
+      "neck": -4,
+      "head": -8,
+      "upper_arm_near": 14.0,
+      "upper_arm_far": 18.0,
+      "forearm_near": 46,
+      "forearm_far": 50,
+      "hand_near": 8,
+      "hand_far": 8,
+      "shoulder_near": 4,
+      "shoulder_far": 4
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      3.0,
+      22.0
+     ],
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 40,
+      "foot_near": 8,
+      "thigh_far": 16,
+      "shin_far": 40,
+      "foot_far": 8,
+      "pelvis": 12,
+      "spine": 10,
+      "chest": 6,
+      "neck": -4,
+      "head": -8,
+      "upper_arm_near": 16.0,
+      "upper_arm_far": 16.0,
+      "forearm_near": 46,
+      "forearm_far": 50,
+      "hand_near": 8,
+      "hand_far": 8,
+      "shoulder_near": 4,
+      "shoulder_far": 4
+     }
+    },
+    {
+     "t": 0.5,
+     "root": [
+      0.0,
+      26.0
+     ],
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 40,
+      "foot_near": 8,
+      "thigh_far": 16,
+      "shin_far": 40,
+      "foot_far": 8,
+      "pelvis": 12,
+      "spine": 10,
+      "chest": 6,
+      "neck": -4,
+      "head": -8,
+      "upper_arm_near": 14.0,
+      "upper_arm_far": 18.0,
+      "forearm_near": 46,
+      "forearm_far": 50,
+      "hand_near": 8,
+      "hand_far": 8,
+      "shoulder_near": 4,
+      "shoulder_far": 4
+     }
+    },
+    {
+     "t": 0.75,
+     "root": [
+      -3.0,
+      22.0
+     ],
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 40,
+      "foot_near": 8,
+      "thigh_far": 16,
+      "shin_far": 40,
+      "foot_far": 8,
+      "pelvis": 12,
+      "spine": 10,
+      "chest": 6,
+      "neck": -4,
+      "head": -8,
+      "upper_arm_near": 12.0,
+      "upper_arm_far": 20.0,
+      "forearm_near": 46,
+      "forearm_far": 50,
+      "hand_near": 8,
+      "hand_far": 8,
+      "shoulder_near": 4,
+      "shoulder_far": 4
+     }
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "ready",
+     "from": 0.0,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.25,
+     "payload": {
+      "note": "weight on near foot"
+     }
+    }
+   ],
+   "transition_profile": "goalkeeper",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "interrupt": {
+    "ready": "interruptible"
+   }
+  },
+  {
+   "motion_id": "gk_catch",
+   "display_name": "gk catch",
+   "motion_type": "action",
+   "category": "goalkeeper",
+   "priority": "P0",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 40,
+      "foot_near": 8,
+      "thigh_far": 16,
+      "shin_far": 40,
+      "foot_far": 8,
+      "pelvis": 12,
+      "spine": 10,
+      "chest": 6,
+      "neck": -4,
+      "head": -8,
+      "upper_arm_near": 14,
+      "upper_arm_far": 18,
+      "forearm_near": 46,
+      "forearm_far": 50,
+      "hand_near": 8,
+      "hand_far": 8
+     },
+     "root": [
+      0,
+      24
+     ]
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "thigh_near": 8,
+      "shin_near": 26,
+      "foot_near": 4,
+      "thigh_far": 10,
+      "shin_far": 28,
+      "foot_far": 4,
+      "pelvis": 4,
+      "spine": 2,
+      "chest": -2,
+      "head": -6,
+      "upper_arm_near": 30,
+      "upper_arm_far": 30,
+      "forearm_near": 12,
+      "forearm_far": 14,
+      "hand_near": 14,
+      "hand_far": 14,
+      "shoulder_near": 8,
+      "shoulder_far": 8
+     },
+     "root": [
+      0,
+      10
+     ]
+    },
+    {
+     "t": 0.42,
+     "pose": {
+      "upper_arm_near": 28,
+      "upper_arm_far": 28,
+      "forearm_near": 30,
+      "forearm_far": 32,
+      "chest": 0,
+      "spine": 4
+     },
+     "root": [
+      0,
+      12
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.62,
+     "pose": {
+      "thigh_near": 12,
+      "shin_near": 34,
+      "foot_near": 6,
+      "thigh_far": 12,
+      "shin_far": 34,
+      "foot_far": 6,
+      "pelvis": 8,
+      "spine": 10,
+      "chest": 8,
+      "head": 4,
+      "upper_arm_near": 6,
+      "upper_arm_far": 10,
+      "forearm_near": 88,
+      "forearm_far": 86,
+      "hand_near": 10,
+      "hand_far": 10
+     },
+     "root": [
+      0,
+      18
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 16,
+      "foot_near": 2,
+      "thigh_far": 6,
+      "shin_far": 16,
+      "foot_far": 2,
+      "pelvis": 4,
+      "spine": 6,
+      "chest": 4,
+      "head": 2,
+      "neck": 0,
+      "upper_arm_near": 4,
+      "upper_arm_far": 8,
+      "forearm_near": 80,
+      "forearm_far": 78,
+      "hand_near": 4,
+      "hand_far": 4,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0,
+      6
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.3
+    },
+    {
+     "name": "reach",
+     "from": 0.3,
+     "to": 0.42
+    },
+    {
+     "name": "contact",
+     "from": 0.42,
+     "to": 0.48
+    },
+    {
+     "name": "absorb",
+     "from": 0.48,
+     "to": 0.62
+    },
+    {
+     "name": "stabilization",
+     "from": 0.62,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "catch_contact",
+     "t": 0.42,
+     "bone": "hand_near",
+     "socket": "hand_near",
+     "payload": {
+      "contact_type": "catch"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.62
+    }
+   ],
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "ball": {
+    "t": 0.42,
+    "socket": "hand_near",
+    "contact_type": "catch",
+    "suggested_direction": [
+     0,
+     0
+    ]
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "reach": "on_force",
+    "contact": "on_force",
+    "absorb": "on_force",
+    "stabilization": "on_force"
+   }
+  },
+  {
+   "motion_id": "dribble_walk",
+   "display_name": "dribble walk",
+   "motion_type": "locomotion_cycle",
+   "category": "ball_control",
+   "priority": "P1",
+   "duration_seconds": 1.0,
+   "loop": true,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.25,
+     "pose": {
+      "thigh_near": 11,
+      "shin_near": 6,
+      "foot_near": 8.0
+     }
+    },
+    {
+     "t": 0.52,
+     "pose": {
+      "thigh_near": -0.45,
+      "shin_near": 14
+     }
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "thigh_near": -12,
+      "shin_near": 12,
+      "foot_near": -12.0
+     }
+    },
+    {
+     "t": 0.895,
+     "pose": {
+      "thigh_near": -4.199999999999999,
+      "shin_near": 40,
+      "foot_near": -18.0
+     }
+    },
+    {
+     "t": 0.03,
+     "pose": {
+      "thigh_near": 14,
+      "shin_near": 36,
+      "foot_near": -4.0
+     }
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "thigh_near": 10.78,
+      "shin_near": 16,
+      "foot_near": 6.0
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "thigh_far": 11,
+      "shin_far": 6,
+      "foot_far": 8.0
+     }
+    },
+    {
+     "t": 0.02,
+     "pose": {
+      "thigh_far": -0.45,
+      "shin_far": 14
+     }
+    },
+    {
+     "t": 0.35,
+     "pose": {
+      "thigh_far": -12,
+      "shin_far": 12,
+      "foot_far": -12.0
+     }
+    },
+    {
+     "t": 0.395,
+     "pose": {
+      "thigh_far": -4.199999999999999,
+      "shin_far": 40,
+      "foot_far": -18.0
+     }
+    },
+    {
+     "t": 0.53,
+     "pose": {
+      "thigh_far": 14,
+      "shin_far": 36,
+      "foot_far": -4.0
+     }
+    },
+    {
+     "t": 0.68,
+     "pose": {
+      "thigh_far": 10.78,
+      "shin_far": 16,
+      "foot_far": 6.0
+     }
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "upper_arm_near": -10.0,
+      "upper_arm_far": 6.0,
+      "forearm_near": 34.0,
+      "forearm_far": 26.0,
+      "shoulder_near": -2.0,
+      "shoulder_far": 2.0
+     }
+    },
+    {
+     "t": 0.375,
+     "pose": {
+      "upper_arm_near": -7.657,
+      "upper_arm_far": 3.657,
+      "forearm_near": 31.657,
+      "forearm_far": 26.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "upper_arm_near": -2.0,
+      "upper_arm_far": -2.0,
+      "forearm_near": 26.0,
+      "forearm_far": 26.0,
+      "shoulder_near": -0.0,
+      "shoulder_far": 0.0
+     }
+    },
+    {
+     "t": 0.625,
+     "pose": {
+      "upper_arm_near": 3.657,
+      "upper_arm_far": -7.657,
+      "forearm_near": 26.0,
+      "forearm_far": 31.657,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "upper_arm_near": 6.0,
+      "upper_arm_far": -10.0,
+      "forearm_near": 26.0,
+      "forearm_far": 34.0,
+      "shoulder_near": 2.0,
+      "shoulder_far": -2.0
+     }
+    },
+    {
+     "t": 0.875,
+     "pose": {
+      "upper_arm_near": 3.657,
+      "upper_arm_far": -7.657,
+      "forearm_near": 26.0,
+      "forearm_far": 31.657,
+      "shoulder_near": 1.414,
+      "shoulder_far": -1.414
+     }
+    },
+    {
+     "t": 0.0,
+     "pose": {
+      "upper_arm_near": -2.0,
+      "upper_arm_far": -2.0,
+      "forearm_near": 26.0,
+      "forearm_far": 26.0,
+      "shoulder_near": 0.0,
+      "shoulder_far": -0.0
+     }
+    },
+    {
+     "t": 0.125,
+     "pose": {
+      "upper_arm_near": -7.657,
+      "upper_arm_far": 3.657,
+      "forearm_near": 31.657,
+      "forearm_far": 26.0,
+      "shoulder_near": -1.414,
+      "shoulder_far": 1.414
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      12.382
+     ],
+     "pose": {
+      "pelvis": 1.786,
+      "spine": 6.191,
+      "chest": 3.25,
+      "neck": -2.2,
+      "head": 8.647
+     }
+    },
+    {
+     "t": 0.375,
+     "root": [
+      0.0,
+      12.824
+     ],
+     "pose": {
+      "pelvis": 2.118,
+      "spine": 6.412,
+      "chest": 3.47,
+      "neck": -2.2,
+      "head": 8.47
+     }
+    },
+    {
+     "t": 0.5,
+     "root": [
+      0.0,
+      15.214
+     ],
+     "pose": {
+      "pelvis": 4.214,
+      "spine": 7.809,
+      "chest": 4.0,
+      "neck": -2.2,
+      "head": 7.353
+     }
+    },
+    {
+     "t": 0.625,
+     "root": [
+      0.0,
+      14.882
+     ],
+     "pose": {
+      "pelvis": 3.882,
+      "spine": 7.588,
+      "chest": 4.53,
+      "neck": -2.2,
+      "head": 7.53
+     }
+    },
+    {
+     "t": 0.75,
+     "root": [
+      0.0,
+      12.382
+     ],
+     "pose": {
+      "pelvis": 1.786,
+      "spine": 6.191,
+      "chest": 4.75,
+      "neck": -2.2,
+      "head": 8.647
+     }
+    },
+    {
+     "t": 0.875,
+     "root": [
+      0.0,
+      12.824
+     ],
+     "pose": {
+      "pelvis": 2.118,
+      "spine": 6.412,
+      "chest": 4.53,
+      "neck": -2.2,
+      "head": 8.47
+     }
+    },
+    {
+     "t": 0.0,
+     "root": [
+      0.0,
+      15.214
+     ],
+     "pose": {
+      "pelvis": 4.214,
+      "spine": 7.809,
+      "chest": 4.0,
+      "neck": -2.2,
+      "head": 7.353
+     }
+    },
+    {
+     "t": 0.125,
+     "root": [
+      0.0,
+      14.882
+     ],
+     "pose": {
+      "pelvis": 3.882,
+      "spine": 7.588,
+      "chest": 3.47,
+      "neck": -2.2,
+      "head": 7.53
+     }
+    },
+    {
+     "t": 0.25,
+     "root": [
+      0.0,
+      12.382
+     ],
+     "pose": {
+      "pelvis": 1.786,
+      "spine": 6.191,
+      "chest": 3.25,
+      "neck": -2.2,
+      "head": 8.647
+     }
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.25,
+     "to": 0.85,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.75,
+     "to": 0.35,
+     "type": "PLANTED"
+    }
+   ],
+   "virtual_speed_px_s": "auto",
+   "phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.5,
+     "to": 1.0
+    }
+   ],
+   "interrupt": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.52,
+     "payload": {
+      "note": "near mid-stance"
+     }
+    },
+    {
+     "id": "ball_contact",
+     "t": 0.17,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "dribble_touch",
+      "contact_side": "near",
+      "suggested_direction": [
+       1,
+       0
+      ]
+     }
+    }
+   ],
+   "transition_profile": "locomotion",
+   "solver": {
+    "lock_fps": 240,
+    "ramp_s": 0.06,
+    "lift_margin_px": 1.5
+   },
+   "ball": {
+    "t": 0.17,
+    "socket": "instep_near",
+    "contact_type": "dribble_touch",
+    "suggested_direction": [
+     1,
+     0
+    ],
+    "touch_every_cycle": true
+   }
+  },
+  {
+   "motion_id": "trap_ball",
+   "display_name": "trap ball",
+   "motion_type": "action",
+   "category": "ball_control",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 4,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 4,
+      "foot_far": 0,
+      "spine": 3,
+      "chest": 2,
+      "upper_arm_near": -2,
+      "upper_arm_far": 4,
+      "forearm_near": 14,
+      "forearm_far": 14
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.32,
+     "pose": {
+      "thigh_near": 26,
+      "shin_near": 44,
+      "foot_near": 18,
+      "thigh_far": 0,
+      "shin_far": 22,
+      "foot_far": 0,
+      "spine": 2,
+      "chest": 0,
+      "pelvis": -2,
+      "head": 12,
+      "neck": 6,
+      "upper_arm_near": -20,
+      "upper_arm_far": 26,
+      "forearm_near": 26,
+      "forearm_far": 20,
+      "shoulder_far": 8
+     },
+     "root": [
+      -2,
+      4
+     ]
+    },
+    {
+     "t": 0.46,
+     "pose": {
+      "thigh_near": 22,
+      "shin_near": 56,
+      "foot_near": 20,
+      "head": 14
+     },
+     "root": [
+      -2,
+      6
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.66,
+     "pose": {
+      "thigh_near": 12,
+      "shin_near": 30,
+      "foot_near": 6,
+      "thigh_far": 4,
+      "shin_far": 24,
+      "foot_far": 0,
+      "spine": 5,
+      "chest": 3,
+      "head": 8,
+      "upper_arm_near": -6,
+      "upper_arm_far": 10,
+      "forearm_near": 22,
+      "forearm_far": 22,
+      "shoulder_far": 0
+     },
+     "root": [
+      0,
+      6
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 10,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 8,
+      "foot_far": 0,
+      "spine": 4,
+      "chest": 2,
+      "pelvis": 2,
+      "head": 4,
+      "neck": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18
+     },
+     "root": [
+      0,
+      2
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.1,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.82,
+     "to": 1.0,
+     "type": "PLANTED"
+    }
+   ],
+   "phases": [
+    {
+     "name": "preparation",
+     "from": 0.0,
+     "to": 0.32
+    },
+    {
+     "name": "contact",
+     "from": 0.32,
+     "to": 0.46
+    },
+    {
+     "name": "control",
+     "from": 0.46,
+     "to": 0.66
+    },
+    {
+     "name": "recovery",
+     "from": 0.66,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.46,
+     "bone": "foot_near",
+     "socket": "sole_near",
+     "payload": {
+      "contact_type": "trap",
+      "contact_side": "near",
+      "suggested_direction": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.66
+    }
+   ],
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "ball": {
+    "t": 0.46,
+    "socket": "sole_near",
+    "contact_type": "trap",
+    "suggested_direction": [
+     0,
+     0
+    ]
+   },
+   "interrupt": {
+    "preparation": "on_force",
+    "contact": "on_force",
+    "control": "on_force",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "turn_with_ball",
+   "display_name": "turn with ball",
+   "motion_type": "action",
+   "category": "ball_control",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 8,
+      "shin_near": 20,
+      "foot_near": 0,
+      "thigh_far": 4,
+      "shin_far": 16,
+      "foot_far": 0,
+      "spine": 7,
+      "chest": 4,
+      "pelvis": 4,
+      "upper_arm_near": -4,
+      "upper_arm_far": 8,
+      "forearm_near": 40,
+      "forearm_far": 40
+     },
+     "root": [
+      0,
+      4
+     ]
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "thigh_far": 14,
+      "shin_far": 46,
+      "foot_far": 6,
+      "thigh_near": 2,
+      "shin_near": 30,
+      "foot_near": 0,
+      "spine": 12,
+      "chest": 10,
+      "pelvis": 10,
+      "head": 10,
+      "neck": 4,
+      "upper_arm_near": 22,
+      "upper_arm_far": -22,
+      "forearm_near": 30,
+      "forearm_far": 60,
+      "root": -6
+     },
+     "root": [
+      -8,
+      14
+     ]
+    },
+    {
+     "t": 0.48,
+     "pose": {
+      "thigh_near": 20,
+      "shin_near": 40,
+      "foot_near": -10,
+      "spine": 6,
+      "chest": 2,
+      "head": 6,
+      "root": -8
+     },
+     "root": [
+      -12,
+      14
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 26,
+      "foot_near": 0,
+      "thigh_far": 10,
+      "shin_far": 30,
+      "foot_far": 0,
+      "spine": 9,
+      "chest": 6,
+      "pelvis": 6,
+      "head": 2,
+      "upper_arm_near": -10,
+      "upper_arm_far": 14,
+      "forearm_near": 50,
+      "forearm_far": 44,
+      "root": -3
+     },
+     "root": [
+      -6,
+      8
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 8,
+      "shin_near": 20,
+      "foot_near": 0,
+      "thigh_far": 4,
+      "shin_far": 16,
+      "foot_far": 0,
+      "spine": 7,
+      "chest": 4,
+      "pelvis": 4,
+      "head": 0,
+      "neck": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 8,
+      "forearm_near": 40,
+      "forearm_far": 40,
+      "root": 0
+     },
+     "root": [
+      0,
+      4
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.12,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.84,
+     "to": 1.0,
+     "type": "PLANTED"
+    }
+   ],
+   "phases": [
+    {
+     "name": "weight_shift",
+     "from": 0.0,
+     "to": 0.3
+    },
+    {
+     "name": "touch",
+     "from": 0.3,
+     "to": 0.48
+    },
+    {
+     "name": "drive_out",
+     "from": 0.48,
+     "to": 0.7
+    },
+    {
+     "name": "recovery",
+     "from": 0.7,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.48,
+     "bone": "foot_near",
+     "socket": "sole_near",
+     "payload": {
+      "contact_type": "turn_touch",
+      "contact_side": "near",
+      "suggested_direction": [
+       -1,
+       0
+      ]
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.7
+    }
+   ],
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true
+   },
+   "ball": {
+    "t": 0.48,
+    "socket": "sole_near",
+    "contact_type": "turn_touch",
+    "suggested_direction": [
+     -1,
+     0
+    ]
+   },
+   "interrupt": {
+    "weight_shift": "on_force",
+    "touch": "on_force",
+    "drive_out": "on_force",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "through_pass",
+   "display_name": "through pass",
+   "motion_type": "kick",
+   "category": "passing",
+   "priority": "P1",
+   "duration_seconds": 0.56,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "thigh_far": 6,
+      "shin_far": 22,
+      "foot_far": 0,
+      "pelvis": 2.0,
+      "spine": 3.0,
+      "chest": 2.0
+     },
+     "root": [
+      2.0,
+      6.0
+     ]
+    },
+    {
+     "t": 0.33,
+     "pose": {
+      "thigh_near": -18,
+      "shin_near": 70,
+      "foot_near": -10,
+      "thigh_far": 2,
+      "shin_far": 26,
+      "foot_far": 0,
+      "pelvis": 4,
+      "spine": 6,
+      "chest": 4,
+      "neck": 3,
+      "head": 4,
+      "upper_arm_near": -16,
+      "upper_arm_far": 22,
+      "forearm_near": 35,
+      "forearm_far": 55,
+      "shoulder_far": 6
+     },
+     "root": [
+      4.0,
+      8.0
+     ]
+    },
+    {
+     "t": 0.44,
+     "pose": {
+      "thigh_near": 20,
+      "shin_near": 8,
+      "foot_near": -18,
+      "thigh_far": -4,
+      "shin_far": 18,
+      "foot_far": 0,
+      "pelvis": 10,
+      "spine": 12,
+      "chest": 8,
+      "neck": 5,
+      "head": 8,
+      "upper_arm_near": -18,
+      "upper_arm_far": 6,
+      "forearm_near": 40,
+      "forearm_far": 40,
+      "shoulder_far": 2
+     },
+     "root": [
+      10.0,
+      6.0
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.62,
+     "pose": {
+      "thigh_near": 28,
+      "shin_near": 6,
+      "foot_near": -16,
+      "thigh_far": -8,
+      "shin_far": 20,
+      "foot_far": 0,
+      "pelvis": 12,
+      "spine": 14,
+      "chest": 10,
+      "neck": 3,
+      "head": 5,
+      "upper_arm_near": -6,
+      "upper_arm_far": 4,
+      "forearm_near": 45,
+      "forearm_far": 30
+     },
+     "root": [
+      6.0,
+      4.0
+     ]
+    },
+    {
+     "t": 0.78,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 12,
+      "foot_far": 0,
+      "pelvis": 3,
+      "spine": 4,
+      "chest": 2,
+      "neck": 0,
+      "head": 2,
+      "upper_arm_near": 0,
+      "upper_arm_far": 6,
+      "forearm_near": 25,
+      "forearm_far": 25,
+      "shoulder_far": 0
+     },
+     "root": [
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.115,
+     "pose": {
+      "thigh_far": 12,
+      "shin_far": 55,
+      "foot_far": 4
+     }
+    },
+    {
+     "t": 0.1,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 16,
+      "foot_near": 0,
+      "pelvis": 6,
+      "spine": 8,
+      "chest": 5,
+      "upper_arm_near": -8,
+      "upper_arm_far": 10,
+      "forearm_near": 30,
+      "forearm_far": 35
+     },
+     "root": [
+      0.0,
+      2.0
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.18,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.06,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.78,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.05,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.18
+    },
+    {
+     "name": "plant",
+     "from": 0.18,
+     "to": 0.33
+    },
+    {
+     "name": "backswing",
+     "from": 0.33,
+     "to": 0.385
+    },
+    {
+     "name": "acceleration",
+     "from": 0.385,
+     "to": 0.44
+    },
+    {
+     "name": "contact",
+     "from": 0.44,
+     "to": 0.46
+    },
+    {
+     "name": "follow_through",
+     "from": 0.46,
+     "to": 0.78
+    },
+    {
+     "name": "recovery",
+     "from": 0.78,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.44,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "through_pass",
+      "contact_side": "near",
+      "suggested_direction": [
+       1.0,
+       0.05
+      ]
+     }
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.33,
+     "payload": {
+      "note": "top of the backswing"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.78
+    }
+   ],
+   "kicking_leg": "near",
+   "support_leg": "far",
+   "ball": {
+    "t": 0.44,
+    "socket": "instep_near",
+    "contact_type": "through_pass",
+    "suggested_direction": [
+     1.0,
+     0.05
+    ]
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true
+   }
+  },
+  {
+   "motion_id": "volley",
+   "display_name": "volley",
+   "motion_type": "kick",
+   "category": "shooting",
+   "priority": "P1",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.22,
+     "pose": {
+      "thigh_far": 6,
+      "shin_far": 22,
+      "foot_far": 0,
+      "pelvis": -7.0,
+      "spine": -6.0,
+      "chest": -5.0
+     },
+     "root": [
+      2.0,
+      6.0
+     ]
+    },
+    {
+     "t": 0.42,
+     "pose": {
+      "thigh_near": -6,
+      "shin_near": 100,
+      "foot_near": -10,
+      "thigh_far": 2,
+      "shin_far": 26,
+      "foot_far": 0,
+      "pelvis": -14,
+      "spine": -12,
+      "chest": -10,
+      "neck": 3,
+      "head": 4,
+      "upper_arm_near": 20,
+      "upper_arm_far": 30,
+      "forearm_near": 35,
+      "forearm_far": 55,
+      "shoulder_far": 6
+     },
+     "root": [
+      4.0,
+      8.0
+     ]
+    },
+    {
+     "t": 0.54,
+     "pose": {
+      "thigh_near": 30,
+      "shin_near": 6,
+      "foot_near": -18,
+      "thigh_far": -4,
+      "shin_far": 18,
+      "foot_far": 0,
+      "pelvis": -16,
+      "spine": -14,
+      "chest": -12,
+      "neck": 5,
+      "head": 8,
+      "upper_arm_near": 24,
+      "upper_arm_far": 30,
+      "forearm_near": 40,
+      "forearm_far": 40,
+      "shoulder_far": 2
+     },
+     "root": [
+      -6.0,
+      12.0
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "thigh_near": 30,
+      "shin_near": 4,
+      "foot_near": -14,
+      "thigh_far": -8,
+      "shin_far": 20,
+      "foot_far": 0,
+      "pelvis": -10,
+      "spine": -8,
+      "chest": -6,
+      "neck": 3,
+      "head": 5,
+      "upper_arm_near": 10,
+      "upper_arm_far": 10,
+      "forearm_near": 45,
+      "forearm_far": 30
+     },
+     "root": [
+      -3.5999999999999996,
+      10.0
+     ]
+    },
+    {
+     "t": 0.86,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 12,
+      "foot_far": 0,
+      "pelvis": 3,
+      "spine": 4,
+      "chest": 2,
+      "neck": 0,
+      "head": 2,
+      "upper_arm_near": 0,
+      "upper_arm_far": 6,
+      "forearm_near": 25,
+      "forearm_far": 25,
+      "shoulder_far": 0
+     },
+     "root": [
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 6,
+      "foot_far": 0,
+      "pelvis": 2,
+      "spine": 3,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -4,
+      "upper_arm_far": 4,
+      "forearm_near": 18,
+      "forearm_far": 18
+     },
+     "root": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.14,
+     "pose": {
+      "thigh_far": 12,
+      "shin_far": 55,
+      "foot_far": 4
+     }
+    },
+    {
+     "t": 0.12,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 20,
+      "foot_near": 0,
+      "pelvis": 0,
+      "spine": 0,
+      "chest": -2,
+      "upper_arm_near": -12,
+      "upper_arm_far": 20,
+      "forearm_near": 30,
+      "forearm_far": 35
+     },
+     "root": [
+      0.0,
+      2.0
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.22,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.072,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.86,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.06,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.22
+    },
+    {
+     "name": "plant",
+     "from": 0.22,
+     "to": 0.42
+    },
+    {
+     "name": "backswing",
+     "from": 0.42,
+     "to": 0.48
+    },
+    {
+     "name": "acceleration",
+     "from": 0.48,
+     "to": 0.54
+    },
+    {
+     "name": "contact",
+     "from": 0.54,
+     "to": 0.56
+    },
+    {
+     "name": "follow_through",
+     "from": 0.56,
+     "to": 0.86
+    },
+    {
+     "name": "recovery",
+     "from": 0.86,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.54,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "volley",
+      "contact_side": "near",
+      "suggested_direction": [
+       1.0,
+       -0.2
+      ]
+     }
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.42,
+     "payload": {
+      "note": "top of the backswing"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.86
+    },
+    {
+     "id": "animation_peak",
+     "t": 0.54,
+     "payload": {
+      "note": "airborne ball contact at knee height"
+     }
+    }
+   ],
+   "kicking_leg": "near",
+   "support_leg": "far",
+   "ball": {
+    "t": 0.54,
+    "socket": "instep_near",
+    "contact_type": "volley",
+    "suggested_direction": [
+     1.0,
+     -0.2
+    ]
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true
+   }
+  },
+  {
+   "motion_id": "sliding_tackle",
+   "display_name": "sliding tackle",
+   "motion_type": "action",
+   "category": "defending",
+   "priority": "P1",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 14,
+      "shin_near": 20,
+      "foot_near": 6,
+      "thigh_far": -18,
+      "shin_far": 24,
+      "foot_far": -8,
+      "spine": 8,
+      "chest": 5,
+      "pelvis": 6,
+      "upper_arm_near": -16,
+      "upper_arm_far": 18,
+      "forearm_near": 60,
+      "forearm_far": 64
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.2,
+     "pose": {
+      "thigh_near": 26,
+      "shin_near": 60,
+      "foot_near": 10,
+      "thigh_far": -4,
+      "shin_far": 80,
+      "foot_far": -6,
+      "spine": 4,
+      "chest": 0,
+      "pelvis": 2,
+      "head": 4,
+      "upper_arm_near": -24,
+      "upper_arm_far": 20,
+      "forearm_near": 30,
+      "forearm_far": 40,
+      "root": -14
+     },
+     "root": [
+      -10,
+      20
+     ]
+    },
+    {
+     "t": 0.38,
+     "pose": {
+      "thigh_near": 30,
+      "shin_near": 0,
+      "foot_near": -8,
+      "thigh_far": -20,
+      "shin_far": 100,
+      "foot_far": 8,
+      "spine": -10,
+      "chest": -14,
+      "pelvis": -12,
+      "neck": 4,
+      "head": 10,
+      "upper_arm_near": -30,
+      "upper_arm_far": 30,
+      "forearm_near": 10,
+      "forearm_far": 20,
+      "hand_near": 16,
+      "root": -26
+     },
+     "root": [
+      -30,
+      20
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "thigh_near": 30,
+      "shin_near": 0,
+      "foot_near": -10,
+      "thigh_far": -22,
+      "shin_far": 100,
+      "foot_far": 8,
+      "spine": -10,
+      "chest": -14,
+      "pelvis": -12,
+      "head": 10,
+      "root": -26
+     },
+     "root": [
+      -34,
+      22
+     ]
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "thigh_near": 26,
+      "shin_near": 40,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 90,
+      "foot_far": 0,
+      "spine": 6,
+      "chest": 2,
+      "pelvis": 2,
+      "head": 4,
+      "upper_arm_near": -10,
+      "upper_arm_far": 22,
+      "forearm_near": 40,
+      "forearm_far": 40,
+      "hand_near": 0,
+      "root": -12
+     },
+     "root": [
+      -16,
+      24
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 8,
+      "shin_far": 34,
+      "foot_far": 0,
+      "spine": 8,
+      "chest": 4,
+      "pelvis": 6,
+      "head": 0,
+      "upper_arm_near": -2,
+      "upper_arm_far": 6,
+      "forearm_near": 30,
+      "forearm_far": 30,
+      "root": 0
+     },
+     "root": [
+      0,
+      10
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.12,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.18,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.9,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "near",
+     "from": 0.92,
+     "to": 1.0,
+     "type": "PLANTED"
+    },
+    {
+     "side": "near",
+     "from": 0.36,
+     "to": 0.62,
+     "type": "SLIDE",
+     "lock": false
+    }
+   ],
+   "phases": [
+    {
+     "name": "approach",
+     "from": 0.0,
+     "to": 0.2
+    },
+    {
+     "name": "drop",
+     "from": 0.2,
+     "to": 0.38
+    },
+    {
+     "name": "slide",
+     "from": 0.38,
+     "to": 0.6
+    },
+    {
+     "name": "recovery",
+     "from": 0.6,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "tackle_contact",
+     "t": 0.42,
+     "bone": "foot_near",
+     "socket": "sole_near",
+     "payload": {
+      "contact_type": "tackle",
+      "contact_side": "near",
+      "ground_profile": "slide (body low, no standing-foot rule)"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.6
+    }
+   ],
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true,
+    "slide_ground_profile": true
+   },
+   "ball": {
+    "t": 0.42,
+    "socket": "sole_near",
+    "contact_type": "tackle",
+    "suggested_direction": [
+     1,
+     0
+    ]
+   },
+   "interrupt": {
+    "approach": "on_force",
+    "drop": "on_force",
+    "slide": "on_force",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "block",
+   "display_name": "block",
+   "motion_type": "action",
+   "category": "defending",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 8,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 8,
+      "foot_far": 0,
+      "spine": 5,
+      "chest": 3,
+      "pelvis": 3,
+      "upper_arm_near": -2,
+      "upper_arm_far": 4,
+      "forearm_near": 24,
+      "forearm_far": 24
+     },
+     "root": [
+      0,
+      4
+     ]
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "thigh_near": 14,
+      "shin_near": 40,
+      "foot_near": 6,
+      "thigh_far": 12,
+      "shin_far": 38,
+      "foot_far": 6,
+      "spine": -6,
+      "chest": -8,
+      "pelvis": 6,
+      "neck": -4,
+      "head": -8,
+      "upper_arm_near": -12,
+      "upper_arm_far": -10,
+      "forearm_near": 88,
+      "forearm_far": 86,
+      "shoulder_near": 10,
+      "shoulder_far": 10
+     },
+     "root": [
+      -4,
+      22
+     ]
+    },
+    {
+     "t": 0.42,
+     "pose": {
+      "spine": -10,
+      "chest": -12,
+      "head": -12
+     },
+     "root": [
+      -8,
+      24
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "thigh_near": 12,
+      "shin_near": 36,
+      "foot_near": 4,
+      "thigh_far": 10,
+      "shin_far": 34,
+      "foot_far": 4,
+      "spine": -4,
+      "chest": -6,
+      "head": -4
+     },
+     "root": [
+      -6,
+      20
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 12,
+      "foot_near": 0,
+      "thigh_far": 2,
+      "shin_far": 12,
+      "foot_far": 0,
+      "spine": 4,
+      "chest": 2,
+      "pelvis": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -2,
+      "upper_arm_far": 4,
+      "forearm_near": 26,
+      "forearm_far": 26,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0,
+      4
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "bracing",
+     "from": 0.0,
+     "to": 0.3
+    },
+    {
+     "name": "contact",
+     "from": 0.3,
+     "to": 0.6
+    },
+    {
+     "name": "recovery",
+     "from": 0.6,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "block_contact",
+     "t": 0.42,
+     "bone": "chest",
+     "socket": "chest",
+     "payload": {
+      "contact_type": "block"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.6
+    }
+   ],
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true
+   },
+   "ball": {
+    "t": 0.42,
+    "socket": "chest",
+    "contact_type": "block",
+    "suggested_direction": [
+     -1,
+     0
+    ]
+   },
+   "interrupt": {
+    "bracing": "on_force",
+    "contact": "on_force",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "interception",
+   "display_name": "interception",
+   "motion_type": "action",
+   "category": "defending",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 6,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 6,
+      "foot_far": 0,
+      "spine": 5,
+      "chest": 3,
+      "pelvis": 3,
+      "upper_arm_near": -2,
+      "upper_arm_far": 4,
+      "forearm_near": 30,
+      "forearm_far": 30
+     },
+     "root": [
+      0,
+      2
+     ]
+    },
+    {
+     "t": 0.24,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 30,
+      "foot_near": 0,
+      "thigh_far": 4,
+      "shin_far": 28,
+      "foot_far": 0,
+      "spine": 10,
+      "chest": 6,
+      "pelvis": 8,
+      "upper_arm_near": 8,
+      "upper_arm_far": -8
+     },
+     "root": [
+      0,
+      12
+     ]
+    },
+    {
+     "t": 0.46,
+     "pose": {
+      "thigh_near": 30,
+      "shin_near": 30,
+      "foot_near": 20,
+      "thigh_far": -12,
+      "shin_far": 40,
+      "foot_far": -4,
+      "spine": 12,
+      "chest": 8,
+      "pelvis": 6,
+      "head": 6,
+      "upper_arm_near": -26,
+      "upper_arm_far": 30,
+      "forearm_near": 30,
+      "forearm_far": 20
+     },
+     "root": [
+      14,
+      22
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.62,
+     "pose": {
+      "thigh_near": 26,
+      "shin_near": 34,
+      "foot_near": 16,
+      "spine": 10
+     },
+     "root": [
+      14,
+      22
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 14,
+      "foot_near": 0,
+      "thigh_far": 4,
+      "shin_far": 14,
+      "foot_far": 0,
+      "spine": 5,
+      "chest": 3,
+      "pelvis": 3,
+      "head": 0,
+      "upper_arm_near": -2,
+      "upper_arm_far": 4,
+      "forearm_near": 30,
+      "forearm_far": 30
+     },
+     "root": [
+      0,
+      2
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.28,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "near",
+     "from": 0.86,
+     "to": 1.0,
+     "type": "PLANTED"
+    }
+   ],
+   "phases": [
+    {
+     "name": "read",
+     "from": 0.0,
+     "to": 0.24
+    },
+    {
+     "name": "lunge",
+     "from": 0.24,
+     "to": 0.46
+    },
+    {
+     "name": "contact",
+     "from": 0.46,
+     "to": 0.62
+    },
+    {
+     "name": "recovery",
+     "from": 0.62,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "ball_contact",
+     "t": 0.46,
+     "bone": "foot_near",
+     "socket": "instep_near",
+     "payload": {
+      "contact_type": "interception",
+      "contact_side": "near",
+      "suggested_direction": [
+       0.3,
+       0
+      ]
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.62
+    }
+   ],
+   "transition_profile": "action",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true
+   },
+   "ball": {
+    "t": 0.46,
+    "socket": "instep_near",
+    "contact_type": "interception",
+    "suggested_direction": [
+     0.3,
+     0
+    ]
+   },
+   "interrupt": {
+    "read": "on_force",
+    "lunge": "on_force",
+    "contact": "on_force",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "header",
+   "display_name": "header",
+   "motion_type": "action",
+   "category": "aerial",
+   "priority": "P1",
+   "duration_seconds": 0.72,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0,
+      "spine": 1,
+      "upper_arm_near": -2,
+      "upper_arm_far": 2,
+      "forearm_near": 12,
+      "forearm_far": 14
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.24,
+     "pose": {
+      "thigh_near": 20,
+      "shin_near": 52,
+      "foot_near": 10,
+      "thigh_far": 18,
+      "shin_far": 50,
+      "foot_far": 10,
+      "spine": 10,
+      "chest": 6,
+      "pelvis": 8,
+      "head": -6,
+      "upper_arm_near": -26,
+      "upper_arm_far": -24,
+      "forearm_near": 30,
+      "forearm_far": 30
+     },
+     "root": [
+      0,
+      36
+     ]
+    },
+    {
+     "t": 0.36,
+     "pose": {
+      "thigh_near": -2,
+      "shin_near": 6,
+      "foot_near": -18,
+      "thigh_far": 0,
+      "shin_far": 8,
+      "foot_far": -18,
+      "spine": -6,
+      "chest": -10,
+      "pelvis": -4,
+      "neck": -8,
+      "head": -12,
+      "upper_arm_near": 26,
+      "upper_arm_far": 24,
+      "forearm_near": 50,
+      "forearm_far": 50,
+      "shoulder_near": 8,
+      "shoulder_far": 8
+     },
+     "root": [
+      0,
+      -30
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.52,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": -10,
+      "thigh_far": 12,
+      "shin_far": 34,
+      "foot_far": -10,
+      "spine": -10,
+      "chest": -14,
+      "neck": -10,
+      "head": -14,
+      "upper_arm_near": 12,
+      "upper_arm_far": 18
+     },
+     "root": [
+      0,
+      -100
+     ]
+    },
+    {
+     "t": 0.62,
+     "pose": {
+      "spine": 12,
+      "chest": 10,
+      "neck": 8,
+      "head": 14,
+      "upper_arm_near": -10,
+      "upper_arm_far": -6,
+      "forearm_near": 60,
+      "forearm_far": 60
+     },
+     "root": [
+      4,
+      -104
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 30,
+      "foot_near": -4,
+      "thigh_far": 12,
+      "shin_far": 32,
+      "foot_far": -4,
+      "spine": 8,
+      "chest": 6,
+      "neck": 4,
+      "head": 6
+     },
+     "root": [
+      4,
+      -50
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 18,
+      "foot_near": -6,
+      "thigh_far": 8,
+      "shin_far": 20,
+      "foot_far": -6,
+      "spine": 4,
+      "chest": 2,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": 10,
+      "upper_arm_far": 12,
+      "forearm_near": 24,
+      "forearm_far": 26,
+      "shoulder_near": 0,
+      "shoulder_far": 0
+     },
+     "root": [
+      0,
+      -10
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.36,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.36,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.24
+    },
+    {
+     "name": "rise",
+     "from": 0.24,
+     "to": 0.52
+    },
+    {
+     "name": "contact",
+     "from": 0.52,
+     "to": 0.62
+    },
+    {
+     "name": "follow_through",
+     "from": 0.62,
+     "to": 0.8
+    },
+    {
+     "name": "descent",
+     "from": 0.8,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "takeoff",
+     "t": 0.36
+    },
+    {
+     "id": "header_contact",
+     "t": 0.62,
+     "bone": "head",
+     "socket": "forehead",
+     "payload": {
+      "contact_type": "header",
+      "suggested_direction": [
+       1,
+       0.2
+      ]
+     }
+    }
+   ],
+   "transition_profile": "aerial",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "ball": {
+    "t": 0.62,
+    "socket": "forehead",
+    "contact_type": "header",
+    "suggested_direction": [
+     1,
+     0.2
+    ]
+   },
+   "interrupt": {
+    "anticipation": "on_force",
+    "rise": "on_force",
+    "contact": "on_force",
+    "follow_through": "interruptible",
+    "descent": "on_force"
+   }
+  },
+  {
+   "motion_id": "disappointed",
+   "display_name": "disappointed",
+   "motion_type": "action",
+   "category": "reaction",
+   "priority": "P1",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 3,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 3,
+      "foot_far": 0,
+      "spine": 1,
+      "upper_arm_near": -2,
+      "upper_arm_far": 2,
+      "forearm_near": 12,
+      "forearm_far": 14
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "spine": 10,
+      "chest": 12,
+      "neck": 8,
+      "head": 14,
+      "pelvis": 2,
+      "shoulder_near": -12,
+      "shoulder_far": -12,
+      "upper_arm_near": 2,
+      "upper_arm_far": -2,
+      "forearm_near": 4,
+      "forearm_far": 4,
+      "hand_near": -6,
+      "hand_far": -6,
+      "shin_near": 8,
+      "shin_far": 8
+     },
+     "root": [
+      0,
+      6
+     ]
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "spine": 12,
+      "chest": 14,
+      "neck": 10,
+      "head": 15,
+      "shoulder_near": -14,
+      "shoulder_far": -14
+     },
+     "root": [
+      0,
+      8
+     ]
+    },
+    {
+     "t": 0.82,
+     "pose": {
+      "spine": 8,
+      "chest": 9,
+      "neck": 6,
+      "head": 8,
+      "shoulder_near": -6,
+      "shoulder_far": -6
+     },
+     "root": [
+      0,
+      4
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "spine": 5,
+      "chest": 5,
+      "neck": 3,
+      "head": 4,
+      "pelvis": 1,
+      "shoulder_near": -3,
+      "shoulder_far": -3,
+      "upper_arm_near": -2,
+      "upper_arm_far": 2,
+      "forearm_near": 10,
+      "forearm_far": 10,
+      "hand_near": 0,
+      "hand_far": 0,
+      "shin_near": 4,
+      "shin_far": 4
+     },
+     "root": [
+      0,
+      2
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "react",
+     "from": 0.0,
+     "to": 0.3
+    },
+    {
+     "name": "slump",
+     "from": 0.3,
+     "to": 0.82
+    },
+    {
+     "name": "recovery",
+     "from": 0.82,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.6,
+     "payload": {
+      "note": "deepest slump"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.82
+    }
+   ],
+   "transition_profile": "reaction",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04
+   },
+   "interrupt": {
+    "react": "interruptible",
+    "slump": "interruptible",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "hit_reaction",
+   "display_name": "hit reaction",
+   "motion_type": "action",
+   "category": "reaction",
+   "priority": "P1",
+   "duration_seconds": 0.4,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 4,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 4,
+      "foot_far": 0,
+      "spine": 3,
+      "chest": 2,
+      "upper_arm_near": -2,
+      "upper_arm_far": 4,
+      "forearm_near": 20,
+      "forearm_far": 20
+     },
+     "root": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.2,
+     "pose": {
+      "spine": -12,
+      "chest": -14,
+      "pelvis": 6,
+      "neck": -8,
+      "head": -12,
+      "upper_arm_near": 22,
+      "upper_arm_far": 26,
+      "forearm_near": 30,
+      "forearm_far": 28,
+      "shoulder_near": 8,
+      "shoulder_far": 8,
+      "thigh_near": -6,
+      "shin_near": 20,
+      "foot_near": 0,
+      "thigh_far": 10,
+      "shin_far": 26,
+      "foot_far": 0,
+      "root": -4
+     },
+     "root": [
+      -14,
+      6
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "spine": 6,
+      "chest": 4,
+      "pelvis": 6,
+      "neck": 4,
+      "head": 6,
+      "upper_arm_near": 6,
+      "upper_arm_far": 10,
+      "root": 2,
+      "thigh_near": 6,
+      "shin_near": 24,
+      "foot_near": 0,
+      "thigh_far": 4,
+      "shin_far": 20,
+      "foot_far": 0
+     },
+     "root": [
+      -6,
+      10
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 0,
+      "shin_near": 4,
+      "foot_near": 0,
+      "thigh_far": 0,
+      "shin_far": 4,
+      "foot_far": 0,
+      "spine": 3,
+      "chest": 2,
+      "pelvis": 0,
+      "neck": 0,
+      "head": 0,
+      "upper_arm_near": -2,
+      "upper_arm_far": 4,
+      "forearm_near": 20,
+      "forearm_far": 20,
+      "shoulder_near": 0,
+      "shoulder_far": 0,
+      "root": 0
+     },
+     "root": [
+      0,
+      0
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.0,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "recoil",
+     "from": 0.0,
+     "to": 0.2
+    },
+    {
+     "name": "balance",
+     "from": 0.2,
+     "to": 0.45
+    },
+    {
+     "name": "recovery",
+     "from": 0.45,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "animation_peak",
+     "t": 0.2,
+     "payload": {
+      "note": "max recoil"
+     }
+    },
+    {
+     "id": "recovery_start",
+     "t": 0.45
+    }
+   ],
+   "transition_profile": "reaction",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "root_x_comp": true
+   },
+   "interrupt": {
+    "recoil": "on_force",
+    "balance": "interruptible",
+    "recovery": "interruptible"
+   }
+  },
+  {
+   "motion_id": "gk_dive",
+   "display_name": "gk dive",
+   "motion_type": "action",
+   "category": "goalkeeper",
+   "priority": "P1",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "fps": 30,
+   "interpolation": "smooth",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "thigh_near": 16,
+      "shin_near": 40,
+      "foot_near": 8,
+      "thigh_far": 16,
+      "shin_far": 40,
+      "foot_far": 8,
+      "pelvis": 12,
+      "spine": 10,
+      "chest": 6,
+      "neck": -4,
+      "head": -8,
+      "upper_arm_near": 14,
+      "upper_arm_far": 18,
+      "forearm_near": 46,
+      "forearm_far": 50,
+      "hand_near": 8,
+      "hand_far": 8,
+      "root": 0
+     },
+     "root": [
+      0,
+      24
+     ]
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "thigh_near": 22,
+      "shin_near": 60,
+      "foot_near": 10,
+      "thigh_far": 10,
+      "shin_far": 50,
+      "foot_far": 6,
+      "pelvis": 14,
+      "spine": 8,
+      "upper_arm_near": 6,
+      "upper_arm_far": 8,
+      "root": 6
+     },
+     "root": [
+      -6,
+      40
+     ]
+    },
+    {
+     "t": 0.27,
+     "pose": {
+      "thigh_near": 6,
+      "shin_near": 24,
+      "foot_near": -10,
+      "thigh_far": 14,
+      "shin_far": 50,
+      "foot_far": 0,
+      "pelvis": 6,
+      "spine": 2,
+      "upper_arm_near": 16,
+      "upper_arm_far": 18,
+      "root": 24
+     },
+     "root": [
+      8,
+      30
+     ]
+    },
+    {
+     "t": 0.36,
+     "pose": {
+      "thigh_near": -12,
+      "shin_near": 10,
+      "foot_near": -16,
+      "thigh_far": 24,
+      "shin_far": 70,
+      "foot_far": 0,
+      "pelvis": -8,
+      "spine": -10,
+      "chest": -12,
+      "neck": -6,
+      "head": -10,
+      "upper_arm_near": 30,
+      "upper_arm_far": 30,
+      "forearm_near": 6,
+      "forearm_far": 8,
+      "hand_near": 10,
+      "hand_far": 10,
+      "shoulder_near": 12,
+      "shoulder_far": 12,
+      "root": 52
+     },
+     "root": [
+      30,
+      -70
+     ],
+     "interp": "linear"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "thigh_near": -16,
+      "shin_near": 8,
+      "foot_near": -18,
+      "thigh_far": 20,
+      "shin_far": 50,
+      "foot_far": -6,
+      "root": 70,
+      "spine": -12,
+      "chest": -14
+     },
+     "root": [
+      40,
+      -60
+     ]
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "thigh_near": 4,
+      "shin_near": 30,
+      "foot_near": -6,
+      "thigh_far": 22,
+      "shin_far": 60,
+      "foot_far": 0,
+      "pelvis": 0,
+      "spine": 4,
+      "chest": 2,
+      "head": 6,
+      "neck": 2,
+      "upper_arm_near": 18,
+      "upper_arm_far": 20,
+      "forearm_near": 70,
+      "forearm_far": 70,
+      "shoulder_near": 0,
+      "shoulder_far": 0,
+      "root": 78
+     },
+     "root": [
+      40,
+      40
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "thigh_near": 10,
+      "shin_near": 40,
+      "foot_near": 0,
+      "thigh_far": 22,
+      "shin_far": 60,
+      "foot_far": 0,
+      "pelvis": 6,
+      "spine": 8,
+      "chest": 6,
+      "head": 8,
+      "upper_arm_near": 6,
+      "upper_arm_far": 10,
+      "forearm_near": 88,
+      "forearm_far": 86,
+      "root": 80
+     },
+     "root": [
+      40,
+      60
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.25,
+     "type": "PLANTED",
+     "anchor": "rest"
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.12,
+     "type": "PLANTED",
+     "anchor": "rest"
+    }
+   ],
+   "phases": [
+    {
+     "name": "load",
+     "from": 0.0,
+     "to": 0.18
+    },
+    {
+     "name": "push_off",
+     "from": 0.18,
+     "to": 0.36
+    },
+    {
+     "name": "extension",
+     "from": 0.36,
+     "to": 0.5
+    },
+    {
+     "name": "save",
+     "from": 0.5,
+     "to": 0.56
+    },
+    {
+     "name": "landing",
+     "from": 0.56,
+     "to": 1.0
+    }
+   ],
+   "events": [
+    {
+     "id": "takeoff",
+     "t": 0.25
+    },
+    {
+     "id": "save_contact",
+     "t": 0.5,
+     "bone": "hand_near",
+     "socket": "hand_near",
+     "payload": {
+      "contact_type": "save",
+      "suggested_direction": [
+       0,
+       -1
+      ]
+     }
+    },
+    {
+     "id": "landing_contact",
+     "t": 0.7
+    }
+   ],
+   "transition_profile": "goalkeeper",
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "airborne_body_ground": true
+   },
+   "ball": {
+    "t": 0.5,
+    "socket": "hand_near",
+    "contact_type": "save",
+    "suggested_direction": [
+     0,
+     -1
+    ]
+   },
+   "interrupt": {
+    "load": "on_force",
+    "push_off": "on_force",
+    "extension": "on_force",
+    "save": "on_force",
+    "landing": "on_force"
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "schema": "huyen_thoai_fc.rig_compatibility_manifest",
+ "schema_version": 1,
+ "rig_family_id": "base_body_v2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "accepted_rig": "Module 06.2 (ACCEPTED_WITH_CONDITIONS) - 22 Bone2D, 7 Polygon2D, 3 Sprite2D, neck v3, mesh v1.3, weights v3",
+ "accepted_rig_manifest": "tests/animation/baseline/accepted_rig_manifest.json",
+ "accepted_rig_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454",
+ "foot_contact_definition_sha256": "1d7d24df7eed175b076c0225a9f86d7356ff7169a1316cca0c27dfd241ea5991",
+ "reuse": "any character produced with the same skeleton (bone ids, hierarchy, rest transforms, limits -> same rig_signature) plays the library unchanged; a different signature is rejected (E_RIG_SIGNATURE). Kits / faces (Module 09) do not change the signature."
+}

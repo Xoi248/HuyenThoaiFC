@@ -1,0 +1,3748 @@
+{
+ "schema": "huyen_thoai_fc.football_animation_registry",
+ "schema_version": 1,
+ "library": "Football Animation Library V1",
+ "rig_family_id": "base_body_v2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "action_mapping": "assets/animations/registry/football_action_mapping.json",
+ "transition_profiles": "assets/animations/registry/animation_transition_profiles.json",
+ "foot_contact_definition": "assets/animations/rig/foot_contact_definition.json",
+ "ball_contact_definition": "assets/animations/rig/ball_contact_definition.json",
+ "motion_specifications": "assets/animations/football/motion_specifications.json",
+ "count": 30,
+ "animations": [
+  {
+   "animation_id": "idle",
+   "display_name": "idle",
+   "category": "locomotion",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/locomotion/idle.json",
+   "runtime_resource": "assets/animations/runtime/football/idle.tres",
+   "duration_seconds": 2.0,
+   "authoring_fps": 30,
+   "loop_mode": "loop",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 2.0,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 2.0,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.5
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "idle",
+     "from": 0.0,
+     "to": 2.0,
+     "from_norm": 0.0,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "idle",
+   "interrupt_policy": {
+    "idle": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": null,
+   "validation_status": "VALIDATED",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6",
+   "spec_sha256": "d4c13f9a6eb0dbe5eed9291f17637b60ba2d3c635cb2f82846db98ac8468908c"
+  },
+  {
+   "animation_id": "walk",
+   "display_name": "walk",
+   "category": "locomotion",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/locomotion/walk.json",
+   "runtime_resource": "assets/animations/runtime/football/walk.tres",
+   "duration_seconds": 1.0,
+   "authoring_fps": 30,
+   "loop_mode": "loop",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.25,
+     "to": 0.85,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.75,
+     "to": 1.0,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.35,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.25
+    },
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.35
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.52
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.75
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.85
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.5,
+     "from_norm": 0.0,
+     "to_norm": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.5,
+     "to": 1.0,
+     "from_norm": 0.5,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "locomotion",
+   "interrupt_policy": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": {
+    "virtual_speed_px_s": 288.046,
+    "contact_phase_near": 0.25,
+    "stride_px": 288.046,
+    "note": "authoring metadata only, not the gameplay movement speed"
+   },
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "3757afee97557d66874a8149ecd9cfbc06d524f1f4c22fdbe395b1f55e61f7a5",
+   "spec_sha256": "783d1c5fdeac6fce7cb07a3f60297b366679cca5adaa8ee5e4c84cf8c6120a18"
+  },
+  {
+   "animation_id": "run",
+   "display_name": "run",
+   "category": "locomotion",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/locomotion/run.json",
+   "runtime_resource": "assets/animations/runtime/football/run.tres",
+   "duration_seconds": 0.7,
+   "authoring_fps": 30,
+   "loop_mode": "loop",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.175,
+     "to": 0.399,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.525,
+     "to": 0.7,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.049,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.049
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.175
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.2758
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.399
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.525
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.35,
+     "from_norm": 0.0,
+     "to_norm": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.35,
+     "to": 0.7,
+     "from_norm": 0.5,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "locomotion",
+   "interrupt_policy": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": {
+    "virtual_speed_px_s": 872.914,
+    "contact_phase_near": 0.25,
+    "stride_px": 611.04,
+    "note": "authoring metadata only, not the gameplay movement speed"
+   },
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "e17c9a20af49fab268091d4aa58723d8c6ca46a93876e00c25bc4f179854f530",
+   "spec_sha256": "a8b2d50c1795ee6dfa2a36aeb533f04e8ea17d669264633627293ad00c62aac2"
+  },
+  {
+   "animation_id": "sprint",
+   "display_name": "sprint",
+   "category": "locomotion",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/locomotion/sprint.json",
+   "runtime_resource": "assets/animations/runtime/football/sprint.tres",
+   "duration_seconds": 0.52,
+   "authoring_fps": 30,
+   "loop_mode": "loop",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.13,
+     "to": 0.2652,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.39,
+     "to": 0.52,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.0052,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.0052
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.13
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.19084
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.2652
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.39
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.26,
+     "from_norm": 0.0,
+     "to_norm": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.26,
+     "to": 0.52,
+     "from_norm": 0.5,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "locomotion",
+   "interrupt_policy": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": {
+    "virtual_speed_px_s": 1414.484,
+    "contact_phase_near": 0.25,
+    "stride_px": 735.532,
+    "note": "authoring metadata only, not the gameplay movement speed"
+   },
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "NEEDS_REVIEW",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "de3765ed33f07bebad268d62ceedfbd626292df38d25508712cc67cfcd72deb2",
+   "spec_sha256": "617b5bc4cf3c44d1899e37fa33d8ac1b00df1180686bf4ffaaa73c3894a61bc3"
+  },
+  {
+   "animation_id": "run_start",
+   "display_name": "run start",
+   "category": "locomotion",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/locomotion/run_start.json",
+   "runtime_resource": "assets/animations/runtime/football/run_start.tres",
+   "duration_seconds": 0.34,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.306,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.119,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.119
+    },
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.1224
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.2108
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.306
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.34
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.102,
+     "from_norm": 0.0,
+     "to_norm": 0.3
+    },
+    {
+     "name": "push_off",
+     "from": 0.102,
+     "to": 0.306,
+     "from_norm": 0.3,
+     "to_norm": 0.9
+    },
+    {
+     "name": "to_locomotion",
+     "from": 0.306,
+     "to": 0.34,
+     "from_norm": 0.9,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "locomotion_start",
+   "interrupt_policy": {
+    "anticipation": "interruptible",
+    "push_off": "interruptible",
+    "to_locomotion": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "b24715e9a0ce69e630eeb8b743ea5daf278e9cb853290aa357904b361222c305",
+   "spec_sha256": "067c1d0ea02a974693f29a65c9d73a6730301841316c625098141bd695662ce5"
+  },
+  {
+   "animation_id": "run_stop",
+   "display_name": "run stop",
+   "category": "locomotion",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/locomotion/run_stop.json",
+   "runtime_resource": "assets/animations/runtime/football/run_stop.tres",
+   "duration_seconds": 0.42,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.42,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.189,
+     "to": 0.42,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.126
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.189
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.294
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.42
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "braking",
+     "from": 0.0,
+     "to": 0.189,
+     "from_norm": 0.0,
+     "to_norm": 0.45
+    },
+    {
+     "name": "weight_transfer",
+     "from": 0.189,
+     "to": 0.294,
+     "from_norm": 0.45,
+     "to_norm": 0.7
+    },
+    {
+     "name": "recovery",
+     "from": 0.294,
+     "to": 0.42,
+     "from_norm": 0.7,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "locomotion_stop",
+   "interrupt_policy": {
+    "braking": "interruptible",
+    "weight_transfer": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "f5267e645a5c2a49e8f3da7441a9e5f8dc370d1afd4ae05a83d54279ce897f3e",
+   "spec_sha256": "168c98194142cd0477242cbd852908b9662cb6b6a89a371783de398eea283a54"
+  },
+  {
+   "animation_id": "dribble_run",
+   "display_name": "dribble run",
+   "category": "ball_control",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/ball_control/dribble_run.json",
+   "runtime_resource": "assets/animations/runtime/football/dribble_run.tres",
+   "duration_seconds": 0.74,
+   "authoring_fps": 30,
+   "loop_mode": "loop",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.185,
+     "to": 0.4514,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.555,
+     "to": 0.74,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.0814,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.0814
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.111
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.185
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.30488
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.4514
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.555
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.37,
+     "from_norm": 0.0,
+     "to_norm": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.37,
+     "to": 0.74,
+     "from_norm": 0.5,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "locomotion",
+   "interrupt_policy": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.15,
+    "socket": "instep_near",
+    "contact_type": "dribble_touch",
+    "suggested_direction": [
+     1,
+     0
+    ],
+    "touch_every_cycle": true,
+    "time_seconds": 0.111,
+    "contact_position": [
+     -172.685,
+     -51.496
+    ]
+   },
+   "locomotion": {
+    "virtual_speed_px_s": 551.952,
+    "contact_phase_near": 0.25,
+    "stride_px": 408.444,
+    "note": "authoring metadata only, not the gameplay movement speed"
+   },
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "NEEDS_REVIEW",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "632bb5b4861134b03c45cae5770b79eadc6a70a6906f881b3665da0456610ef2",
+   "spec_sha256": "4f0c36cbd911f1c3e549bced5892687030a20deea433aed0f77fc6fd66cc2852"
+  },
+  {
+   "animation_id": "receive_ball",
+   "display_name": "receive ball",
+   "category": "ball_control",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/ball_control/receive_ball.json",
+   "runtime_resource": "assets/animations/runtime/football/receive_ball.tres",
+   "duration_seconds": 0.5,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.5,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.06,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.4,
+     "to": 0.5,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.06
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.225
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.31
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.4
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.5
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "preparation",
+     "from": 0.0,
+     "to": 0.15,
+     "from_norm": 0.0,
+     "to_norm": 0.3
+    },
+    {
+     "name": "contact",
+     "from": 0.15,
+     "to": 0.225,
+     "from_norm": 0.3,
+     "to_norm": 0.45
+    },
+    {
+     "name": "absorb",
+     "from": 0.225,
+     "to": 0.31,
+     "from_norm": 0.45,
+     "to_norm": 0.62
+    },
+    {
+     "name": "recovery",
+     "from": 0.31,
+     "to": 0.5,
+     "from_norm": 0.62,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "preparation": "interruptible",
+    "contact": "after_contact",
+    "absorb": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.45,
+    "socket": "instep_near",
+    "contact_type": "receive",
+    "suggested_direction": [
+     0,
+     0
+    ],
+    "time_seconds": 0.225,
+    "contact_position": [
+     -160.037,
+     -59.915
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "8885a15d2063bc2a15005a02183ad7c3197b6bc5cf402c1c46cf0f433e3f5694",
+   "spec_sha256": "2a269f1f3d9447248d9fe4b245766d0b0326622a01516c619af4df174f6230da"
+  },
+  {
+   "animation_id": "short_pass",
+   "display_name": "short pass",
+   "category": "passing",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/passing/short_pass.json",
+   "runtime_resource": "assets/animations/runtime/football/short_pass.tres",
+   "duration_seconds": 0.55,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.11,
+     "to": 0.55,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.0396,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.44,
+     "to": 0.55,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.033,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.033
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.0396
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.11
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.198
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.275
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.44
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.44
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.55
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.11,
+     "from_norm": 0.0,
+     "to_norm": 0.2
+    },
+    {
+     "name": "plant",
+     "from": 0.11,
+     "to": 0.198,
+     "from_norm": 0.2,
+     "to_norm": 0.36
+    },
+    {
+     "name": "backswing",
+     "from": 0.198,
+     "to": 0.2365,
+     "from_norm": 0.36,
+     "to_norm": 0.43
+    },
+    {
+     "name": "acceleration",
+     "from": 0.2365,
+     "to": 0.275,
+     "from_norm": 0.43,
+     "to_norm": 0.5
+    },
+    {
+     "name": "contact",
+     "from": 0.275,
+     "to": 0.286,
+     "from_norm": 0.5,
+     "to_norm": 0.52
+    },
+    {
+     "name": "follow_through",
+     "from": 0.286,
+     "to": 0.44,
+     "from_norm": 0.52,
+     "to_norm": 0.8
+    },
+    {
+     "name": "recovery",
+     "from": 0.44,
+     "to": 0.55,
+     "from_norm": 0.8,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.5,
+    "socket": "instep_near",
+    "contact_type": "pass",
+    "suggested_direction": [
+     1.0,
+     0.0
+    ],
+    "time_seconds": 0.275,
+    "contact_position": [
+     -132.134,
+     -50.446
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "cc3fbbc06e68fb9bf29519078968f7ae9507275f367d3d77e1fa903e8ac2151c",
+   "spec_sha256": "6c1381bb0e0846af833e6ad860ca47acc9ff0523252cae92d817b84dc5801100"
+  },
+  {
+   "animation_id": "long_pass",
+   "display_name": "long pass",
+   "category": "passing",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/passing/long_pass.json",
+   "runtime_resource": "assets/animations/runtime/football/long_pass.tres",
+   "duration_seconds": 0.8,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.208,
+     "to": 0.8,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.0672,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.688,
+     "to": 0.8,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.056,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.056
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.0672
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.208
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.352
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.448
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.688
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.688
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.8
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.208,
+     "from_norm": 0.0,
+     "to_norm": 0.26
+    },
+    {
+     "name": "plant",
+     "from": 0.208,
+     "to": 0.352,
+     "from_norm": 0.26,
+     "to_norm": 0.44
+    },
+    {
+     "name": "backswing",
+     "from": 0.352,
+     "to": 0.4,
+     "from_norm": 0.44,
+     "to_norm": 0.5
+    },
+    {
+     "name": "acceleration",
+     "from": 0.4,
+     "to": 0.448,
+     "from_norm": 0.5,
+     "to_norm": 0.56
+    },
+    {
+     "name": "contact",
+     "from": 0.448,
+     "to": 0.464,
+     "from_norm": 0.56,
+     "to_norm": 0.58
+    },
+    {
+     "name": "follow_through",
+     "from": 0.464,
+     "to": 0.688,
+     "from_norm": 0.58,
+     "to_norm": 0.86
+    },
+    {
+     "name": "recovery",
+     "from": 0.688,
+     "to": 0.8,
+     "from_norm": 0.86,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.56,
+    "socket": "instep_near",
+    "contact_type": "long_pass",
+    "suggested_direction": [
+     0.85,
+     -0.53
+    ],
+    "time_seconds": 0.448,
+    "contact_position": [
+     -129.7,
+     -56.494
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "10b6c8e43eb798db63f587403eee5d976500fbc2e70a0aea5ade41ce525e49e3",
+   "spec_sha256": "57f6571521e5a91bfae0cae8839853a38c898d5dfdd90ad68001d70c6ab94b57"
+  },
+  {
+   "animation_id": "normal_shot",
+   "display_name": "normal shot",
+   "category": "shooting",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/shooting/normal_shot.json",
+   "runtime_resource": "assets/animations/runtime/football/normal_shot.tres",
+   "duration_seconds": 0.72,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.1728,
+     "to": 0.72,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.05616,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.6048,
+     "to": 0.72,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.0468,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.0468
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.05616
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.1728
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.3024
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.3888
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.6048
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.6048
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.72
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.1728,
+     "from_norm": 0.0,
+     "to_norm": 0.24
+    },
+    {
+     "name": "plant",
+     "from": 0.1728,
+     "to": 0.3024,
+     "from_norm": 0.24,
+     "to_norm": 0.42
+    },
+    {
+     "name": "backswing",
+     "from": 0.3024,
+     "to": 0.3456,
+     "from_norm": 0.42,
+     "to_norm": 0.48
+    },
+    {
+     "name": "acceleration",
+     "from": 0.3456,
+     "to": 0.3888,
+     "from_norm": 0.48,
+     "to_norm": 0.54
+    },
+    {
+     "name": "contact",
+     "from": 0.3888,
+     "to": 0.4032,
+     "from_norm": 0.54,
+     "to_norm": 0.56
+    },
+    {
+     "name": "follow_through",
+     "from": 0.4032,
+     "to": 0.6048,
+     "from_norm": 0.56,
+     "to_norm": 0.84
+    },
+    {
+     "name": "recovery",
+     "from": 0.6048,
+     "to": 0.72,
+     "from_norm": 0.84,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.54,
+    "socket": "instep_near",
+    "contact_type": "shot",
+    "suggested_direction": [
+     1.0,
+     -0.1
+    ],
+    "time_seconds": 0.3888,
+    "contact_position": [
+     -146.921,
+     -54.058
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "353f25165f4228a5340482726f197866560e35cc96f8cc7def829d3f99297b6e",
+   "spec_sha256": "5ea899d69a4eba10b5a6b43f64cfaa16287d08b0c1fe05ca59d644a55129480a"
+  },
+  {
+   "animation_id": "power_shot",
+   "display_name": "power shot",
+   "category": "shooting",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/shooting/power_shot.json",
+   "runtime_resource": "assets/animations/runtime/football/power_shot.tres",
+   "duration_seconds": 0.96,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.288,
+     "to": 0.96,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.09216,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.8448,
+     "to": 0.96,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.0768,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.0768
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.09216
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.288
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.48
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.576
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.8448
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.8448
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.96
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.288,
+     "from_norm": 0.0,
+     "to_norm": 0.3
+    },
+    {
+     "name": "plant",
+     "from": 0.288,
+     "to": 0.48,
+     "from_norm": 0.3,
+     "to_norm": 0.5
+    },
+    {
+     "name": "backswing",
+     "from": 0.48,
+     "to": 0.528,
+     "from_norm": 0.5,
+     "to_norm": 0.55
+    },
+    {
+     "name": "acceleration",
+     "from": 0.528,
+     "to": 0.576,
+     "from_norm": 0.55,
+     "to_norm": 0.6
+    },
+    {
+     "name": "contact",
+     "from": 0.576,
+     "to": 0.5952,
+     "from_norm": 0.6,
+     "to_norm": 0.62
+    },
+    {
+     "name": "follow_through",
+     "from": 0.5952,
+     "to": 0.8448,
+     "from_norm": 0.62,
+     "to_norm": 0.88
+    },
+    {
+     "name": "recovery",
+     "from": 0.8448,
+     "to": 0.96,
+     "from_norm": 0.88,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.6,
+    "socket": "instep_near",
+    "contact_type": "power_shot",
+    "suggested_direction": [
+     1.0,
+     -0.15
+    ],
+    "time_seconds": 0.576,
+    "contact_position": [
+     -155.757,
+     -66.374
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "b6a943d4d8556a13cb5928b1c5f4253da0b111f48379f39c4c878b458bf3f729",
+   "spec_sha256": "7579b27c693e964d705cc5e3a6bbe535de1e8bf34a46e55828225e50af55226f"
+  },
+  {
+   "animation_id": "standing_tackle",
+   "display_name": "standing tackle",
+   "category": "defending",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/defending/standing_tackle.json",
+   "runtime_resource": "assets/animations/runtime/football/standing_tackle.tres",
+   "duration_seconds": 0.6,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.6,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.108,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.528,
+     "to": 0.6,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.108
+    },
+    {
+     "event_id": "tackle_contact",
+     "time_seconds": 0.27
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.372
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.528
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.6
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "approach",
+     "from": 0.0,
+     "to": 0.15,
+     "from_norm": 0.0,
+     "to_norm": 0.25
+    },
+    {
+     "name": "weight_shift",
+     "from": 0.15,
+     "to": 0.228,
+     "from_norm": 0.25,
+     "to_norm": 0.38
+    },
+    {
+     "name": "reach",
+     "from": 0.228,
+     "to": 0.27,
+     "from_norm": 0.38,
+     "to_norm": 0.45
+    },
+    {
+     "name": "contact",
+     "from": 0.27,
+     "to": 0.372,
+     "from_norm": 0.45,
+     "to_norm": 0.62
+    },
+    {
+     "name": "recovery",
+     "from": 0.372,
+     "to": 0.6,
+     "from_norm": 0.62,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "approach": "on_force",
+    "weight_shift": "on_force",
+    "reach": "on_force",
+    "contact": "on_force",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.45,
+    "socket": "toe_near",
+    "contact_type": "tackle",
+    "suggested_direction": [
+     0.6,
+     0.0
+    ],
+    "time_seconds": 0.27,
+    "contact_position": [
+     -58.722,
+     -37.628
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "65388f6514197b3e290c1d736848203203ce24a6456c299c166aebe80e71a34f",
+   "spec_sha256": "22f4339062429e3c294bbf777990bb923c05dfd4132680847d357774a25afe5d"
+  },
+  {
+   "animation_id": "jump",
+   "display_name": "jump",
+   "category": "aerial",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/aerial/jump.json",
+   "runtime_resource": "assets/animations/runtime/football/jump.tres",
+   "duration_seconds": 0.62,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.248,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.248,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.248
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.248
+    },
+    {
+     "event_id": "takeoff",
+     "time_seconds": 0.248
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.3844
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.62
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "crouch",
+     "from": 0.0,
+     "to": 0.1736,
+     "from_norm": 0.0,
+     "to_norm": 0.28
+    },
+    {
+     "name": "push_off",
+     "from": 0.1736,
+     "to": 0.248,
+     "from_norm": 0.28,
+     "to_norm": 0.4
+    },
+    {
+     "name": "airborne",
+     "from": 0.248,
+     "to": 0.3844,
+     "from_norm": 0.4,
+     "to_norm": 0.62
+    },
+    {
+     "name": "apex",
+     "from": 0.3844,
+     "to": 0.434,
+     "from_norm": 0.62,
+     "to_norm": 0.7
+    },
+    {
+     "name": "descent",
+     "from": 0.434,
+     "to": 0.62,
+     "from_norm": 0.7,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "aerial",
+   "interrupt_policy": {
+    "crouch": "on_force",
+    "push_off": "on_force",
+    "airborne": "on_force",
+    "apex": "on_force",
+    "descent": "on_force"
+   },
+   "ball_contact": null,
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "58129d7352f3a29dcaa7166e986bc2ad2a102e88ac2d23e08b7aed3516848722",
+   "spec_sha256": "f6e2fff28d53181479ca2b4fcfe76da561fd7775a018992f37308ae422a35546"
+  },
+  {
+   "animation_id": "landing",
+   "display_name": "landing",
+   "category": "aerial",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/aerial/landing.json",
+   "runtime_resource": "assets/animations/runtime/football/landing.tres",
+   "duration_seconds": 0.36,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0576,
+     "to": 0.36,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0576,
+     "to": 0.36,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.0576
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.0576
+    },
+    {
+     "event_id": "landing_contact",
+     "time_seconds": 0.0576
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.1512
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.252
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.36
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "descent",
+     "from": 0.0,
+     "to": 0.0576,
+     "from_norm": 0.0,
+     "to_norm": 0.16
+    },
+    {
+     "name": "impact",
+     "from": 0.0576,
+     "to": 0.1512,
+     "from_norm": 0.16,
+     "to_norm": 0.42
+    },
+    {
+     "name": "stabilization",
+     "from": 0.1512,
+     "to": 0.252,
+     "from_norm": 0.42,
+     "to_norm": 0.7
+    },
+    {
+     "name": "recovery",
+     "from": 0.252,
+     "to": 0.36,
+     "from_norm": 0.7,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "landing",
+   "interrupt_policy": {
+    "descent": "on_force",
+    "impact": "on_force",
+    "stabilization": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "9333579f2660e6d97826855e8028714b2d4f8ab89e4d0d2081e6357777daf9cc",
+   "spec_sha256": "f40f3090fe4e3dcad32ba37283f4be514ffbdea9ac456a26bda58918d31c0ce8"
+  },
+  {
+   "animation_id": "celebration",
+   "display_name": "celebration",
+   "category": "reaction",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/reactions/celebration.json",
+   "runtime_resource": "assets/animations/runtime/football/celebration.tres",
+   "duration_seconds": 1.6,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.32,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.32,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.768,
+     "to": 1.6,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.768,
+     "to": 1.6,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.32
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.32
+    },
+    {
+     "event_id": "takeoff",
+     "time_seconds": 0.32
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.48
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.768
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.768
+    },
+    {
+     "event_id": "landing_contact",
+     "time_seconds": 0.768
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 1.44
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 1.6
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.224,
+     "from_norm": 0.0,
+     "to_norm": 0.14
+    },
+    {
+     "name": "jump",
+     "from": 0.224,
+     "to": 0.768,
+     "from_norm": 0.14,
+     "to_norm": 0.48
+    },
+    {
+     "name": "fist_pump",
+     "from": 0.768,
+     "to": 1.44,
+     "from_norm": 0.48,
+     "to_norm": 0.9
+    },
+    {
+     "name": "recovery",
+     "from": 1.44,
+     "to": 1.6,
+     "from_norm": 0.9,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "reaction",
+   "interrupt_policy": {
+    "anticipation": "on_force",
+    "jump": "on_force",
+    "fist_pump": "on_force",
+    "recovery": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "62f7d36e5549301302e64a0671696a686b911271d223ac47c67e6236ee455e1c",
+   "spec_sha256": "7b236bcee3cda62a9b794152a62231709819b984c7b843d594c65e2af079d58d"
+  },
+  {
+   "animation_id": "gk_ready",
+   "display_name": "gk ready",
+   "category": "goalkeeper",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/goalkeeper/gk_ready.json",
+   "runtime_resource": "assets/animations/runtime/football/gk_ready.tres",
+   "duration_seconds": 1.4,
+   "authoring_fps": 30,
+   "loop_mode": "loop",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 1.4,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.4,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.35
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "ready",
+     "from": 0.0,
+     "to": 1.4,
+     "from_norm": 0.0,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "goalkeeper",
+   "interrupt_policy": {
+    "ready": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "e9547b09104d00168078c9fa363e82008fe0df78e056b8deb0f2f4db4f72122b",
+   "spec_sha256": "899a4ff9ddd62d7284caed68828a10a98bfa8c5d2a109e6603055ba897860c5f"
+  },
+  {
+   "animation_id": "gk_catch",
+   "display_name": "gk catch",
+   "category": "goalkeeper",
+   "priority": "P0",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/goalkeeper/gk_catch.json",
+   "runtime_resource": "assets/animations/runtime/football/gk_catch.tres",
+   "duration_seconds": 0.6,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.6,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.6,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "catch_contact",
+     "time_seconds": 0.252
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.372
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.6
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.18,
+     "from_norm": 0.0,
+     "to_norm": 0.3
+    },
+    {
+     "name": "reach",
+     "from": 0.18,
+     "to": 0.252,
+     "from_norm": 0.3,
+     "to_norm": 0.42
+    },
+    {
+     "name": "contact",
+     "from": 0.252,
+     "to": 0.288,
+     "from_norm": 0.42,
+     "to_norm": 0.48
+    },
+    {
+     "name": "absorb",
+     "from": 0.288,
+     "to": 0.372,
+     "from_norm": 0.48,
+     "to_norm": 0.62
+    },
+    {
+     "name": "stabilization",
+     "from": 0.372,
+     "to": 0.6,
+     "from_norm": 0.62,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "anticipation": "on_force",
+    "reach": "on_force",
+    "contact": "on_force",
+    "absorb": "on_force",
+    "stabilization": "on_force"
+   },
+   "ball_contact": {
+    "t": 0.42,
+    "socket": "hand_near",
+    "contact_type": "catch",
+    "suggested_direction": [
+     0,
+     0
+    ],
+    "time_seconds": 0.252,
+    "contact_position": [
+     -109.674,
+     -412.456
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "5976c9a6e9cc3fb73d30147f6c1e892ab2a2418c1ceb840de8b4e06b8abe4ff2",
+   "spec_sha256": "8b5d0fa574cb9dc4555cccd00ed82371dcde7bda9c82c807bd56339e9cbb40dd"
+  },
+  {
+   "animation_id": "dribble_walk",
+   "display_name": "dribble walk",
+   "category": "ball_control",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/ball_control/dribble_walk.json",
+   "runtime_resource": "assets/animations/runtime/football/dribble_walk.tres",
+   "duration_seconds": 1.0,
+   "authoring_fps": 30,
+   "loop_mode": "loop",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.25,
+     "to": 0.85,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.75,
+     "to": 1.0,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.35,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.17
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.25
+    },
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.35
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.52
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.75
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.85
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "cycle_first_half",
+     "from": 0.0,
+     "to": 0.5,
+     "from_norm": 0.0,
+     "to_norm": 0.5
+    },
+    {
+     "name": "cycle_second_half",
+     "from": 0.5,
+     "to": 1.0,
+     "from_norm": 0.5,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "locomotion",
+   "interrupt_policy": {
+    "cycle_first_half": "interruptible",
+    "cycle_second_half": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.17,
+    "socket": "instep_near",
+    "contact_type": "dribble_touch",
+    "suggested_direction": [
+     1,
+     0
+    ],
+    "touch_every_cycle": true,
+    "time_seconds": 0.17,
+    "contact_position": [
+     -119.639,
+     -46.119
+    ]
+   },
+   "locomotion": {
+    "virtual_speed_px_s": 222.824,
+    "contact_phase_near": 0.25,
+    "stride_px": 222.824,
+    "note": "authoring metadata only, not the gameplay movement speed"
+   },
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "d736462e0cb9a031d626a9a91a8ff7d778562490a87a42fdcd1f1141676ff204",
+   "spec_sha256": "59cd750677da6cbb16b63b96656ae767778beace2ef60e5f31aff062da55b165"
+  },
+  {
+   "animation_id": "trap_ball",
+   "display_name": "trap ball",
+   "category": "ball_control",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/ball_control/trap_ball.json",
+   "runtime_resource": "assets/animations/runtime/football/trap_ball.tres",
+   "duration_seconds": 0.5,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.5,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.05,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.41,
+     "to": 0.5,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.05
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.23
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.33
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.41
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.5
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "preparation",
+     "from": 0.0,
+     "to": 0.16,
+     "from_norm": 0.0,
+     "to_norm": 0.32
+    },
+    {
+     "name": "contact",
+     "from": 0.16,
+     "to": 0.23,
+     "from_norm": 0.32,
+     "to_norm": 0.46
+    },
+    {
+     "name": "control",
+     "from": 0.23,
+     "to": 0.33,
+     "from_norm": 0.46,
+     "to_norm": 0.66
+    },
+    {
+     "name": "recovery",
+     "from": 0.33,
+     "to": 0.5,
+     "from_norm": 0.66,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "preparation": "on_force",
+    "contact": "on_force",
+    "control": "on_force",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.46,
+    "socket": "sole_near",
+    "contact_type": "trap",
+    "suggested_direction": [
+     0,
+     0
+    ],
+    "time_seconds": 0.23,
+    "contact_position": [
+     -196.737,
+     -29.417
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "b1c37521b80b7e1d7679e5bebf939d20e070d98ac7ed046a2cc15d17c4bbeb85",
+   "spec_sha256": "fec5b5c45c09c372c4b7cf7d809b20d4dfc9f7138fe79835771c4c4b723f4902"
+  },
+  {
+   "animation_id": "turn_with_ball",
+   "display_name": "turn with ball",
+   "category": "ball_control",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/ball_control/turn_with_ball.json",
+   "runtime_resource": "assets/animations/runtime/football/turn_with_ball.tres",
+   "duration_seconds": 0.5,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.5,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.06,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.42,
+     "to": 0.5,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.06
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.24
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.35
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.42
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.5
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "weight_shift",
+     "from": 0.0,
+     "to": 0.15,
+     "from_norm": 0.0,
+     "to_norm": 0.3
+    },
+    {
+     "name": "touch",
+     "from": 0.15,
+     "to": 0.24,
+     "from_norm": 0.3,
+     "to_norm": 0.48
+    },
+    {
+     "name": "drive_out",
+     "from": 0.24,
+     "to": 0.35,
+     "from_norm": 0.48,
+     "to_norm": 0.7
+    },
+    {
+     "name": "recovery",
+     "from": 0.35,
+     "to": 0.5,
+     "from_norm": 0.7,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "weight_shift": "on_force",
+    "touch": "on_force",
+    "drive_out": "on_force",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.48,
+    "socket": "sole_near",
+    "contact_type": "turn_touch",
+    "suggested_direction": [
+     -1,
+     0
+    ],
+    "time_seconds": 0.24,
+    "contact_position": [
+     -296.052,
+     -36.177
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "02c8ede83fb35990c0e4a0682efe76bcab7570d9df216eaa0dafb137e3135f5c",
+   "spec_sha256": "72d1711d56b067077c5c141e061594b0e4a604cdc7a06202be770e0d159389cb"
+  },
+  {
+   "animation_id": "through_pass",
+   "display_name": "through pass",
+   "category": "passing",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/passing/through_pass.json",
+   "runtime_resource": "assets/animations/runtime/football/through_pass.tres",
+   "duration_seconds": 0.56,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.1008,
+     "to": 0.56,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.0336,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.4368,
+     "to": 0.56,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.028,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.028
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.0336
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.1008
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.1848
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.2464
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.4368
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.4368
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.56
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.1008,
+     "from_norm": 0.0,
+     "to_norm": 0.18
+    },
+    {
+     "name": "plant",
+     "from": 0.1008,
+     "to": 0.1848,
+     "from_norm": 0.18,
+     "to_norm": 0.33
+    },
+    {
+     "name": "backswing",
+     "from": 0.1848,
+     "to": 0.2156,
+     "from_norm": 0.33,
+     "to_norm": 0.385
+    },
+    {
+     "name": "acceleration",
+     "from": 0.2156,
+     "to": 0.2464,
+     "from_norm": 0.385,
+     "to_norm": 0.44
+    },
+    {
+     "name": "contact",
+     "from": 0.2464,
+     "to": 0.2576,
+     "from_norm": 0.44,
+     "to_norm": 0.46
+    },
+    {
+     "name": "follow_through",
+     "from": 0.2576,
+     "to": 0.4368,
+     "from_norm": 0.46,
+     "to_norm": 0.78
+    },
+    {
+     "name": "recovery",
+     "from": 0.4368,
+     "to": 0.56,
+     "from_norm": 0.78,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.44,
+    "socket": "instep_near",
+    "contact_type": "through_pass",
+    "suggested_direction": [
+     1.0,
+     0.05
+    ],
+    "time_seconds": 0.2464,
+    "contact_position": [
+     -147.789,
+     -68.748
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "bc7fbe5dca3b97ff2ec8fff336769c4b883eaf316b69d71c51b24e05958a96d6",
+   "spec_sha256": "718e1df41d485d46e48dde22645f8964732e50a74a1d0320b11e9fd06df1db88"
+  },
+  {
+   "animation_id": "volley",
+   "display_name": "volley",
+   "category": "shooting",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/shooting/volley.json",
+   "runtime_resource": "assets/animations/runtime/football/volley.tres",
+   "duration_seconds": 0.8,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.176,
+     "to": 0.8,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.0576,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.688,
+     "to": 0.8,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.048,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.048
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.0576
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.176
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.336
+    },
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.432
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.432
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.688
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.688
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.8
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.176,
+     "from_norm": 0.0,
+     "to_norm": 0.22
+    },
+    {
+     "name": "plant",
+     "from": 0.176,
+     "to": 0.336,
+     "from_norm": 0.22,
+     "to_norm": 0.42
+    },
+    {
+     "name": "backswing",
+     "from": 0.336,
+     "to": 0.384,
+     "from_norm": 0.42,
+     "to_norm": 0.48
+    },
+    {
+     "name": "acceleration",
+     "from": 0.384,
+     "to": 0.432,
+     "from_norm": 0.48,
+     "to_norm": 0.54
+    },
+    {
+     "name": "contact",
+     "from": 0.432,
+     "to": 0.448,
+     "from_norm": 0.54,
+     "to_norm": 0.56
+    },
+    {
+     "name": "follow_through",
+     "from": 0.448,
+     "to": 0.688,
+     "from_norm": 0.56,
+     "to_norm": 0.86
+    },
+    {
+     "name": "recovery",
+     "from": 0.688,
+     "to": 0.8,
+     "from_norm": 0.86,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "anticipation": "on_force",
+    "plant": "on_force",
+    "backswing": "after_contact",
+    "acceleration": "after_contact",
+    "contact": "after_contact",
+    "follow_through": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.54,
+    "socket": "instep_near",
+    "contact_type": "volley",
+    "suggested_direction": [
+     1.0,
+     -0.2
+    ],
+    "time_seconds": 0.432,
+    "contact_position": [
+     -58.2,
+     -46.753
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "81aaa01435836ec103284158de05f763f54cbe6dbdd6a99eb49c4a954bbffcaa",
+   "spec_sha256": "791c164b1c508029b39aa2ccdf31a600d041ee6f306a3101d7fa6373ea202a85"
+  },
+  {
+   "animation_id": "sliding_tackle",
+   "display_name": "sliding tackle",
+   "category": "defending",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/defending/sliding_tackle.json",
+   "runtime_resource": "assets/animations/runtime/football/sliding_tackle.tres",
+   "duration_seconds": 1.0,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.12,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.18,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.9,
+     "to": 1.0,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.92,
+     "to": 1.0,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.36,
+     "to": 0.62,
+     "type": "SLIDE",
+     "lock": false
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.12
+    },
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.18
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.36
+    },
+    {
+     "event_id": "tackle_contact",
+     "time_seconds": 0.42
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.6
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.62
+    },
+    {
+     "event_id": "foot_contact_far",
+     "time_seconds": 0.9
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.92
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 1.0
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "approach",
+     "from": 0.0,
+     "to": 0.2,
+     "from_norm": 0.0,
+     "to_norm": 0.2
+    },
+    {
+     "name": "drop",
+     "from": 0.2,
+     "to": 0.38,
+     "from_norm": 0.2,
+     "to_norm": 0.38
+    },
+    {
+     "name": "slide",
+     "from": 0.38,
+     "to": 0.6,
+     "from_norm": 0.38,
+     "to_norm": 0.6
+    },
+    {
+     "name": "recovery",
+     "from": 0.6,
+     "to": 1.0,
+     "from_norm": 0.6,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "approach": "on_force",
+    "drop": "on_force",
+    "slide": "on_force",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.42,
+    "socket": "sole_near",
+    "contact_type": "tackle",
+    "suggested_direction": [
+     1,
+     0
+    ],
+    "time_seconds": 0.42,
+    "contact_position": [
+     83.554,
+     -79.086
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "102fdb1b5c1d3a5e36f7eb7eb070381815353a45a21a08e6094f7cf5dcf180f7",
+   "spec_sha256": "53ef93b1ab04a2402536a5d324d9fb38f90249aab30b446b791dc23a2285f7e6"
+  },
+  {
+   "animation_id": "block",
+   "display_name": "block",
+   "category": "defending",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/defending/block.json",
+   "runtime_resource": "assets/animations/runtime/football/block.tres",
+   "duration_seconds": 0.5,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.5,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.5,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "block_contact",
+     "time_seconds": 0.21
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.3
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.5
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "bracing",
+     "from": 0.0,
+     "to": 0.15,
+     "from_norm": 0.0,
+     "to_norm": 0.3
+    },
+    {
+     "name": "contact",
+     "from": 0.15,
+     "to": 0.3,
+     "from_norm": 0.3,
+     "to_norm": 0.6
+    },
+    {
+     "name": "recovery",
+     "from": 0.3,
+     "to": 0.5,
+     "from_norm": 0.6,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "bracing": "on_force",
+    "contact": "on_force",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.42,
+    "socket": "chest",
+    "contact_type": "block",
+    "suggested_direction": [
+     -1,
+     0
+    ],
+    "time_seconds": 0.21,
+    "contact_position": [
+     -62.827,
+     -699.505
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "0f2faa77855bdc2033e050fd99ebc285fc423301cb04f10de38914f98e062ec1",
+   "spec_sha256": "06ab2fd644c0d042fd33b48ff767e332cc74ec2ce614c1b2ce81df5cc639d097"
+  },
+  {
+   "animation_id": "interception",
+   "display_name": "interception",
+   "category": "defending",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/defending/interception.json",
+   "runtime_resource": "assets/animations/runtime/football/interception.tres",
+   "duration_seconds": 0.5,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.5,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.14,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "near",
+     "from": 0.43,
+     "to": 0.5,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.14
+    },
+    {
+     "event_id": "ball_contact",
+     "time_seconds": 0.23
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.31
+    },
+    {
+     "event_id": "foot_contact_near",
+     "time_seconds": 0.43
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.5
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "read",
+     "from": 0.0,
+     "to": 0.12,
+     "from_norm": 0.0,
+     "to_norm": 0.24
+    },
+    {
+     "name": "lunge",
+     "from": 0.12,
+     "to": 0.23,
+     "from_norm": 0.24,
+     "to_norm": 0.46
+    },
+    {
+     "name": "contact",
+     "from": 0.23,
+     "to": 0.31,
+     "from_norm": 0.46,
+     "to_norm": 0.62
+    },
+    {
+     "name": "recovery",
+     "from": 0.31,
+     "to": 0.5,
+     "from_norm": 0.62,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "action",
+   "interrupt_policy": {
+    "read": "on_force",
+    "lunge": "on_force",
+    "contact": "on_force",
+    "recovery": "interruptible"
+   },
+   "ball_contact": {
+    "t": 0.46,
+    "socket": "instep_near",
+    "contact_type": "interception",
+    "suggested_direction": [
+     0.3,
+     0
+    ],
+    "time_seconds": 0.23,
+    "contact_position": [
+     -110.632,
+     -54.221
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "56cd29adca50915e5bde7158c34eff03fcffc1d98fedfc2ab114e4fd784f64dc",
+   "spec_sha256": "f3e8090a1382f18f7467ea8aa69063e375620b343e249d7e79d52b900e0e1331"
+  },
+  {
+   "animation_id": "header",
+   "display_name": "header",
+   "category": "aerial",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/aerial/header.json",
+   "runtime_resource": "assets/animations/runtime/football/header.tres",
+   "duration_seconds": 0.72,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.2592,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.2592,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.2592
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.2592
+    },
+    {
+     "event_id": "takeoff",
+     "time_seconds": 0.2592
+    },
+    {
+     "event_id": "header_contact",
+     "time_seconds": 0.4464
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.72
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "anticipation",
+     "from": 0.0,
+     "to": 0.1728,
+     "from_norm": 0.0,
+     "to_norm": 0.24
+    },
+    {
+     "name": "rise",
+     "from": 0.1728,
+     "to": 0.3744,
+     "from_norm": 0.24,
+     "to_norm": 0.52
+    },
+    {
+     "name": "contact",
+     "from": 0.3744,
+     "to": 0.4464,
+     "from_norm": 0.52,
+     "to_norm": 0.62
+    },
+    {
+     "name": "follow_through",
+     "from": 0.4464,
+     "to": 0.576,
+     "from_norm": 0.62,
+     "to_norm": 0.8
+    },
+    {
+     "name": "descent",
+     "from": 0.576,
+     "to": 0.72,
+     "from_norm": 0.8,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "aerial",
+   "interrupt_policy": {
+    "anticipation": "on_force",
+    "rise": "on_force",
+    "contact": "on_force",
+    "follow_through": "interruptible",
+    "descent": "on_force"
+   },
+   "ball_contact": {
+    "t": 0.62,
+    "socket": "forehead",
+    "contact_type": "header",
+    "suggested_direction": [
+     1,
+     0.2
+    ],
+    "time_seconds": 0.4464,
+    "contact_position": [
+     315.333,
+     -993.603
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "929b0a4f6098713a3fa80c12b03f2b60a9b285b2f7737db4f46f15ac0b1bcd07",
+   "spec_sha256": "d43361f8ce34cae210c8afd75f423d35929b5622ebb8e41d0e9cfc0b9f61639c"
+  },
+  {
+   "animation_id": "disappointed",
+   "display_name": "disappointed",
+   "category": "reaction",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/reactions/disappointed.json",
+   "runtime_resource": "assets/animations/runtime/football/disappointed.tres",
+   "duration_seconds": 1.2,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 1.2,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 1.2,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.72
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.984
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 1.2
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "react",
+     "from": 0.0,
+     "to": 0.36,
+     "from_norm": 0.0,
+     "to_norm": 0.3
+    },
+    {
+     "name": "slump",
+     "from": 0.36,
+     "to": 0.984,
+     "from_norm": 0.3,
+     "to_norm": 0.82
+    },
+    {
+     "name": "recovery",
+     "from": 0.984,
+     "to": 1.2,
+     "from_norm": 0.82,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "reaction",
+   "interrupt_policy": {
+    "react": "interruptible",
+    "slump": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "57534af5483a3ad94aaa41d54b6fae3c52fb16e1de9a75fc05271ddaeffd9155",
+   "spec_sha256": "8a2052140717109a6d98691c81b8e93eff3cdf3f6b11fd2fcedb140aead5bb35"
+  },
+  {
+   "animation_id": "hit_reaction",
+   "display_name": "hit reaction",
+   "category": "reaction",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/reactions/hit_reaction.json",
+   "runtime_resource": "assets/animations/runtime/football/hit_reaction.tres",
+   "duration_seconds": 0.4,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.4,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.4,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "animation_peak",
+     "time_seconds": 0.08
+    },
+    {
+     "event_id": "recovery_start",
+     "time_seconds": 0.18
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 0.4
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "recoil",
+     "from": 0.0,
+     "to": 0.08,
+     "from_norm": 0.0,
+     "to_norm": 0.2
+    },
+    {
+     "name": "balance",
+     "from": 0.08,
+     "to": 0.18,
+     "from_norm": 0.2,
+     "to_norm": 0.45
+    },
+    {
+     "name": "recovery",
+     "from": 0.18,
+     "to": 0.4,
+     "from_norm": 0.45,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "reaction",
+   "interrupt_policy": {
+    "recoil": "on_force",
+    "balance": "interruptible",
+    "recovery": "interruptible"
+   },
+   "ball_contact": null,
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "b6861dc8a6fe1f5e86825b2bf6acebe7d44cfcadabf94bee2e66df067e9581d7",
+   "spec_sha256": "861ef08c7b556bbdf3379e56ed1fafb1aed3a609faaded9c8fcb3f6996a8ff9e"
+  },
+  {
+   "animation_id": "gk_dive",
+   "display_name": "gk dive",
+   "category": "goalkeeper",
+   "priority": "P1",
+   "rig_family_id": "base_body_v2",
+   "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+   "source_clip": "assets/animations/football/goalkeeper/gk_dive.json",
+   "runtime_resource": "assets/animations/runtime/football/gk_dive.tres",
+   "duration_seconds": 1.0,
+   "authoring_fps": 30,
+   "loop_mode": "once",
+   "root_motion_mode": "in_place",
+   "contact_intervals": [
+    {
+     "side": "near",
+     "from": 0.0,
+     "to": 0.25,
+     "type": "PLANTED",
+     "lock": true
+    },
+    {
+     "side": "far",
+     "from": 0.0,
+     "to": 0.12,
+     "type": "PLANTED",
+     "lock": true
+    }
+   ],
+   "events": [
+    {
+     "event_id": "foot_release_far",
+     "time_seconds": 0.12
+    },
+    {
+     "event_id": "foot_release_near",
+     "time_seconds": 0.25
+    },
+    {
+     "event_id": "takeoff",
+     "time_seconds": 0.25
+    },
+    {
+     "event_id": "save_contact",
+     "time_seconds": 0.5
+    },
+    {
+     "event_id": "landing_contact",
+     "time_seconds": 0.7
+    },
+    {
+     "event_id": "animation_finished",
+     "time_seconds": 1.0
+    }
+   ],
+   "action_phases": [
+    {
+     "name": "load",
+     "from": 0.0,
+     "to": 0.18,
+     "from_norm": 0.0,
+     "to_norm": 0.18
+    },
+    {
+     "name": "push_off",
+     "from": 0.18,
+     "to": 0.36,
+     "from_norm": 0.18,
+     "to_norm": 0.36
+    },
+    {
+     "name": "extension",
+     "from": 0.36,
+     "to": 0.5,
+     "from_norm": 0.36,
+     "to_norm": 0.5
+    },
+    {
+     "name": "save",
+     "from": 0.5,
+     "to": 0.56,
+     "from_norm": 0.5,
+     "to_norm": 0.56
+    },
+    {
+     "name": "landing",
+     "from": 0.56,
+     "to": 1.0,
+     "from_norm": 0.56,
+     "to_norm": 1.0
+    }
+   ],
+   "supported_directions": [
+    "right_3_4",
+    "mirrored_left_3_4 (preview, horizontal flip)"
+   ],
+   "recommended_playback_speed": [
+    0.8,
+    1.25
+   ],
+   "transition_profile": "goalkeeper",
+   "interrupt_policy": {
+    "load": "on_force",
+    "push_off": "on_force",
+    "extension": "on_force",
+    "save": "on_force",
+    "landing": "on_force"
+   },
+   "ball_contact": {
+    "t": 0.5,
+    "socket": "hand_near",
+    "contact_type": "save",
+    "suggested_direction": [
+     0,
+     -1
+    ],
+    "time_seconds": 0.5,
+    "contact_position": [
+     392.403,
+     -276.008
+    ]
+   },
+   "locomotion": null,
+   "validation_status": "NEEDS_REVIEW",
+   "python_validation": "VALIDATED",
+   "godot_validation": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW",
+   "quality_status": "DRAFT",
+   "version": 1,
+   "content_hash": "38d3270fe0a1a6cb7679b5b844a596794b509aea7f29aa84fdf5862e395f0935",
+   "spec_sha256": "2848990544b6fad7a604e6290991c2b4394e46ca0d2a08a0af669b893e3f440e"
+  }
+ ],
+ "rule": "the ONLY list of football animation paths; runtime (FootballAnimLibrary) and tools read this file"
+}
