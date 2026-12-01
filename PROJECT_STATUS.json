@@ -1,9 +1,9 @@
 {
  "schema": "huyen_thoai_fc.project_status.v1",
  "repository": "https://github.com/Xoi248/HuyenThoaiFC",
- "current_module": "08",
+ "current_module": "08.1",
  "current_module_status": "IMPLEMENTED_AWAITING_REVIEW",
- "current_branch": "module/08",
+ "current_branch": "module/08.1",
  "module_06_2": {
   "status": "ACCEPTED_WITH_CONDITIONS",
   "user_acceptance": "review/module06_2/USER_ACCEPTANCE.md",
@@ -41,7 +41,7 @@
   "test_result_recommendation": "READY_WITH_ACCEPTANCE_REQUIRED"
  },
  "module_08": {
-  "status": "IMPLEMENTED_AWAITING_REVIEW",
+  "status": "NEEDS_ANIMATION_REFINEMENT",
   "branch": "module/08",
   "implementation_commit": "8471f8da74e67172c6aced7d6b18fc783cae9a4b",
   "handover_commit": "db11ca0d618a854ef0c3915909c9b83842aebf98",
@@ -70,8 +70,9 @@
   "06.1": "FAILED_NEEDS_MODULE_06_2",
   "06.2": "ACCEPTED_WITH_CONDITIONS",
   "07": "ACCEPTED_WITH_CONDITIONS",
-  "08": "IMPLEMENTED_AWAITING_REVIEW",
-  "09": "NOT_STARTED"
+  "08": "NEEDS_ANIMATION_REFINEMENT",
+  "09": "NOT_STARTED",
+  "08.1": "IMPLEMENTED_AWAITING_REVIEW"
  },
  "technical_debt_open": [
   "TD-01",
@@ -98,11 +99,22 @@
   "TD-33",
   "TD-34"
  ],
- "next_module": "09 (blocked until the owner accepts Module 08)",
+ "next_module": "09 (blocked until the owner accepts Module 08 / 08.1)",
  "github_blockers": [
   "tags module-06.2-accepted-conditional (c8a0df2) and module-07-accepted-conditional (752d7d4): annotated tags created locally, push refused by the session proxy (git push tag disconnects; REST git/tags + git/refs denied)",
   "GitHub Releases: API returns 403 for this session type (module-07-review-1 and later prereleases not created)",
   "prerelease module-08-review-1: releases API 403 for this session type"
  ],
- "approval_rule": "no module is APPROVED without the owner's explicit decision; ACCEPTED_WITH_CONDITIONS is not PASS"
+ "approval_rule": "no module is APPROVED without the owner's explicit decision; ACCEPTED_WITH_CONDITIONS is not PASS",
+ "module_08_1": {
+  "status": "IMPLEMENTED_AWAITING_REVIEW",
+  "branch": "module/08.1",
+  "parent_commit": "16170090080dfc14ccd7e7abd351b925c872184a",
+  "accepted_rig_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454",
+  "module07_accepted_commit": "752d7d46a2aff0702a6c958d9bd8aca82f7923cc",
+  "report": "review/module08_1/module08_1_report.md",
+  "acceptance": "review/module08_1/acceptance_report.json",
+  "approved": false,
+  "library": "assets/animations/registry/football_animation_registry_v2.json (30 main + gk_recover supporting)"
+ }
 }

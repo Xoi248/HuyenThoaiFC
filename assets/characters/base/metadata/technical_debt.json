@@ -523,7 +523,7 @@
    "validator": "W_GROUND_PENETRATION"
   },
   "proposal": "Foot-locked transitions or transition clips authored with bake_ground; keep crossfade for upper body.",
-  "status": "RESOLVED_PENDING_ACCEPTANCE",
+  "status": "PARTIALLY_RESOLVED",
   "history": [
    {
     "module": "07",
@@ -534,6 +534,12 @@
     "module": "08",
     "status": "RESOLVED_PENDING_ACCEPTANCE",
     "note": "08D ground-aware crossfade: transition matrix max 0.12 px, holdout 0.52 px (linear: 41.2 px); visual review of the correction pending"
+   },
+   {
+    "module": "08.1",
+    "from": "RESOLVED_PENDING_ACCEPTANCE",
+    "to": "PARTIALLY_RESOLVED",
+    "evidence": "Module 08.1: penetration <= 2 px kept in 19 transitions x 6 phases (R24); locomotion transitions: raw max step and root pop reduced (run->sprint 145->103 px raw, root pop 15.5->4.0 px); locomotion->action transitions still pop (excess step up to ~45 px, root pop ~20 px: R21 / R23 FAIL) - needs transition-specific poses"
    }
   ]
  },
@@ -559,6 +565,12 @@
     "module": "08",
     "status": "RESOLVED_PENDING_ACCEPTANCE",
     "note": "kick_probe_v2 (same keys/contract): penetration 0.126 px, support lock error 3.0 px, world slide 0.753 px, LIMIT_REACHED samples 0"
+   },
+   {
+    "module": "08.1",
+    "from": "RESOLVED_PENDING_ACCEPTANCE",
+    "to": "RESOLVED_PENDING_ACCEPTANCE",
+    "evidence": "Module 08.1: kick_probe_v3 (same Module 07 keys / contacts, solver v2): support lock 2.0 px (Module 08 3.0), world slide 0.14 px, penetration 0.01 px, 0 LIMIT / UNREACHABLE; acquisition / release of the probe still has 1 boundary over the F11 rule"
    }
   ]
  },
@@ -602,6 +614,12 @@
     "module": "08",
     "status": "OPEN",
     "note": "gate reasons listed per clip"
+   },
+   {
+    "module": "08.1",
+    "from": "OPEN",
+    "to": "OPEN",
+    "evidence": "Module 08.1: 1 / 30 VALIDATED (idle, carried over), 29 NEEDS_REVIEW (visual gaps at neck / elbows dominate; F11/F12 on 13 boundaries; sprint F27); 0 REJECTED"
    }
   ]
  },
@@ -615,12 +633,18 @@
    "test": "F44 NOT_TESTED"
   },
   "proposal": "add tinted passes to frame_render.gd",
-  "status": "OPEN",
+  "status": "PARTIALLY_RESOLVED",
   "history": [
    {
     "module": "08",
     "status": "OPEN",
     "note": "reported, not hidden"
+   },
+   {
+    "module": "08.1",
+    "from": "OPEN",
+    "to": "PARTIALLY_RESOLVED",
+    "evidence": "Module 08.1: hidden reconstruction visibility + texture exposure integrated (diagnostic texture pass, FULL / BATCH, 440 samples); fixtures: neck x2, knee, hip, ankle detected; elbow -175 and spine -60 still missed; interior line-art metric non-discriminating (reported only)"
    }
   ]
  },
@@ -637,12 +661,18 @@
    ]
   },
   "proposal": "dedicated view sprites / get-up clip in a later module",
-  "status": "OPEN",
+  "status": "RESOLVED_PENDING_ACCEPTANCE",
   "history": [
    {
     "module": "08",
     "status": "OPEN",
     "note": "limitation documented"
+   },
+   {
+    "module": "08.1",
+    "from": "OPEN",
+    "to": "RESOLVED_PENDING_ACCEPTANCE",
+    "evidence": "Module 08.1: gk_recover supporting clip (starts at the baked gk_dive end pose, ends at gk_ready) + dive_recovery / recovery_to_ready profiles; R39 PASS; owner visual review pending"
    }
   ]
  },
@@ -652,12 +682,18 @@
   "module_to_resolve": "08.x / tooling",
   "severity": "low",
   "issue": "the Module 03.1-06.2 runners write absolute texture paths into mesh_definition*.json and read untracked result folders; in a clean worktree their verify steps fail although nothing changed (isolation itself works: no output leaks into the main tree)",
-  "status": "OPEN",
+  "status": "PARTIALLY_RESOLVED",
   "history": [
    {
     "module": "08",
     "status": "OPEN",
     "note": "regression_verify / regression_06_1_outputs exit 1 inside the worktree: mesh_definition*.json store ABSOLUTE texture paths (/tmp/htfc_m08_regression/... vs /home/claude/huyen_thoai_fc/...), mesh_coverage_report*.json lose the 'rigid_sweep_module04' block and character_assembly python_definition_repo"
+   },
+   {
+    "module": "08.1",
+    "from": "OPEN",
+    "to": "PARTIALLY_RESOLVED",
+    "evidence": "Module 08.1: absolute paths fixed (chain runs in a clone bind-mounted at the project root, mount namespace) and the git-ignored Module 04 debug input restored -> mesh_definition*.json / mesh_coverage_report*.json now byte-identical, regression_verify exit 0 (was 1); runner exit still 1: regression_06_1_outputs byte-checks assembly_validation_report_v2.json (timestamps + run-time frame timings) and leg_near_v3.png.import (Godot uid) - generated environment data the historical criterion does not exempt (criterion left unchanged)"
    }
   ],
   "evidence": {

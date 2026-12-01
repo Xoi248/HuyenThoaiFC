@@ -40,6 +40,8 @@ def main():
     for p in PATS:
         for f in sorted(ROOT.glob(p)):
             r = str(f.relative_to(ROOT))
+            if r in ("review/module08_1/gifs/locomotion_loops_5_cycles.gif", "review/module08_1/gifs/football_library_showcase.gif"):
+                continue          # on GitHub (module/08.1): redundant with loop_seam_before_after.gif / gifs/clips/*.gif, excluded to stay < 50 MB
             if f.is_file() and r not in seen and not f.name.endswith((".uid", ".import")) and ".git/" not in r and ".godot/" not in r:
                 seen.add(r)
                 files.append(f)
@@ -53,7 +55,11 @@ def main():
           "created": datetime.datetime.now().astimezone().isoformat(timespec="seconds")}
     man = [{"path": str(f.relative_to(ROOT)), "bytes": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()} for f in files]
     lm = {"purpose": "Module 08.1 light review package; the complete project is on GitHub branch module/08.1", "files": len(man),
-          "re_encoded": "none - GIFs / PNGs are the committed review files (original hash == packaged hash)",
+          "re_encoded": "GIFs: gifsicle -O3 --lossy=40 before commit (original + packaged sha256 in review/module08_1/gif_validation.json); contact-sheet PNGs: 256 colours "
+                        "(review/module08_1/image_reencode.json); pixel-analysis evidence PNGs lossless; packaged bytes == committed bytes",
+          "size_note": "above the 50 MB target: 18 named comparison GIFs (v1 vs v2, real time, >= 48 frames) + 31 per-clip GIFs (owner review of 29 "
+                       "NEEDS_REVIEW clips) + lossless pixel-evidence PNGs are kept; only 2 redundant GIFs are left on GitHub (spec 75: evidence is not dropped to fit)",
+          "not_in_zip_but_on_github": ["review/module08_1/gifs/locomotion_loops_5_cycles.gif", "review/module08_1/gifs/football_library_showcase.gif"],
           "excluded": [".git", ".godot", "caches", "engine binaries", "virtual environments", "intermediate render frames (/tmp/m81, tests/animation/results/visual_v2/*/frames)", "Module 08 v1 clips (unchanged, on GitHub)", "secrets / credentials"],
           "entries": man}
     OUTZ.parent.mkdir(parents=True, exist_ok=True)

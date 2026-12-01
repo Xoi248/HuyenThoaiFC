@@ -23,7 +23,13 @@
   },
   "TD-34": {
    "status": "PARTIALLY_RESOLVED",
-   "evidence": null
+   "evidence": {
+    "status": "FAIL",
+    "runner_exit": 1,
+    "unexplained_differences": [
+     "assets/characters/base/metadata/assembly_validation_report_v2.json"
+    ]
+   }
   }
  },
  "unchanged_open": [
