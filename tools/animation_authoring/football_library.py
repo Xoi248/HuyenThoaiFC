@@ -219,6 +219,10 @@ def write_registry(specs: list) -> dict:
                 e = json.loads(json.dumps(e2))
                 e["golden_scope"] = mid == "idle"
                 e["frozen_at"] = "Module 08 (v1, carried over)" if mid == "idle" else "Module 08.1 (v2)"
+                gsv = ROOT / "review/module08_2/golden_six_validation.json"
+                if mid == "idle" and gsv.exists():   # Golden gate verdict, never the carried-over Module 08 status (spec: no automatic exemption)
+                    e["validation_status_module08"] = e.get("validation_status")
+                    e["validation_status"] = json.loads(gsv.read_text())["clips"]["idle"]["final_status"]
             entries.append(e)
         for e2 in v2reg.get("supporting", []):
             e = json.loads(json.dumps(e2))

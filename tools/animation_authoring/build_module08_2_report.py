@@ -111,6 +111,18 @@ def md(gs, cba, lv, vis, t2, t3, tests, acc, cnt, fz, iso, bm, rp, hold, m8, r81
     a(f"- Module 08 Godot suite (v3): {(m8 or {}).get('counts')}; Module 08 Python suite (v3): {(py8 or {}).get('counts')}; Module 08.1 Godot suite (v3): {(r81 or {}).get('counts')}.")
     a(f"- Benchmark: {(bm or {}).get('summary')}.")
     a(f"- Holdout (seed 8201): {hold['status']}.")
+    if iso:
+        hb = iso.get("historical_byte_check", {})
+        a(f"- Historical byte check regression_06_2.py (unchanged): {hb.get('status')}, violations {hb.get('violations')}, all semantically identical under policy 1.1: {hb.get('all_violations_semantically_identical_under_policy')}. "
+          "Finding: in 08.1 this check never ran inside the clone (no local `main` ref -> git merge-base crashed); fixed in the runner, full residual diff in review/module08_2/regression_policy_evidence.json.")
+    tf = [k for k, v in tests.items() if k.startswith("G1") or k.startswith("G2")]
+    trans_fail = [k for k in tf if tests[k]["status"] == "FAIL"]
+    trans_rev = [k for k in tf if tests[k]["status"] == "NEEDS_REVIEW" and "excess" in (tests[k].get("name", "") + str(tests[k].get("detail", "")))]
+    a("\n## Khuyến nghị\n")
+    a("**GOLDEN_GATE_NEEDS_REFINEMENT**\n")
+    a(f"- Không còn lỗi Class A ở 6 clip Golden, F11/F12 Golden subset 0 lỗi, F27 PASS, contact ball PASS, regression exit 0.")
+    a(f"- Nhưng: 6/6 clip NEEDS_REVIEW về visual (gap / exposure / tear); transition vượt ngưỡng 3 px: FAIL {trans_fail}, NEEDS_REVIEW {len(trans_rev)} cặp (run->short_pass 18.3 px, run->normal_shot 21.9 px); idle->walk xấu hơn 08.1 (2.97 -> 3.84 px).")
+    a("- Không đề xuất Module 09; không APPROVED. Cần chủ dự án duyệt visual và quyết định có mở vòng refinement transition hay không.")
     (OUT / "module08_2_report.md").write_text("\n".join(L) + "\n")
 
 
