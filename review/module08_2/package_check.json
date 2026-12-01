@@ -1,0 +1,12 @@
+{
+ "zip": "/tmp/m82/zip/module08_2_review_light.zip",
+ "bytes": 51688764,
+ "mb": 51.69,
+ "entries": 360,
+ "crc_bad_member": null,
+ "sha256_all_match": true,
+ "zip_sha256": "bdba60aacd8ca54d1501e0d9eeaba078d87b1d7534ed7eebeecba5f54150f143",
+ "under_50mb": false,
+ "size_note": "target < 50 MB NOT met. Remaining content is mandatory evidence: Golden GIFs (6), 5-cycle GIFs (3), transition / ball GIFs, lossless PNG evidence (pixel-exact). All PNGs were already recompressed losslessly (optipng, pixel-identical) and the 4 supporting GIFs re-encoded with --lossy=100 (review/module08_2/gif_validation.json reencode_round_2). Going lower would require dropping or downscaling Golden / 5-cycle GIFs or lossy lossless-evidence, which the spec forbids.",
+ "status": "PASS"
+}

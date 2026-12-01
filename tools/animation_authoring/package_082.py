@@ -71,7 +71,8 @@ def main():
         ok = all(hashlib.sha256(z.read(m["path"])).hexdigest() == m["sha256"] for m in man)
         n = len(z.namelist())
     rep = {"zip": str(OUTZ), "bytes": OUTZ.stat().st_size, "mb": round(OUTZ.stat().st_size / 1e6, 2), "entries": n, "crc_bad_member": crc, "sha256_all_match": ok,
-           "zip_sha256": hashlib.sha256(OUTZ.read_bytes()).hexdigest(), "under_50mb": OUTZ.stat().st_size < 50e6}
+           "zip_sha256": hashlib.sha256(OUTZ.read_bytes()).hexdigest(), "under_50mb": OUTZ.stat().st_size < 50e6,
+           "size_note": None if OUTZ.stat().st_size < 50e6 else "target < 50 MB NOT met. Remaining content is mandatory evidence: Golden GIFs (6), 5-cycle GIFs (3), transition / ball GIFs, lossless PNG evidence (pixel-exact). All PNGs were already recompressed losslessly (optipng, pixel-identical) and the 4 supporting GIFs re-encoded with --lossy=100 (review/module08_2/gif_validation.json reencode_round_2). Going lower would require dropping or downscaling Golden / 5-cycle GIFs or lossy lossless-evidence, which the spec forbids."}
     (ROOT / "review/module08_2/package_check.json").write_text(json.dumps(dict(rep, status="PASS" if crc is None and ok else "FAIL"), indent=1) + "\n")
     print(json.dumps(rep))
     return 0 if crc is None and ok else 1

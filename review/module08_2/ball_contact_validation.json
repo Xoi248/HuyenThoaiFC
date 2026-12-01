@@ -1,0 +1,139 @@
+{
+ "module": "08.2",
+ "method": "Module 08.2 - independent ball targets + spatial ball-contact validator (Golden: short_pass, normal_shot).\n\nThe ball target is defined BEFORE any clip is evaluated, from data that does not depend on the clip's own contact socket:\n  * the accepted rig at rest (instep_near socket at rest, ground line of the near side),\n  * the action's motion specification (support-foot plant x of the PLANTED far contact = where the player stands next to the ball),\n  * the ball radius r (ball_contact_definition.json, 40 px).\n  target centre = (rest instep_near x + (support plant x - rest far ankle x) + r * reach, ground_near - r), reach = 0\n  -> a ground ball beside the support foot (moved with the support step), centred where the kicking instep hangs at rest: the kicking\n     leg meets it close to vertical (classic side-foot pass / instep shot contact) - the instep touches its back surface.\nValidation (ball_contact_v3), on the canonical clip:\n  contact_distance  = |instep(t_event) - centre| - r            (surface gap; > 0 = no touch, < 0 = foot inside the ball)\n  PASS: |contact_distance| <= 0.35 r (14 px) at the ball_contact event, overlap <= 0.5 r (20 px),\n        timing: the instant of closest surface approach within +-0.1 s lies within 1/30 s of the event,\n        direction: instep velocity at the event points along payload.suggested_direction (cos >= 0.7) and is >= 300 px/s\nNegative cases (must FAIL): target moved 80 px, event moved +0.1 s, kicking leg frozen at its backswing pose (event fires, no touch),\ntarget moved 30 px toward the foot (excessive overlap).",
+ "clips": {
+  "short_pass": {
+   "event_time_s": 0.377,
+   "instep_at_event": [
+    -124.67,
+    -46.59
+   ],
+   "target_centre": [
+    -84.666,
+    -40.0
+   ],
+   "contact_distance_px": 0.54,
+   "overlap_px": 0.0,
+   "closest_approach_time_s": 0.377,
+   "timing_error_s": 0.0,
+   "instep_speed_px_s": 1661.0,
+   "direction_cos": 0.999,
+   "suggested_direction": [
+    1.0,
+    0.0
+   ],
+   "checks": {
+    "touch": true,
+    "overlap": true,
+    "timing": true,
+    "direction": true
+   },
+   "status": "PASS",
+   "target": {
+    "centre": [
+     -84.666,
+     -40.0
+    ],
+    "radius_px": 40.0,
+    "support_plant_x": 64.0,
+    "support_shift_px": 23.615,
+    "rest_instep_x": -108.282,
+    "rule": "ground ball beside the support foot (moved with the support step), centred below the rest instep of the kicking leg",
+    "independent_of": "the evaluated clip (rig rest + motion spec only)"
+   },
+   "negatives": {
+    "target_moved_80px": {
+     "status": "FAIL",
+     "detected": true,
+     "contact_distance_px": 80.18,
+     "timing_error_s": 0.075
+    },
+    "event_moved_+0.1s": {
+     "status": "FAIL",
+     "detected": true,
+     "contact_distance_px": -30.54,
+     "timing_error_s": -0.1
+    },
+    "kick_leg_frozen_event_still_fires": {
+     "status": "FAIL",
+     "detected": true,
+     "contact_distance_px": 342.11,
+     "timing_error_s": -0.1
+    },
+    "target_30px_into_foot": {
+     "status": "FAIL",
+     "detected": true,
+     "contact_distance_px": -29.46,
+     "timing_error_s": 0.075
+    }
+   }
+  },
+  "normal_shot": {
+   "event_time_s": 0.3888,
+   "instep_at_event": [
+    -123.29,
+    -46.13
+   ],
+   "target_centre": [
+    -78.666,
+    -40.0
+   ],
+   "contact_distance_px": 5.04,
+   "overlap_px": 0.0,
+   "closest_approach_time_s": 0.3888,
+   "timing_error_s": 0.0,
+   "instep_speed_px_s": 3366.9,
+   "direction_cos": 0.984,
+   "suggested_direction": [
+    1.0,
+    -0.1
+   ],
+   "checks": {
+    "touch": true,
+    "overlap": true,
+    "timing": true,
+    "direction": true
+   },
+   "status": "PASS",
+   "target": {
+    "centre": [
+     -78.666,
+     -40.0
+    ],
+    "radius_px": 40.0,
+    "support_plant_x": 70.0,
+    "support_shift_px": 29.615,
+    "rest_instep_x": -108.282,
+    "rule": "ground ball beside the support foot (moved with the support step), centred below the rest instep of the kicking leg",
+    "independent_of": "the evaluated clip (rig rest + motion spec only)"
+   },
+   "negatives": {
+    "target_moved_80px": {
+     "status": "FAIL",
+     "detected": true,
+     "contact_distance_px": 84.77,
+     "timing_error_s": 0.0375
+    },
+    "event_moved_+0.1s": {
+     "status": "FAIL",
+     "detected": true,
+     "contact_distance_px": -21.63,
+     "timing_error_s": 0.07917
+    },
+    "kick_leg_frozen_event_still_fires": {
+     "status": "FAIL",
+     "detected": true,
+     "contact_distance_px": 513.74,
+     "timing_error_s": -0.1
+    },
+    "target_30px_into_foot": {
+     "status": "FAIL",
+     "detected": true,
+     "contact_distance_px": -24.96,
+     "timing_error_s": 0.03333
+    }
+   }
+  }
+ },
+ "outside_golden": "dribble_walk / receive / other ball clips: frozen at 08.1, independent-target validation NOT run (limitation recorded, no clip changed)"
+}

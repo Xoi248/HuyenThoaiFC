@@ -1,0 +1,850 @@
+{
+ "metric_version": "visual_metrics_v3 (Module 08.2) / v3.1 hole metric per part group (merge-time)",
+ "method": "Module 08.2 - visual validator v3 (Golden Six): v2 metrics unchanged + a texture-tear detector + ground-truth fixtures + 30 Hz FULL.\n\nMetric version visual_metrics_v3 (fixed BEFORE the Golden run; thresholds come from the ground-truth fixtures, never from the clips):\n  gap (Module 08, visual_validator.py)         transparent pixels inside a closed silhouette per joint ROI (part-group renders), excess over rest\n                                               + 06.2 v13 per-joint envelope -> PASS / ACCEPTED_BASELINE_LIMITATION / NEEDS_REVIEW / REJECTED\n  exposure (08.1, visual_validator_v2.py)      diagnostic texture pass: rec_unexpected (magenta), boundary_fill, interior_outline.\n                                               interior_outline stays REPORTED ONLY (08.1 decision kept: it counts occlusion - idle +193 px)\n  tear (NEW, 08.2)                             line-art skeleton BRANCH POINTS inside the knee / elbow / ankle ROI of the part-group render,\n                                               counted only where the group pixel is also visible in the full render (occluded tears ignored),\n                                               excess over rest. A torn sock / sleeve edge at deep flexion becomes a zig-zag of line art (many\n                                               branches); a clean crease does not. Detection: excess >= TEAR_MIN (4, from the fixtures).\n                                               Rig-limitation test (spec 08.2 s35 class C, same conditions): the SAME joint angle rendered on the\n                                               accepted rig with every other joint at rest (static tear envelope, rendered in the same run);\n                                               frame tear <= envelope(angle) x 1.25 + 2 -> ACCEPTED_BASELINE_LIMITATION (A11/A20/A21, TD-16/TD-22:\n                                               crease / stress deformation accepted with conditions in 06.2), above -> NEEDS_REVIEW (animation-made)\nSampling (Golden FULL): every 1/30 s authoring frame + contact acquisition / release + events + phase starts + loop seam + adaptive\nmidpoints wherever an ankle moves > 20 px between two 1/30 s frames. Reports total samples and the largest unsampled interval.",
+ "thresholds": {
+  "rec_unexpected_excess": 25,
+  "interior_outline_excess": 150,
+  "boundary_fill_excess": 150,
+  "reject_rec_unexpected": 400,
+  "reject_boundary_fill": 1500,
+  "tear_min_branch_excess": 4,
+  "interior_outline": "reported only",
+  "tear_envelope_rule": "tear <= 1.25 x static envelope(angle) + 2 -> ACCEPTED_BASELINE_LIMITATION"
+ },
+ "fixtures": {
+  "GT_knee_near_tear_90": {
+   "expected": "DETECT",
+   "metric": "tear",
+   "ground_truth": "texture tear: the sock top edge of the near leg is torn into a zig-zag with skin showing (production knee range, accepted rig)",
+   "status": "ACCEPTED_BASELINE_LIMITATION",
+   "gap": "PASS",
+   "exposure": "ACCEPTED_BASELINE_LIMITATION",
+   "tear": "ACCEPTED_BASELINE_LIMITATION",
+   "detected": true,
+   "outcome": "TP",
+   "joints": {},
+   "diag_excess": {
+    "rec_unexpected_excess": 27,
+    "interior_outline_excess": -235,
+    "boundary_fill_excess": 0
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 23,
+    "neck": 0,
+    "hip_near": 0
+   },
+   "tears": {
+    "knee_near": {
+     "branch_excess": 10,
+     "angle_anat_deg": 90.0,
+     "static_envelope": 10.0,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    }
+   },
+   "frame_png": "GT_knee_near_tear_90__000__full"
+  },
+  "GT_knee_far_tear_90": {
+   "expected": "DETECT",
+   "metric": "tear",
+   "ground_truth": "texture tear on the far knee",
+   "status": "ACCEPTED_BASELINE_LIMITATION",
+   "gap": "ACCEPTED_BASELINE_LIMITATION",
+   "exposure": "PASS",
+   "tear": "ACCEPTED_BASELINE_LIMITATION",
+   "detected": true,
+   "outcome": "TP",
+   "joints": {
+    "knee_far": {
+     "gap_px": 12,
+     "excess_px": 12,
+     "largest_component_px": 2,
+     "outline_components": 2,
+     "outline_breaks": 1,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    }
+   },
+   "diag_excess": {
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": -1479,
+    "boundary_fill_excess": 1
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 0,
+    "neck": 0,
+    "hip_near": 0
+   },
+   "tears": {
+    "knee_far": {
+     "branch_excess": 11,
+     "angle_anat_deg": 90.0,
+     "static_envelope": 11.0,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    }
+   },
+   "frame_png": "GT_knee_far_tear_90__000__full"
+  },
+  "GT_ankle_far_sockboot_15": {
+   "expected": "DETECT",
+   "metric": "gap",
+   "ground_truth": "sock-boot separation: transparent notch between the far sock and the boot heel",
+   "status": "NEEDS_REVIEW",
+   "gap": "NEEDS_REVIEW",
+   "exposure": "PASS",
+   "tear": "PASS",
+   "detected": true,
+   "outcome": "TP",
+   "joints": {
+    "ankle_far": {
+     "gap_px": 18,
+     "excess_px": 17,
+     "largest_component_px": 11,
+     "outline_components": 2,
+     "outline_breaks": 1,
+     "status": "NEEDS_REVIEW"
+    }
+   },
+   "diag_excess": {
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": 226,
+    "boundary_fill_excess": 3
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 0,
+    "neck": 0,
+    "hip_near": 0
+   },
+   "tears": {},
+   "frame_png": "GT_ankle_far_sockboot_15__000__full"
+  },
+  "GT_neck_seam_run081": {
+   "expected": "DETECT",
+   "metric": "gap",
+   "ground_truth": "neck seam separation: Module 08.1 run pose (neck -2.2, head -3.7 against a forward lean) opens the front of the neck",
+   "status": "NEEDS_REVIEW",
+   "gap": "NEEDS_REVIEW",
+   "exposure": "NEEDS_REVIEW",
+   "tear": "ACCEPTED_BASELINE_LIMITATION",
+   "detected": true,
+   "outcome": "TP",
+   "joints": {
+    "neck": {
+     "gap_px": 131,
+     "excess_px": 84,
+     "largest_component_px": 104,
+     "outline_components": 1,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    },
+    "shoulder_far": {
+     "gap_px": 23,
+     "excess_px": 13,
+     "largest_component_px": 6,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    },
+    "elbow_near": {
+     "gap_px": 92,
+     "excess_px": 66,
+     "largest_component_px": 68,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    },
+    "elbow_far": {
+     "gap_px": 32,
+     "excess_px": 25,
+     "largest_component_px": 16,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    },
+    "knee_far": {
+     "gap_px": 15,
+     "excess_px": 15,
+     "largest_component_px": 2,
+     "outline_components": 3,
+     "outline_breaks": 2,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    }
+   },
+   "diag_excess": {
+    "rec_unexpected_excess": 61,
+    "interior_outline_excess": -1291,
+    "boundary_fill_excess": 101
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 12,
+    "neck": 0,
+    "hip_near": 3
+   },
+   "tears": {
+    "knee_near": {
+     "branch_excess": 3,
+     "angle_anat_deg": 33.51
+    },
+    "knee_far": {
+     "branch_excess": 14,
+     "angle_anat_deg": 91.9,
+     "static_envelope": 10.62,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    },
+    "elbow_near": {
+     "branch_excess": 10,
+     "angle_anat_deg": 83.59,
+     "status": "REPORTED_ONLY"
+    },
+    "elbow_far": {
+     "branch_excess": 8,
+     "angle_anat_deg": 72.0,
+     "status": "REPORTED_ONLY"
+    },
+    "ankle_near": {
+     "branch_excess": 1,
+     "angle_anat_deg": 15.43,
+     "status": "REPORTED_ONLY"
+    }
+   },
+   "frame_png": "GT_neck_seam_run081__000__full"
+  },
+  "GT_elbow_gap_84": {
+   "expected": "DETECT",
+   "metric": "gap",
+   "ground_truth": "actual visible joint gap at the near elbow (84 deg flexion in the run pose)",
+   "status": "NEEDS_REVIEW",
+   "gap": "NEEDS_REVIEW",
+   "exposure": "NEEDS_REVIEW",
+   "tear": "ACCEPTED_BASELINE_LIMITATION",
+   "detected": true,
+   "outcome": "TP",
+   "joints": {
+    "shoulder_far": {
+     "gap_px": 23,
+     "excess_px": 13,
+     "largest_component_px": 6,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    },
+    "elbow_near": {
+     "gap_px": 92,
+     "excess_px": 66,
+     "largest_component_px": 63,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    },
+    "elbow_far": {
+     "gap_px": 32,
+     "excess_px": 25,
+     "largest_component_px": 16,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    },
+    "knee_far": {
+     "gap_px": 15,
+     "excess_px": 15,
+     "largest_component_px": 2,
+     "outline_components": 3,
+     "outline_breaks": 2,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    }
+   },
+   "diag_excess": {
+    "rec_unexpected_excess": 61,
+    "interior_outline_excess": -1235,
+    "boundary_fill_excess": 80
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 12,
+    "neck": 0,
+    "hip_near": 3
+   },
+   "tears": {
+    "knee_near": {
+     "branch_excess": 3,
+     "angle_anat_deg": 33.51
+    },
+    "knee_far": {
+     "branch_excess": 14,
+     "angle_anat_deg": 91.9,
+     "static_envelope": 10.62,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    },
+    "elbow_near": {
+     "branch_excess": 10,
+     "angle_anat_deg": 84.0,
+     "status": "REPORTED_ONLY"
+    },
+    "elbow_far": {
+     "branch_excess": 8,
+     "angle_anat_deg": 72.0,
+     "status": "REPORTED_ONLY"
+    },
+    "ankle_near": {
+     "branch_excess": 1,
+     "angle_anat_deg": 15.43,
+     "status": "REPORTED_ONLY"
+    }
+   },
+   "frame_png": "GT_elbow_gap_84__000__full"
+  },
+  "GT_alpha_hole_test_asset": {
+   "expected": "DETECT",
+   "metric": "gap",
+   "ground_truth": "alpha artifact: TEST-ONLY torso texture with a 16 px transparent hole",
+   "status": "NEEDS_REVIEW",
+   "gap": "NEEDS_REVIEW",
+   "exposure": "PASS",
+   "tear": "PASS",
+   "detected": true,
+   "outcome": "TP",
+   "joints": {
+    "neck": {
+     "gap_px": 60,
+     "excess_px": 13,
+     "largest_component_px": 1,
+     "outline_components": 1,
+     "outline_breaks": 0,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    }
+   },
+   "diag_excess": {
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": 0,
+    "boundary_fill_excess": 92
+   },
+   "enclosed_hole_excess_px": 797,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 0,
+    "neck": 0,
+    "hip_near": 0
+   },
+   "tears": {},
+   "frame_png": "GT_alpha_hole_test_asset__000__full"
+  },
+  "GT_missing_lineart_test_asset": {
+   "expected": "DETECT",
+   "metric": "boundary_fill",
+   "ground_truth": "missing line art: TEST-ONLY near-arm texture with its whole outline erased (skin colour)",
+   "status": "NEEDS_REVIEW",
+   "gap": "NEEDS_REVIEW",
+   "exposure": "PASS",
+   "tear": "PASS",
+   "detected": false,
+   "outcome": "FN",
+   "joints": {
+    "shoulder_near": {
+     "gap_px": 34,
+     "excess_px": 26,
+     "largest_component_px": 1,
+     "outline_components": 1,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    },
+    "elbow_near": {
+     "gap_px": 85,
+     "excess_px": 59,
+     "largest_component_px": 4,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    },
+    "wrist_near": {
+     "gap_px": 26,
+     "excess_px": 9,
+     "largest_component_px": 0,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    }
+   },
+   "diag_excess": {
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": -4258,
+    "boundary_fill_excess": 28
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 0,
+    "neck": 0,
+    "hip_near": 0
+   },
+   "tears": {},
+   "frame_png": "GT_missing_lineart_test_asset__000__full"
+  },
+  "CTRL_rest": {
+   "expected": "CLEAN",
+   "metric": "all",
+   "ground_truth": "accepted rest pose",
+   "status": "PASS",
+   "gap": "PASS",
+   "exposure": "PASS",
+   "tear": "PASS",
+   "detected": false,
+   "outcome": "TN",
+   "joints": {},
+   "diag_excess": {
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": 0,
+    "boundary_fill_excess": 0
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 0,
+    "neck": 0,
+    "hip_near": 0
+   },
+   "tears": {},
+   "frame_png": "CTRL_rest__000__full"
+  },
+  "CTRL_test_asset_path_copy": {
+   "expected": "PATH_CONTROL",
+   "status": "NEEDS_REVIEW",
+   "joints": {
+    "neck": {
+     "gap_px": 60,
+     "excess_px": 13,
+     "largest_component_px": 1,
+     "outline_components": 1,
+     "outline_breaks": 0,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    },
+    "shoulder_near": {
+     "gap_px": 35,
+     "excess_px": 27,
+     "largest_component_px": 1,
+     "outline_components": 3,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    },
+    "elbow_near": {
+     "gap_px": 85,
+     "excess_px": 59,
+     "largest_component_px": 4,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    },
+    "wrist_near": {
+     "gap_px": 26,
+     "excess_px": 9,
+     "largest_component_px": 0,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "NEEDS_REVIEW"
+    }
+   },
+   "diag_excess": {
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": 0,
+    "boundary_fill_excess": 0
+   },
+   "enclosed_hole_excess_px": 0,
+   "outcome": "N/A (reference for the test-asset fixtures)",
+   "ground_truth": "control for the two test-asset fixtures: byte copies of the production torso / arm textures through the same override path (NEAREST filtering) - proves a detection comes from the injected defect, not from the override path",
+   "frame_png": "CTRL_test_asset_path_copy__000__full"
+  },
+  "CTRL_arm_swing": {
+   "expected": "CLEAN",
+   "metric": "all",
+   "ground_truth": "natural silhouette opening between arm and torso (background visible between them is NOT a gap)",
+   "status": "ACCEPTED_BASELINE_LIMITATION",
+   "gap": "ACCEPTED_BASELINE_LIMITATION",
+   "exposure": "PASS",
+   "tear": "PASS",
+   "detected": false,
+   "outcome": "TN",
+   "joints": {
+    "shoulder_far": {
+     "gap_px": 17,
+     "excess_px": 7,
+     "largest_component_px": 0,
+     "outline_components": 1,
+     "outline_breaks": 0,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    }
+   },
+   "diag_excess": {
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": -1484,
+    "boundary_fill_excess": 0
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 0,
+    "neck": 0,
+    "hip_near": 0
+   },
+   "tears": {},
+   "frame_png": "CTRL_arm_swing__000__full"
+  },
+  "CTRL_stride": {
+   "expected": "CLEAN",
+   "metric": "all",
+   "ground_truth": "legitimate space between the legs",
+   "status": "PASS",
+   "gap": "PASS",
+   "exposure": "PASS",
+   "tear": "PASS",
+   "detected": false,
+   "outcome": "TN",
+   "joints": {},
+   "diag_excess": {
+    "rec_unexpected_excess": 14,
+    "interior_outline_excess": 373,
+    "boundary_fill_excess": 9
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 10,
+    "neck": 0,
+    "hip_near": 0
+   },
+   "tears": {},
+   "frame_png": "CTRL_stride__000__full"
+  },
+  "CTRL_neck_nod_expected_rec": {
+   "expected": "CLEAN",
+   "metric": "exposure",
+   "ground_truth": "valid reconstruction visibility: a forward nod shows the EXPECTED neck reconstruction (blue class), not a defect",
+   "status": "PASS",
+   "gap": "PASS",
+   "exposure": "PASS",
+   "tear": "PASS",
+   "detected": false,
+   "outcome": "TN",
+   "joints": {},
+   "diag_excess": {
+    "rec_unexpected_excess": 6,
+    "interior_outline_excess": -37,
+    "boundary_fill_excess": 16
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 0,
+    "neck": 6,
+    "hip_near": 0
+   },
+   "tears": {},
+   "frame_png": "CTRL_neck_nod_expected_rec__000__full"
+  },
+  "CTRL_knee_far_tear_occluded": {
+   "expected": "DETECT",
+   "metric": "tear",
+   "ground_truth": "occluded defect: a far-knee crease hidden behind the near leg is not visible in the full render (must not be reported as visible) | CORRECTED: visible far-knee tear (the pose did NOT hide the far knee behind the near leg, see the annotated render); occlusion handling therefore has no verified fixture - limitation",
+   "status": "NEEDS_REVIEW",
+   "gap": "ACCEPTED_BASELINE_LIMITATION",
+   "exposure": "PASS",
+   "tear": "NEEDS_REVIEW",
+   "detected": true,
+   "outcome": "TP",
+   "joints": {
+    "knee_far": {
+     "gap_px": 7,
+     "excess_px": 7,
+     "largest_component_px": 2,
+     "outline_components": 2,
+     "outline_breaks": 1,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    }
+   },
+   "diag_excess": {
+    "rec_unexpected_excess": 7,
+    "interior_outline_excess": -1501,
+    "boundary_fill_excess": 0
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 7,
+    "neck": 0,
+    "hip_near": 2
+   },
+   "tears": {
+    "knee_far": {
+     "branch_excess": 18,
+     "angle_anat_deg": 90.0,
+     "static_envelope": 11.0,
+     "status": "NEEDS_REVIEW"
+    }
+   },
+   "frame_png": "CTRL_knee_far_tear_occluded__000__full"
+  },
+  "CTRL_run082_neutral_neck": {
+   "expected": "CLEAN",
+   "metric": "gap",
+   "ground_truth": "Module 08.2 run pose at t=0 (neck 0, head 0)",
+   "status": "NEEDS_REVIEW",
+   "gap": "ACCEPTED_BASELINE_LIMITATION",
+   "exposure": "NEEDS_REVIEW",
+   "tear": "ACCEPTED_BASELINE_LIMITATION",
+   "detected": false,
+   "outcome": "TN",
+   "joints": {
+    "shoulder_far": {
+     "gap_px": 24,
+     "excess_px": 14,
+     "largest_component_px": 3,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    },
+    "elbow_near": {
+     "gap_px": 43,
+     "excess_px": 17,
+     "largest_component_px": 7,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    },
+    "elbow_far": {
+     "gap_px": 32,
+     "excess_px": 25,
+     "largest_component_px": 18,
+     "outline_components": 2,
+     "outline_breaks": 0,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    }
+   },
+   "diag_excess": {
+    "rec_unexpected_excess": 50,
+    "interior_outline_excess": -1093,
+    "boundary_fill_excess": 57
+   },
+   "enclosed_hole_excess_px": 0,
+   "rec_unexpected_roi_excess": {
+    "knee_near": 9,
+    "neck": 0,
+    "hip_near": 1
+   },
+   "tears": {
+    "knee_near": {
+     "branch_excess": 1,
+     "angle_anat_deg": 32.88
+    },
+    "knee_far": {
+     "branch_excess": 7,
+     "angle_anat_deg": 82.5,
+     "static_envelope": 8.75,
+     "status": "ACCEPTED_BASELINE_LIMITATION"
+    },
+    "elbow_near": {
+     "branch_excess": 14,
+     "angle_anat_deg": 72.0,
+     "status": "REPORTED_ONLY"
+    },
+    "elbow_far": {
+     "branch_excess": 5,
+     "angle_anat_deg": 72.0,
+     "status": "REPORTED_ONLY"
+    }
+   },
+   "frame_png": "CTRL_run082_neutral_neck__000__full"
+  }
+ },
+ "summary": {
+  "TP": 7,
+  "TN": 5,
+  "FP": 0,
+  "FN": 1
+ },
+ "tear_envelope_static": {
+  "knee_near": [
+   [
+    20.0,
+    0
+   ],
+   [
+    35.0,
+    2
+   ],
+   [
+    50.0,
+    3
+   ],
+   [
+    65.0,
+    5
+   ],
+   [
+    80.0,
+    11
+   ],
+   [
+    90.0,
+    10
+   ],
+   [
+    100.0,
+    13
+   ]
+  ],
+  "knee_far": [
+   [
+    20.0,
+    0
+   ],
+   [
+    35.0,
+    0
+   ],
+   [
+    50.0,
+    3
+   ],
+   [
+    65.0,
+    5
+   ],
+   [
+    80.0,
+    8
+   ],
+   [
+    90.0,
+    11
+   ],
+   [
+    100.0,
+    9
+   ]
+  ],
+  "elbow_near": [
+   [
+    20.0,
+    0
+   ],
+   [
+    40.0,
+    0
+   ],
+   [
+    60.0,
+    0
+   ],
+   [
+    72.0,
+    3
+   ],
+   [
+    84.0,
+    7
+   ],
+   [
+    90.0,
+    4
+   ]
+  ],
+  "elbow_far": [
+   [
+    20.0,
+    -4
+   ],
+   [
+    40.0,
+    -1
+   ],
+   [
+    60.0,
+    3
+   ],
+   [
+    72.0,
+    5
+   ],
+   [
+    84.0,
+    16
+   ],
+   [
+    90.0,
+    27
+   ]
+  ],
+  "ankle_near": [
+   [
+    -20.0,
+    0
+   ],
+   [
+    -10.0,
+    0
+   ],
+   [
+    5.0,
+    0
+   ],
+   [
+    10.0,
+    1
+   ],
+   [
+    20.0,
+    4
+   ]
+  ],
+  "ankle_far": [
+   [
+    -20.0,
+    -2
+   ],
+   [
+    -10.0,
+    0
+   ],
+   [
+    5.0,
+    5
+   ],
+   [
+    10.0,
+    5
+   ],
+   [
+    20.0,
+    1
+   ]
+  ]
+ },
+ "rec_unexpected_knee_envelope_static": {
+  "knee_near": [
+   [
+    20.0,
+    5
+   ],
+   [
+    35.0,
+    10
+   ],
+   [
+    50.0,
+    14
+   ],
+   [
+    65.0,
+    18
+   ],
+   [
+    80.0,
+    22
+   ],
+   [
+    90.0,
+    23
+   ],
+   [
+    100.0,
+    29
+   ]
+  ]
+ },
+ "module08_1_fixture_review": {
+  "NEG_knee_near_175 / NEG_elbow_near_m175 / NEG_spine_m60": "STRESS / INVALID angles (outside the production range): a stress angle is not a ground truth by itself; replaced by production-range fixtures whose defect is visible on the render (knee tear at 90 deg, elbow gap at 84 deg, test-only alpha hole / missing line art). 08.1 results kept unchanged in review/module08_1"
+ }
+}

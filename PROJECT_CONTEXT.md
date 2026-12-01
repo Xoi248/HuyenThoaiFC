@@ -33,7 +33,8 @@ Tài liệu này đủ để một AI khác (ví dụ ChatGPT) review dự án *
 | 07 | Animation Editor & AI animation authoring — **ACCEPTED_WITH_CONDITIONS** (`review/module07/USER_ACCEPTANCE.md`, merge vào `main`) |
 | 08 | Football Animation Library & Motion Quality System (branch `module/08`, PR #3) — **NEEDS_ANIMATION_REFINEMENT** (chưa nghiệm thu) |
 | 08.1 | Football Motion Refinement & Contact Continuity (branch `module/08.1`, cha = Module 08 `16170090080d`): solver tiếp xúc v2, thư viện versioned v2, validator v2, gk_recover, regression di động (TD-34) — **ứng viên, chờ nghiệm thu** (`review/module08_1/module08_1_report.md`) |
-| 09 | Character variants (khuôn mặt, áo đấu, trang phục thủ môn) — **chưa bắt đầu, chỉ khi 08 / 08.1 được nghiệm thu** |
+| 08.2 | Golden Motion Quality Gate (branch `module/08.2`, cha = 08.1 `3428c82`): chỉ Golden Six (idle, walk, run, sprint, short_pass, normal_shot), thư viện v3 = 5 clip Golden mới + 24 clip + gk_recover đóng băng ở 08.1; profile theo clip, validator v3, mục tiêu bóng độc lập, regression policy v1 (TD-34) — **ứng viên, chờ nghiệm thu** (`review/module08_2/module08_2_report.md`) |
+| 09 | Character variants (khuôn mặt, áo đấu, trang phục thủ môn) — **chưa bắt đầu, chỉ khi 08 / 08.1 / 08.2 được nghiệm thu** |
 
 ## 5. Quyết định kỹ thuật đã được phê duyệt
 

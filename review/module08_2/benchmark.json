@@ -1,0 +1,473 @@
+{
+ "module": "08.2",
+ "machine": {
+  "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "driver": "opengl3",
+  "cpu_count": 2,
+  "godot": "4.7.2-stable (official)"
+ },
+ "method": "tests/animation/benchmark_08.gd (unchanged), same machine, run sequentially with no other process: v3 registry then v2 registry (08.1)",
+ "comparison": [
+  {
+   "scenario": "idle",
+   "instances": 1,
+   "v2_frame_ms_median": 7.945,
+   "v3_frame_ms_median": 8.237,
+   "v2_frame_ms_p95": 12.293,
+   "v3_frame_ms_p95": 9.832,
+   "v2_bone_update_ms_median": 0.209,
+   "v3_bone_update_ms_median": 0.228,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    10.0,
+    10.0
+   ],
+   "nodes": [
+    45.0,
+    45.0
+   ],
+   "video_mem_mb": [
+    28.84,
+    28.84
+   ]
+  },
+  {
+   "scenario": "locomotion",
+   "instances": 1,
+   "v2_frame_ms_median": 7.446,
+   "v3_frame_ms_median": 8.252,
+   "v2_frame_ms_p95": 10.616,
+   "v3_frame_ms_p95": 11.919,
+   "v2_bone_update_ms_median": 0.19,
+   "v3_bone_update_ms_median": 0.211,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    10.0,
+    10.0
+   ],
+   "nodes": [
+    45.0,
+    45.0
+   ],
+   "video_mem_mb": [
+    28.84,
+    28.84
+   ]
+  },
+  {
+   "scenario": "independent",
+   "instances": 1,
+   "v2_frame_ms_median": 8.382,
+   "v3_frame_ms_median": 7.448,
+   "v2_frame_ms_p95": 12.434,
+   "v3_frame_ms_p95": 11.39,
+   "v2_bone_update_ms_median": 0.234,
+   "v3_bone_update_ms_median": 0.2,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    10.0,
+    10.0
+   ],
+   "nodes": [
+    45.0,
+    45.0
+   ],
+   "video_mem_mb": [
+    28.84,
+    28.84
+   ]
+  },
+  {
+   "scenario": "action_heavy",
+   "instances": 1,
+   "v2_frame_ms_median": 7.366,
+   "v3_frame_ms_median": 7.55,
+   "v2_frame_ms_p95": 10.484,
+   "v3_frame_ms_p95": 12.215,
+   "v2_bone_update_ms_median": 0.195,
+   "v3_bone_update_ms_median": 0.208,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    10.0,
+    10.0
+   ],
+   "nodes": [
+    45.0,
+    45.0
+   ],
+   "video_mem_mb": [
+    28.84,
+    28.84
+   ]
+  },
+  {
+   "scenario": "transition_linear",
+   "instances": 1,
+   "v2_frame_ms_median": 7.682,
+   "v3_frame_ms_median": 7.686,
+   "v2_frame_ms_p95": 11.245,
+   "v3_frame_ms_p95": 9.839,
+   "v2_bone_update_ms_median": 0.256,
+   "v3_bone_update_ms_median": 0.257,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    10.0,
+    10.0
+   ],
+   "nodes": [
+    45.0,
+    45.0
+   ],
+   "video_mem_mb": [
+    28.84,
+    28.84
+   ]
+  },
+  {
+   "scenario": "transition_ground_aware",
+   "instances": 1,
+   "v2_frame_ms_median": 7.393,
+   "v3_frame_ms_median": 7.731,
+   "v2_frame_ms_p95": 9.47,
+   "v3_frame_ms_p95": 11.079,
+   "v2_bone_update_ms_median": 0.225,
+   "v3_bone_update_ms_median": 0.277,
+   "v2_ground_correction_ms_median": 0.068,
+   "v3_ground_correction_ms_median": 0.069,
+   "draw_calls": [
+    10.0,
+    10.0
+   ],
+   "nodes": [
+    45.0,
+    45.0
+   ],
+   "video_mem_mb": [
+    28.84,
+    28.84
+   ]
+  },
+  {
+   "scenario": "idle",
+   "instances": 11,
+   "v2_frame_ms_median": 16.851,
+   "v3_frame_ms_median": 17.53,
+   "v2_frame_ms_p95": 24.297,
+   "v3_frame_ms_p95": 24.738,
+   "v2_bone_update_ms_median": 1.489,
+   "v3_bone_update_ms_median": 1.464,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    80.0,
+    80.0
+   ],
+   "nodes": [
+    495.0,
+    495.0
+   ],
+   "video_mem_mb": [
+    29.54,
+    29.54
+   ]
+  },
+  {
+   "scenario": "locomotion",
+   "instances": 11,
+   "v2_frame_ms_median": 18.043,
+   "v3_frame_ms_median": 19.976,
+   "v2_frame_ms_p95": 24.916,
+   "v3_frame_ms_p95": 26.979,
+   "v2_bone_update_ms_median": 1.664,
+   "v3_bone_update_ms_median": 1.813,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    80.0,
+    80.0
+   ],
+   "nodes": [
+    495.0,
+    495.0
+   ],
+   "video_mem_mb": [
+    29.54,
+    29.54
+   ]
+  },
+  {
+   "scenario": "independent",
+   "instances": 11,
+   "v2_frame_ms_median": 20.483,
+   "v3_frame_ms_median": 19.872,
+   "v2_frame_ms_p95": 28.745,
+   "v3_frame_ms_p95": 28.078,
+   "v2_bone_update_ms_median": 2.068,
+   "v3_bone_update_ms_median": 2.069,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    80.0,
+    80.0
+   ],
+   "nodes": [
+    495.0,
+    495.0
+   ],
+   "video_mem_mb": [
+    29.54,
+    29.54
+   ]
+  },
+  {
+   "scenario": "action_heavy",
+   "instances": 11,
+   "v2_frame_ms_median": 16.466,
+   "v3_frame_ms_median": 21.233,
+   "v2_frame_ms_p95": 23.062,
+   "v3_frame_ms_p95": 31.573,
+   "v2_bone_update_ms_median": 1.63,
+   "v3_bone_update_ms_median": 2.2,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    80.0,
+    80.0
+   ],
+   "nodes": [
+    495.0,
+    495.0
+   ],
+   "video_mem_mb": [
+    29.54,
+    29.54
+   ]
+  },
+  {
+   "scenario": "transition_linear",
+   "instances": 11,
+   "v2_frame_ms_median": 17.11,
+   "v3_frame_ms_median": 20.036,
+   "v2_frame_ms_p95": 25.893,
+   "v3_frame_ms_p95": 26.84,
+   "v2_bone_update_ms_median": 2.119,
+   "v3_bone_update_ms_median": 2.579,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    80.0,
+    80.0
+   ],
+   "nodes": [
+    495.0,
+    495.0
+   ],
+   "video_mem_mb": [
+    29.54,
+    29.54
+   ]
+  },
+  {
+   "scenario": "transition_ground_aware",
+   "instances": 11,
+   "v2_frame_ms_median": 17.033,
+   "v3_frame_ms_median": 20.879,
+   "v2_frame_ms_p95": 22.314,
+   "v3_frame_ms_p95": 32.0,
+   "v2_bone_update_ms_median": 2.163,
+   "v3_bone_update_ms_median": 2.769,
+   "v2_ground_correction_ms_median": 0.46,
+   "v3_ground_correction_ms_median": 0.517,
+   "draw_calls": [
+    80.0,
+    80.0
+   ],
+   "nodes": [
+    495.0,
+    495.0
+   ],
+   "video_mem_mb": [
+    29.54,
+    29.54
+   ]
+  },
+  {
+   "scenario": "idle",
+   "instances": 22,
+   "v2_frame_ms_median": 27.689,
+   "v3_frame_ms_median": 33.305,
+   "v2_frame_ms_p95": 38.855,
+   "v3_frame_ms_p95": 45.473,
+   "v2_bone_update_ms_median": 2.9,
+   "v3_bone_update_ms_median": 3.447,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    157.0,
+    157.0
+   ],
+   "nodes": [
+    990.0,
+    990.0
+   ],
+   "video_mem_mb": [
+    30.31,
+    30.31
+   ]
+  },
+  {
+   "scenario": "locomotion",
+   "instances": 22,
+   "v2_frame_ms_median": 29.789,
+   "v3_frame_ms_median": 30.646,
+   "v2_frame_ms_p95": 37.272,
+   "v3_frame_ms_p95": 42.025,
+   "v2_bone_update_ms_median": 3.247,
+   "v3_bone_update_ms_median": 3.508,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    157.0,
+    157.0
+   ],
+   "nodes": [
+    990.0,
+    990.0
+   ],
+   "video_mem_mb": [
+    30.31,
+    30.31
+   ]
+  },
+  {
+   "scenario": "independent",
+   "instances": 22,
+   "v2_frame_ms_median": 29.256,
+   "v3_frame_ms_median": 31.533,
+   "v2_frame_ms_p95": 38.358,
+   "v3_frame_ms_p95": 44.018,
+   "v2_bone_update_ms_median": 3.863,
+   "v3_bone_update_ms_median": 4.119,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    157.0,
+    157.0
+   ],
+   "nodes": [
+    990.0,
+    990.0
+   ],
+   "video_mem_mb": [
+    30.31,
+    30.31
+   ]
+  },
+  {
+   "scenario": "action_heavy",
+   "instances": 22,
+   "v2_frame_ms_median": 28.135,
+   "v3_frame_ms_median": 31.153,
+   "v2_frame_ms_p95": 36.75,
+   "v3_frame_ms_p95": 42.134,
+   "v2_bone_update_ms_median": 3.339,
+   "v3_bone_update_ms_median": 3.661,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    157.0,
+    157.0
+   ],
+   "nodes": [
+    990.0,
+    990.0
+   ],
+   "video_mem_mb": [
+    30.31,
+    30.31
+   ]
+  },
+  {
+   "scenario": "transition_linear",
+   "instances": 22,
+   "v2_frame_ms_median": 28.891,
+   "v3_frame_ms_median": 32.635,
+   "v2_frame_ms_p95": 41.372,
+   "v3_frame_ms_p95": 40.085,
+   "v2_bone_update_ms_median": 4.196,
+   "v3_bone_update_ms_median": 4.525,
+   "v2_ground_correction_ms_median": 0.0,
+   "v3_ground_correction_ms_median": 0.0,
+   "draw_calls": [
+    157.0,
+    157.0
+   ],
+   "nodes": [
+    990.0,
+    990.0
+   ],
+   "video_mem_mb": [
+    30.31,
+    30.31
+   ]
+  },
+  {
+   "scenario": "transition_ground_aware",
+   "instances": 22,
+   "v2_frame_ms_median": 31.949,
+   "v3_frame_ms_median": 36.299,
+   "v2_frame_ms_p95": 42.915,
+   "v3_frame_ms_p95": 46.89,
+   "v2_bone_update_ms_median": 5.303,
+   "v3_bone_update_ms_median": 5.818,
+   "v2_ground_correction_ms_median": 1.001,
+   "v3_ground_correction_ms_median": 1.141,
+   "draw_calls": [
+    157.0,
+    157.0
+   ],
+   "nodes": [
+    990.0,
+    990.0
+   ],
+   "video_mem_mb": [
+    30.31,
+    30.31
+   ]
+  }
+ ],
+ "evaluate_us": [
+  38.5,
+  36.12
+ ],
+ "clip_load_ms": [
+  1203.71,
+  1222.46
+ ],
+ "static_memory_mb_end": [
+  91.65,
+  92.02
+ ],
+ "noise_reference": "idle x22 plays the SAME clip bytes in both runs: 27.689 vs 33.305 ms -> run-to-run noise on this llvmpipe machine is ~20 %",
+ "discarded_run": {
+  "files": [
+   "benchmark_v2.json",
+   "benchmark_v3.json"
+  ],
+  "reason": "first pair: the v3 run overlapped other Godot processes (idle x1 9.1 vs 20.0 ms for identical clips) - kept for traceability, not used"
+ },
+ "golden_runtime_cost": "ground_aware_v3 bakes a 49-sample penetration envelope once per Golden transition (pure math, no node access); no IK at runtime, no JSON parsing per frame, no validator at runtime",
+ "summary": "v2 vs v3 within the measured run-to-run noise (22 characters: 28-32 vs 30-36 ms median; idle with identical clips differs by the same amount); draw calls / nodes / memory equal",
+ "status": "PASS",
+ "platforms": {
+  "Windows": "NOT_TESTED",
+  "Android": "NOT_TESTED",
+  "iOS": "NOT_TESTED"
+ },
+ "rule": "llvmpipe relative numbers only, never a mobile FPS claim"
+}
