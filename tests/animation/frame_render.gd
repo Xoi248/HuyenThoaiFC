@@ -130,6 +130,12 @@ func _run() -> void:
 						if int(act["frame"]) == k:
 							var prof := {"blend_seconds": float(act.get("blend", 0.0)), "ground_aware": bool(act.get("ground_aware", false)),
 								"phase_match": bool(act.get("phase_match", false))}
+							if act.has("profile"):        # Module 08.2: a registry transition profile entry (Golden opt-in keys included)
+								prof = FootballAnimLibrary.profile_args(act["profile"], p.clip != null)
+							if act.has("seek"):
+								p.play(_clip_of(cache, String(act["play"])))
+								p.seek(float(act["seek"]))
+								continue
 							p.play_with_profile(_clip_of(cache, String(act["play"])), prof)
 					fstate.append(p.debug_state())
 					p.advance(dt)
