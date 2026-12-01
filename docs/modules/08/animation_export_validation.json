@@ -1,0 +1,256 @@
+{
+ "tests": [
+  {
+   "id": "F26",
+   "name": "runtime export: 30 Godot Animation resources, AnimationPlayer vs AnimPlayer parity (max 0.069 deg), events match",
+   "status": "PASS",
+   "detail": {
+    "idle": "PASS",
+    "walk": "PASS",
+    "run": "PASS",
+    "sprint": "PASS",
+    "run_start": "PASS",
+    "run_stop": "PASS",
+    "dribble_run": "PASS",
+    "receive_ball": "PASS",
+    "short_pass": "PASS",
+    "long_pass": "PASS",
+    "normal_shot": "PASS",
+    "power_shot": "PASS",
+    "standing_tackle": "PASS",
+    "jump": "PASS",
+    "landing": "PASS",
+    "celebration": "PASS",
+    "gk_ready": "PASS",
+    "gk_catch": "PASS",
+    "dribble_walk": "PASS",
+    "trap_ball": "PASS",
+    "turn_with_ball": "PASS",
+    "through_pass": "PASS",
+    "volley": "PASS",
+    "sliding_tackle": "PASS",
+    "block": "PASS",
+    "interception": "PASS",
+    "header": "PASS",
+    "disappointed": "PASS",
+    "hit_reaction": "PASS",
+    "gk_dive": "PASS"
+   },
+   "suite": "python"
+  }
+ ],
+ "per_clip": {
+  "idle": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "walk": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "run": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "sprint": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "NEEDS_REVIEW"
+  },
+  "run_start": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "run_stop": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "dribble_run": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "NEEDS_REVIEW"
+  },
+  "receive_ball": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "short_pass": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "long_pass": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "normal_shot": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "power_shot": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "standing_tackle": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "jump": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "landing": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "celebration": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "gk_ready": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "gk_catch": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "dribble_walk": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "trap_ball": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "turn_with_ball": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "through_pass": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "volley": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "sliding_tackle": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "block": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "interception": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "header": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "disappointed": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "hit_reaction": {
+   "validate": "VALIDATED",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  },
+  "gk_dive": {
+   "validate": "NEEDS_REVIEW",
+   "evaluate": "PASS",
+   "export": "PASS",
+   "python_validation": "VALIDATED"
+  }
+ },
+ "export_parity_deg": {
+  "idle": 6.488679711512113e-05,
+  "walk": 0.0026876794384000174,
+  "run": 0.010026717701578718,
+  "sprint": 0.04041422931896545,
+  "run_start": 0.03876132353982236,
+  "run_stop": 0.013148114152274546,
+  "dribble_run": 0.012837340545038966,
+  "receive_ball": 0.009893529012763469,
+  "short_pass": 0.029315171917694727,
+  "long_pass": 0.01683641630408143,
+  "normal_shot": 0.02090037886023902,
+  "power_shot": 0.02177464307400065,
+  "standing_tackle": 0.02881315301369879,
+  "jump": 0.06926494837309931,
+  "landing": 0.015309869024583582,
+  "celebration": 0.011665963102381778,
+  "gk_ready": 0.00013660378340025502,
+  "gk_catch": 0.03166475699217911,
+  "dribble_walk": 0.0017929246571283472,
+  "trap_ball": 0.010153076201223955,
+  "turn_with_ball": 0.014835170877267696,
+  "through_pass": 0.044177663551642474,
+  "volley": 0.01747845408606263,
+  "sliding_tackle": 0.008336245882000562,
+  "block": 0.0316579268030091,
+  "interception": 0.036186342222727555,
+  "header": 0.057732600846355904,
+  "disappointed": 0.0013933585906826013,
+  "hit_reaction": 0.04493581454951389,
+  "gk_dive": 0.023229473367213364
+ }
+}

@@ -1,0 +1,1003 @@
+{
+ "input": {
+  "accepted_rig_manifest": "tests/animation/baseline/accepted_rig_manifest.json",
+  "module08_start_snapshot": "tests/animation/baseline/module08_start_rig_snapshot.json",
+  "snapshot_files": 47,
+  "verify": {
+   "files_checked": 47,
+   "changed": [],
+   "missing": [],
+   "status": "PASS",
+   "manifest": "tests/animation/baseline/accepted_rig_manifest.json",
+   "accepted_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454"
+  }
+ },
+ "output": [
+  {
+   "path": "assets/animations/football/aerial/header.json",
+   "sha256": "929b0a4f6098713a3fa80c12b03f2b60a9b285b2f7737db4f46f15ac0b1bcd07",
+   "bytes": 81443
+  },
+  {
+   "path": "assets/animations/football/aerial/jump.json",
+   "sha256": "58129d7352f3a29dcaa7166e986bc2ad2a102e88ac2d23e08b7aed3516848722",
+   "bytes": 65938
+  },
+  {
+   "path": "assets/animations/football/aerial/landing.json",
+   "sha256": "9333579f2660e6d97826855e8028714b2d4f8ab89e4d0d2081e6357777daf9cc",
+   "bytes": 66576
+  },
+  {
+   "path": "assets/animations/football/ball_control/dribble_run.json",
+   "sha256": "632bb5b4861134b03c45cae5770b79eadc6a70a6906f881b3665da0456610ef2",
+   "bytes": 162954
+  },
+  {
+   "path": "assets/animations/football/ball_control/dribble_walk.json",
+   "sha256": "d736462e0cb9a031d626a9a91a8ff7d778562490a87a42fdcd1f1141676ff204",
+   "bytes": 421845
+  },
+  {
+   "path": "assets/animations/football/ball_control/receive_ball.json",
+   "sha256": "8885a15d2063bc2a15005a02183ad7c3197b6bc5cf402c1c46cf0f433e3f5694",
+   "bytes": 50554
+  },
+  {
+   "path": "assets/animations/football/ball_control/trap_ball.json",
+   "sha256": "b1c37521b80b7e1d7679e5bebf939d20e070d98ac7ed046a2cc15d17c4bbeb85",
+   "bytes": 121423
+  },
+  {
+   "path": "assets/animations/football/ball_control/turn_with_ball.json",
+   "sha256": "02c8ede83fb35990c0e4a0682efe76bcab7570d9df216eaa0dafb137e3135f5c",
+   "bytes": 51411
+  },
+  {
+   "path": "assets/animations/football/defending/block.json",
+   "sha256": "0f2faa77855bdc2033e050fd99ebc285fc423301cb04f10de38914f98e062ec1",
+   "bytes": 50503
+  },
+  {
+   "path": "assets/animations/football/defending/interception.json",
+   "sha256": "56cd29adca50915e5bde7158c34eff03fcffc1d98fedfc2ab114e4fd784f64dc",
+   "bytes": 50221
+  },
+  {
+   "path": "assets/animations/football/defending/sliding_tackle.json",
+   "sha256": "102fdb1b5c1d3a5e36f7eb7eb070381815353a45a21a08e6094f7cf5dcf180f7",
+   "bytes": 137418
+  },
+  {
+   "path": "assets/animations/football/defending/standing_tackle.json",
+   "sha256": "65388f6514197b3e290c1d736848203203ce24a6456c299c166aebe80e71a34f",
+   "bytes": 59100
+  },
+  {
+   "path": "assets/animations/football/football_batch.json",
+   "sha256": "d4de30bf981ad46ee5290da7ddb293c6d0a3d23e8683568910dd4569a93c8f63",
+   "bytes": 2130
+  },
+  {
+   "path": "assets/animations/football/goalkeeper/gk_catch.json",
+   "sha256": "5976c9a6e9cc3fb73d30147f6c1e892ab2a2418c1ceb840de8b4e06b8abe4ff2",
+   "bytes": 76613
+  },
+  {
+   "path": "assets/animations/football/goalkeeper/gk_dive.json",
+   "sha256": "38d3270fe0a1a6cb7679b5b844a596794b509aea7f29aa84fdf5862e395f0935",
+   "bytes": 103483
+  },
+  {
+   "path": "assets/animations/football/goalkeeper/gk_ready.json",
+   "sha256": "e9547b09104d00168078c9fa363e82008fe0df78e056b8deb0f2f4db4f72122b",
+   "bytes": 129091
+  },
+  {
+   "path": "assets/animations/football/locomotion/idle.json",
+   "sha256": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6",
+   "bytes": 177768
+  },
+  {
+   "path": "assets/animations/football/locomotion/run.json",
+   "sha256": "e17c9a20af49fab268091d4aa58723d8c6ca46a93876e00c25bc4f179854f530",
+   "bytes": 186009
+  },
+  {
+   "path": "assets/animations/football/locomotion/run_start.json",
+   "sha256": "b24715e9a0ce69e630eeb8b743ea5daf278e9cb853290aa357904b361222c305",
+   "bytes": 44723
+  },
+  {
+   "path": "assets/animations/football/locomotion/run_stop.json",
+   "sha256": "f5267e645a5c2a49e8f3da7441a9e5f8dc370d1afd4ae05a83d54279ce897f3e",
+   "bytes": 61154
+  },
+  {
+   "path": "assets/animations/football/locomotion/sprint.json",
+   "sha256": "de3765ed33f07bebad268d62ceedfbd626292df38d25508712cc67cfcd72deb2",
+   "bytes": 139020
+  },
+  {
+   "path": "assets/animations/football/locomotion/walk.json",
+   "sha256": "3757afee97557d66874a8149ecd9cfbc06d524f1f4c22fdbe395b1f55e61f7a5",
+   "bytes": 186537
+  },
+  {
+   "path": "assets/animations/football/motion_specifications.json",
+   "sha256": "e054fe99a4a771847c70cf121f37afd1f5c5ceac8ea7f1db7c9e198e70c83949",
+   "bytes": 131666
+  },
+  {
+   "path": "assets/animations/football/passing/long_pass.json",
+   "sha256": "10b6c8e43eb798db63f587403eee5d976500fbc2e70a0aea5ade41ce525e49e3",
+   "bytes": 97618
+  },
+  {
+   "path": "assets/animations/football/passing/short_pass.json",
+   "sha256": "cc3fbbc06e68fb9bf29519078968f7ae9507275f367d3d77e1fa903e8ac2151c",
+   "bytes": 77176
+  },
+  {
+   "path": "assets/animations/football/passing/through_pass.json",
+   "sha256": "bc7fbe5dca3b97ff2ec8fff336769c4b883eaf316b69d71c51b24e05958a96d6",
+   "bytes": 78700
+  },
+  {
+   "path": "assets/animations/football/reactions/celebration.json",
+   "sha256": "62f7d36e5549301302e64a0671696a686b911271d223ac47c67e6236ee455e1c",
+   "bytes": 555672
+  },
+  {
+   "path": "assets/animations/football/reactions/disappointed.json",
+   "sha256": "57534af5483a3ad94aaa41d54b6fae3c52fb16e1de9a75fc05271ddaeffd9155",
+   "bytes": 127570
+  },
+  {
+   "path": "assets/animations/football/reactions/hit_reaction.json",
+   "sha256": "b6861dc8a6fe1f5e86825b2bf6acebe7d44cfcadabf94bee2e66df067e9581d7",
+   "bytes": 44673
+  },
+  {
+   "path": "assets/animations/football/regression/kick_probe_v2.json",
+   "sha256": "58328e5f603254f6ef07a872507fec4687e37518ac5b75b13dd70ca5d7ae4b03",
+   "bytes": 175128
+  },
+  {
+   "path": "assets/animations/football/regression/kick_probe_v2.spec.json",
+   "sha256": "aca972fc3292d0743ba8ecb12648c32be3f040d8d1f16037a4f7ee2fb0070baa",
+   "bytes": 2814
+  },
+  {
+   "path": "assets/animations/football/shooting/normal_shot.json",
+   "sha256": "353f25165f4228a5340482726f197866560e35cc96f8cc7def829d3f99297b6e",
+   "bytes": 85025
+  },
+  {
+   "path": "assets/animations/football/shooting/power_shot.json",
+   "sha256": "b6a943d4d8556a13cb5928b1c5f4253da0b111f48379f39c4c878b458bf3f729",
+   "bytes": 159942
+  },
+  {
+   "path": "assets/animations/football/shooting/volley.json",
+   "sha256": "81aaa01435836ec103284158de05f763f54cbe6dbdd6a99eb49c4a954bbffcaa",
+   "bytes": 164924
+  },
+  {
+   "path": "assets/animations/registry/animation_quality_profiles.json",
+   "sha256": "7c8e70fe963f95289d12347be488f27bfbbec9e71a7979e866ba8c4ea6389f0a",
+   "bytes": 1722
+  },
+  {
+   "path": "assets/animations/registry/animation_transition_profiles.json",
+   "sha256": "26539e8528a5e8eb3b9010712e337f6ad67821c9c4cc7d6dac7750b769f33082",
+   "bytes": 3211
+  },
+  {
+   "path": "assets/animations/registry/football_action_mapping.json",
+   "sha256": "1117382fad154682a6509435a93d243c75cab3ce96b359ff48349d6385a90dff",
+   "bytes": 1159
+  },
+  {
+   "path": "assets/animations/registry/football_animation_registry.json",
+   "sha256": "ff886d2d290adb817f8063c5e0e3568f66147004b9f5c8d0be057eeea06615a0",
+   "bytes": 83613
+  },
+  {
+   "path": "assets/animations/registry/rig_compatibility_manifest.json",
+   "sha256": "89b475d50543bd2722e970082f0545f59afe62642f919931c7a6efb7a465a63a",
+   "bytes": 845
+  },
+  {
+   "path": "assets/animations/rig/ball_contact_definition.json",
+   "sha256": "f2275b339946871a7378a7dbadee7fe8e09686d391ebd29863aa75cbcc0a8b9b",
+   "bytes": 2102
+  },
+  {
+   "path": "assets/animations/rig/base_body_v2_rig_profile.json",
+   "sha256": "2c9d87bfdc9a6bc1c200c67a0f561529822e7659f86040aa364dac6d5654fb97",
+   "bytes": 2981
+  },
+  {
+   "path": "assets/animations/rig/foot_contact_definition.json",
+   "sha256": "1d7d24df7eed175b076c0225a9f86d7356ff7169a1316cca0c27dfd241ea5991",
+   "bytes": 14410
+  },
+  {
+   "path": "assets/animations/runtime/football/block.tres",
+   "sha256": "c0e36cfa77d8c05246f1426791e4ed7113bf925d3e36ec6e9f939c5acff2a644",
+   "bytes": 152003
+  },
+  {
+   "path": "assets/animations/runtime/football/celebration.tres",
+   "sha256": "2cc143ed6bb6bd8738944b2e9b4bbcf20447ed86cae6f75a3b9198f03ee8bf86",
+   "bytes": 1165889
+  },
+  {
+   "path": "assets/animations/runtime/football/disappointed.tres",
+   "sha256": "767020b1e81ffddf0511c1518fcc7dda397d17b5205cf0a7909bd00c347bf857",
+   "bytes": 379234
+  },
+  {
+   "path": "assets/animations/runtime/football/dribble_run.tres",
+   "sha256": "7b0a382560eb4de355995159fd04234b4d90b5d5a5ac27689ea168abd268db80",
+   "bytes": 337797
+  },
+  {
+   "path": "assets/animations/runtime/football/dribble_walk.tres",
+   "sha256": "1a6a03a06a9c61017bc83d68ffae6cde975d09432c4646e583f027f2746951c1",
+   "bytes": 682638
+  },
+  {
+   "path": "assets/animations/runtime/football/gk_catch.tres",
+   "sha256": "5e789ec3dbb9d30746810097d77e710fb71dbbf54a586067e3ef2b6fd93ced48",
+   "bytes": 211655
+  },
+  {
+   "path": "assets/animations/runtime/football/gk_dive.tres",
+   "sha256": "005d85283c245fbca94b41500be821a026f37c867eb3cc8016bf1151290bebaf",
+   "bytes": 310623
+  },
+  {
+   "path": "assets/animations/runtime/football/gk_ready.tres",
+   "sha256": "3ccde5deafbc8b02e426db9f06dee7d6356eb374674faf192af7641d7142bc72",
+   "bytes": 400291
+  },
+  {
+   "path": "assets/animations/runtime/football/header.tres",
+   "sha256": "7414adbcc626cfa635fbaa7d100811a86e4d80e3c1c5391a6dc5894c7483f3dd",
+   "bytes": 239244
+  },
+  {
+   "path": "assets/animations/runtime/football/hit_reaction.tres",
+   "sha256": "6a5a2b375a664032256e4fc809b43ea42e6c7856aae1972fffbd3518f9712337",
+   "bytes": 131048
+  },
+  {
+   "path": "assets/animations/runtime/football/idle.tres",
+   "sha256": "f43e3f7a17e502ca20b728f18b8bf72bf28ee949cf09378e0087215c9ae42976",
+   "bytes": 566584
+  },
+  {
+   "path": "assets/animations/runtime/football/interception.tres",
+   "sha256": "cd538219457299c6a53bc78262c8b8e01277c39bbb83e7ac7c7b6000fc6e921c",
+   "bytes": 155000
+  },
+  {
+   "path": "assets/animations/runtime/football/jump.tres",
+   "sha256": "65aed12298913d4fe7bfd0d1ccaea695addc30734c965594a9272f86c19cd3f1",
+   "bytes": 199422
+  },
+  {
+   "path": "assets/animations/runtime/football/landing.tres",
+   "sha256": "0cac46e3e24c5bc6d2e95c223a57659a257c0ac5a9c5ba7dde838d19334992b7",
+   "bytes": 170433
+  },
+  {
+   "path": "assets/animations/runtime/football/long_pass.tres",
+   "sha256": "b5ee228b30d957220e360cfd00257ecea8115fcfb4be5098a0c3383023eb859b",
+   "bytes": 279408
+  },
+  {
+   "path": "assets/animations/runtime/football/normal_shot.tres",
+   "sha256": "65eefa949cacd7ac7758769b07b0ef7fcda7f1119f89da9ba275c9b3b1a0a1ff",
+   "bytes": 243779
+  },
+  {
+   "path": "assets/animations/runtime/football/power_shot.tres",
+   "sha256": "28152245d53d42cdbf20969c5bdd634bf5576e6054774a259dad8059eba70fd2",
+   "bytes": 416739
+  },
+  {
+   "path": "assets/animations/runtime/football/receive_ball.tres",
+   "sha256": "5afff5554cc26c2e02d1b0eb6de7a50e79f7cbb3f226785358ba0484a24013ba",
+   "bytes": 151198
+  },
+  {
+   "path": "assets/animations/runtime/football/run.tres",
+   "sha256": "79f46ba12fbdedacd5a20a1d6d26034f8c724316da459595a8f7f187d24aed7c",
+   "bytes": 371305
+  },
+  {
+   "path": "assets/animations/runtime/football/run_start.tres",
+   "sha256": "9bad5381b09b18ab09a19dec426f7f764f63a21563a44796723bfd05d47cbc0b",
+   "bytes": 124989
+  },
+  {
+   "path": "assets/animations/runtime/football/run_stop.tres",
+   "sha256": "5c43785b17a0908be2584af78ca794146d03bee8c4228966a07df4616a263df8",
+   "bytes": 165770
+  },
+  {
+   "path": "assets/animations/runtime/football/short_pass.tres",
+   "sha256": "13148c881fe050f1f89eecf35201780ecb43d2836ff3c391e8376222f145a299",
+   "bytes": 208149
+  },
+  {
+   "path": "assets/animations/runtime/football/sliding_tackle.tres",
+   "sha256": "3cdbf13749f7b11a415edc79c2f8df31debb3b265e345ebef11ac1d154af3eca",
+   "bytes": 372622
+  },
+  {
+   "path": "assets/animations/runtime/football/sprint.tres",
+   "sha256": "d88aa9a5cb49e6af883d93263b05a3553306f15c4595ac134731ce047e21cf30",
+   "bytes": 280668
+  },
+  {
+   "path": "assets/animations/runtime/football/standing_tackle.tres",
+   "sha256": "4fbe8ce774acb212e9e1abd6528d2c09650caba2f131aa892c3e892d21df4501",
+   "bytes": 181233
+  },
+  {
+   "path": "assets/animations/runtime/football/through_pass.tres",
+   "sha256": "759d37b0e8751599c15db66a4837c3f3f8c8565681538512ee9092bb13457b60",
+   "bytes": 214928
+  },
+  {
+   "path": "assets/animations/runtime/football/trap_ball.tres",
+   "sha256": "8a64585d380beeacc703854d5338734c3763839459dccfb5b4436ffc30368bbe",
+   "bytes": 268066
+  },
+  {
+   "path": "assets/animations/runtime/football/turn_with_ball.tres",
+   "sha256": "ccec8f7a6287541e39d8ec4b37609f37aede41ef90a6d9813c687eb489757820",
+   "bytes": 152622
+  },
+  {
+   "path": "assets/animations/runtime/football/volley.tres",
+   "sha256": "62ea1342b49cb4d650c0894e9da5bf06ca24fc38dbf004bbc5dd93592dc0ae84",
+   "bytes": 392044
+  },
+  {
+   "path": "assets/animations/runtime/football/walk.tres",
+   "sha256": "13e351aa09e84e1a0630d89530d5a50a20db4e068a216f6eaa4033f61f6a2b8a",
+   "bytes": 384066
+  },
+  {
+   "path": "scripts/animation/anim_authoring.gd",
+   "sha256": "279817aa34461753a334eeac09c2ec1c158c2c1aa51b3f98a49becb7a288a6e0",
+   "bytes": 16862
+  },
+  {
+   "path": "scripts/animation/anim_clip.gd",
+   "sha256": "2316a9a4ac0a7002d1a24be264997945add6d0ac04f5ef532b7262c106bfcbe5",
+   "bytes": 10917
+  },
+  {
+   "path": "scripts/animation/anim_clip_library.gd",
+   "sha256": "4d1bcc5616237167d957794a8c30b98e07633961ecf0b06828d675eb2280e1c2",
+   "bytes": 1267
+  },
+  {
+   "path": "scripts/animation/anim_exporter.gd",
+   "sha256": "eb1723242a2ff5da72ccfa7d093d7b1b05a2490491f34088f5f7c148cc3a80a2",
+   "bytes": 3764
+  },
+  {
+   "path": "scripts/animation/anim_player.gd",
+   "sha256": "7e223703c2271e203514c4bd019448f86f2549c5a6490106e8bf210475646cb3",
+   "bytes": 13187
+  },
+  {
+   "path": "scripts/animation/anim_rig.gd",
+   "sha256": "1b197102953543fe325f14d131641f2d08553b4dc4a39cf923bfeef6ce1d91f1",
+   "bytes": 6908
+  },
+  {
+   "path": "scripts/animation/anim_validator.gd",
+   "sha256": "78584e49f17fe1d39e2545fdeccd0f123bbd00b5e684bab36a3a831233e187f0",
+   "bytes": 16062
+  },
+  {
+   "path": "scripts/animation/contacts/foot_contacts.gd",
+   "sha256": "f87970f6dfda5cdb663c8b6dfaef2023da65fc82fd694d5af1d0cac84c88a648",
+   "bytes": 4001
+  },
+  {
+   "path": "scripts/animation/editor/animation_editor.gd",
+   "sha256": "74f0f36af97039c32f9c1779ca4e3070775ff4eea7be6308f5728ba855d6e207",
+   "bytes": 37476
+  },
+  {
+   "path": "scripts/animation/editor/library_browser.gd",
+   "sha256": "738fa5bca0f6c882b2730f73e8ee351a13a8e225e92ba7973374f0f2a3fa9fed",
+   "bytes": 7919
+  },
+  {
+   "path": "scripts/animation/runtime/football_anim_library.gd",
+   "sha256": "583d556071fd15bda68c384dd81b03c827000210a0fc17f30f7180cbfcd34a79",
+   "bytes": 4202
+  },
+  {
+   "path": "scripts/animation/two_bone_ik.gd",
+   "sha256": "c28ad85ccd1599b889754373e66cdfb24e9b34f2f264cd1f4b650beb7946b1d8",
+   "bytes": 4120
+  },
+  {
+   "path": "scenes/tools/football_animation_showcase/FootballDemo22.tscn",
+   "sha256": "900d65f83d756dc5a365d0e6ef13d3d2da350c016a4e3235bdb57f0f4b9e31c3",
+   "bytes": 214
+  },
+  {
+   "path": "scenes/tools/football_animation_showcase/FootballShowcase.tscn",
+   "sha256": "3ed24f279d251b6bb8f40bf06a604869149450d522a5362810df61605a2f0537",
+   "bytes": 293
+  },
+  {
+   "path": "scenes/tools/football_animation_showcase/football_demo_22.gd",
+   "sha256": "7bef4f19d21df790904b377b9e69c73e1fce7552bd2dc17d7829366a1f16f06f",
+   "bytes": 4830
+  },
+  {
+   "path": "scenes/tools/football_animation_showcase/football_showcase.gd",
+   "sha256": "f950720e303270ed50669485fa3eac0eaeb56caa2cbed2bb768d8eef0abd54b6",
+   "bytes": 9503
+  },
+  {
+   "path": "tools/animation_authoring/anim_core.py",
+   "sha256": "b7e5c0ddaee64e9b9f6b1c0b395095f0c1e95a7ba87b55de3c88c54ba62fbc96",
+   "bytes": 57789
+  },
+  {
+   "path": "tools/animation_authoring/animation_tool.py",
+   "sha256": "911c53826d618e392368e9b00985f36767e5367d49d60ec928eb77f137866b56",
+   "bytes": 15183
+  },
+  {
+   "path": "tools/animation_authoring/baseline_audit_08.py",
+   "sha256": "b7730cc64c3d690ba85d76f57cacffeec759c6b859b40bb82b322a7b63fb3dc4",
+   "bytes": 10490
+  },
+  {
+   "path": "tools/animation_authoring/build_module07_report.py",
+   "sha256": "d7712ddaf43efb0adc5a0d96522917fc6eeaf1c3dd94a60d120dc90ba4ee0e17",
+   "bytes": 24061
+  },
+  {
+   "path": "tools/animation_authoring/build_module08_report.py",
+   "sha256": "b7ef69d3beb3bcb18e1feac65d3fb5105cae45782497a90588751bbbc7baef56",
+   "bytes": 31888
+  },
+  {
+   "path": "tools/animation_authoring/build_probes.py",
+   "sha256": "7cec843b953691852bc61b37691dd96f3ffcff8adba68913f60aac55cd472229",
+   "bytes": 18972
+  },
+  {
+   "path": "tools/animation_authoring/contacts.py",
+   "sha256": "709126a92f1fe6cd12b612c0e73880c9e1a75060b13fef24af383da39d6e0249",
+   "bytes": 14924
+  },
+  {
+   "path": "tools/animation_authoring/football_gate.py",
+   "sha256": "27b7042f008a83f25f1f9e57945e0001ab095d4731c78af5f5a30e97acf8b5cb",
+   "bytes": 8051
+  },
+  {
+   "path": "tools/animation_authoring/football_library.py",
+   "sha256": "662cc4a522849b16490fbb895237d16b4e33c9da3a825dbdaed4a66ca4b60320",
+   "bytes": 14818
+  },
+  {
+   "path": "tools/animation_authoring/football_specs.py",
+   "sha256": "b62b3c699f94c090718d96ac92ab512ce0fe9d0ce21da3e56882ed6464615c90",
+   "bytes": 57478
+  },
+  {
+   "path": "tools/animation_authoring/isolated_regression_08.py",
+   "sha256": "5aaa07206e0c92bb7f727bb6d8d47c51566ddf32a08ba105eadfc49352f69cb9",
+   "bytes": 6085
+  },
+  {
+   "path": "tools/animation_authoring/kick_regression_08.py",
+   "sha256": "f1763575cfc38a88eb86276a31747e56cd6297d9d238f686a88903c89e028e3c",
+   "bytes": 6214
+  },
+  {
+   "path": "tools/animation_authoring/motion.py",
+   "sha256": "72ab2efad967366d0545eed0756018c6a29d58da90ae2e817c596fc09073afc6",
+   "bytes": 31131
+  },
+  {
+   "path": "tools/animation_authoring/package_08.py",
+   "sha256": "6c73cfc323ddb04adfe6135f1dd9c90b17fe35785de2e4c181f1fa86dd4e5bf2",
+   "bytes": 5413
+  },
+  {
+   "path": "tools/animation_authoring/render08.py",
+   "sha256": "d768b398d4e5b3f8bc28dceb39520fa4508e210ac0ce3368c108ad99670dcbea",
+   "bytes": 5832
+  },
+  {
+   "path": "tools/animation_authoring/review_08.py",
+   "sha256": "2b934282b172af7cbba8201d9e14926dd6664f174c40faf1a795943eb93db517",
+   "bytes": 32590
+  },
+  {
+   "path": "tools/animation_authoring/review_images.py",
+   "sha256": "f9df46a1bf8dfc9b1a9c46f5d17ce8297e57254f5733e5a3d253cf39e3587e1a",
+   "bytes": 21912
+  },
+  {
+   "path": "tools/animation_authoring/rig_integrity.py",
+   "sha256": "26bd348d2126ac2d92fa58e2cc97a36ba45a265a79a95f791a868d3df32a4921",
+   "bytes": 3917
+  },
+  {
+   "path": "tools/animation_authoring/visual_validator.py",
+   "sha256": "6603dedb8e924ff3293063237c2b3e45afd93fffd00dc8c4b1a1e29810e3fdb3",
+   "bytes": 13184
+  },
+  {
+   "path": "tests/animation/benchmark_07.gd",
+   "sha256": "5efaa078984d643a2012347f0dde2b94adebe640f8c41b6143d638ae06892ddf",
+   "bytes": 9264
+  },
+  {
+   "path": "tests/animation/benchmark_08.gd",
+   "sha256": "48c9e7611fcc80e54d518a612447ed0d2e6b017b7a689a922c7a1fb1292878d1",
+   "bytes": 10046
+  },
+  {
+   "path": "tests/animation/editor_ui_test.gd",
+   "sha256": "b51370a19d0574803c0dab3e76289e303d60420d17fed81c63f009f743dea0bf",
+   "bytes": 15531
+  },
+  {
+   "path": "tests/animation/football_ui_capture.gd",
+   "sha256": "ea64b4ca28b82658b7b8de34f5b431fe288f757c0a1f2950dc7544812cb38690",
+   "bytes": 6143
+  },
+  {
+   "path": "tests/animation/frame_render.gd",
+   "sha256": "7b4d1f18203c8f1e69974a1b6238070e3ef02ad1681dcad499f56132aca19f63",
+   "bytes": 5916
+  },
+  {
+   "path": "tests/animation/render_suite.gd",
+   "sha256": "1abafb473759e5cefd223ba2bff2811052058cd4285db934c512d5be66c51b1d",
+   "bytes": 17416
+  },
+  {
+   "path": "tests/animation/run_animation_tests.gd",
+   "sha256": "be43d783ca6f5d95b440534003e0d82c166efb4e9ba9528ea38011c2f9c068a9",
+   "bytes": 48352
+  },
+  {
+   "path": "tests/animation/run_football_tests.gd",
+   "sha256": "69192b9c2392a4847eb01674bf85b53d95c326d962de8529b7a2d360d0733971",
+   "bytes": 22535
+  },
+  {
+   "path": "tests/animation/football_python_tests.py",
+   "sha256": "581f32f838f9408bd6f1fe6372df8b8f1752615e52e6d7318b17da0a1cad99bb",
+   "bytes": 23840
+  },
+  {
+   "path": "tests/animation/test_anim_core.py",
+   "sha256": "6e10f9f765efae55489bd05d56caaebf725cefc7fd9278c69744d9bf90c84693",
+   "bytes": 12333
+  },
+  {
+   "path": "docs/animation/ANIMATION_AUTHORING_API.md",
+   "sha256": "13f063d1826e1b24ccb218328bf97af2d5dfb863cacf91cdc3606790a67cd6ab",
+   "bytes": 4328
+  },
+  {
+   "path": "docs/animation/ANIMATION_DATA_SCHEMA.md",
+   "sha256": "8fae539774df2d412674ec88ef90132139c28908b21f92caff5c67f79404a9eb",
+   "bytes": 6068
+  },
+  {
+   "path": "docs/animation/ANIMATION_EDITOR_GUIDE.md",
+   "sha256": "acb7b73cd34c33abcca72ca12c69dfca1c861b55ad30a06fec0970d3e23deb28",
+   "bytes": 4212
+  },
+  {
+   "path": "docs/animation/ANIMATION_RUNTIME_ARCHITECTURE.md",
+   "sha256": "c15c3b80c58dd10a82f83d252c1691487346bb1d6815b8174de74bca6c0ee14e",
+   "bytes": 3476
+  },
+  {
+   "path": "docs/animation/ANIMATION_RUNTIME_CONTRACT.md",
+   "sha256": "0b9748b8b69ffa0437bd4b5e835c7e994162f4b6ad0a0dbc1f0312c7624f5085",
+   "bytes": 1952
+  },
+  {
+   "path": "docs/animation/ANIMATION_TRANSITIONS.md",
+   "sha256": "5eaffa4fde926efb958a1b1b4f224717ebef5074ece99ea6810bff38bcc0ee76",
+   "bytes": 3027
+  },
+  {
+   "path": "docs/animation/ANIMATION_VALIDATION_GUIDE.md",
+   "sha256": "4edaa12266769cedeb73beb144d93d85f92d05ddc6e1831a569b3529a2dce8ad",
+   "bytes": 4976
+  },
+  {
+   "path": "docs/animation/FOOTBALL_ANIMATION_EVENTS.md",
+   "sha256": "b7f8e85328a98ab88b3abe61266ae32741a18d2cf26742d410dcd24cc22e19bb",
+   "bytes": 2294
+  },
+  {
+   "path": "docs/animation/FOOTBALL_ANIMATION_LIBRARY.md",
+   "sha256": "be423c0d443ea765d0807818a5d613a227e458f9f4ff6799cee0cb412c2ef9ba",
+   "bytes": 4255
+  },
+  {
+   "path": "docs/animation/FOOTBALL_MOTION_AUTHORING_GUIDE.md",
+   "sha256": "7654e35084f8bfbb07328a81b7947ab44ea8773d7ecfa8bf4e19256c879fc495",
+   "bytes": 3727
+  },
+  {
+   "path": "docs/animation/FOOT_LOCK_IK_GUIDE.md",
+   "sha256": "ce0d8985e47ef665c4405483d793a96cd76be1f0cfdaffbb76ba8160ec1a45ee",
+   "bytes": 3114
+  },
+  {
+   "path": "docs/animation/GROUND_CONTACT_SYSTEM.md",
+   "sha256": "8617aad601bbfdd842ba7f07eaa3833b9cedb714c33a7768be38ae79fa608bfa",
+   "bytes": 2895
+  },
+  {
+   "path": "review/module08/images/aerial_contact_sheet.png",
+   "sha256": "8cdb20ca89c48d70d4309c0f6b5ac0a01c25e2a5e24021705e70ee0bb083efeb",
+   "bytes": 1024033
+  },
+  {
+   "path": "review/module08/images/animation_library_browser.png",
+   "sha256": "d7abc01c13235e9a675bae57c17d8f85c629aff994845870235fcae19030feba",
+   "bytes": 309768
+  },
+  {
+   "path": "review/module08/images/ball_contact_validation.png",
+   "sha256": "f6345df66d86e7072551c367aed8802734811589ccaef9da8b1585eb2dfcf101",
+   "bytes": 562529
+  },
+  {
+   "path": "review/module08/images/baseline_defects.png",
+   "sha256": "e9ee2590225df7364ae2896ffca9ec3d287ce83daa2de8d6704e63cb65e5c165",
+   "bytes": 334659
+  },
+  {
+   "path": "review/module08/images/defending_contact_sheet.png",
+   "sha256": "816783e55160e25c79fd21fe1b11dc0bc7503befe06c1d7e57cf64f078c2579d",
+   "bytes": 973734
+  },
+  {
+   "path": "review/module08/images/dribble_contact_sheet.png",
+   "sha256": "aca7176ba2d90cdc4f9295c31e4b2cab5a8b55f2a5ab7763e08de884f778335f",
+   "bytes": 1232450
+  },
+  {
+   "path": "review/module08/images/foot_lock_before_after.png",
+   "sha256": "d5301b301502aa375518ad8ff5a977599698998eb3688247f3d77a5055999d81",
+   "bytes": 462718
+  },
+  {
+   "path": "review/module08/images/football_library_overview.png",
+   "sha256": "0af91444683c5f7a720e78247dedfc5af56e9fd6081bfd3762ec6df271b6664b",
+   "bytes": 934443
+  },
+  {
+   "path": "review/module08/images/gameplay_scale_comparison.png",
+   "sha256": "63fe3e54a2a4ffb407940521d5126b1ba34a16b5318182af09a76ca4f60e5b0e",
+   "bytes": 402875
+  },
+  {
+   "path": "review/module08/images/goalkeeper_contact_sheet.png",
+   "sha256": "2ff8f94deb9e7c63fda7357c4630bcc9392c40d6e6eb287c0d611418db0edbf3",
+   "bytes": 636515
+  },
+  {
+   "path": "review/module08/images/ground_blend_before_after.png",
+   "sha256": "322afb139bf0d1387967e6af40bf2babef76391cae1599051c2342f1d3a85c94",
+   "bytes": 265587
+  },
+  {
+   "path": "review/module08/images/locomotion_contact_sheet.png",
+   "sha256": "3f8d06a37e38a52fcec57f3ed3f413cc767fbe033e6f6840efb63b904737f280",
+   "bytes": 1405201
+  },
+  {
+   "path": "review/module08/images/multi_instance_preview.png",
+   "sha256": "b6e48765855aea6ca893537671eeaa95cf3f424a6733968a9b9752683da84b9b",
+   "bytes": 205492
+  },
+  {
+   "path": "review/module08/images/normal_shot_vs_power_shot.png",
+   "sha256": "5395f07bc6d461913c3023aebe2f03e8520b8a019e8b84ed677173b0e0b5cf44",
+   "bytes": 495998
+  },
+  {
+   "path": "review/module08/images/passing_contact_sheet.png",
+   "sha256": "9e25cd97e033363bed23f1d7c4b1951012dc645b9d4959e2b4de307e699db008",
+   "bytes": 729567
+  },
+  {
+   "path": "review/module08/images/reaction_contact_sheet.png",
+   "sha256": "34722715b84ffb959db77b0274f6aefd51ab777ae5274bca179344cacf27373e",
+   "bytes": 716183
+  },
+  {
+   "path": "review/module08/images/rest_pose_regression.png",
+   "sha256": "4471e1e09fffacd0f872cdefecb26191c137277af0366118ef8da0f033e8d12d",
+   "bytes": 101140
+  },
+  {
+   "path": "review/module08/images/shooting_phase_breakdown.png",
+   "sha256": "9dd51010a4ac6632eb2daf325065c7c2c9b0a4782cbd5c1f9b450c8650a9527f",
+   "bytes": 300747
+  },
+  {
+   "path": "review/module08/images/walk_run_sprint_comparison.png",
+   "sha256": "ed813e796496c8b517959d8721313cda687683c9e2d5bd9d584b555f7fb73912",
+   "bytes": 734834
+  },
+  {
+   "path": "review/module08/images/worst_deformation_cases.png",
+   "sha256": "7df93c278245c90e6283e1ca098583c50a17c38ff647a509b1b40497bf70c793",
+   "bytes": 720331
+  },
+  {
+   "path": "review/module08/gifs/aerial_preview.gif",
+   "sha256": "43b92049d6bc212e94b145dda9bd0d8ada81cd4db26a7d9227b9aed5a171bf2e",
+   "bytes": 1440239
+  },
+  {
+   "path": "review/module08/gifs/ball_control_preview.gif",
+   "sha256": "8bd52702b108457e409a0fc9ae221554c5da0ecdd22cc6872e996f91ac3ed2f6",
+   "bytes": 1322568
+  },
+  {
+   "path": "review/module08/gifs/celebration_preview.gif",
+   "sha256": "acdde7013e96f464b7072c9d8458925f8a84c5baedf9355f42a31be8b39b9459",
+   "bytes": 1865523
+  },
+  {
+   "path": "review/module08/gifs/clips/block.gif",
+   "sha256": "74112e6fdc3a611126328b9c183b91c48f756a540ffb630875084551b8832e44",
+   "bytes": 180857
+  },
+  {
+   "path": "review/module08/gifs/clips/celebration.gif",
+   "sha256": "adc4687a655439414e88052bc8551c9dc7b7e9d9890acd25c9abc08451d0b2f8",
+   "bytes": 562595
+  },
+  {
+   "path": "review/module08/gifs/clips/disappointed.gif",
+   "sha256": "2d4d3bbb7308a15f416d9ba5bbd4439f64c3bb621ce113dcf99072c91e449a9c",
+   "bytes": 407488
+  },
+  {
+   "path": "review/module08/gifs/clips/dribble_run.gif",
+   "sha256": "78dbe669a66eb58b22ae967e6574654f3e75f741bf80c6bc94348d3145c11dfb",
+   "bytes": 804806
+  },
+  {
+   "path": "review/module08/gifs/clips/dribble_walk.gif",
+   "sha256": "8b99b5808c820f100300037231e8d96c55341946bb1e04ba60786c66dfd56930",
+   "bytes": 742274
+  },
+  {
+   "path": "review/module08/gifs/clips/gk_catch.gif",
+   "sha256": "11610dbdff2119b873f0d059783dc02448e965fe4fd40daba89b16a4e603af71",
+   "bytes": 217359
+  },
+  {
+   "path": "review/module08/gifs/clips/gk_dive.gif",
+   "sha256": "a3ab82efd69ff047412375daf9c2894f3b1c5252718d920a70cce1214b77e1d8",
+   "bytes": 283139
+  },
+  {
+   "path": "review/module08/gifs/clips/gk_ready.gif",
+   "sha256": "91da650e17d2653038b4b1fca6e0e83d625056f2f1a82fd8b87b238c5744d7f6",
+   "bytes": 941931
+  },
+  {
+   "path": "review/module08/gifs/clips/header.gif",
+   "sha256": "12ed2d67038dec6ad8de18d9ce8e820db3b2acdd86e52538743fe0c8a079b5f7",
+   "bytes": 262382
+  },
+  {
+   "path": "review/module08/gifs/clips/hit_reaction.gif",
+   "sha256": "929ca9d36fbaf1b827706f13c5ecf85205d57d4aef2315bfccd34b494bdab426",
+   "bytes": 149109
+  },
+  {
+   "path": "review/module08/gifs/clips/idle.gif",
+   "sha256": "9eb4ea98f3f764cd5f58515bfbf8ea754d386611c08d9815f760a2997cb730e0",
+   "bytes": 634290
+  },
+  {
+   "path": "review/module08/gifs/clips/interception.gif",
+   "sha256": "dd471e1699181d9ed496309298c4a3af4f2eda72909675dcdbd75e7e27f2eb2b",
+   "bytes": 190910
+  },
+  {
+   "path": "review/module08/gifs/clips/jump.gif",
+   "sha256": "6f4b34493ed9046d3df53c212211485302bcdf5b60c13b0c5e7077d57b80c1d1",
+   "bytes": 218562
+  },
+  {
+   "path": "review/module08/gifs/clips/landing.gif",
+   "sha256": "b6649eb96470c369e5c88696b72efba66153165048be71a91c7a8f038cd07139",
+   "bytes": 134438
+  },
+  {
+   "path": "review/module08/gifs/clips/long_pass.gif",
+   "sha256": "4ceaf979ebeba67a85a945f934830c6ba8581934e54f42ca51b6befdd53241de",
+   "bytes": 297711
+  },
+  {
+   "path": "review/module08/gifs/clips/normal_shot.gif",
+   "sha256": "56a6819991ee0fe8d91c7bf0bd70f68c0eb59c45bbc583391eb2188eda6574c6",
+   "bytes": 274766
+  },
+  {
+   "path": "review/module08/gifs/clips/power_shot.gif",
+   "sha256": "e108c3552b0f58c42f19d6c5273f6f986bd6e887a419dbef1a7343db98ccbdcd",
+   "bytes": 361838
+  },
+  {
+   "path": "review/module08/gifs/clips/receive_ball.gif",
+   "sha256": "33b295224794a5af2f94621afd4642b61d8ae2b81a37d094ea1b6851940de32a",
+   "bytes": 192652
+  },
+  {
+   "path": "review/module08/gifs/clips/run.gif",
+   "sha256": "58cfc29e6e2bc44089132ba8bca6a6b92c7d67aa4c10c929c746c8aaea4e87ee",
+   "bytes": 723124
+  },
+  {
+   "path": "review/module08/gifs/clips/run_start.gif",
+   "sha256": "5a33dd645ac634d5621241b49812ebfe732d2b7514eeee7ad1c1b041dd7f9e06",
+   "bytes": 124613
+  },
+  {
+   "path": "review/module08/gifs/clips/run_stop.gif",
+   "sha256": "e016e090869b22a0e022b97f0b971330aa69650b9c83ab6fc5daf8f6de0c8d1a",
+   "bytes": 150655
+  },
+  {
+   "path": "review/module08/gifs/clips/short_pass.gif",
+   "sha256": "2cd399c63bc36721bcda8ac59934717aa2b6f953b1939a682f6d9ef7e20c1ec3",
+   "bytes": 213121
+  },
+  {
+   "path": "review/module08/gifs/clips/sliding_tackle.gif",
+   "sha256": "cdfdb3fb37289ffd40c374b1279ea9e94aaf11b23160d6076a361983ce69b3f9",
+   "bytes": 349035
+  },
+  {
+   "path": "review/module08/gifs/clips/sprint.gif",
+   "sha256": "7cdd1e0dfa295cfc94c00c295ec0ae5c2ccfdb4b32ea180d5a56843e74c29719",
+   "bytes": 737183
+  },
+  {
+   "path": "review/module08/gifs/clips/standing_tackle.gif",
+   "sha256": "2d683c4ff6477a5fea3fb453a1441b366aab5116d3375d1d7ae48167299bae4e",
+   "bytes": 230662
+  },
+  {
+   "path": "review/module08/gifs/clips/through_pass.gif",
+   "sha256": "909e28080528a0ba27cd73e567eab06ecb9e8e8fe2021b1792cc5e2fafd7f50f",
+   "bytes": 217377
+  },
+  {
+   "path": "review/module08/gifs/clips/trap_ball.gif",
+   "sha256": "c00ac0101e18655c563a0966557af6f56893823ca30a6e6d7954e77fd818aada",
+   "bytes": 191426
+  },
+  {
+   "path": "review/module08/gifs/clips/turn_with_ball.gif",
+   "sha256": "5df244a770fb92cfadcaeba9111c132575a4cc719c1eab96fff20c656e6997db",
+   "bytes": 191374
+  },
+  {
+   "path": "review/module08/gifs/clips/volley.gif",
+   "sha256": "5cf2606373d11543becd6b074828cd256bccca53fb406e960f0db8874fbe5361",
+   "bytes": 289539
+  },
+  {
+   "path": "review/module08/gifs/clips/walk.gif",
+   "sha256": "6bb2fa6fb89fde334639fe0314b602fae94194ed279f2a9a18ef3b72dffcd232",
+   "bytes": 704508
+  },
+  {
+   "path": "review/module08/gifs/dribble_preview.gif",
+   "sha256": "e183f09e68a2834f9dbc346c481eba76ac18c91c55ad6cab43e84e403837ea09",
+   "bytes": 1614784
+  },
+  {
+   "path": "review/module08/gifs/foot_lock_before_after.gif",
+   "sha256": "a0b8903bf7e87c83485b8039be143ab9e26d403367ff07606ef313e445530e95",
+   "bytes": 702932
+  },
+  {
+   "path": "review/module08/gifs/football_showcase_preview.gif",
+   "sha256": "20d1ff49d70f21f92b4ae016dc005aa58b8a93da9bbbaa50de28973d10a7b683",
+   "bytes": 1555972
+  },
+  {
+   "path": "review/module08/gifs/goalkeeper_preview.gif",
+   "sha256": "d28d89beadd046aa57405464c02f27b3d98c9c578b3a4f4a8e4e4cf137900fe6",
+   "bytes": 1520610
+  },
+  {
+   "path": "review/module08/gifs/ground_blend_before_after.gif",
+   "sha256": "10ffb3f75782e532e94589c6ac129da5236d269651ca9003e62c7c92afba0fd5",
+   "bytes": 1173194
+  },
+  {
+   "path": "review/module08/gifs/idle_preview.gif",
+   "sha256": "04664f049d4670af68a9b656f45b65387c7ec0a37cf1c622604659ffa969ccd7",
+   "bytes": 1758604
+  },
+  {
+   "path": "review/module08/gifs/locomotion_comparison.gif",
+   "sha256": "8b1755eb3bbe8e241dbe74441916ea1ba6faddc43a0a139c58d41ce0bb79875e",
+   "bytes": 2303114
+  },
+  {
+   "path": "review/module08/gifs/locomotion_moving_preview.gif",
+   "sha256": "b4728ed6ed404c5cdf0b0bc9cefeaa1239ac925d7147e673a4295459d6a2bbe6",
+   "bytes": 2101829
+  },
+  {
+   "path": "review/module08/gifs/multi_character_preview.gif",
+   "sha256": "25e0950ae25354a128de65b801e2f3ea6b66f162a94323ad6397e7c016a3c7e9",
+   "bytes": 1650201
+  },
+  {
+   "path": "review/module08/gifs/passing_comparison.gif",
+   "sha256": "d2613796ec0723de93a7a5a4eb8491518d6a3d1da6285e76f148d371f9736f9e",
+   "bytes": 1497129
+  },
+  {
+   "path": "review/module08/gifs/shooting_comparison.gif",
+   "sha256": "5c75cffb17290350acdfbcfad3f76c8bd065f4399848af0b0107a9aa5881f712",
+   "bytes": 1619005
+  },
+  {
+   "path": "review/module08/gifs/tackle_preview.gif",
+   "sha256": "dd3cc7682bd2ad32b8969dfcc5215bacbbbb5ff53d11714f3d1e6c96d965e338",
+   "bytes": 1666664
+  },
+  {
+   "path": "run_module08_verification.bat",
+   "sha256": "533e0932e6e52b272bff72ac32dc9b53f1783095c4af4d7f781258c107d13070",
+   "bytes": 443
+  },
+  {
+   "path": "run_module08_verification.ps1",
+   "sha256": "bef4990b648134d70b86410d481da39f981bdcc71d13e89827e25b13365146c6",
+   "bytes": 6300
+  },
+  {
+   "path": "run_module08_verification.sh",
+   "sha256": "c97934166eeaabb43ced775a38c4fe1702edab8e1e381ace580b38d6dfbbb6b6",
+   "bytes": 8178
+  }
+ ],
+ "count": 197
+}

@@ -1,0 +1,199 @@
+{
+ "clips": {
+  "idle": {
+   "duration": 2.0,
+   "locomotion": null,
+   "ground": {
+    "max_penetration_px": 0.002,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 0.029,
+    "foot_slide_world_px": 0.009,
+    "worst": {
+     "px": 0.002,
+     "t": 0.046666667,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "loop_ok": "PASS",
+   "final": "VALIDATED"
+  },
+  "walk": {
+   "duration": 1.0,
+   "locomotion": {
+    "virtual_speed_px_s": 288.046,
+    "contact_phase_near": 0.25,
+    "stride_px": 288.046,
+    "note": "authoring metadata only, not the gameplay movement speed"
+   },
+   "ground": {
+    "max_penetration_px": 0.046,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 10.0,
+    "foot_slide_world_px": 0.416,
+    "worst": {
+     "px": 0.046,
+     "t": 0.38,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "loop_ok": "PASS",
+   "final": "NEEDS_REVIEW"
+  },
+  "run": {
+   "duration": 0.7,
+   "locomotion": {
+    "virtual_speed_px_s": 872.914,
+    "contact_phase_near": 0.25,
+    "stride_px": 611.04,
+    "note": "authoring metadata only, not the gameplay movement speed"
+   },
+   "ground": {
+    "max_penetration_px": 0.08,
+    "runtime_60hz_penetration_px": 0.042,
+    "foot_lock_error_px": 5.973,
+    "foot_slide_world_px": 2.234,
+    "worst": {
+     "px": 0.08,
+     "t": 0.246666667,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "loop_ok": "PASS",
+   "final": "NEEDS_REVIEW"
+  },
+  "sprint": {
+   "duration": 0.52,
+   "locomotion": {
+    "virtual_speed_px_s": 1414.484,
+    "contact_phase_near": 0.25,
+    "stride_px": 735.532,
+    "note": "authoring metadata only, not the gameplay movement speed"
+   },
+   "ground": {
+    "max_penetration_px": 0.113,
+    "runtime_60hz_penetration_px": 0.021,
+    "foot_lock_error_px": 5.84,
+    "foot_slide_world_px": 1.061,
+    "worst": {
+     "px": 0.113,
+     "t": 0.16,
+     "side": "near",
+     "on_frame": false
+    }
+   },
+   "loop_ok": "FAIL",
+   "final": "NEEDS_REVIEW"
+  },
+  "dribble_walk": {
+   "duration": 1.0,
+   "locomotion": {
+    "virtual_speed_px_s": 222.824,
+    "contact_phase_near": 0.25,
+    "stride_px": 222.824,
+    "note": "authoring metadata only, not the gameplay movement speed"
+   },
+   "ground": {
+    "max_penetration_px": 0.251,
+    "runtime_60hz_penetration_px": 0.695,
+    "foot_lock_error_px": 4.434,
+    "foot_slide_world_px": 2.044,
+    "worst": {
+     "px": 0.251,
+     "t": 0.36,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "loop_ok": "PASS",
+   "final": "NEEDS_REVIEW"
+  },
+  "dribble_run": {
+   "duration": 0.74,
+   "locomotion": {
+    "virtual_speed_px_s": 551.952,
+    "contact_phase_near": 0.25,
+    "stride_px": 408.444,
+    "note": "authoring metadata only, not the gameplay movement speed"
+   },
+   "ground": {
+    "max_penetration_px": 0.097,
+    "runtime_60hz_penetration_px": 0.012,
+    "foot_lock_error_px": 4.588,
+    "foot_slide_world_px": 1.06,
+    "worst": {
+     "px": 0.097,
+     "t": 0.126666667,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "loop_ok": "FAIL",
+   "final": "NEEDS_REVIEW"
+  },
+  "gk_ready": {
+   "duration": 1.4,
+   "locomotion": null,
+   "ground": {
+    "max_penetration_px": 0.005,
+    "runtime_60hz_penetration_px": 0.0,
+    "foot_lock_error_px": 3.483,
+    "foot_slide_world_px": 0.174,
+    "worst": {
+     "px": 0.005,
+     "t": 1.013333333,
+     "side": "far",
+     "on_frame": false
+    }
+   },
+   "loop_ok": "PASS",
+   "final": "NEEDS_REVIEW"
+  }
+ },
+ "distinction": {
+  "pairs": {
+   "walk~run": 24.68,
+   "run~sprint": 9.41,
+   "run~dribble_run": 11.39,
+   "short_pass~long_pass": 8.1,
+   "short_pass~through_pass": 6.82,
+   "normal_shot~power_shot": 8.29,
+   "standing_tackle~interception": 5.78,
+   "jump~header": 10.27,
+   "celebration~hit_reaction": 14.5,
+   "gk_catch~gk_dive": 17.52,
+   "receive_ball~trap_ball": 6.86,
+   "block~interception": 14.82
+  },
+  "closest_5": [
+   [
+    5.78,
+    "interception",
+    "standing_tackle"
+   ],
+   [
+    5.87,
+    "long_pass",
+    "normal_shot"
+   ],
+   [
+    6.03,
+    "dribble_walk",
+    "walk"
+   ],
+   [
+    6.82,
+    "short_pass",
+    "through_pass"
+   ],
+   [
+    6.86,
+    "receive_ball",
+    "trap_ball"
+   ]
+  ]
+ },
+ "moving_preview": "review/module08/gifs/locomotion_moving_preview.gif (virtual speed = stride / stance time, authoring metadata only)"
+}

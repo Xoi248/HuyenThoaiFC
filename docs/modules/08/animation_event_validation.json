@@ -1,0 +1,1037 @@
+{
+ "tests": [
+  {
+   "detail": {
+    "events": [
+     "foot_release_far",
+     "foot_release_near",
+     "foot_contact_far",
+     "animation_peak",
+     "ball_contact",
+     "foot_contact_near",
+     "recovery_start"
+    ],
+    "policies": {
+     "acceleration": {
+      "allowed": false,
+      "phase": "acceleration",
+      "reason": "after_contact"
+     },
+     "anticipation": {
+      "allowed": false,
+      "phase": "anticipation",
+      "reason": "on_force"
+     },
+     "backswing": {
+      "allowed": false,
+      "phase": "backswing",
+      "reason": "after_contact"
+     },
+     "contact": {
+      "allowed": false,
+      "phase": "contact",
+      "reason": "after_contact"
+     },
+     "follow_through": {
+      "allowed": true,
+      "phase": "follow_through",
+      "reason": "interruptible"
+     },
+     "plant": {
+      "allowed": false,
+      "phase": "plant",
+      "reason": "on_force"
+     },
+     "recovery": {
+      "allowed": true,
+      "phase": "recovery",
+      "reason": "interruptible"
+     }
+    },
+    "refused": {
+     "error": "interrupt refused by clip policy (pass force=true when the match simulation requires it)",
+     "phase": "anticipation"
+    }
+   },
+   "id": "F21",
+   "name": "interrupt + event ownership: phase policies [\"anticipation\", \"plant\", \"backswing\", \"acceleration\", \"contact\", \"follow_through\", \"recovery\"]; non-forced interrupt during anticipation/contact refused=true; during the run->short_pass blend only target events fire (leaked 0); fast_forward_to(recovery)=true",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "block": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "celebration": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "disappointed": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "dribble_run": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "dribble_walk": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "gk_catch": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "gk_dive": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "gk_ready": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "header": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "hit_reaction": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "idle": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "interception": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "jump": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "landing": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "long_pass": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "normal_shot": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "power_shot": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "receive_ball": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "run": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "run_start": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "run_stop": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "short_pass": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "sliding_tackle": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "sprint": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "standing_tackle": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "through_pass": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "trap_ball": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "turn_with_ball": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "volley": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "walk": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    }
+   },
+   "id": "F30",
+   "name": "foot contact events: every clip with a declared stance acquisition (PLANTED interval starting after t = 0) emits foot_contact_*",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": null,
+   "id": "F31",
+   "name": "ball contact events: gameplay-equivalent event time == metadata.ball_contact.time_seconds for every ball clip",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dribble_run": {
+     "expected": 6,
+     "got": {
+      "speed0.5_dt0.033": 6,
+      "speed1.0_dt0.017": 6,
+      "speed1.0_dt0.250": 6,
+      "speed1.0_dt0.710": 6,
+      "speed2.0_dt0.017": 6
+     }
+    },
+    "gk_catch": {
+     "expected": 3,
+     "got": {
+      "speed0.5_dt0.033": 3,
+      "speed1.0_dt0.017": 3,
+      "speed1.0_dt0.250": 3,
+      "speed1.0_dt0.710": 3,
+      "speed2.0_dt0.017": 3
+     }
+    },
+    "header": {
+     "expected": 5,
+     "got": {
+      "speed0.5_dt0.033": 5,
+      "speed1.0_dt0.017": 5,
+      "speed1.0_dt0.250": 5,
+      "speed1.0_dt0.710": 5,
+      "speed2.0_dt0.017": 5
+     }
+    },
+    "normal_shot": {
+     "expected": 8,
+     "got": {
+      "speed0.5_dt0.033": 8,
+      "speed1.0_dt0.017": 8,
+      "speed1.0_dt0.250": 8,
+      "speed1.0_dt0.710": 8,
+      "speed2.0_dt0.017": 8
+     }
+    },
+    "power_shot": {
+     "expected": 8,
+     "got": {
+      "speed0.5_dt0.033": 8,
+      "speed1.0_dt0.017": 8,
+      "speed1.0_dt0.250": 8,
+      "speed1.0_dt0.710": 8,
+      "speed2.0_dt0.017": 8
+     }
+    },
+    "run": {
+     "expected": 5,
+     "got": {
+      "speed0.5_dt0.033": 5,
+      "speed1.0_dt0.017": 5,
+      "speed1.0_dt0.250": 5,
+      "speed1.0_dt0.710": 5,
+      "speed2.0_dt0.017": 5
+     }
+    },
+    "short_pass": {
+     "expected": 8,
+     "got": {
+      "speed0.5_dt0.033": 8,
+      "speed1.0_dt0.017": 8,
+      "speed1.0_dt0.250": 8,
+      "speed1.0_dt0.710": 8,
+      "speed2.0_dt0.017": 8
+     }
+    }
+   },
+   "id": "F32",
+   "name": "event timing: one cycle at speed 0.5 / 1 / 2 and dt 1/60 .. 0.71 s (several markers inside one update) dispatches exactly the clip's event set",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "animation_peak": 4,
+    "foot_contact_far": 4,
+    "foot_contact_near": 4,
+    "foot_release_far": 4,
+    "foot_release_near": 4
+   },
+   "id": "F33",
+   "name": "event loop behaviour: 4 run cycles -> every event exactly 4 times ({ \"foot_release_far\": 4, \"foot_contact_near\": 4, \"animation_peak\": 4, \"foot_release_near\": 4, \"foot_contact_far\": 4 })",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  }
+ ],
+ "contract": "docs/animation/FOOTBALL_ANIMATION_EVENTS.md",
+ "events_per_clip": {
+  "idle": [
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.5
+   }
+  ],
+  "walk": [
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.25
+   },
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.35
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.52
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.75
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.85
+   }
+  ],
+  "run": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.049
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.175
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.2758
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.399
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.525
+   }
+  ],
+  "sprint": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.0052
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.13
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.19084
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.2652
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.39
+   }
+  ],
+  "run_start": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.119
+   },
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.1224
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.2108
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.306
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.34
+   }
+  ],
+  "run_stop": [
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.126
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.189
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.294
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.42
+   }
+  ],
+  "dribble_run": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.0814
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.111
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.185
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.30488
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.4514
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.555
+   }
+  ],
+  "receive_ball": [
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.06
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.225
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.31
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.4
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.5
+   }
+  ],
+  "short_pass": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.033
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.0396
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.11
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.198
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.275
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.44
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.44
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.55
+   }
+  ],
+  "long_pass": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.056
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.0672
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.208
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.352
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.448
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.688
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.688
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.8
+   }
+  ],
+  "normal_shot": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.0468
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.05616
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.1728
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.3024
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.3888
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.6048
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.6048
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.72
+   }
+  ],
+  "power_shot": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.0768
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.09216
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.288
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.48
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.576
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.8448
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.8448
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.96
+   }
+  ],
+  "standing_tackle": [
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.108
+   },
+   {
+    "event_id": "tackle_contact",
+    "time_seconds": 0.27
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.372
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.528
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.6
+   }
+  ],
+  "jump": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.248
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.248
+   },
+   {
+    "event_id": "takeoff",
+    "time_seconds": 0.248
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.3844
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.62
+   }
+  ],
+  "landing": [
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.0576
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.0576
+   },
+   {
+    "event_id": "landing_contact",
+    "time_seconds": 0.0576
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.1512
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.252
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.36
+   }
+  ],
+  "celebration": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.32
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.32
+   },
+   {
+    "event_id": "takeoff",
+    "time_seconds": 0.32
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.48
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.768
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.768
+   },
+   {
+    "event_id": "landing_contact",
+    "time_seconds": 0.768
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 1.44
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 1.6
+   }
+  ],
+  "gk_ready": [
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.35
+   }
+  ],
+  "gk_catch": [
+   {
+    "event_id": "catch_contact",
+    "time_seconds": 0.252
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.372
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.6
+   }
+  ],
+  "dribble_walk": [
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.17
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.25
+   },
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.35
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.52
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.75
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.85
+   }
+  ],
+  "trap_ball": [
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.05
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.23
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.33
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.41
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.5
+   }
+  ],
+  "turn_with_ball": [
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.06
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.24
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.35
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.42
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.5
+   }
+  ],
+  "through_pass": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.028
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.0336
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.1008
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.1848
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.2464
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.4368
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.4368
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.56
+   }
+  ],
+  "volley": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.048
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.0576
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.176
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.336
+   },
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.432
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.432
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.688
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.688
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.8
+   }
+  ],
+  "sliding_tackle": [
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.12
+   },
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.18
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.36
+   },
+   {
+    "event_id": "tackle_contact",
+    "time_seconds": 0.42
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.6
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.62
+   },
+   {
+    "event_id": "foot_contact_far",
+    "time_seconds": 0.9
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.92
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 1.0
+   }
+  ],
+  "block": [
+   {
+    "event_id": "block_contact",
+    "time_seconds": 0.21
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.3
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.5
+   }
+  ],
+  "interception": [
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.14
+   },
+   {
+    "event_id": "ball_contact",
+    "time_seconds": 0.23
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.31
+   },
+   {
+    "event_id": "foot_contact_near",
+    "time_seconds": 0.43
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.5
+   }
+  ],
+  "header": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.2592
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.2592
+   },
+   {
+    "event_id": "takeoff",
+    "time_seconds": 0.2592
+   },
+   {
+    "event_id": "header_contact",
+    "time_seconds": 0.4464
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.72
+   }
+  ],
+  "disappointed": [
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.72
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.984
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 1.2
+   }
+  ],
+  "hit_reaction": [
+   {
+    "event_id": "animation_peak",
+    "time_seconds": 0.08
+   },
+   {
+    "event_id": "recovery_start",
+    "time_seconds": 0.18
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 0.4
+   }
+  ],
+  "gk_dive": [
+   {
+    "event_id": "foot_release_far",
+    "time_seconds": 0.12
+   },
+   {
+    "event_id": "foot_release_near",
+    "time_seconds": 0.25
+   },
+   {
+    "event_id": "takeoff",
+    "time_seconds": 0.25
+   },
+   {
+    "event_id": "save_contact",
+    "time_seconds": 0.5
+   },
+   {
+    "event_id": "landing_contact",
+    "time_seconds": 0.7
+   },
+   {
+    "event_id": "animation_finished",
+    "time_seconds": 1.0
+   }
+  ]
+ }
+}

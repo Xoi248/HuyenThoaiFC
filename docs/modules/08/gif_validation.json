@@ -1,0 +1,1043 @@
+{
+ "gifs": [
+  {
+   "file": "review/module08/gifs/clips/idle.gif",
+   "label": "clip idle",
+   "stored_frames": 100,
+   "distinct_frames": 100,
+   "distinct_content_frames": 100,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 634290,
+   "sha256": "9eb4ea98f3f764cd5f58515bfbf8ea754d386611c08d9815f760a2997cb730e0",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "c6817da2aaa19fb8065767b95296f74528b72088f6fc59795a72668d49a91a1d",
+   "pre_optimization_bytes": 1475401,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/walk.gif",
+   "label": "clip walk",
+   "stored_frames": 100,
+   "distinct_frames": 63,
+   "distinct_content_frames": 50,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 704508,
+   "sha256": "6bb2fa6fb89fde334639fe0314b602fae94194ed279f2a9a18ef3b72dffcd232",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "a81db791ffaf26ced38c7eda589da548bd021927c91c5dc78f979d472090ca68",
+   "pre_optimization_bytes": 1480344,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/run.gif",
+   "label": "clip run",
+   "stored_frames": 105,
+   "distinct_frames": 46,
+   "distinct_content_frames": 35,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.1,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 723124,
+   "sha256": "58cfc29e6e2bc44089132ba8bca6a6b92c7d67aa4c10c929c746c8aaea4e87ee",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "0e2547aa117a9ee0542fcfaf9dc9b53914be9a0d95b2f0449d85b289b113158c",
+   "pre_optimization_bytes": 1508797,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/sprint.gif",
+   "label": "clip sprint",
+   "stored_frames": 104,
+   "distinct_frames": 49,
+   "distinct_content_frames": 26,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.08,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 737183,
+   "sha256": "7cdd1e0dfa295cfc94c00c295ec0ae5c2ccfdb4b32ea180d5a56843e74c29719",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "f9a85532e076ed64bd23377e0cbfe2a407ab58b4d6652d548951e6d71527ac71",
+   "pre_optimization_bytes": 1504627,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/run_start.gif",
+   "label": "clip run_start",
+   "stored_frames": 18,
+   "distinct_frames": 18,
+   "distinct_content_frames": 18,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.36,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 124613,
+   "sha256": "5a33dd645ac634d5621241b49812ebfe732d2b7514eeee7ad1c1b041dd7f9e06",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.34 s at real time 50 fps = 18 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "08b7b3e3e2b04bb570fec6f08a45f7d51e26c2ad3540a8d7876ce3ca2f7d1133",
+   "pre_optimization_bytes": 259819,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/run_stop.gif",
+   "label": "clip run_stop",
+   "stored_frames": 22,
+   "distinct_frames": 22,
+   "distinct_content_frames": 22,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.44,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 150655,
+   "sha256": "e016e090869b22a0e022b97f0b971330aa69650b9c83ab6fc5daf8f6de0c8d1a",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.42 s at real time 50 fps = 22 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "f14091d6e8e76b8a083a8ee6f6e9166d260eafb5dfa319c4feb27a1384262fbe",
+   "pre_optimization_bytes": 317486,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/dribble_run.gif",
+   "label": "clip dribble_run",
+   "stored_frames": 111,
+   "distinct_frames": 69,
+   "distinct_content_frames": 37,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.22,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 804806,
+   "sha256": "78dbe669a66eb58b22ae967e6574654f3e75f741bf80c6bc94348d3145c11dfb",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "1de1c989f19961281842c9eefc7971242d7f4bf368a617c0e240d8816b0b39f9",
+   "pre_optimization_bytes": 1642811,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/receive_ball.gif",
+   "label": "clip receive_ball",
+   "stored_frames": 26,
+   "distinct_frames": 26,
+   "distinct_content_frames": 26,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.52,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 192652,
+   "sha256": "33b295224794a5af2f94621afd4642b61d8ae2b81a37d094ea1b6851940de32a",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.5 s at real time 50 fps = 26 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "12ee96ddb81b60cfc8487d94ce03c04920b692b8e52e24f3dfec7b6e1f1ebed6",
+   "pre_optimization_bytes": 401816,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/short_pass.gif",
+   "label": "clip short_pass",
+   "stored_frames": 29,
+   "distinct_frames": 29,
+   "distinct_content_frames": 29,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.58,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 213121,
+   "sha256": "2cd399c63bc36721bcda8ac59934717aa2b6f953b1939a682f6d9ef7e20c1ec3",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.55 s at real time 50 fps = 29 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "092153e8f9907f9f859b7ad3ff69cf9fa4e49f1e619e9af701e1a672c2f67e17",
+   "pre_optimization_bytes": 442533,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/long_pass.gif",
+   "label": "clip long_pass",
+   "stored_frames": 41,
+   "distinct_frames": 41,
+   "distinct_content_frames": 41,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.82,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 297711,
+   "sha256": "4ceaf979ebeba67a85a945f934830c6ba8581934e54f42ca51b6befdd53241de",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.8 s at real time 50 fps = 41 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "972aaef3169c41d51d0e4c1b7954efb813c1bfb5495517bd50ac1b83ef0ac132",
+   "pre_optimization_bytes": 621538,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/normal_shot.gif",
+   "label": "clip normal_shot",
+   "stored_frames": 37,
+   "distinct_frames": 37,
+   "distinct_content_frames": 37,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.74,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 274766,
+   "sha256": "56a6819991ee0fe8d91c7bf0bd70f68c0eb59c45bbc583391eb2188eda6574c6",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.72 s at real time 50 fps = 37 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "2a742a34c75ffad5549c47a6688a395f4d8c32c5449422674ced1b19481bb389",
+   "pre_optimization_bytes": 567342,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/power_shot.gif",
+   "label": "clip power_shot",
+   "stored_frames": 49,
+   "distinct_frames": 49,
+   "distinct_content_frames": 49,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.98,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 361838,
+   "sha256": "e108c3552b0f58c42f19d6c5273f6f986bd6e887a419dbef1a7343db98ccbdcd",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "cd9c375cf476fc20229b47fbc79fa4ce6aa9974901e989112aa70d2561bab2cf",
+   "pre_optimization_bytes": 751969,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/standing_tackle.gif",
+   "label": "clip standing_tackle",
+   "stored_frames": 31,
+   "distinct_frames": 31,
+   "distinct_content_frames": 31,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.62,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 230662,
+   "sha256": "2d683c4ff6477a5fea3fb453a1441b366aab5116d3375d1d7ae48167299bae4e",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.6 s at real time 50 fps = 31 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "fdfc42c81088c54a3f4781a20d28d64d9a4fed393c4aa71eb800194e3d54a57d",
+   "pre_optimization_bytes": 475246,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/jump.gif",
+   "label": "clip jump",
+   "stored_frames": 32,
+   "distinct_frames": 32,
+   "distinct_content_frames": 32,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.64,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 218562,
+   "sha256": "6f4b34493ed9046d3df53c212211485302bcdf5b60c13b0c5e7077d57b80c1d1",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.62 s at real time 50 fps = 32 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "c9b3f41a3e10f31ff5149f04603c105fa71c296d2442cfb9c4bcb702b1cdab6b",
+   "pre_optimization_bytes": 466751,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/landing.gif",
+   "label": "clip landing",
+   "stored_frames": 19,
+   "distinct_frames": 19,
+   "distinct_content_frames": 19,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.38,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 134438,
+   "sha256": "b6649eb96470c369e5c88696b72efba66153165048be71a91c7a8f038cd07139",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.36 s at real time 50 fps = 19 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "320ede5051ae7194bb09c1285e6596e01e19a5966459500097c0eff09cca70c6",
+   "pre_optimization_bytes": 283328,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/celebration.gif",
+   "label": "clip celebration",
+   "stored_frames": 81,
+   "distinct_frames": 81,
+   "distinct_content_frames": 81,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.62,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 562595,
+   "sha256": "adc4687a655439414e88052bc8551c9dc7b7e9d9890acd25c9abc08451d0b2f8",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "03f8b9ccdeca2c2528d1b44e65db787d8274aa0e35e234bbe83a4cfc3d2cbb72",
+   "pre_optimization_bytes": 1192737,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/gk_ready.gif",
+   "label": "clip gk_ready",
+   "stored_frames": 140,
+   "distinct_frames": 87,
+   "distinct_content_frames": 62,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.8,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 941931,
+   "sha256": "91da650e17d2653038b4b1fca6e0e83d625056f2f1a82fd8b87b238c5744d7f6",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "85b073b247d60289d263916a1b231e99392b291c35265a4f533570b004d0e3d4",
+   "pre_optimization_bytes": 2069572,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/gk_catch.gif",
+   "label": "clip gk_catch",
+   "stored_frames": 31,
+   "distinct_frames": 31,
+   "distinct_content_frames": 31,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.62,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 217359,
+   "sha256": "11610dbdff2119b873f0d059783dc02448e965fe4fd40daba89b16a4e603af71",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.6 s at real time 50 fps = 31 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "bfadc53ff5a7641d6899c04acfcd918551fcf5b67768f06b1ebe50dce15fc7cf",
+   "pre_optimization_bytes": 456777,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/dribble_walk.gif",
+   "label": "clip dribble_walk",
+   "stored_frames": 100,
+   "distinct_frames": 76,
+   "distinct_content_frames": 50,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 742274,
+   "sha256": "8b99b5808c820f100300037231e8d96c55341946bb1e04ba60786c66dfd56930",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "8ab3e2f0b1509c1577132c70642bd4d6fe5f23a7a32e114cae570b51ff37cda0",
+   "pre_optimization_bytes": 1523052,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/trap_ball.gif",
+   "label": "clip trap_ball",
+   "stored_frames": 26,
+   "distinct_frames": 26,
+   "distinct_content_frames": 26,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.52,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 191426,
+   "sha256": "c00ac0101e18655c563a0966557af6f56893823ca30a6e6d7954e77fd818aada",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.5 s at real time 50 fps = 26 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "5f698c3c29242c55705fc1d340b9941d333d269e59e6140ab60540ee5e456629",
+   "pre_optimization_bytes": 399056,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/turn_with_ball.gif",
+   "label": "clip turn_with_ball",
+   "stored_frames": 26,
+   "distinct_frames": 26,
+   "distinct_content_frames": 26,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.52,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 191374,
+   "sha256": "5df244a770fb92cfadcaeba9111c132575a4cc719c1eab96fff20c656e6997db",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.5 s at real time 50 fps = 26 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "fa52a9d5e2f392541196490ee95a2d81ac1b7c21812930c4d43b91d4a3605e74",
+   "pre_optimization_bytes": 391726,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/through_pass.gif",
+   "label": "clip through_pass",
+   "stored_frames": 29,
+   "distinct_frames": 29,
+   "distinct_content_frames": 29,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.58,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 217377,
+   "sha256": "909e28080528a0ba27cd73e567eab06ecb9e8e8fe2021b1792cc5e2fafd7f50f",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.56 s at real time 50 fps = 29 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "1d5df55d38c005d061183ffad4e460001e8f968647a96369bbce5be70ee7eec2",
+   "pre_optimization_bytes": 450580,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/volley.gif",
+   "label": "clip volley",
+   "stored_frames": 41,
+   "distinct_frames": 41,
+   "distinct_content_frames": 41,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.82,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 289539,
+   "sha256": "5cf2606373d11543becd6b074828cd256bccca53fb406e960f0db8874fbe5361",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.8 s at real time 50 fps = 41 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "d59b82d7c197ded1afb6aeef84ae865f109adea80421122e44af31b0aca04d40",
+   "pre_optimization_bytes": 603669,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/sliding_tackle.gif",
+   "label": "clip sliding_tackle",
+   "stored_frames": 51,
+   "distinct_frames": 51,
+   "distinct_content_frames": 51,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.02,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 349035,
+   "sha256": "cdfdb3fb37289ffd40c374b1279ea9e94aaf11b23160d6076a361983ce69b3f9",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "4878266f2435c09972559d92f75ce4e181a68031675677fa9f73e265b8e440b8",
+   "pre_optimization_bytes": 695142,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/block.gif",
+   "label": "clip block",
+   "stored_frames": 26,
+   "distinct_frames": 26,
+   "distinct_content_frames": 26,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.52,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 180857,
+   "sha256": "74112e6fdc3a611126328b9c183b91c48f756a540ffb630875084551b8832e44",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.5 s at real time 50 fps = 26 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "e675fc032bca627cd965e475b1b824aa0d26a55b51ef063dde465e781caa783f",
+   "pre_optimization_bytes": 384647,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/interception.gif",
+   "label": "clip interception",
+   "stored_frames": 26,
+   "distinct_frames": 26,
+   "distinct_content_frames": 26,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.52,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 190910,
+   "sha256": "dd471e1699181d9ed496309298c4a3af4f2eda72909675dcdbd75e7e27f2eb2b",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.5 s at real time 50 fps = 26 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "962aae06121775a3ed5656479e691e809a14907cb69154f7bf579a538fcd515f",
+   "pre_optimization_bytes": 397423,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/header.gif",
+   "label": "clip header",
+   "stored_frames": 37,
+   "distinct_frames": 37,
+   "distinct_content_frames": 37,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.74,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 262382,
+   "sha256": "12ed2d67038dec6ad8de18d9ce8e820db3b2acdd86e52538743fe0c8a079b5f7",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.72 s at real time 50 fps = 37 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "6d1043b6ce9637a04ea37e136feeb112cf1198712c86f46a93d0f1fe7cda7a9d",
+   "pre_optimization_bytes": 557867,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/disappointed.gif",
+   "label": "clip disappointed",
+   "stored_frames": 61,
+   "distinct_frames": 61,
+   "distinct_content_frames": 61,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.22,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 407488,
+   "sha256": "2d4d3bbb7308a15f416d9ba5bbd4439f64c3bb621ce113dcf99072c91e449a9c",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "5fecade88a26a9f69fa207772575cd6213296e6e983fc1c4476a4e35354cab5d",
+   "pre_optimization_bytes": 872209,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/hit_reaction.gif",
+   "label": "clip hit_reaction",
+   "stored_frames": 21,
+   "distinct_frames": 21,
+   "distinct_content_frames": 21,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 0.42,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 149109,
+   "sha256": "929ca9d36fbaf1b827706f13c5ecf85205d57d4aef2315bfccd34b494bdab426",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip of 0.4 s at real time 50 fps = 21 frames (not slowed down, not duplicated)",
+   "pre_optimization_sha256": "330599cc76ee9f0528ec3ad340f3aed844b84f6d5911f6f2a309c08759b0bd6e",
+   "pre_optimization_bytes": 317016,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/clips/gk_dive.gif",
+   "label": "clip gk_dive",
+   "stored_frames": 51,
+   "distinct_frames": 51,
+   "distinct_content_frames": 51,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.02,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 283139,
+   "sha256": "a3ab82efd69ff047412375daf9c2894f3b1c5252718d920a70cce1214b77e1d8",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "1865e6d470549ecbf9569f422d74f0a145ea5700ca6c6f2576db859eb10f7da2",
+   "pre_optimization_bytes": 534325,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/idle_preview.gif",
+   "label": "idle",
+   "stored_frames": 120,
+   "distinct_frames": 120,
+   "distinct_content_frames": 120,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.4,
+   "size": [
+    524,
+    330
+   ],
+   "bytes": 1758604,
+   "sha256": "04664f049d4670af68a9b656f45b65387c7ec0a37cf1c622604659ffa969ccd7",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "9f58680585df3edb8e57b50ec7faf8ad997314c40fb67a7c76a812281faecfa5",
+   "pre_optimization_bytes": 4009300,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/locomotion_comparison.gif",
+   "label": "locomotion",
+   "stored_frames": 100,
+   "distinct_frames": 100,
+   "distinct_content_frames": 100,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    788,
+    330
+   ],
+   "bytes": 2303114,
+   "sha256": "8b1755eb3bbe8e241dbe74441916ea1ba6faddc43a0a139c58d41ce0bb79875e",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "3c767a412cac47128f931dfbe5ba5e40a7ee077705488cdbab3601224f1e3e3d",
+   "pre_optimization_bytes": 4849757,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/dribble_preview.gif",
+   "label": "dribble",
+   "stored_frames": 100,
+   "distinct_frames": 100,
+   "distinct_content_frames": 100,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    524,
+    330
+   ],
+   "bytes": 1614784,
+   "sha256": "e183f09e68a2834f9dbc346c481eba76ac18c91c55ad6cab43e84e403837ea09",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "9d1b8967a8e9351188e4c1da28d41e66d69663bf56f855a6372d068f96021fc9",
+   "pre_optimization_bytes": 3338695,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/ball_control_preview.gif",
+   "label": "ball control",
+   "stored_frames": 100,
+   "distinct_frames": 75,
+   "distinct_content_frames": 26,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    788,
+    330
+   ],
+   "bytes": 1322568,
+   "sha256": "8bd52702b108457e409a0fc9ae221554c5da0ecdd22cc6872e996f91ac3ed2f6",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "36973ca735f2666603ea5d014bf1363203203bd21b5671c7b5b934b7a83561c0",
+   "pre_optimization_bytes": 4855482,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/passing_comparison.gif",
+   "label": "passing",
+   "stored_frames": 100,
+   "distinct_frames": 100,
+   "distinct_content_frames": 41,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    788,
+    330
+   ],
+   "bytes": 1497129,
+   "sha256": "d2613796ec0723de93a7a5a4eb8491518d6a3d1da6285e76f148d371f9736f9e",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "c27b12430e585873e30552346d6258f33fd031e45d1342173c2b250ff841a81d",
+   "pre_optimization_bytes": 4772815,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/shooting_comparison.gif",
+   "label": "shooting",
+   "stored_frames": 100,
+   "distinct_frames": 100,
+   "distinct_content_frames": 49,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    788,
+    330
+   ],
+   "bytes": 1619005,
+   "sha256": "5c75cffb17290350acdfbcfad3f76c8bd065f4399848af0b0107a9aa5881f712",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "ec0023cafb8e23efb93668426f9774282804962577acf722d36ef9dac5af0377",
+   "pre_optimization_bytes": 4820357,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/tackle_preview.gif",
+   "label": "defending",
+   "stored_frames": 100,
+   "distinct_frames": 100,
+   "distinct_content_frames": 51,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    932,
+    300
+   ],
+   "bytes": 1666664,
+   "sha256": "dd3cc7682bd2ad32b8969dfcc5215bacbbbb5ff53d11714f3d1e6c96d965e338",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "9ed4bc6e33d49fe395ae33896825b25405535f4b8f1d08b83f9eb820a859c531",
+   "pre_optimization_bytes": 4712982,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/aerial_preview.gif",
+   "label": "aerial",
+   "stored_frames": 100,
+   "distinct_frames": 100,
+   "distinct_content_frames": 37,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    788,
+    330
+   ],
+   "bytes": 1440239,
+   "sha256": "43b92049d6bc212e94b145dda9bd0d8ada81cd4db26a7d9227b9aed5a171bf2e",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "6142010ab030633a7bd019483c67da44b1cc82b008aca430b8ee79dc1178b7df",
+   "pre_optimization_bytes": 4890295,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/celebration_preview.gif",
+   "label": "reactions",
+   "stored_frames": 100,
+   "distinct_frames": 100,
+   "distinct_content_frames": 81,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    788,
+    330
+   ],
+   "bytes": 1865523,
+   "sha256": "acdde7013e96f464b7072c9d8458925f8a84c5baedf9355f42a31be8b39b9459",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "8462cec2e907d868fb48c14d0b0a13a786bfabff8fcd116329d0726612e06c87",
+   "pre_optimization_bytes": 4874027,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/goalkeeper_preview.gif",
+   "label": "goalkeeper",
+   "stored_frames": 100,
+   "distinct_frames": 100,
+   "distinct_content_frames": 98,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    908,
+    300
+   ],
+   "bytes": 1520610,
+   "sha256": "d28d89beadd046aa57405464c02f27b3d98c9c578b3a4f4a8e4e4cf137900fe6",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "4c5a672f284ccc1a248d85da08a72021123f707b9d66672bf141551f419ff7f5",
+   "pre_optimization_bytes": 3486519,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/locomotion_moving_preview.gif",
+   "label": "world-space moving preview (virtual speed = stride / stance time, authoring metadata)",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_content_frames": 75,
+   "frame_duration_ms": [
+    40
+   ],
+   "total_seconds": 3.0,
+   "size": [
+    640,
+    1120
+   ],
+   "bytes": 2101829,
+   "sha256": "b4728ed6ed404c5cdf0b0bc9cefeaa1239ac925d7147e673a4295459d6a2bbe6",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "0fe7580836666bb0c6bb6a117b83386fe76d8199be3229832c4c61272b974718",
+   "pre_optimization_bytes": 3964315,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/foot_lock_before_after.gif",
+   "label": "foot lock before / after (same keys, same contract)",
+   "stored_frames": 36,
+   "distinct_frames": 36,
+   "distinct_content_frames": 36,
+   "frame_duration_ms": [
+    40
+   ],
+   "total_seconds": 1.44,
+   "size": [
+    604,
+    380
+   ],
+   "bytes": 702932,
+   "sha256": "a0b8903bf7e87c83485b8039be143ab9e26d403367ff07606ef313e445530e95",
+   "readable": true,
+   "status": "BELOW_48_FRAMES_SHORT_CLIP",
+   "note": "once-clip 1.4 s at real time 25 fps",
+   "pre_optimization_sha256": "b25ff19bdd55aa93df9944c2ccc6eb2ab043ae03c378559a7ee8da9a3c5dae3b",
+   "pre_optimization_bytes": 1570042,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/ground_blend_before_after.gif",
+   "label": "runtime crossfade run -> normal_shot -> idle (0.3 s blends): linear vs ground-aware",
+   "stored_frames": 60,
+   "distinct_frames": 60,
+   "distinct_content_frames": 60,
+   "frame_duration_ms": [
+    30
+   ],
+   "total_seconds": 1.8,
+   "size": [
+    604,
+    380
+   ],
+   "bytes": 1173194,
+   "sha256": "10ffb3f75782e532e94589c6ac129da5236d269651ca9003e62c7c92afba0fd5",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "40053ca14eb92488a27230498d6222ab0925beeb1e01d293ff995fab4e831aeb",
+   "pre_optimization_bytes": 2477639,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/football_showcase_preview.gif",
+   "label": "Football Animation Showcase (real scene, comparison mode walk/run/sprint)",
+   "stored_frames": 72,
+   "distinct_frames": 72,
+   "distinct_content_frames": 72,
+   "frame_duration_ms": [
+    40
+   ],
+   "total_seconds": 2.88,
+   "size": [
+    960,
+    600
+   ],
+   "bytes": 1555972,
+   "sha256": "20d1ff49d70f21f92b4ae016dc005aa58b8a93da9bbbaa50de28973d10a7b683",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "518329f7af3cea149e61febcd61ce369e9ccc41e97d4997131d950520fe973d6",
+   "pre_optimization_bytes": 2943124,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  },
+  {
+   "file": "review/module08/gifs/multi_character_preview.gif",
+   "label": "22-player demo (real scene, demo controller, depth sorter)",
+   "stored_frames": 72,
+   "distinct_frames": 72,
+   "distinct_content_frames": 72,
+   "frame_duration_ms": [
+    80
+   ],
+   "total_seconds": 5.76,
+   "size": [
+    960,
+    600
+   ],
+   "bytes": 1650201,
+   "sha256": "25e0950ae25354a128de65b801e2f3ea6b66f162a94323ad6397e7c016a3c7e9",
+   "readable": true,
+   "status": "PASS",
+   "note": "",
+   "pre_optimization_sha256": "6e363ae6556489410f1dfcdbd896d43c8c971bebb6030b0285f6dec4d70728f7",
+   "pre_optimization_bytes": 2694054,
+   "post_processing": "gifsicle -O3 --lossy=40 (palette noise only; frames / timing unchanged, re-measured)"
+  }
+ ],
+ "count": 45,
+ "rule": ">= 48 stored frames and >= 24 distinct CONTENT frames (Godot source frames before labels); short once-clips are rendered at real time and reported, never slowed or duplicated",
+ "all_pass": true,
+ "post_processing": "every GIF was optimised with gifsicle -O3 --lossy=40 after its source frames were validated; stored frames / durations re-measured on the optimised file; pre-optimisation hashes kept"
+}

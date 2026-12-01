@@ -1,0 +1,322 @@
+{
+ "python": {
+  "seed": 808,
+  "method": "64 continuous-uniform random times per clip (random.Random(808)); the solver works on a fixed 120/240 Hz grid + refinement points, so these samples were not used for authoring",
+  "clips": {
+   "idle": {
+    "max_penetration_px": 0.0,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "walk": {
+    "max_penetration_px": 0.017,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "run": {
+    "max_penetration_px": 0.129,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "sprint": {
+    "max_penetration_px": 0.041,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "run_start": {
+    "max_penetration_px": 0.085,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "run_stop": {
+    "max_penetration_px": 0.047,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "dribble_run": {
+    "max_penetration_px": 0.096,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "receive_ball": {
+    "max_penetration_px": 0.002,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "short_pass": {
+    "max_penetration_px": 0.053,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "long_pass": {
+    "max_penetration_px": 0.141,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "normal_shot": {
+    "max_penetration_px": 0.089,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "power_shot": {
+    "max_penetration_px": 0.383,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "standing_tackle": {
+    "max_penetration_px": 0.055,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "jump": {
+    "max_penetration_px": 0.164,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "landing": {
+    "max_penetration_px": 0.091,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "celebration": {
+    "max_penetration_px": 0.068,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "gk_ready": {
+    "max_penetration_px": 0.005,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "gk_catch": {
+    "max_penetration_px": 0.076,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "dribble_walk": {
+    "max_penetration_px": 1.47,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "trap_ball": {
+    "max_penetration_px": 0.333,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "turn_with_ball": {
+    "max_penetration_px": 0.09,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "through_pass": {
+    "max_penetration_px": 0.139,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "volley": {
+    "max_penetration_px": 0.047,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "sliding_tackle": {
+    "max_penetration_px": 0.2,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "block": {
+    "max_penetration_px": 0.074,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "interception": {
+    "max_penetration_px": 0.153,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "header": {
+    "max_penetration_px": 0.155,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "disappointed": {
+    "max_penetration_px": 0.005,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "hit_reaction": {
+    "max_penetration_px": 0.079,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   },
+   "gk_dive": {
+    "max_penetration_px": 0.028,
+    "limit_classes": {
+     "PRODUCTION": 64,
+     "STRESS": 0,
+     "INVALID": 0
+    },
+    "root_in_policy": true
+   }
+  },
+  "max_penetration_px": 1.47,
+  "invalid_samples": 0,
+  "stress_samples": 0
+ },
+ "godot_transitions": {
+  "cases": 48,
+  "dup_gameplay": 0,
+  "interrupt_cases": 9,
+  "max_pen_ground_aware": 0.5196533203125,
+  "max_pen_linear": 42.3873901367188,
+  "seed": 4242,
+  "worst": {
+   "from": "standing_tackle",
+   "pen": 0.5196533203125,
+   "phase": 0.907831728458405,
+   "speed": 0.899539232254028,
+   "then": "",
+   "to": "power_shot"
+  }
+ },
+ "tests": [
+  {
+   "detail": {
+    "cases": 48,
+    "dup_gameplay": 0,
+    "interrupt_cases": 9,
+    "max_pen_ground_aware": 0.5196533203125,
+    "max_pen_linear": 42.3873901367188,
+    "seed": 4242,
+    "worst": {
+     "from": "standing_tackle",
+     "pen": 0.5196533203125,
+     "phase": 0.907831728458405,
+     "speed": 0.899539232254028,
+     "then": "",
+     "to": "power_shot"
+    }
+   },
+   "id": "H01",
+   "name": "holdout transitions (seed 4242): 48 random pairs, random source phase, speed 0.8-1.25, 9 with a second switch mid-blend: ground-aware max 0.52 px (linear 42.39 px), duplicate gameplay events 0",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  }
+ ],
+ "rule": "holdout sets are seeded and never used for tuning; stress tests are separate (Module 07 E43, visual fixtures)"
+}

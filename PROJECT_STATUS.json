@@ -2,7 +2,7 @@
  "schema": "huyen_thoai_fc.project_status.v1",
  "repository": "https://github.com/Xoi248/HuyenThoaiFC",
  "current_module": "08",
- "current_module_status": "IN_PROGRESS",
+ "current_module_status": "IMPLEMENTED_AWAITING_REVIEW",
  "current_branch": "module/08",
  "module_06_2": {
   "status": "ACCEPTED_WITH_CONDITIONS",
@@ -41,14 +41,14 @@
   "test_result_recommendation": "READY_WITH_ACCEPTANCE_REQUIRED"
  },
  "module_08": {
-  "status": "IN_PROGRESS",
+  "status": "IMPLEMENTED_AWAITING_REVIEW",
   "branch": "module/08",
-  "implementation_commit": null,
+  "implementation_commit": "8471f8da74e67172c6aced7d6b18fc783cae9a4b",
   "handover_commit": null,
   "pr": null,
   "release": null,
-  "recommendation": null,
-  "library": null
+  "recommendation": "NEEDS_ANIMATION_REFINEMENT",
+  "library": "30 clips: 1 VALIDATED, 29 NEEDS_REVIEW, 0 REJECTED (gate); none APPROVED"
  },
  "latest_approved_commit": "850783e",
  "latest_approved_tag": "baseline-modules-01-06-accepted",
@@ -70,7 +70,7 @@
   "06.1": "FAILED_NEEDS_MODULE_06_2",
   "06.2": "ACCEPTED_WITH_CONDITIONS",
   "07": "ACCEPTED_WITH_CONDITIONS",
-  "08": "IN_PROGRESS",
+  "08": "IMPLEMENTED_AWAITING_REVIEW",
   "09": "NOT_STARTED"
  },
  "technical_debt_open": [
@@ -92,9 +92,11 @@
   "TD-25",
   "TD-26",
   "TD-27",
-  "TD-28",
-  "TD-29",
-  "TD-30"
+  "TD-30",
+  "TD-31",
+  "TD-32",
+  "TD-33",
+  "TD-34"
  ],
  "next_module": "09 (blocked until the owner accepts Module 08)",
  "github_blockers": [

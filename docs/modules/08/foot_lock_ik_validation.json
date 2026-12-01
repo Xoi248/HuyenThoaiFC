@@ -1,0 +1,682 @@
+{
+ "kick_regression": {
+  "contract": "far support foot PLANTED for the whole clip (not shortened), near planted at start and end; same authored keys",
+  "module07_kick_probe": {
+   "max_penetration_px": 0.638,
+   "worst": {
+    "px": 0.638,
+    "t": 0.42,
+    "side": "far",
+    "on_frame": false
+   },
+   "support_far": {
+    "ground_y": -10.0,
+    "max_penetration_px": 0.638,
+    "max_clearance_px": 33.489,
+    "declared_planted_intervals": 1,
+    "declared_planted_seconds": 1.4,
+    "planted_displacement_world_px": 3.176,
+    "foot_slide_world_px": 4.697,
+    "foot_slide_local_px": 4.697,
+    "foot_lock_error_px": 33.489,
+    "detected_states": {
+     "PLANTED": 133,
+     "TOE_CONTACT": 0,
+     "HEEL_CONTACT": 0,
+     "SWING": 30,
+     "AIRBORNE": 48
+    },
+    "state_changes": 6,
+    "max_transition_jump_px": 5.965
+   },
+   "m07_reported": {
+    "subframe_toe_penetration_px": 3.83,
+    "ik_lock_max_error_px": 32.39,
+    "ik_lock_clamped_frames": 9,
+    "method": "Module 07 bone points"
+   },
+   "support_saturation": {
+    "samples": 169,
+    "saturated": 33
+   }
+  },
+  "module08_kick_probe_v2": {
+   "max_penetration_px": 0.126,
+   "worst": {
+    "px": 0.126,
+    "t": 0.68,
+    "side": "far",
+    "on_frame": false
+   },
+   "support_far": {
+    "ground_y": -10.0,
+    "max_penetration_px": 0.126,
+    "max_clearance_px": 3.0,
+    "declared_planted_intervals": 1,
+    "declared_planted_seconds": 1.4,
+    "planted_displacement_world_px": 2.002,
+    "foot_slide_world_px": 0.753,
+    "foot_slide_local_px": 0.753,
+    "foot_lock_error_px": 3.0,
+    "detected_states": {
+     "PLANTED": 52,
+     "TOE_CONTACT": 63,
+     "HEEL_CONTACT": 96,
+     "SWING": 0,
+     "AIRBORNE": 0
+    },
+    "state_changes": 4,
+    "max_transition_jump_px": 2.271
+   },
+   "solver": {
+    "lock_fps": 120,
+    "ramp_s": 0.04,
+    "virtual_speed_px_s": 0.0,
+    "samples": 169,
+    "locked_samples": 253,
+    "status": {
+     "ROLL_TOE": 120,
+     "OK": 68,
+     "ROLL_HEEL": 87
+    },
+    "max_residual_px": {
+     "near": 0.4903,
+     "far": 0.4998
+    },
+    "root_comp_px": [
+     3.0,
+     5.962
+    ],
+    "root_comp_samples": 75,
+    "swing_lift_samples": 32,
+    "root_raise_samples": 0,
+    "refined_samples": 70
+   },
+   "validation": "VALIDATED",
+   "validation_warnings": [],
+   "support_saturation": {
+    "samples": 169,
+    "saturated": 70
+   }
+  },
+  "targets": {
+   "penetration_px": 2.0,
+   "planted_error_px": 5.0
+  },
+  "result": {
+   "penetration_ok": true,
+   "planted_error_ok": true,
+   "world_slide_px": 0.753,
+   "limit_reached_samples": 0,
+   "unreachable_samples": 0,
+   "root_compensation_px": [
+    3.0,
+    5.962
+   ]
+  }
+ },
+ "tests": [
+  {
+   "id": "F09",
+   "name": "foot-lock IK (kick, support foot planted the whole clip): penetration 0.638 -> 0.126 px, support lock error 33.489 -> 3.0 px, world slide 4.697 -> 0.753 px, limit samples 0",
+   "status": "PASS",
+   "detail": {
+    "penetration_ok": true,
+    "planted_error_ok": true,
+    "world_slide_px": 0.753,
+    "limit_reached_samples": 0,
+    "unreachable_samples": 0,
+    "root_compensation_px": [
+     3.0,
+     5.962
+    ]
+   },
+   "suite": "python"
+  },
+  {
+   "id": "F10",
+   "name": "unreachable foot target (900 px away): status UNREACHABLE, residual 704.5 px reported, bone length error 2.84e-14 px, joints inside production range",
+   "status": "PASS",
+   "detail": null,
+   "suite": "python"
+  },
+  {
+   "id": "F11",
+   "name": "contact acquisition: ankle path continuous around every PLANTED start (no step change > max(3 px, 2.5 x local median) per 1/240 s)",
+   "status": "FAIL",
+   "detail": [
+    [
+     126.027,
+     "run",
+     0.525
+    ],
+    [
+     118.403,
+     "dribble_walk",
+     0.75
+    ],
+    [
+     115.228,
+     "run",
+     0.175
+    ],
+    [
+     104.751,
+     "sprint",
+     0.13
+    ],
+    [
+     77.447,
+     "sprint",
+     0.39
+    ]
+   ],
+   "suite": "python"
+  },
+  {
+   "id": "F12",
+   "name": "contact release: same continuity test around every PLANTED end",
+   "status": "FAIL",
+   "detail": [
+    [
+     99.144,
+     "gk_dive",
+     0.12
+    ],
+    [
+     89.888,
+     "sliding_tackle",
+     0.18
+    ],
+    [
+     66.111,
+     "run",
+     0.7
+    ],
+    [
+     64.267,
+     "dribble_run",
+     0.081
+    ],
+    [
+     64.041,
+     "run",
+     0.049
+    ]
+   ],
+   "suite": "python"
+  }
+ ],
+ "solver_per_clip": {
+  "idle": {
+   "status": {
+    "OK": 964
+   },
+   "max_residual_px": {
+    "near": 0.0304,
+    "far": 0.0
+   },
+   "root_comp_px": [
+    0.0,
+    0.0
+   ],
+   "refined_samples": 0
+  },
+  "walk": {
+   "status": {
+    "ROLL_TOE": 175,
+    "OK": 324,
+    "ROLL_HEEL": 86
+   },
+   "max_residual_px": {
+    "near": 0.4988,
+    "far": 0.497
+   },
+   "root_comp_px": [
+    0.0,
+    22.927
+   ],
+   "refined_samples": 3
+  },
+  "run": {
+   "status": {
+    "ROLL_HEEL": 11,
+    "OK": 21,
+    "ROLL_TOE": 81,
+    "UNREACHABLE": 21
+   },
+   "max_residual_px": {
+    "near": 5.6629,
+    "far": 4.6173
+   },
+   "root_comp_px": [
+    0.0,
+    32.0
+   ],
+   "refined_samples": 74
+  },
+  "sprint": {
+   "status": {
+    "ROLL_HEEL": 11,
+    "OK": 9,
+    "ROLL_TOE": 80,
+    "UNREACHABLE": 15
+   },
+   "max_residual_px": {
+    "near": 4.3404,
+    "far": 4.6759
+   },
+   "root_comp_px": [
+    0.0,
+    43.0
+   ],
+   "refined_samples": 51
+  },
+  "run_start": {
+   "status": {
+    "OK": 57,
+    "ROLL_HEEL": 3,
+    "ROLL_TOE": 16
+   },
+   "max_residual_px": {
+    "near": 0.4974,
+    "far": 0.1413
+   },
+   "root_comp_px": [
+    0.0,
+    3.674
+   ],
+   "refined_samples": 12
+  },
+  "run_stop": {
+   "status": {
+    "ROLL_TOE": 41,
+    "OK": 89
+   },
+   "max_residual_px": {
+    "near": 0.4839,
+    "far": 0.4997
+   },
+   "root_comp_px": [
+    0.0,
+    0.0
+   ],
+   "refined_samples": 25
+  },
+  "dribble_run": {
+   "status": {
+    "ROLL_TOE": 188,
+    "UNREACHABLE": 56,
+    "OK": 41,
+    "ROLL_HEEL": 2
+   },
+   "max_residual_px": {
+    "near": 5.4619,
+    "far": 4.3363
+   },
+   "root_comp_px": [
+    0.0,
+    36.0
+   ],
+   "refined_samples": 31
+  },
+  "receive_ball": {
+   "status": {
+    "OK": 61,
+    "ROLL_TOE": 21
+   },
+   "max_residual_px": {
+    "near": 0.4985,
+    "far": 0.0
+   },
+   "root_comp_px": [
+    0.0,
+    0.0
+   ],
+   "refined_samples": 0
+  },
+  "short_pass": {
+   "status": {
+    "ROLL_TOE": 17,
+    "OK": 71
+   },
+   "max_residual_px": {
+    "near": 0.4974,
+    "far": 0.4838
+   },
+   "root_comp_px": [
+    0.0,
+    0.0
+   ],
+   "refined_samples": 25
+  },
+  "long_pass": {
+   "status": {
+    "ROLL_TOE": 35,
+    "OK": 91
+   },
+   "max_residual_px": {
+    "near": 0.4962,
+    "far": 0.4986
+   },
+   "root_comp_px": [
+    0.0,
+    6.038
+   ],
+   "refined_samples": 24
+  },
+  "normal_shot": {
+   "status": {
+    "ROLL_TOE": 23,
+    "OK": 84
+   },
+   "max_residual_px": {
+    "near": 0.4967,
+    "far": 0.0245
+   },
+   "root_comp_px": [
+    0.0,
+    0.0
+   ],
+   "refined_samples": 15
+  },
+  "power_shot": {
+   "status": {
+    "ROLL_TOE": 93,
+    "OK": 78,
+    "ROLL_HEEL": 21
+   },
+   "max_residual_px": {
+    "near": 0.4998,
+    "far": 0.4996
+   },
+   "root_comp_px": [
+    1.0,
+    5.387
+   ],
+   "refined_samples": 91
+  },
+  "standing_tackle": {
+   "status": {
+    "OK": 77,
+    "ROLL_HEEL": 18
+   },
+   "max_residual_px": {
+    "near": 0.0,
+    "far": 0.0
+   },
+   "root_comp_px": [
+    0.0,
+    11.0
+   ],
+   "refined_samples": 0
+  },
+  "jump": {
+   "status": {
+    "ROLL_TOE": 16,
+    "ROLL_HEEL": 24,
+    "OK": 34
+   },
+   "max_residual_px": {
+    "near": 0.4994,
+    "far": 0.3834
+   },
+   "root_comp_px": [
+    0.0,
+    30.0
+   ],
+   "refined_samples": 7
+  },
+  "landing": {
+   "status": {
+    "ROLL_TOE": 17,
+    "ROLL_HEEL": 51,
+    "OK": 86
+   },
+   "max_residual_px": {
+    "near": 0.4955,
+    "far": 0.374
+   },
+   "root_comp_px": [
+    0.0,
+    43.0
+   ],
+   "refined_samples": 39
+  },
+  "celebration": {
+   "status": {
+    "ROLL_TOE": 577,
+    "ROLL_HEEL": 37,
+    "OK": 1066
+   },
+   "max_residual_px": {
+    "near": 0.4952,
+    "far": 0.4999
+   },
+   "root_comp_px": [
+    0.0,
+    20.0
+   ],
+   "refined_samples": 574
+  },
+  "gk_ready": {
+   "status": {
+    "ROLL_TOE": 338,
+    "ROLL_HEEL": 338
+   },
+   "max_residual_px": {
+    "near": 0.4996,
+    "far": 0.3929
+   },
+   "root_comp_px": [
+    0.0,
+    22.0
+   ],
+   "refined_samples": 0
+  },
+  "gk_catch": {
+   "status": {
+    "ROLL_TOE": 10,
+    "ROLL_HEEL": 60,
+    "OK": 120
+   },
+   "max_residual_px": {
+    "near": 0.4998,
+    "far": 0.4581
+   },
+   "root_comp_px": [
+    0.0,
+    18.0
+   ],
+   "refined_samples": 22
+  },
+  "dribble_walk": {
+   "status": {
+    "OK": 419,
+    "ROLL_TOE": 475,
+    "ROLL_HEEL": 18
+   },
+   "max_residual_px": {
+    "near": 0.4989,
+    "far": 0.4986
+   },
+   "root_comp_px": [
+    0.0,
+    23.293
+   ],
+   "refined_samples": 328
+  },
+  "trap_ball": {
+   "status": {
+    "OK": 112,
+    "ROLL_TOE": 105
+   },
+   "max_residual_px": {
+    "near": 0.4813,
+    "far": 0.4988
+   },
+   "root_comp_px": [
+    0.0,
+    0.0
+   ],
+   "refined_samples": 98
+  },
+  "turn_with_ball": {
+   "status": {
+    "OK": 38,
+    "ROLL_HEEL": 31,
+    "ROLL_TOE": 10
+   },
+   "max_residual_px": {
+    "near": 0.4998,
+    "far": 0.3657
+   },
+   "root_comp_px": [
+    2.0,
+    5.0
+   ],
+   "refined_samples": 0
+  },
+  "through_pass": {
+   "status": {
+    "ROLL_TOE": 42,
+    "OK": 49
+   },
+   "max_residual_px": {
+    "near": 0.5,
+    "far": 0.4976
+   },
+   "root_comp_px": [
+    0.0,
+    0.0
+   ],
+   "refined_samples": 25
+  },
+  "volley": {
+   "status": {
+    "ROLL_TOE": 147,
+    "OK": 84
+   },
+   "max_residual_px": {
+    "near": 0.4983,
+    "far": 0.4999
+   },
+   "root_comp_px": [
+    0.0,
+    5.497
+   ],
+   "refined_samples": 118
+  },
+  "sliding_tackle": {
+   "status": {
+    "LIMIT_REACHED": 15,
+    "UNREACHABLE": 21,
+    "ROLL_TOE": 43,
+    "OK": 18,
+    "ROLL_HEEL": 1
+   },
+   "max_residual_px": {
+    "near": 12.4392,
+    "far": 13.168
+   },
+   "root_comp_px": [
+    15.0,
+    27.0
+   ],
+   "refined_samples": 58
+  },
+  "block": {
+   "status": {
+    "OK": 93,
+    "ROLL_HEEL": 29
+   },
+   "max_residual_px": {
+    "near": 0.4664,
+    "far": 0.3147
+   },
+   "root_comp_px": [
+    1.0,
+    6.0
+   ],
+   "refined_samples": 0
+  },
+  "interception": {
+   "status": {
+    "OK": 69,
+    "ROLL_HEEL": 12,
+    "ROLL_TOE": 6
+   },
+   "max_residual_px": {
+    "near": 0.4987,
+    "far": 0.0
+   },
+   "root_comp_px": [
+    1.0,
+    3.973
+   ],
+   "refined_samples": 0
+  },
+  "header": {
+   "status": {
+    "ROLL_TOE": 28,
+    "ROLL_HEEL": 25,
+    "OK": 39
+   },
+   "max_residual_px": {
+    "near": 0.4967,
+    "far": 0.4946
+   },
+   "root_comp_px": [
+    0.0,
+    34.284
+   ],
+   "refined_samples": 14
+  },
+  "disappointed": {
+   "status": {
+    "ROLL_TOE": 14,
+    "OK": 324
+   },
+   "max_residual_px": {
+    "near": 0.494,
+    "far": 0.0
+   },
+   "root_comp_px": [
+    0.0,
+    0.0
+   ],
+   "refined_samples": 24
+  },
+  "hit_reaction": {
+   "status": {
+    "ROLL_HEEL": 13,
+    "OK": 93
+   },
+   "max_residual_px": {
+    "near": 0.4994,
+    "far": 0.0
+   },
+   "root_comp_px": [
+    0.0,
+    0.0
+   ],
+   "refined_samples": 4
+  },
+  "gk_dive": {
+   "status": {
+    "ROLL_TOE": 30,
+    "ROLL_HEEL": 22,
+    "OK": 10
+   },
+   "max_residual_px": {
+    "near": 0.497,
+    "far": 0.2743
+   },
+   "root_comp_px": [
+    0.0,
+    37.0
+   ],
+   "refined_samples": 11
+  }
+ }
+}

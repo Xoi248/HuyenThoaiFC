@@ -1,0 +1,437 @@
+{
+ "tests": [
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 7.47734832763672,
+    "max_step_px": 4.08493041992188,
+    "off": 7.47734832763672,
+    "on": 4.57763671875e-05,
+    "profile": "idle_to_locomotion",
+    "root_drift_px": 0.0
+   },
+   "id": "F14",
+   "name": "transition idle -> walk (idle_to_locomotion): ground-aware max penetration 0.00 px (linear crossfade 7.48 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 7.5 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 26.0899505615234,
+    "max_step_px": 66.8996276855469,
+    "off": 26.0899505615234,
+    "on": 0.119415283203125,
+    "profile": "locomotion_to_locomotion",
+    "root_drift_px": 0.0
+   },
+   "id": "F15",
+   "name": "transition walk -> run (locomotion_to_locomotion): ground-aware max penetration 0.12 px (linear crossfade 26.09 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 26.1 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 19.7339172363281,
+    "max_step_px": 98.8185272216797,
+    "off": 19.7339172363281,
+    "on": 0.031463623046875,
+    "profile": "locomotion_to_locomotion",
+    "root_drift_px": 0.0
+   },
+   "id": "F16",
+   "name": "transition run -> sprint (locomotion_to_locomotion): ground-aware max penetration 0.03 px (linear crossfade 19.73 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 19.7 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 23.4253082275391,
+    "max_step_px": 64.064208984375,
+    "off": 23.4253082275391,
+    "on": 0.123390197753906,
+    "profile": "locomotion_to_locomotion",
+    "root_drift_px": 0.0
+   },
+   "id": "F17",
+   "name": "transition sprint -> run (locomotion_to_locomotion): ground-aware max penetration 0.12 px (linear crossfade 23.43 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 23.4 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 41.1886291503906,
+    "max_step_px": 47.5979919433594,
+    "off": 41.1886291503906,
+    "on": 3.0517578125e-05,
+    "profile": "locomotion_to_idle",
+    "root_drift_px": 0.0
+   },
+   "id": "F14b",
+   "name": "transition run -> idle (locomotion_to_idle): ground-aware max penetration 0.00 px (linear crossfade 41.19 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 41.2 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 15.5622863769531,
+    "max_step_px": 57.980842590332,
+    "off": 15.5622863769531,
+    "on": 0.0773773193359375,
+    "profile": "locomotion_to_locomotion",
+    "root_drift_px": 0.0
+   },
+   "id": "F15b",
+   "name": "transition run -> dribble_run (locomotion_to_locomotion): ground-aware max penetration 0.08 px (linear crossfade 15.56 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 15.6 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 25.444580078125,
+    "max_step_px": 68.4365692138672,
+    "off": 25.444580078125,
+    "on": 3.0517578125e-05,
+    "profile": "to_action",
+    "root_drift_px": 0.0
+   },
+   "id": "F18",
+   "name": "transition run -> short_pass (to_action): ground-aware max penetration 0.00 px (linear crossfade 25.44 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 25.4 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 35.5178375244141,
+    "max_step_px": 64.8434906005859,
+    "off": 35.5178375244141,
+    "on": 4.57763671875e-05,
+    "profile": "to_action",
+    "root_drift_px": 0.0
+   },
+   "id": "F19",
+   "name": "transition run -> normal_shot (to_action): ground-aware max penetration 0.00 px (linear crossfade 35.52 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 35.5 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 2.65536499023438,
+    "max_step_px": 6.52068328857422,
+    "off": 2.65536499023438,
+    "on": 3.0517578125e-05,
+    "profile": "action_to_base",
+    "root_drift_px": 0.0
+   },
+   "id": "F19b",
+   "name": "transition normal_shot -> idle (action_to_base): ground-aware max penetration 0.00 px (linear crossfade 2.66 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 2.7 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 3.17860412597656,
+    "max_step_px": 16.435791015625,
+    "off": 3.17860412597656,
+    "on": 1.52587890625e-05,
+    "profile": "aerial_to_landing",
+    "root_drift_px": 0.0
+   },
+   "id": "F20",
+   "name": "transition jump -> landing (aerial_to_landing): ground-aware max penetration 0.00 px (linear crossfade 3.18 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 3.2 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 3.43473815917969,
+    "max_step_px": 4.26920318603516,
+    "off": 3.43473815917969,
+    "on": 4.57763671875e-05,
+    "profile": "action_to_base",
+    "root_drift_px": 0.0
+   },
+   "id": "F20b",
+   "name": "transition standing_tackle -> idle (action_to_base): ground-aware max penetration 0.00 px (linear crossfade 3.43 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 3.4 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 35.5671081542969,
+    "max_step_px": 18.5373229980469,
+    "off": 35.5671081542969,
+    "on": 3.0517578125e-05,
+    "profile": "action_to_base",
+    "root_drift_px": 0.0
+   },
+   "id": "F20c",
+   "name": "transition sliding_tackle -> idle (action_to_base): ground-aware max penetration 0.00 px (linear crossfade 35.57 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 35.6 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 0.750244140625,
+    "max_step_px": 2.99991607666016,
+    "off": 0.208267211914062,
+    "on": 3.0517578125e-05,
+    "profile": "goalkeeper_save",
+    "root_drift_px": 0.0
+   },
+   "id": "F20d",
+   "name": "transition gk_ready -> gk_catch (goalkeeper_save): ground-aware max penetration 0.00 px (linear crossfade 0.21 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 0.8 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 1.08173370361328,
+    "max_step_px": 3.68998718261719,
+    "off": 0.0390472412109375,
+    "on": 3.0517578125e-05,
+    "profile": "goalkeeper_save",
+    "root_drift_px": 0.0
+   },
+   "id": "F20e",
+   "name": "transition gk_ready -> gk_dive (goalkeeper_save): ground-aware max penetration 0.00 px (linear crossfade 0.04 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 1.1 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "ground_aware": 0.0,
+    "linear_m07": 9.133
+   },
+   "id": "F13",
+   "name": "ground-aware compensation on the Module 07 blend scenario (idle->run->kick probes, 0.3 s): linear 9.13 px -> ground-aware 0.00 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "events": [
+     "foot_release_far",
+     "foot_release_near",
+     "foot_contact_far",
+     "animation_peak",
+     "ball_contact",
+     "foot_contact_near",
+     "recovery_start"
+    ],
+    "policies": {
+     "acceleration": {
+      "allowed": false,
+      "phase": "acceleration",
+      "reason": "after_contact"
+     },
+     "anticipation": {
+      "allowed": false,
+      "phase": "anticipation",
+      "reason": "on_force"
+     },
+     "backswing": {
+      "allowed": false,
+      "phase": "backswing",
+      "reason": "after_contact"
+     },
+     "contact": {
+      "allowed": false,
+      "phase": "contact",
+      "reason": "after_contact"
+     },
+     "follow_through": {
+      "allowed": true,
+      "phase": "follow_through",
+      "reason": "interruptible"
+     },
+     "plant": {
+      "allowed": false,
+      "phase": "plant",
+      "reason": "on_force"
+     },
+     "recovery": {
+      "allowed": true,
+      "phase": "recovery",
+      "reason": "interruptible"
+     }
+    },
+    "refused": {
+     "error": "interrupt refused by clip policy (pass force=true when the match simulation requires it)",
+     "phase": "anticipation"
+    }
+   },
+   "id": "F21",
+   "name": "interrupt + event ownership: phase policies [\"anticipation\", \"plant\", \"backswing\", \"acceleration\", \"contact\", \"follow_through\", \"recovery\"]; non-forced interrupt during anticipation/contact refused=true; during the run->short_pass blend only target events fire (leaked 0); fast_forward_to(recovery)=true",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "cases": 48,
+    "dup_gameplay": 0,
+    "interrupt_cases": 9,
+    "max_pen_ground_aware": 0.5196533203125,
+    "max_pen_linear": 42.3873901367188,
+    "seed": 4242,
+    "worst": {
+     "from": "standing_tackle",
+     "pen": 0.5196533203125,
+     "phase": 0.907831728458405,
+     "speed": 0.899539232254028,
+     "then": "",
+     "to": "power_shot"
+    }
+   },
+   "id": "H01",
+   "name": "holdout transitions (seed 4242): 48 random pairs, random source phase, speed 0.8-1.25, 9 with a second switch mid-blend: ground-aware max 0.52 px (linear 42.39 px), duplicate gameplay events 0",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  }
+ ],
+ "matrix": {
+  "gk_ready->gk_catch": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 0.750244140625,
+   "max_step_px": 2.99991607666016,
+   "off": 0.208267211914062,
+   "on": 3.0517578125e-05,
+   "profile": "goalkeeper_save",
+   "root_drift_px": 0.0
+  },
+  "gk_ready->gk_dive": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 1.08173370361328,
+   "max_step_px": 3.68998718261719,
+   "off": 0.0390472412109375,
+   "on": 3.0517578125e-05,
+   "profile": "goalkeeper_save",
+   "root_drift_px": 0.0
+  },
+  "idle->walk": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 7.47734832763672,
+   "max_step_px": 4.08493041992188,
+   "off": 7.47734832763672,
+   "on": 4.57763671875e-05,
+   "profile": "idle_to_locomotion",
+   "root_drift_px": 0.0
+  },
+  "jump->landing": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 3.17860412597656,
+   "max_step_px": 16.435791015625,
+   "off": 3.17860412597656,
+   "on": 1.52587890625e-05,
+   "profile": "aerial_to_landing",
+   "root_drift_px": 0.0
+  },
+  "normal_shot->idle": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 2.65536499023438,
+   "max_step_px": 6.52068328857422,
+   "off": 2.65536499023438,
+   "on": 3.0517578125e-05,
+   "profile": "action_to_base",
+   "root_drift_px": 0.0
+  },
+  "run->dribble_run": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 15.5622863769531,
+   "max_step_px": 57.980842590332,
+   "off": 15.5622863769531,
+   "on": 0.0773773193359375,
+   "profile": "locomotion_to_locomotion",
+   "root_drift_px": 0.0
+  },
+  "run->idle": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 41.1886291503906,
+   "max_step_px": 47.5979919433594,
+   "off": 41.1886291503906,
+   "on": 3.0517578125e-05,
+   "profile": "locomotion_to_idle",
+   "root_drift_px": 0.0
+  },
+  "run->normal_shot": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 35.5178375244141,
+   "max_step_px": 64.8434906005859,
+   "off": 35.5178375244141,
+   "on": 4.57763671875e-05,
+   "profile": "to_action",
+   "root_drift_px": 0.0
+  },
+  "run->short_pass": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 25.444580078125,
+   "max_step_px": 68.4365692138672,
+   "off": 25.444580078125,
+   "on": 3.0517578125e-05,
+   "profile": "to_action",
+   "root_drift_px": 0.0
+  },
+  "run->sprint": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 19.7339172363281,
+   "max_step_px": 98.8185272216797,
+   "off": 19.7339172363281,
+   "on": 0.031463623046875,
+   "profile": "locomotion_to_locomotion",
+   "root_drift_px": 0.0
+  },
+  "sliding_tackle->idle": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 35.5671081542969,
+   "max_step_px": 18.5373229980469,
+   "off": 35.5671081542969,
+   "on": 3.0517578125e-05,
+   "profile": "action_to_base",
+   "root_drift_px": 0.0
+  },
+  "sprint->run": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 23.4253082275391,
+   "max_step_px": 64.064208984375,
+   "off": 23.4253082275391,
+   "on": 0.123390197753906,
+   "profile": "locomotion_to_locomotion",
+   "root_drift_px": 0.0
+  },
+  "standing_tackle->idle": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 3.43473815917969,
+   "max_step_px": 4.26920318603516,
+   "off": 3.43473815917969,
+   "on": 4.57763671875e-05,
+   "profile": "action_to_base",
+   "root_drift_px": 0.0
+  },
+  "walk->run": {
+   "dup_gameplay_events": 0,
+   "max_correction_px": 26.0899505615234,
+   "max_step_px": 66.8996276855469,
+   "off": 26.0899505615234,
+   "on": 0.119415283203125,
+   "profile": "locomotion_to_locomotion",
+   "root_drift_px": 0.0
+  }
+ },
+ "module07_blend_baseline": {
+  "ground_aware": 0.0,
+  "linear_m07": 9.133
+ },
+ "profiles": "assets/animations/registry/animation_transition_profiles.json"
+}
