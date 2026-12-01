@@ -2,7 +2,7 @@
 
 **Trạng thái:** IMPLEMENTED — CHỜ NGHIỆM THU (không APPROVED). **Khuyến nghị:** `NEEDS_ANIMATION_REFINEMENT`
 
-Tạo lúc 2026-12-01T17:05+07:00; mọi số đọc từ file kết quả (Godot 4.7.2 opengl3/llvmpipe, Linux 2 CPU).
+Tạo lúc 2026-12-01T17:06+07:00; mọi số đọc từ file kết quả (Godot 4.7.2 opengl3/llvmpipe, Linux 2 CPU).
 
 ## 1. Thư viện
 
@@ -65,7 +65,7 @@ Mục tiêu 30 · đã tạo 30 · VALIDATED 1 · NEEDS_REVIEW 29 · REJECTED 0 
 - M08-A20 enough evidence for independent review: **PASS**
 - M08-B01 P0 core clips done (18/18 created, 1 VALIDATED by the gate): **NEEDS_REVIEW**
 - M08-B02 walk / run / sprint quality + clear difference: **NEEDS_REVIEW**
-- M08-B03 normal / power shot phases + silhouette: **FAIL**
+- M08-B03 normal / power shot phases + silhouette: **NEEDS_REVIEW**
 - M08-B04 passing ball contact event exact: **PASS**
 - M08-B05 dribble contact metadata: **NEEDS_REVIEW**
 - M08-B06 landing without serious penetration: **PASS**

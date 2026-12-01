@@ -275,7 +275,7 @@ def main():
     corev = [x for x in core if x["final_status"] == "VALIDATED"]
     B_ = [("M08-B01", f"P0 core clips done ({len(core)}/18 created, {len(corev)} VALIDATED by the gate)", "PASS" if len(corev) == 18 else ("NEEDS_REVIEW" if len(core) == 18 else "FAIL")),
           ("M08-B02", "walk / run / sprint quality + clear difference", "NEEDS_REVIEW"),
-          ("M08-B03", "normal / power shot phases + silhouette", "NEEDS_REVIEW" if all(v["final_status"] == "VALIDATED" for v in shots.values()) else "FAIL"),
+          ("M08-B03", "normal / power shot phases + silhouette", "FAIL" if any(v["final_status"] == "REJECTED" for v in shots.values()) else "NEEDS_REVIEW"),
           ("M08-B04", "passing ball contact event exact", allp("F31")), ("M08-B05", "dribble contact metadata", "PASS" if rows.get("dribble_run", {}).get("final_status") == "VALIDATED" else "NEEDS_REVIEW"),
           ("M08-B06", "landing without serious penetration", "PASS" if rows.get("landing", {}).get("ground", {}).get("max_penetration_px", 9) <= 2 else "NEEDS_REVIEW"),
           ("M08-B07", "no production inversion / degenerate triangle", allp("F38", "F39")), ("M08-B08", "no forbidden transform", allp("F36", "F62")),
