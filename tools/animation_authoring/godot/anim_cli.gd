@@ -162,24 +162,19 @@ func _ground_setup(rig: AnimRig) -> Dictionary:
 		for b: String in g["contact_points"][side]:
 			low = maxf(low, maxf((rest[b]["start"] as Vector2).y, (rest[b]["end"] as Vector2).y))
 		sides[side] = {"bones": g["contact_points"][side], "rest_low": low}
-	return {"sides": sides, "contact_tolerance_px": float(g["contact_tolerance_px"]), "penetration_tolerance_px": float(g["penetration_tolerance_px"])}
+	return {"sides": sides, "contact_tolerance_px": FootContacts.get_default().contact_tol, "penetration_tolerance_px": FootContacts.get_default().penetration_tol,
+		"method": "foot_contact_definition.json (boot outline)"}
 
 
 func _ground_sample(ch: MeshCharacter, ground: Dictionary) -> Dictionary:
+	## Module 08: outline-based contact (accepted boot textures, foot_contact_definition.json) instead of the Module 07 bone points
 	var out := {}
-	var rig := AnimRig.get_default()
-	for side: String in (ground["sides"] as Dictionary).keys():
-		var low := Vector2(0, -1e9)
-		for b: String in ground["sides"][side]["bones"]:
-			var t := ch.get_registry().character_transform(b)
-			for p: Vector2 in [t.origin, t * (rig.end_local[b] as Vector2)]:
-				if p.y > low.y:
-					low = p
-		var rl := float(ground["sides"][side]["rest_low"])
-		# slide is measured at the ankle (foot bone start): the lowest point can jump between heel and toe
-		var ankle := ch.get_registry().character_transform(String(ground["sides"][side]["bones"][0])).origin
-		out[side] = {"x": snappedf(ankle.x, 0.001), "y": snappedf(low.y, 0.001), "contact": low.y >= rl - float(ground["contact_tolerance_px"]),
-			"penetration_px": snappedf(maxf(0.0, low.y - rl), 0.001), "lift_px": snappedf(maxf(0.0, rl - low.y), 0.001)}
+	var smp := FootContacts.get_default().sample(ch)
+	for side: String in FootContacts.SIDES:
+		var ankle := ch.get_registry().character_transform(String(FootContacts.get_default().sides[side]["bone"])).origin
+		out[side] = {"x": snappedf(ankle.x, 0.001), "y": snappedf(float(smp[side]["lowest_y"]), 0.001), "contact": String(smp[side]["state"]) in ["PLANTED", "TOE_CONTACT", "HEEL_CONTACT"],
+			"penetration_px": snappedf(float(smp[side]["penetration_px"]), 0.001), "lift_px": snappedf(float(smp[side]["clearance_px"]), 0.001),
+			"state": smp[side]["state"]}
 	return out
 
 

@@ -1,0 +1,109 @@
+{
+ "schema": "huyen_thoai_fc.ball_contact_definition",
+ "schema_version": 1,
+ "rig_family_id": "base_body_v2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "ball_preview_radius_px": 40.0,
+ "ball_note": "preview proxy only (debug); never rendered into the character, never gameplay physics",
+ "sockets": {
+  "instep_near": {
+   "bone": "foot_near",
+   "local": [
+    89.7504,
+    0.0
+   ],
+   "use": "pass / shot / volley contact (instep)"
+  },
+  "toe_near": {
+   "bone": "foot_near",
+   "local": [
+    128.0511,
+    -35.6935
+   ],
+   "use": "toe poke / tackle contact"
+  },
+  "sole_near": {
+   "bone": "foot_near",
+   "local": [
+    104.1504,
+    54.2218
+   ],
+   "use": "trap under the sole"
+  },
+  "instep_far": {
+   "bone": "foot_far",
+   "local": [
+    107.4635,
+    -0.0
+   ],
+   "use": "pass / shot / volley contact (instep)"
+  },
+  "toe_far": {
+   "bone": "foot_far",
+   "local": [
+    161.7843,
+    -26.5944
+   ],
+   "use": "toe poke / tackle contact"
+  },
+  "sole_far": {
+   "bone": "foot_far",
+   "local": [
+    119.2505,
+    45.0915
+   ],
+   "use": "trap under the sole"
+  },
+  "forehead": {
+   "bone": "head",
+   "local": [
+    294.3415,
+    118.5894
+   ],
+   "use": "header contact (front of the head sprite)"
+  },
+  "hand_near": {
+   "bone": "hand_near",
+   "local": [
+    84.314,
+    -0.0
+   ],
+   "use": "goalkeeper catch / save"
+  },
+  "hand_far": {
+   "bone": "hand_far",
+   "local": [
+    77.0191,
+    0.0
+   ],
+   "use": "goalkeeper catch / save"
+  },
+  "chest": {
+   "bone": "chest",
+   "local": [
+    99.6289,
+    -0.0
+   ],
+   "use": "chest control"
+  }
+ },
+ "contact_types": [
+  "pass",
+  "long_pass",
+  "through_pass",
+  "shot",
+  "power_shot",
+  "volley",
+  "receive",
+  "trap",
+  "dribble_touch",
+  "turn_touch",
+  "tackle",
+  "block",
+  "interception",
+  "header",
+  "catch",
+  "save"
+ ],
+ "event_contract": "ball_contact is the ONLY gameplay-equivalent ball event of a clip; ball_pass / ball_shot / ball_receive / ball_trap are presentation aliases carried in ball_contact.payload.contact_type, never emitted as separate events"
+}
