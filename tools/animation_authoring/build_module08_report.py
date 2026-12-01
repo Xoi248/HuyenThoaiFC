@@ -248,6 +248,8 @@ def main():
             td.append(t)
             changes.append({"id": t["id"], "from": None, "to": t["status"], "note": t["issue"]})
     tdp.write_text(json.dumps(td, indent=1, ensure_ascii=False) + "\n")
+    changes = [{"id": t["id"], "to": h["status"], "note": h["note"], "status_before_module08": next((hh["status"] for hh in reversed(t["history"][:i]) if hh.get("module") != "08"), None)}
+               for t in td for i, h in enumerate(t.get("history", [])) if h.get("module") == "08"]
     wr("technical_debt_update.json", {"rule": "no TD closed because a module moved on; RESOLVED_PENDING_ACCEPTANCE needs the owner", "changes": changes,
                                       "open_after": [t["id"] for t in td if t["status"] not in ("RESOLVED", "CLOSED")]})
     # ---- acceptance criteria
@@ -329,7 +331,7 @@ def main():
            "validation_reports": sorted(str(p.relative_to(ROOT)) for p in OUT.glob("*.json") if p.name not in ("review_manifest.json",)),
            "regression_reports": ["review/module08/regression_report.json"], "performance_reports": ["review/module08/benchmark.json"],
            "visual_evidence": sorted(str(p.relative_to(ROOT)) for p in list((OUT / "images").glob("*.png")) + list((OUT / "gifs").glob("*.gif"))),
-           "known_limitations": [c["note"] for c in changes] , "technical_debt": "review/module08/technical_debt_update.json",
+           "known_limitations": [f"{c['id']}: {c['note']}" for c in changes], "technical_debt": "review/module08/technical_debt_update.json",
            "reproduction": {"all": "./run_module08_verification.sh --all", "one": "./run_module08_verification.sh --generate-one <id>",
                             "godot": "Godot 4.7.2, --rendering-driver opengl3 (xvfb on Linux)", "python": "3.x + numpy pillow scipy"},
            "github_blockers": [x for x in (st.get("blockers") or "").split("|") if x]}
@@ -371,7 +373,7 @@ def main():
     P(f"- rig: {rig_i.get('status')} ({rig_i.get('files_checked')} file) · rest: {rest.get('status')} · Module 07 suites: {json.dumps(m7c)} · isolated 03.1–06.2: {(iso or {}).get('status', 'NOT_RUN')}")
     P("\n## 7. Technical debt\n")
     for c in changes:
-        P(f"- {c['id']}: {c['from']} → {c['to']} — {c['note']}")
+        P(f"- {c['id']}: {c.get('status_before_module08')} → {c['to']} — {c['note']}")
     (OUT / "module08_report.md").write_text("\n".join(L) + "\n")
     man["missing_paths"] = [p for p in allpaths if not (ROOT / p).exists()]
     wr("review_manifest.json", man)

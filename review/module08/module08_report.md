@@ -174,3 +174,13 @@ Mục tiêu 30 · đã tạo 30 · VALIDATED 1 · NEEDS_REVIEW 29 · REJECTED 0 
 
 ## 7. Technical debt
 
+- TD-10: PARTIALLY_RESOLVED → PARTIALLY_RESOLVED — 08: run_module08_verification.ps1/.bat written, NOT_TESTED
+- TD-17: OPEN → OPEN — 08: benchmark on llvmpipe only
+- TD-22: PARTIALLY_RESOLVED → PARTIALLY_RESOLVED — Module 08 visual validator classifies seams vs the 06.2 envelope; rig unchanged
+- TD-28: OPEN → RESOLVED_PENDING_ACCEPTANCE — 08D ground-aware crossfade: transition matrix max 0.12 px, holdout 0.52 px (linear: 41.2 px); visual review of the correction pending
+- TD-29: OPEN → RESOLVED_PENDING_ACCEPTANCE — kick_probe_v2 (same keys/contract): penetration 0.126 px, support lock error 3.0 px, world slide 0.753 px, LIMIT_REACHED samples 0
+- TD-30: OPEN → OPEN — Module 08 added the registry browser panel; curve editor / box select / event + pose rename UI still missing
+- TD-31: None → OPEN — gate reasons listed per clip
+- TD-32: None → OPEN — reported, not hidden
+- TD-33: None → OPEN — limitation documented
+- TD-34: None → OPEN — regression_verify / regression_06_1_outputs exit 1 inside the worktree: mesh_definition*.json store ABSOLUTE texture paths (/tmp/htfc_m08_regression/... vs /home/claude/huyen_thoai_fc/...), mesh_coverage_report*.json lose the 'rigid_sweep_module04' block and character_assembly python_definition_repo
