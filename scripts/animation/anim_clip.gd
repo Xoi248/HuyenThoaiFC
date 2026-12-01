@@ -77,6 +77,9 @@ static func canonical(d: Dictionary) -> Dictionary:
 	for k: String in TOP_FIELDS:
 		if d.has(k):
 			out[k] = d[k]
+	for k: String in ["schema_version", "authoring_fps"]:       # integral fields stay integers (JSON.parse_string returns floats)
+		if out.has(k) and typeof(out[k]) == TYPE_FLOAT and float(out[k]) == floorf(float(out[k])):
+			out[k] = int(out[k])
 	var extra := []
 	for k: Variant in d.keys():
 		if not String(k) in TOP_FIELDS:

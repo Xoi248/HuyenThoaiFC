@@ -4,7 +4,8 @@ extends RefCounted
 ## Chains: arm_near/arm_far (upper_arm -> forearm -> hand start = wrist), leg_near/leg_far (thigh -> shin -> foot start = ankle).
 ## target: character-space position for the chain end joint (wrist / ankle).
 ## Bone lengths are never changed: an unreachable target straightens / folds the chain toward it (reachable = false).
-## bend "natural" = the lower joint flexes in its anatomical direction (anatomical_motion_sign), "reverse" = opposite.
+## bend "natural" = the lower-joint solution inside its PRODUCTION range (the anatomical flexion side; the rest pose is already
+## slightly flexed, so "natural" is defined by the joint's own limits, not by the sign of the delta), "reverse" = the other one.
 ## The solution between the two analytic candidates is chosen deterministically (preferred bend, then closest to the
 ## current lower delta), so it never flips while the target passes the straight-arm singularity.
 ## clamp_limits: deltas outside the PRODUCTION (soft) range are clamped and REPORTED in "clamped".
@@ -44,7 +45,8 @@ static func solve(rig: AnimRig, chain: String, target: Vector2, rot_deg: Diction
 	for s: float in [1.0, -1.0]:
 		var phi := s * acos(cval) + ang_e - ang_f
 		var dl := rad_to_deg(wrapf(phi - float(rig.rest_rot[lo]), -PI, PI))
-		var natural := dl * sgn >= -1e-6
+		var lim_lo := rig.soft_range(lo)
+		var natural := (dl >= float(lim_lo[0]) - 1e-6 and dl <= float(lim_lo[1]) + 1e-6) if lim_lo.size() == 2 else dl * sgn >= -1e-6
 		var want := natural if bend == "natural" else not natural
 		var key := [0 if want else 1, absf(dl - cur), dl]
 		if key[0] < best_key[0] or (key[0] == best_key[0] and (key[1] < best_key[1] or (key[1] == best_key[1] and key[2] < best_key[2]))):

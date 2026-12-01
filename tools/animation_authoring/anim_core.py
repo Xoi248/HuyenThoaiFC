@@ -156,7 +156,7 @@ def build_profile() -> dict:
     sd = json.loads((MD / "skeleton_definition.json").read_text())
     return {
         "schema": "huyen_thoai_fc.animation_rig_profile", "schema_version": 1,
-        "rig_family_id": sd["body_base_id"], "skeleton_id": sd["skeleton_id"], "compatible_rig_version": "06.2",
+        "rig_family_id": sd["character_id"], "skeleton_id": sd["skeleton_id"], "body_base_id": sd["body_base_id"], "compatible_rig_version": "06.2",
         "accepted_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454",
         "rig_signature": Rig.signature_of(sd), "signature_rule": "sha256('|'.join(f'{id}:{parent}:{rest_rot:.9f}:{x:.6f},{y:.6f}'))",
         "bones": [{"id": b["id"], "parent_id": b["parent_id"]} for b in sd["bones"]],
@@ -191,6 +191,9 @@ def canonical(clip: dict) -> dict:
     out = {k: c[k] for k in TOP_FIELDS if k in c}
     for k in sorted(k for k in c if k not in TOP_FIELDS):
         out[k] = c[k]
+    for k in ("schema_version", "authoring_fps"):          # integral fields stay integers (Godot's JSON parser returns floats)
+        if isinstance(out.get(k), float) and out[k].is_integer():
+            out[k] = int(out[k])
     tr = out.get("tracks", {})
     rig_order = [b["id"] for b in json.loads((MD / "skeleton_definition.json").read_text())["bones"]]
     order = {b: i for i, b in enumerate(rig_order)}
@@ -554,9 +557,9 @@ def solve_two_bone(rig: Rig, chain: str, target, rot_deg: dict, pos_px: dict | N
         cands.append(delta)
     sign = rig.sign.get(lo, 1)
     cur = float(rot_deg.get(lo, 0.0))
+    lim_lo = rig.limits.get(lo, {}).get("soft_deg")
     def score(dl):
-        anat = dl * sign
-        natural = anat >= -1e-6
+        natural = (lim_lo[0] - 1e-6 <= dl <= lim_lo[1] + 1e-6) if lim_lo else dl * sign >= -1e-6   # inside the production range
         want = natural if bend == "natural" else not natural
         return (0 if want else 1, abs(dl - cur), dl)          # deterministic tie-break
     dl = min(cands, key=score)
@@ -821,6 +824,8 @@ def reverse(clip: dict) -> dict:
             tr[tt] = new
     for e in c["events"]:
         e["time_seconds"] = d - e["time_seconds"]
+        if c["loop_mode"] == "loop" and abs(e["time_seconds"] - d) <= EPS_T:
+            e["time_seconds"] = 0.0           # loop seam: an event at duration would fire twice per cycle boundary
     c["animation_id"] = clip["animation_id"] + "_reversed"
     return c
 
