@@ -306,25 +306,35 @@
   {
    "module_id": "07",
    "name": "Animation editor & automated animation authoring",
-   "status": "IN_PROGRESS",
+   "status": "IMPLEMENTED_AWAITING_REVIEW",
    "dependencies": [
     "06.2"
    ],
    "branch": "module/07",
-   "implementation_commit": null,
+   "implementation_commit": "72143c0488aa01d1316679fa800bd0a1afb3cfdf",
    "review_head_commit": null,
    "approved_commit": null,
    "approved_tag": null,
    "user_acceptance": null,
    "baseline_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454",
-   "review_dir": null,
-   "review_manifest": null,
-   "acceptance_criteria": null,
-   "reports": [],
-   "runner": null,
+   "review_dir": "review/module07",
+   "review_manifest": "review/module07/review_manifest.json",
+   "acceptance_criteria": "review/module07/acceptance_report.json",
+   "reports": [
+    "review/module07/module07_report.md",
+    "review/module07/acceptance_report.json"
+   ],
+   "runner": "run_module07_verification.sh",
    "release_url": null,
    "pr_url": null,
-   "technical_debt_refs": [],
+   "technical_debt_refs": [
+    "TD-10",
+    "TD-17",
+    "TD-22",
+    "TD-28",
+    "TD-29",
+    "TD-30"
+   ],
    "note": "not merged to main and not approved before the owner's acceptance"
   },
   {

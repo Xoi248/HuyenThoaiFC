@@ -1,0 +1,808 @@
+{
+ "schema": "huyen_thoai_fc.review_manifest.v1",
+ "module_id": "07",
+ "status": "IMPLEMENTED_AWAITING_REVIEW (NOT APPROVED)",
+ "recommendation": "READY_WITH_ACCEPTANCE_REQUIRED",
+ "approved": false,
+ "approval_rule": "only the owner can approve; this manifest never marks APPROVED",
+ "repository": "https://github.com/Xoi248/HuyenThoaiFC",
+ "branch": "module/07",
+ "baseline_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454",
+ "baseline_tag": "module-06.2-accepted-conditional",
+ "implementation_commit": "72143c0488aa01d1316679fa800bd0a1afb3cfdf",
+ "pull_request": null,
+ "release_url": null,
+ "github_blockers": [
+  "tag module-06.2-accepted-conditional: annotated tag created locally on c8a0df2, push refused by the session proxy (git push tags disconnects; REST git/tags 403)"
+ ],
+ "reading_order": [
+  "review/module07/module07_report.md",
+  "review/module07/acceptance_report.json",
+  "review/module07/images/production_probe_contact_sheet.png",
+  "review/module07/gifs/",
+  "docs/animation/ANIMATION_EDITOR_GUIDE.md",
+  "docs/animation/ANIMATION_AUTHORING_API.md"
+ ],
+ "groups": {
+  "REQUIRED_REVIEW": [
+   {
+    "path": "review/module07/module07_report.md",
+    "role": "report (Vietnamese)",
+    "exists": true,
+    "sha256": "a8bd37fdeee83d9a9c97beb5f2adb5758d165113b82fb0860a8fda8c800d36cf",
+    "bytes": 18332
+   },
+   {
+    "path": "review/module07/acceptance_report.json",
+    "role": "E00-E54 + review items",
+    "exists": true,
+    "sha256": "2e7197b0f9b0c132130899c3a53cae1ce36a7595bdc594e697327470de61d055",
+    "bytes": 16497
+   },
+   {
+    "path": "review/module07/validation_report.json",
+    "role": "probe validation",
+    "exists": true,
+    "sha256": "bde6eb850b2438929b1c3978497396bbb95cd45c842ac6b870a50232f7ddac0b",
+    "bytes": 2936
+   },
+   {
+    "path": "review/module07/regression_report.json",
+    "role": "regression 03.1-06.2",
+    "exists": true,
+    "sha256": "9927fd8366df381b0a3593350c7ec949d5b4e5480a522df75f20974501bde4a8",
+    "bytes": 4011
+   },
+   {
+    "path": "review/module07/benchmark.json",
+    "role": "benchmark + 06.2 comparison",
+    "exists": true,
+    "sha256": "2b6bd11e1feba1185f43f6869c38a99b248a38c9a16d49bf3e8b1de507c4f626",
+    "bytes": 19966
+   },
+   {
+    "path": "review/module07/technical_debt_update.json",
+    "role": "TD changes",
+    "exists": true,
+    "sha256": "aca58723e5dc73bd9a4623f4362f22e2c70f2844f4998263f9acd0c89b941335",
+    "bytes": 348
+   }
+  ],
+  "VALIDATION_REPORTS": [
+   {
+    "path": "review/module07/animation_schema_validation.json",
+    "role": "animation_schema_validation",
+    "exists": true,
+    "sha256": "fcc48c8494f2b45e8c321d2d23fcd6dbf8fb4a27608731ef0f023419345353c6",
+    "bytes": 19914
+   },
+   {
+    "path": "review/module07/fk_validation.json",
+    "role": "fk_validation",
+    "exists": true,
+    "sha256": "04ead2eac7c53189973eb781ec1cfd2b83fb44edf36c8a2ae5a2163b56d19968",
+    "bytes": 2393
+   },
+   {
+    "path": "review/module07/ik_validation.json",
+    "role": "ik_validation",
+    "exists": true,
+    "sha256": "d1e401e432e14b89ce9b264f5868b366fd907365b5e6b82cea07d80669fe6b6e",
+    "bytes": 4602
+   },
+   {
+    "path": "review/module07/timeline_validation.json",
+    "role": "timeline_validation",
+    "exists": true,
+    "sha256": "824f31c33eb77b3b5829ec2ff1bb74e4b698c644924f5260c12dae2964a4db6d",
+    "bytes": 3144
+   },
+   {
+    "path": "review/module07/interpolation_validation.json",
+    "role": "interpolation_validation",
+    "exists": true,
+    "sha256": "e4b15041d3d890337133e9ae0f3534cbcda2485b220112e0a297445c5636387e",
+    "bytes": 1190
+   },
+   {
+    "path": "review/module07/runtime_animation_validation.json",
+    "role": "runtime_animation_validation",
+    "exists": true,
+    "sha256": "1e3ad6627977df1548e41a6420cddb8c8df0f731867152d797f006503bd4631d",
+    "bytes": 5390
+   },
+   {
+    "path": "review/module07/event_validation.json",
+    "role": "event_validation",
+    "exists": true,
+    "sha256": "d92e7016be21eefd3a531bc5fd832d5d1912873e23b9d175e8c3e080512f0b09",
+    "bytes": 1457
+   },
+   {
+    "path": "review/module07/ai_authoring_validation.json",
+    "role": "ai_authoring_validation",
+    "exists": true,
+    "sha256": "7829800e5db51ae41bb891143b341973131f13d537760b67659f6d34e3749749",
+    "bytes": 9672
+   },
+   {
+    "path": "review/module07/deformation_validation.json",
+    "role": "deformation_validation",
+    "exists": true,
+    "sha256": "2aa1afc14c4012dc1e486ba56a3d5d2975d611db2c8c371d036362e6b6fcc05d",
+    "bytes": 6160
+   },
+   {
+    "path": "review/module07/multi_instance_validation.json",
+    "role": "multi_instance_validation",
+    "exists": true,
+    "sha256": "f4c3577f673425ab650937f7b0d02da0a4e9977b787fa75309a6cb551f95b7c8",
+    "bytes": 2878
+   },
+   {
+    "path": "review/module07/editor_validation.json",
+    "role": "editor_validation",
+    "exists": true,
+    "sha256": "38d501cb3f877ad59c1ff519cd4c6f7da0a45456ad68efc04420aed82c33abf3",
+    "bytes": 5099
+   },
+   {
+    "path": "review/module07/gif_validation.json",
+    "role": "gif_validation",
+    "exists": true,
+    "sha256": "4b8a6ca8852e46b689cb94eca57b60d04654832b868d93141923f15a831d3903",
+    "bytes": 6142
+   },
+   {
+    "path": "review/module07/rest_pose_regression.json",
+    "role": "rest_pose_regression",
+    "exists": true,
+    "sha256": "2485ad884abb16a291ae757b80c8ee624d53e65030877d6564e38bdc8ce6436f",
+    "bytes": 583
+   },
+   {
+    "path": "review/module07/input_hash_manifest.json",
+    "role": "input_hash_manifest",
+    "exists": true,
+    "sha256": "6eacf77cbd1898ba23c8c5e8a144da12f022bdce54c40bb9695a786b35413ef0",
+    "bytes": 476
+   },
+   {
+    "path": "review/module07/output_hash_manifest.json",
+    "role": "output_hash_manifest",
+    "exists": true,
+    "sha256": "2fc307abe3ce6bd0a3d19e9d105dabd89ae1a39ecf2cb80cae451d7f2b6f46ac",
+    "bytes": 15200
+   }
+  ],
+  "IMAGES": [
+   {
+    "path": "review/module07/images/animation_editor_overview.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "0a5ddbeeaa45d49fea9111a806c481517f1f6c3d3ca342112a23007eb3d9c0d9",
+    "bytes": 347457
+   },
+   {
+    "path": "review/module07/images/animation_event_preview.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "62f4298eddef5962eede298d3041dc5407043c10f5e620d7f75ca0931e0d9921",
+    "bytes": 25835
+   },
+   {
+    "path": "review/module07/images/animation_validation_preview.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "16752a1a6aa02def2b87202745faf0764bf0c80b0f53a2e8367a14bbc16209bb",
+    "bytes": 11404
+   },
+   {
+    "path": "review/module07/images/bone_inspector_preview.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "ca29b6fc1dff216cbaaf195a001cf11387b68bc75035563174944018598b4fbb",
+    "bytes": 73405
+   },
+   {
+    "path": "review/module07/images/fk_pose_comparison.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "c85d66a91e6bf1c6ce1a64c716fc3ea61081f430da3e183e10822f84124b4ea2",
+    "bytes": 761731
+   },
+   {
+    "path": "review/module07/images/gameplay_scale_preview.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "3a0d62795d3ba55485c995530d703dd888437e72117e91d5c971bf0e706a2339",
+    "bytes": 108523
+   },
+   {
+    "path": "review/module07/images/ik_arm_comparison.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "e8617f6703233644c045b86e65ac9ab0699e0ef6ba7ef8b755e9dd30ddf6a832",
+    "bytes": 393465
+   },
+   {
+    "path": "review/module07/images/ik_leg_comparison.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "42f56bcf35dc566d26f82d86c7961b09e2aa78cf09347dc15b9fa598eab1bb68",
+    "bytes": 415965
+   },
+   {
+    "path": "review/module07/images/interpolation_comparison.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "7e2fb973bc6d3dec9e155ad234a92248e95f00c1aa5c954be9861afed4c4eec8",
+    "bytes": 218154
+   },
+   {
+    "path": "review/module07/images/multi_instance_animation_preview.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "e58e7c99dd523c120bccd7d567ce5d75a9574922a931ecc23b91543717d3f123",
+    "bytes": 181915
+   },
+   {
+    "path": "review/module07/images/pose_editor_preview.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "3ff5450d6aa62782b2a8f63d927e4fcc1dcf91737d72a63ef4d0cf624ef7af64",
+    "bytes": 165657
+   },
+   {
+    "path": "review/module07/images/production_probe_contact_sheet.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "f840d0208f2601b66e51dbfce7f3ae3cd445eb2b1619687f5f04da01613b47fc",
+    "bytes": 1439937
+   },
+   {
+    "path": "review/module07/images/rest_pose_regression.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "5dc11471526b9dfcfef9cfd122ff659a7b581ee66b5ca9088bb1a6d2ca38452a",
+    "bytes": 252946
+   },
+   {
+    "path": "review/module07/images/skeleton_hierarchy_preview.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "c013d29675bfc1a242eac07b6dd557466733fa4d74d65e854c3686502c97c5aa",
+    "bytes": 28183
+   },
+   {
+    "path": "review/module07/images/timeline_keyframe_preview.png",
+    "role": "review image",
+    "exists": true,
+    "sha256": "2540db5bafb12f7501cbafde6edac3c96a06cc879711c49f32bfc0e151cb1236",
+    "bytes": 25107
+   }
+  ],
+  "GIFS": [
+   {
+    "path": "review/module07/gifs/arm_ik_probe.gif",
+    "role": "review GIF",
+    "exists": true,
+    "sha256": "b0e5f21702a453338801f291b29dca0460ea7b2b3ce32f23417b6b8999805151",
+    "bytes": 2607712
+   },
+   {
+    "path": "review/module07/gifs/blend_transition_probe.gif",
+    "role": "review GIF",
+    "exists": true,
+    "sha256": "aa08d888706e8684fc8eda7b6536b194713b50b263ff78e6931ebe32b50f7937",
+    "bytes": 3834489
+   },
+   {
+    "path": "review/module07/gifs/editor_pose_control.gif",
+    "role": "review GIF",
+    "exists": true,
+    "sha256": "57bd1bdd2b57c89af724a747ba7c41f333c9b8b721f5f8e872d9b504a2a3e79e",
+    "bytes": 4134479
+   },
+   {
+    "path": "review/module07/gifs/idle_probe.gif",
+    "role": "review GIF",
+    "exists": true,
+    "sha256": "a23ce26e5f2446697e0110e52aa77b3df2e499d84216474811e473eabd853bb6",
+    "bytes": 2417683
+   },
+   {
+    "path": "review/module07/gifs/kick_probe.gif",
+    "role": "review GIF",
+    "exists": true,
+    "sha256": "a816221bc7d84a287de0391532b03de585e73961d65c4898ca848f717f846cd7",
+    "bytes": 1911201
+   },
+   {
+    "path": "review/module07/gifs/leg_ik_probe.gif",
+    "role": "review GIF",
+    "exists": true,
+    "sha256": "25a56f15a076d6c7cd03023164c5c2b7ce6158aa3752178ff7d0d482e260a06b",
+    "bytes": 1870076
+   },
+   {
+    "path": "review/module07/gifs/multi_instance_animation.gif",
+    "role": "review GIF",
+    "exists": true,
+    "sha256": "610dcfa30a6331007bdbc78bce5d1fd858f0ffa9911d03050d5bbc2da56785de",
+    "bytes": 3168715
+   },
+   {
+    "path": "review/module07/gifs/run_cycle_probe.gif",
+    "role": "review GIF",
+    "exists": true,
+    "sha256": "e306785b4cbc4f32153f66c64e5d7a176a6011f53cb354eb4e02bf62640cb551",
+    "bytes": 1859985
+   },
+   {
+    "path": "review/module07/gifs/timeline_scrubbing.gif",
+    "role": "review GIF",
+    "exists": true,
+    "sha256": "a24efcb41f5f4c01372ec4ad5bc2150b3e1085c149ef388ff2b4ecab561cfabe",
+    "bytes": 5884052
+   }
+  ],
+  "DOCS": [
+   {
+    "path": "docs/animation/ANIMATION_EDITOR_GUIDE.md",
+    "role": "guide",
+    "exists": true,
+    "sha256": "acb7b73cd34c33abcca72ca12c69dfca1c861b55ad30a06fec0970d3e23deb28",
+    "bytes": 4212
+   },
+   {
+    "path": "docs/animation/ANIMATION_DATA_SCHEMA.md",
+    "role": "guide",
+    "exists": true,
+    "sha256": "8fae539774df2d412674ec88ef90132139c28908b21f92caff5c67f79404a9eb",
+    "bytes": 6068
+   },
+   {
+    "path": "docs/animation/ANIMATION_AUTHORING_API.md",
+    "role": "guide",
+    "exists": true,
+    "sha256": "13f063d1826e1b24ccb218328bf97af2d5dfb863cacf91cdc3606790a67cd6ab",
+    "bytes": 4328
+   },
+   {
+    "path": "docs/animation/ANIMATION_RUNTIME_ARCHITECTURE.md",
+    "role": "guide",
+    "exists": true,
+    "sha256": "c15c3b80c58dd10a82f83d252c1691487346bb1d6815b8174de74bca6c0ee14e",
+    "bytes": 3476
+   },
+   {
+    "path": "docs/animation/ANIMATION_VALIDATION_GUIDE.md",
+    "role": "guide",
+    "exists": true,
+    "sha256": "6919fd8d9d98ce03700ae86cb46fe05fb4375a50d427f110a7a2df85555f6e8f",
+    "bytes": 3028
+   },
+   {
+    "path": "README.md",
+    "role": "readme",
+    "exists": true,
+    "sha256": "cb2c2a4ee97ef445c821c6afaa8018a7a6af7dd88a9eb7d0d28ccf0986832303",
+    "bytes": 5185
+   }
+  ],
+  "SOURCE": [
+   {
+    "path": "scripts/animation/anim_rig.gd",
+    "role": "source",
+    "exists": true,
+    "sha256": "1b197102953543fe325f14d131641f2d08553b4dc4a39cf923bfeef6ce1d91f1",
+    "bytes": 6908
+   },
+   {
+    "path": "scripts/animation/anim_clip.gd",
+    "role": "source",
+    "exists": true,
+    "sha256": "2316a9a4ac0a7002d1a24be264997945add6d0ac04f5ef532b7262c106bfcbe5",
+    "bytes": 10917
+   },
+   {
+    "path": "scripts/animation/anim_validator.gd",
+    "role": "source",
+    "exists": true,
+    "sha256": "53dbe4166b3927c8746399489b5b66d44702c0d70ee70761bb177cf68728643a",
+    "bytes": 15974
+   },
+   {
+    "path": "scripts/animation/two_bone_ik.gd",
+    "role": "source",
+    "exists": true,
+    "sha256": "c28ad85ccd1599b889754373e66cdfb24e9b34f2f264cd1f4b650beb7946b1d8",
+    "bytes": 4120
+   },
+   {
+    "path": "scripts/animation/anim_authoring.gd",
+    "role": "source",
+    "exists": true,
+    "sha256": "279817aa34461753a334eeac09c2ec1c158c2c1aa51b3f98a49becb7a288a6e0",
+    "bytes": 16862
+   },
+   {
+    "path": "scripts/animation/anim_clip_library.gd",
+    "role": "source",
+    "exists": true,
+    "sha256": "4d1bcc5616237167d957794a8c30b98e07633961ecf0b06828d675eb2280e1c2",
+    "bytes": 1267
+   },
+   {
+    "path": "scripts/animation/anim_player.gd",
+    "role": "source",
+    "exists": true,
+    "sha256": "6bd0391711db1a405d02743250de4fb08fc5732ccf7f7edf9b24781c65c3a79b",
+    "bytes": 6941
+   },
+   {
+    "path": "scripts/animation/anim_exporter.gd",
+    "role": "source",
+    "exists": true,
+    "sha256": "eb1723242a2ff5da72ccfa7d093d7b1b05a2490491f34088f5f7c148cc3a80a2",
+    "bytes": 3764
+   },
+   {
+    "path": "scripts/animation/editor/animation_editor.gd",
+    "role": "source",
+    "exists": true,
+    "sha256": "a6456e4785d8f5a883fee713ab6347f7c98b72a27da999a1427e446f424446d6",
+    "bytes": 36804
+   },
+   {
+    "path": "scenes/tools/animation_editor/AnimationEditor.tscn",
+    "role": "source",
+    "exists": true,
+    "sha256": "10b92aa26340c186e8049ec2c6ad6cf20f017f59f1576e689f3f8a6583f72044",
+    "bytes": 319
+   },
+   {
+    "path": "tools/animation_authoring/anim_core.py",
+    "role": "source",
+    "exists": true,
+    "sha256": "5e0ff62e926f1e3bdebe61fc3c393b95885141ab320e32dc43a737c65bacc01f",
+    "bytes": 57653
+   },
+   {
+    "path": "tools/animation_authoring/animation_tool.py",
+    "role": "source",
+    "exists": true,
+    "sha256": "e841e0a995cdf21c9e15d4dad3012f02f3bd408b3c520d3c04316156644f685e",
+    "bytes": 15115
+   },
+   {
+    "path": "tools/animation_authoring/godot/anim_cli.gd",
+    "role": "source",
+    "exists": true,
+    "sha256": "a0ebf9efc4ce9a3fab5849c57642960593833bfcf88ff3daad527df4fc0cfa01",
+    "bytes": 17270
+   },
+   {
+    "path": "tools/animation_authoring/build_probes.py",
+    "role": "source",
+    "exists": true,
+    "sha256": "7cec843b953691852bc61b37691dd96f3ffcff8adba68913f60aac55cd472229",
+    "bytes": 18972
+   },
+   {
+    "path": "tools/animation_authoring/rig_integrity.py",
+    "role": "source",
+    "exists": true,
+    "sha256": "26bd348d2126ac2d92fa58e2cc97a36ba45a265a79a95f791a868d3df32a4921",
+    "bytes": 3917
+   }
+  ],
+  "DATA": [
+   {
+    "path": "assets/animations/poses/arm_bend.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "6754433901d88970177d1743caa35335f24fe34e1c71ddae053c7bd84df18c8b",
+    "bytes": 507
+   },
+   {
+    "path": "assets/animations/poses/knee_bend.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "0d21ebb892cca6a9267d3358600c610aec4390dd48e87ef41194bad92c6003c7",
+    "bytes": 492
+   },
+   {
+    "path": "assets/animations/poses/rest.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "73e29ca06e630fe8657b5c014200d733bb8b0b596303519898eccde7659e7d07",
+    "bytes": 380
+   },
+   {
+    "path": "assets/animations/poses/running_anticipation.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "40af5f367cff7055f29afd2cbb7f94104012c2d707095b47ae4a563ea0355e5c",
+    "bytes": 617
+   },
+   {
+    "path": "assets/animations/poses/running_stride.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "0d62dcb285d82d99351d29bf68dff8aebae06c71bd744080d49a7a9e659246e3",
+    "bytes": 644
+   },
+   {
+    "path": "assets/animations/poses/shooting_anticipation.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "437f42d2fdc4f01204ce8abf304fe95b58f4c719ac96865f6f6c4c3c870ed22f",
+    "bytes": 680
+   },
+   {
+    "path": "assets/animations/probes/blend_transition_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "e82722c84939d77ccb12f1ccea70c77b76a8aa763732006c52c2f9abdcfff3a9",
+    "bytes": 171574
+   },
+   {
+    "path": "assets/animations/probes/elbow_bend_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "9f3a842142f968e42304df6990c952955c54ea6c755b065fc723ce81fda8d11c",
+    "bytes": 1359
+   },
+   {
+    "path": "assets/animations/probes/event_marker_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "23d82c7162c38c8f0246f7f416ea877fc573727357904e4c4db891f1b50c80f8",
+    "bytes": 1926
+   },
+   {
+    "path": "assets/animations/probes/idle_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "965bc2eefe748e4737686fd819351759209888c8d62aa331c303f81e10041d6d",
+    "bytes": 25206
+   },
+   {
+    "path": "assets/animations/probes/ik_target_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "24a4e1bdfc444d56ec90c32bb4d93711200d78670d4ba7108a7d67de6f2e7987",
+    "bytes": 17534
+   },
+   {
+    "path": "assets/animations/probes/kick_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "92a0d3ad996ab41e8ada06181fa02ece4d5bb063bd609e92758f144f4623de75",
+    "bytes": 26142
+   },
+   {
+    "path": "assets/animations/probes/knee_bend_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "d3c5be00b9b6e04956190469d699f793ae6485b9aaf07466f353eab48f628f72",
+    "bytes": 21047
+   },
+   {
+    "path": "assets/animations/probes/neck_tilt_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "fda7bdbf7ca96ac25a5e360a70ab41a034124e0887d6b42827ffb1b52642c7b4",
+    "bytes": 2468
+   },
+   {
+    "path": "assets/animations/probes/rest_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "31d9f2336d0779bfd06a51465cb86fa1e19a4a37daec827655dceb7556e6e3f9",
+    "bytes": 652
+   },
+   {
+    "path": "assets/animations/probes/run_cycle_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "acbb37cc16b9cd819107aecc0acd25166c86f6fbc29df71fa43f303209ffb0ab",
+    "bytes": 10754
+   },
+   {
+    "path": "assets/animations/probes/shoulder_swing_probe.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "98e6a47832f332694c4e617236288d22eb17c43d8abf06cc0c08bc064a4c9869",
+    "bytes": 4251
+   },
+   {
+    "path": "assets/animations/rig/base_body_v2_rig_profile.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "2c9d87bfdc9a6bc1c200c67a0f561529822e7659f86040aa364dac6d5654fb97",
+    "bytes": 2981
+   },
+   {
+    "path": "assets/animations/runtime/blend_transition_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "f8cfa27d8d737a6a664ff4fb0437843fddc47b8510670aa25ca6ee5fff4f30ba",
+    "bytes": 426656
+   },
+   {
+    "path": "assets/animations/runtime/elbow_bend_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "cc33dbab2cf222d59eb29771333649e7d1e9d4c09dff6c7c3f15caa7e0f9abe8",
+    "bytes": 152453
+   },
+   {
+    "path": "assets/animations/runtime/event_marker_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "1c0ff6327dcef0ad6df388d0ecf310a57658d6a7e2734317288ac915f0be973e",
+    "bytes": 105210
+   },
+   {
+    "path": "assets/animations/runtime/idle_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "e1a22a5a57048fdb6b19b447cf8723d79fa415bd50cc27b6879fb8e6a94bc14d",
+    "bytes": 242759
+   },
+   {
+    "path": "assets/animations/runtime/ik_target_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "49c08a31387c7d6b527bb80b73f92ab739a0b15b040227cfd26bea6fbbef1e78",
+    "bytes": 237931
+   },
+   {
+    "path": "assets/animations/runtime/kick_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "a0abc62450423aa1345759188715b9cc9d3507a29251fd839a3d504788092f9c",
+    "bytes": 174650
+   },
+   {
+    "path": "assets/animations/runtime/knee_bend_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "c05ce2dcdc09cfb43f84f0acc4e4280a4be31102bbd0daf7fb66dc58d6995c6b",
+    "bytes": 286389
+   },
+   {
+    "path": "assets/animations/runtime/neck_tilt_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "7fbb8dc2e9692995210c685532d7d5f8c70ee4c40aebc94bfb3098d7b5fc370c",
+    "bytes": 192221
+   },
+   {
+    "path": "assets/animations/runtime/rest_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "fb121ad621c69a93f13f4851fc544b31c6556bd04fc9b7298c42324f3824429b",
+    "bytes": 98147
+   },
+   {
+    "path": "assets/animations/runtime/run_cycle_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "14fef7d5504a03ac15d8c0cedd20dc8a00f16173663211b0e171a837bc2fb45d",
+    "bytes": 102383
+   },
+   {
+    "path": "assets/animations/runtime/shoulder_swing_probe.tres",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "0d3bde2e46561636a960f97128ea937bad8f25bb4f88fc3858d44d5ce44c9ed8",
+    "bytes": 156678
+   },
+   {
+    "path": "assets/animations/specs/elbow_bend_probe.spec.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "9565e04ef7862401a8a2e3a10fa5af7c77dfc1945ccd1083e50779ff93ba1a2d",
+    "bytes": 607
+   },
+   {
+    "path": "assets/animations/specs/event_marker_probe.spec.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "d322827d166b3c24fa153c846d7ba4a52f70f1f7d792f523227e8b876c1bf746",
+    "bytes": 734
+   },
+   {
+    "path": "assets/animations/specs/idle_probe.spec.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "05783d41657698213d85a6c50bde15b76b58e5dbc144e96ea9769990440fbba9",
+    "bytes": 1528
+   },
+   {
+    "path": "assets/animations/specs/ik_target_probe.spec.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "52dedcf78a5d65ac687e29a7dd9f6903176b21bbd3dec940d2e64ebd8281513f",
+    "bytes": 1524
+   },
+   {
+    "path": "assets/animations/specs/kick_probe.spec.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "95e8bb4118188dce70f93417edc0cafe71ae888ad3c6002cc288dd09db4e84a4",
+    "bytes": 2511
+   },
+   {
+    "path": "assets/animations/specs/knee_bend_probe.spec.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "cf2dd07a58f992f93590d72224d444835c4e659cfa81d6ae512802965a86a282",
+    "bytes": 2024
+   },
+   {
+    "path": "assets/animations/specs/neck_tilt_probe.spec.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "f09db1adb2b4d5e3d5f69b43197343c4abfec5777f98ec07d09ce5cd6afa9d3b",
+    "bytes": 484
+   },
+   {
+    "path": "assets/animations/specs/probes_batch.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "03a43ac7adac603490f41b7eecd6c3d1c9c09c18a0bd270ca1abea64f75b7d73",
+    "bytes": 863
+   },
+   {
+    "path": "assets/animations/specs/rest_probe.spec.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "799291ad341f8d27b414bb3d934205174852643fa2cdbeb9c9bece096813ffbc",
+    "bytes": 253
+   },
+   {
+    "path": "assets/animations/specs/run_cycle_probe.spec.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "691e166c961255bdb6e8182f960440e225bc2c60f66002eb1ac60ed45c94e2ca",
+    "bytes": 2531
+   },
+   {
+    "path": "assets/animations/specs/shoulder_swing_probe.spec.json",
+    "role": "animation data",
+    "exists": true,
+    "sha256": "ec711fcf3113d683682b0e7bbb86846bff474fc0a621ed2a816fae616497c828",
+    "bytes": 654
+   }
+  ],
+  "RUNNERS": [
+   {
+    "path": "run_module07_verification.sh",
+    "role": "runner",
+    "exists": true,
+    "sha256": "4a61e6090582690fdafd04ce7c502958b3aa63071889bec2a88ece4d1b061b67",
+    "bytes": 5436
+   },
+   {
+    "path": "run_module07_verification.ps1",
+    "role": "runner",
+    "exists": true,
+    "sha256": "3898afe2d5d66d9599a764fadfad1bcfc32a54b294588dd7d15438ef40443e90",
+    "bytes": 4873
+   },
+   {
+    "path": "run_module07_verification.bat",
+    "role": "runner",
+    "exists": true,
+    "sha256": "83023a05ff2e8b635b33f028b0881b77119e3c926bcdff68e2ca14b54077ad10",
+    "bytes": 336
+   }
+  ]
+ },
+ "missing_paths": []
+}

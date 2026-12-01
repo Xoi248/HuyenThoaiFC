@@ -1,0 +1,64 @@
+{
+ "module": "07",
+ "group": "event_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E34",
+   "name": "event dispatch: one pass fires each marker exactly once, in time order",
+   "status": "PASS",
+   "detail": [
+    "foot_contact_near",
+    "animation_peak",
+    "foot_contact_far",
+    "impact"
+   ],
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E35",
+   "name": "loop events: 3 s at 1x -> start marker x4 (t=0 at each cycle start, incl. the 4th start), others x3, never duplicated at the wrap; 8x speed keeps the order",
+   "status": "PASS",
+   "detail": {
+    "counts_3s": {
+     "foot_contact_near": 4,
+     "animation_peak": 3,
+     "foot_contact_far": 3,
+     "impact": 3
+    },
+    "fast_8x": [
+     "foot_contact_near",
+     "animation_peak",
+     "foot_contact_far",
+     "impact",
+     "foot_contact_near",
+     "animation_peak",
+     "foot_contact_far",
+     "impact",
+     "foot_contact_near",
+     "animation_peak",
+     "foot_contact_far",
+     "impact",
+     "foot_contact_near",
+     "animation_peak",
+     "foot_contact_far",
+     "impact"
+    ]
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E36",
+   "name": "seek / pause / stop policy: pause fires nothing, seek() silent, seek(dispatch=true) fires only the skipped markers, stop/reset fire nothing",
+   "status": "PASS",
+   "detail": {
+    "seek_dispatch": [
+     "animation_peak",
+     "foot_contact_far",
+     "impact"
+    ]
+   },
+   "suite": "godot_runtime"
+  }
+ ]
+}

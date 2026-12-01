@@ -1,0 +1,84 @@
+{
+ "module": "07",
+ "group": "fk_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E00",
+   "name": "accepted rig loads unchanged: profile signature == skeleton signature, 22 bones, rig errors none",
+   "status": "PASS",
+   "detail": {
+    "signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+    "errors": []
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E01",
+   "name": "skeleton compatibility: runtime Bone2D rest locals == AnimRig rest data for all 22 bones; foreign rig signature rejected",
+   "status": "PASS",
+   "detail": {
+    "rest_match": true,
+    "codes": [
+     "E_RIG_SIGNATURE"
+    ]
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E06",
+   "name": "FK correctness: 40 random production poses, runtime Bone2D world transforms == AnimRig FK (max 0.000245 px)",
+   "status": "PASS",
+   "detail": {
+    "max_px": 0.0002446169964969158
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E07",
+   "name": "rest pose reset: equal to the accepted rest locals (max 2.9802322387695313e-08 px+rad, BonePoseController rebuild) and bit-identical after 50 further pose/reset cycles (no drift)",
+   "status": "PASS",
+   "detail": {
+    "max_diff": 2.9802322387695312e-08
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E08",
+   "name": "bone local transform convention: Bone2D.rotation = rest + deg_to_rad(delta), root.position = rest_origin + offset px (no double transform)",
+   "status": "PASS",
+   "detail": {
+    "forearm_far_rotation": -1.183823823928833,
+    "root_position": "(7.0, -12.0)"
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E09",
+   "name": "parent-child propagation: upper_arm rotation moves its 2 descendants only (pivot fixed); child rotation leaves the parent untouched",
+   "status": "PASS",
+   "detail": {
+    "moved_children": 2,
+    "moved_others": []
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E10",
+   "name": "repeated evaluation: 2000 irregular advances (27 loops) then seek(0.37) -> identical pose (drift 0)",
+   "status": "PASS",
+   "detail": {
+    "drift": 0.0,
+    "cycles": 27
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E48",
+   "name": "accepted base rig: rest_probe through the runtime player leaves every Bone2D at its accepted rest transform (pixel-exact render comparison: render suite)",
+   "status": "PASS",
+   "detail": null,
+   "suite": "godot_runtime"
+  }
+ ]
+}

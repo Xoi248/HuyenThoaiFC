@@ -1,0 +1,192 @@
+{
+ "module": "07",
+ "group": "runtime_animation_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E30",
+   "name": "loop continuity: 5 loop probes first == last pose (rotation, root position), seam velocity measured; a broken loop is rejected",
+   "status": "PASS",
+   "detail": {
+    "idle_probe": {
+     "pose_delta_deg": 0.0,
+     "position_delta_px": 0.0,
+     "seam_velocity_jump_deg_s": 1.1733333333333462
+    },
+    "run_cycle_probe": {
+     "pose_delta_deg": 0.0,
+     "position_delta_px": 0.0,
+     "seam_velocity_jump_deg_s": 199.99999999999983
+    },
+    "shoulder_swing_probe": {
+     "pose_delta_deg": 0.0,
+     "position_delta_px": 0.0,
+     "seam_velocity_jump_deg_s": 1.8474111129762605e-13
+    },
+    "neck_tilt_probe": {
+     "pose_delta_deg": 0.0,
+     "position_delta_px": 0.0,
+     "seam_velocity_jump_deg_s": 7.638334409421077e-14
+    },
+    "event_marker_probe": {
+     "pose_delta_deg": 0.0,
+     "position_delta_px": 0.0,
+     "seam_velocity_jump_deg_s": 3.197442310920451e-14
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E31",
+   "name": "playback speed 0.25/0.5/1/2x: after 2.0 s of real time, clip time = 2.0*speed mod duration and cycle counts exact (frame-rate independent)",
+   "status": "PASS",
+   "detail": {
+    "0.25": {
+     "time": 0.49999999999999944,
+     "expected": 0.5,
+     "cycles": 0
+    },
+    "0.5": {
+     "time": 0.19999999999999948,
+     "expected": 0.19999999999999996,
+     "cycles": 1
+    },
+    "1.0": {
+     "time": 0.40000000000000163,
+     "expected": 0.3999999999999999,
+     "cycles": 2
+    },
+    "2.0": {
+     "time": 0.799999999999999,
+     "expected": 0.7999999999999998,
+     "cycles": 4
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E32",
+   "name": "in-place root: 600 frames (12 loops) never move the character node (gameplay position); root offset returns exactly to its start; drift rejected (E_ROOT_DRIFT)",
+   "status": "PASS",
+   "detail": {
+    "root_y_range": [
+     -76.327,
+     -7.927
+    ],
+    "cycles": 12
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E33",
+   "name": "ground anchor stability: rest probe keeps root at the Character Origin; 6 animated characters with root bounce keep their CharacterDepthSorter order / z bands for 90 frames",
+   "status": "PASS",
+   "detail": {
+    "order": [
+     "@Node2D@20",
+     "@Node2D@18",
+     "@Node2D@16",
+     "@Node2D@14",
+     "@Node2D@12",
+     "@Node2D@10"
+    ]
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E40",
+   "name": "runtime resource export: 11 generated .tres resources load, carry source id + rig signature, >= 22 tracks",
+   "status": "PASS",
+   "detail": {
+    "rest_probe": true,
+    "idle_probe": true,
+    "elbow_bend_probe": true,
+    "knee_bend_probe": true,
+    "shoulder_swing_probe": true,
+    "neck_tilt_probe": true,
+    "run_cycle_probe": true,
+    "kick_probe": true,
+    "blend_transition_probe": true,
+    "ik_target_probe": true,
+    "event_marker_probe": true
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E41",
+   "name": "runtime playback parity: exported Animation (AnimationPlayer) vs canonical AnimPlayer, 97 samples x 22 bones per probe, max 0.164 deg / 1.132 px (tolerance 0.5 deg / 2 px: 120 Hz bake)",
+   "status": "PASS",
+   "detail": {
+    "rest_probe": {
+     "max_deg": 1.3660378340025502e-05,
+     "max_px": 0.00012454854731913656
+    },
+    "idle_probe": {
+     "max_deg": 0.0002996745498343095,
+     "max_px": 0.0025323412846773863
+    },
+    "elbow_bend_probe": {
+     "max_deg": 1.3660378340025502e-05,
+     "max_px": 0.0350341834127903
+    },
+    "knee_bend_probe": {
+     "max_deg": 2.0490567510038253e-05,
+     "max_px": 0.0001647401659283787
+    },
+    "shoulder_swing_probe": {
+     "max_deg": 1.3660378340025502e-05,
+     "max_px": 0.00012454854731913656
+    },
+    "neck_tilt_probe": {
+     "max_deg": 0.00736659914369676,
+     "max_px": 0.04647544026374817
+    },
+    "run_cycle_probe": {
+     "max_deg": 1.730284401098934e-05,
+     "max_px": 0.0002004803973250091
+    },
+    "kick_probe": {
+     "max_deg": 0.16357620043263538,
+     "max_px": 1.1317514181137085
+    },
+    "blend_transition_probe": {
+     "max_deg": 4.0981135020076506e-05,
+     "max_px": 0.00035622002906166017
+    },
+    "ik_target_probe": {
+     "max_deg": 0.013373510394884967,
+     "max_px": 0.059893250465393066
+    },
+    "event_marker_probe": {
+     "max_deg": 0.009428649262379477,
+     "max_px": 0.07884739339351654
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E45",
+   "name": "animation blending: runtime crossfade idle -> run -> kick (0.3 s) matches the baked reference clip at 108 frames (max 0.0002 deg), no snap at transition start, no INVALID intermediate pose, origin unchanged",
+   "status": "PASS",
+   "detail": {
+    "max_deg": 0.00015362891565473547,
+    "no_snap": true
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "M01",
+   "name": "runtime memory: 100 clip reloads, 400 animation changes (no stale bone state), 10 x spawn/despawn of 22 animated characters (object / node counts return)",
+   "status": "PASS",
+   "detail": {
+    "clip_reload_100x_objects_delta": 1.0,
+    "400_animation_changes_then_rest_stale_bones": false,
+    "spawn_despawn_220_objects_delta": 0.0,
+    "spawn_despawn_220_nodes_delta": 0.0,
+    "shared_clip_cache_entries": 5,
+    "static_memory_mb": 68.35108089447021
+   },
+   "suite": "godot_runtime"
+  }
+ ]
+}

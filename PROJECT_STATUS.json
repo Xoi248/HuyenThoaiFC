@@ -2,7 +2,7 @@
  "schema": "huyen_thoai_fc.project_status.v1",
  "repository": "https://github.com/Xoi248/HuyenThoaiFC",
  "current_module": "07",
- "current_module_status": "IN_PROGRESS",
+ "current_module_status": "IMPLEMENTED_AWAITING_REVIEW",
  "current_branch": "module/07",
  "module_06_2": {
   "status": "ACCEPTED_WITH_CONDITIONS",
@@ -29,13 +29,13 @@
   "manifest": "tests/animation/baseline/accepted_rig_manifest.json"
  },
  "module_07": {
-  "status": "IN_PROGRESS",
+  "status": "IMPLEMENTED_AWAITING_REVIEW",
   "branch": "module/07",
-  "implementation_commit": null,
+  "implementation_commit": "72143c0488aa01d1316679fa800bd0a1afb3cfdf",
   "handover_commit": null,
   "pr": null,
   "release": null,
-  "recommendation": null
+  "recommendation": "READY_WITH_ACCEPTANCE_REQUIRED"
  },
  "latest_approved_commit": "850783e",
  "latest_approved_tag": "baseline-modules-01-06-accepted",
@@ -56,7 +56,7 @@
   "06": "ACCEPTED",
   "06.1": "FAILED_NEEDS_MODULE_06_2",
   "06.2": "ACCEPTED_WITH_CONDITIONS",
-  "07": "IN_PROGRESS",
+  "07": "IMPLEMENTED_AWAITING_REVIEW",
   "08": "NOT_STARTED"
  },
  "technical_debt_open": [
@@ -77,7 +77,10 @@
   "TD-24",
   "TD-25",
   "TD-26",
-  "TD-27"
+  "TD-27",
+  "TD-28",
+  "TD-29",
+  "TD-30"
  ],
  "next_module": "08 (blocked until the owner accepts Module 07)",
  "github_blockers": [

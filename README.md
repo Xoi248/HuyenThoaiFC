@@ -1,7 +1,7 @@
 # Huyền Thoại FC – Auto Character Factory
 
 Pipeline that turns one 2D chibi football player image (3/4 view) into a rigged, skinned, deformable Godot character:
-textures (Modules 01–02.1) → skeleton (03/03.1) → assembly (04) → mesh (05/05.1) → skin weights (06) → deformation refinement (06.1 …).
+textures (Modules 01–02.1) → skeleton (03/03.1) → assembly (04) → mesh (05/05.1) → skin weights (06) → deformation refinement (06.1 / 06.2) → animation editor & AI animation authoring (07).
 
 - Engine: **Godot 4.7.2 stable**, renderer **GL Compatibility** (opengl3)
 - Tools: **Python 3.11+** (numpy, scipy, Pillow)
@@ -39,11 +39,24 @@ Linux without a display: install `xvfb` (the runners use `xvfb-run` automaticall
 ./run_module06_1_verification.sh --production | --holdout | --benchmark | --regression | --review
 ./run_module06_1_verification.sh --rebuild-cache | --no-cache
 ./run_module06_2_verification.sh [--all | --validate | --regression | --review]   # Module 06.2
+./run_module07_verification.sh [--all | --validate | --render | --benchmark | --regression | --review]   # Module 07
 ./run_module06_verification.sh                       # any earlier module still runs on its own
 ```
 Windows: `powershell -ExecutionPolicy Bypass -File run_module06_1_verification.ps1 -Mode all` (or the `.bat`).
 Results go to `tests/<module>/results/`; the runner log and `run_manifest_*.json` record every step and exit code.
 Every runner refuses to overwrite accepted assets (source image, accepted textures, meshes, weights, skeleton, landmarks).
+
+## Animation (Module 07)
+
+Canonical animation data = JSON clips (`assets/animations/probes/`, schema in `docs/animation/ANIMATION_DATA_SCHEMA.md`);
+Godot `Animation` resources in `assets/animations/runtime/` are generated from them. Two workflows:
+
+- **A – interactive editor:** open `scenes/tools/animation_editor/AnimationEditor.tscn` and run it (F6). Guide: `docs/animation/ANIMATION_EDITOR_GUIDE.md`.
+- **B – AI / headless:** `python3 tools/animation_authoring/animation_tool.py create|validate|evaluate|export|render|pose|ik|batch`.
+  Guide: `docs/animation/ANIMATION_AUTHORING_API.md`.
+
+Runtime: `AnimPlayer` + shared `AnimClipLibrary` (`docs/animation/ANIMATION_RUNTIME_ARCHITECTURE.md`); validation layers and error codes:
+`docs/animation/ANIMATION_VALIDATION_GUIDE.md`. The accepted rig is read-only for Module 07 (`tools/animation_authoring/rig_integrity.py verify`).
 
 ## Versions, tags and rollback
 
@@ -60,4 +73,5 @@ annotated tag `module-<id>-accepted` after acceptance, rollback with `git checko
 |---|---|---|
 | 01 – 06 | accepted | `assets/characters/base/metadata/*validation_report.json` |
 | 06.1 | FAIL (A10 neck, texture-limited) – recommendation NEEDS_MODULE_06_2 | `docs/modules/06.1/module06_1_report.md` |
-| 06.2 | implemented, awaiting owner review (recommendation READY_WITH_ACCEPTANCE_REQUIRED, NOT approved) on branch `module/06.2` | `review/module06_2/module06_2_report.md`, `docs/modules/06.2/` |
+| 06.2 | ACCEPTED_WITH_CONDITIONS by the owner (not PASS; merged to `main`, see `review/module06_2/USER_ACCEPTANCE.md`) | `review/module06_2/module06_2_report.md`, `docs/modules/06.2/` |
+| 07 | implemented on branch `module/07`, awaiting owner review (NOT approved, not merged) | `review/module07/module07_report.md`, `docs/modules/07/` |

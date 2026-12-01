@@ -1,0 +1,235 @@
+{
+ "module": "07",
+ "group": "deformation_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E43",
+   "name": "production deformation: every probe sample (frames + key boundaries + subframes) on the accepted Godot skinning - 0 inverted / 0 degenerate triangles",
+   "status": "PASS",
+   "detail": {
+    "rest_probe": {
+     "samples": 91,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 1.0,
+     "worst_time": 0.0
+    },
+    "idle_probe": {
+     "samples": 181,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 0.7945954691956765,
+     "worst_time": 1.0
+    },
+    "elbow_bend_probe": {
+     "samples": 145,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 0.03206545774335309,
+     "worst_time": 0.7999999999999999
+    },
+    "knee_bend_probe": {
+     "samples": 217,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 0.01907582532157223,
+     "worst_time": 1.7999999999999998
+    },
+    "shoulder_swing_probe": {
+     "samples": 145,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 0.4469287877998786,
+     "worst_time": 1.2
+    },
+    "neck_tilt_probe": {
+     "samples": 193,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 0.036549286747685816,
+     "worst_time": 1.5
+    },
+    "run_cycle_probe": {
+     "samples": 73,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 0.019075687368526148,
+     "worst_time": 0.39999999999999997
+    },
+    "kick_probe": {
+     "samples": 136,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 0.05310480270946956,
+     "worst_time": 0.35
+    },
+    "blend_transition_probe": {
+     "samples": 325,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 0.019075687368526148,
+     "worst_time": 1.0
+    },
+    "ik_target_probe": {
+     "samples": 181,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 0.048513582028223354,
+     "worst_time": 1.0
+    },
+    "event_marker_probe": {
+     "samples": 109,
+     "production_inverted": 0,
+     "production_degenerate": 0,
+     "stress_inverted": 0,
+     "min_area_ratio": 0.8086502174750007,
+     "worst_time": 0.75
+    }
+   },
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "E44",
+   "name": "continuous motion validation: kick ground contact is within tolerance on all 46 authoring-frame samples (max 1.50 px) but the subframe sampling (136 samples) finds 3.83 px at t=0.5222 s (toe_near.end) BETWEEN frames",
+   "status": "PASS",
+   "detail": {
+    "frames_only": {
+     "penetration_px": 1.4991645812988281,
+     "time_seconds": 0.5499999999999999,
+     "bone": "toe_near.end"
+    },
+    "with_subframes": {
+     "penetration_px": 3.8328399658203125,
+     "time_seconds": 0.522222,
+     "bone": "toe_near.end"
+    },
+    "tolerance_px": 2.0
+   },
+   "suite": "godot_runtime"
+  }
+ ],
+ "geometry_per_probe": {
+  "rest_probe": {
+   "samples": 91,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 1.0,
+   "worst_time": 0.0
+  },
+  "idle_probe": {
+   "samples": 181,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 0.7945954691956765,
+   "worst_time": 1.0
+  },
+  "elbow_bend_probe": {
+   "samples": 145,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 0.03206545774335309,
+   "worst_time": 0.7999999999999999
+  },
+  "knee_bend_probe": {
+   "samples": 217,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 0.01907582532157223,
+   "worst_time": 1.7999999999999998
+  },
+  "shoulder_swing_probe": {
+   "samples": 145,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 0.4469287877998786,
+   "worst_time": 1.2
+  },
+  "neck_tilt_probe": {
+   "samples": 193,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 0.036549286747685816,
+   "worst_time": 1.5
+  },
+  "run_cycle_probe": {
+   "samples": 73,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 0.019075687368526148,
+   "worst_time": 0.39999999999999997
+  },
+  "kick_probe": {
+   "samples": 136,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 0.05310480270946956,
+   "worst_time": 0.35
+  },
+  "blend_transition_probe": {
+   "samples": 325,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 0.019075687368526148,
+   "worst_time": 1.0
+  },
+  "ik_target_probe": {
+   "samples": 181,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 0.048513582028223354,
+   "worst_time": 1.0
+  },
+  "event_marker_probe": {
+   "samples": 109,
+   "production_inverted": 0,
+   "production_degenerate": 0,
+   "stress_inverted": 0,
+   "min_area_ratio": 0.8086502174750007,
+   "worst_time": 0.75
+  }
+ },
+ "rest_pixel_regression": {
+  "reference": "tests/deformation_refine/results/rest_render/rest__v13__tex.png",
+  "reference_sha256": "be6fd4cff27bd3c356c7e09a8ce12ac647ab8ac6c7cb24ace858573eb6203605",
+  "comparisons": {
+   "direct": {
+    "changed_px_vs_06_2": 0,
+    "max_channel_diff": 0,
+    "alpha_bbox_identical": true
+   },
+   "runtime_rest_probe": {
+    "changed_px_vs_06_2": 0,
+    "max_channel_diff": 0,
+    "alpha_bbox_identical": true
+   },
+   "runtime_reset": {
+    "changed_px_vs_06_2": 0,
+    "max_channel_diff": 0,
+    "alpha_bbox_identical": true
+   }
+  },
+  "runtime_vs_direct_changed_px": 0,
+  "status": "PASS"
+ }
+}

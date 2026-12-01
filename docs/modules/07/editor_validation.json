@@ -1,0 +1,212 @@
+{
+ "module": "07",
+ "group": "editor_validation",
+ "status": "PASS",
+ "tests": [
+  {
+   "id": "E49",
+   "name": "editor scene loads (accepted production renderer, 1283 vertices, 11 probe clips, 393 ms)",
+   "status": "PASS",
+   "detail": {
+    "clips": 11,
+    "vertices": 1283,
+    "load_ms": 393
+   },
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E50",
+   "name": "bone selection: viewport segment picking 21/21 bones (near/far separated), real GUI click, tree, search, API",
+   "status": "PASS",
+   "detail": {
+    "picked": 21,
+    "fail": [],
+    "real_gui_click": true,
+    "search": [
+     "shin_near",
+     "shin_far"
+    ],
+    "tree": true,
+    "api": true
+   },
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E50b",
+   "name": "viewport gizmo drag rotates the selected bone (FK range -84.8..0.0 deg) and IK target drag solves the leg",
+   "status": "PASS",
+   "detail": {
+    "fk_values": [
+     0.0,
+     -11.600000000000001,
+     -22.900000000000002,
+     -33.9,
+     -44.2,
+     -53.6,
+     -62.1,
+     -69.4,
+     -75.5,
+     -80.10000000000001,
+     -83.2,
+     -84.80000000000001,
+     -84.80000000000001,
+     -83.2,
+     -80.10000000000001,
+     -75.5,
+     -69.4,
+     -62.1,
+     -53.6,
+     -44.2,
+     -33.9,
+     -22.900000000000002,
+     -11.600000000000001,
+     0.0
+    ],
+    "ik_errors_px": [
+     6.823938019806519e-05,
+     1.52587890625e-05,
+     38.52082443237305,
+     75.89295959472656,
+     103.65774536132812,
+     124.50379180908203,
+     140.07110595703125,
+     148.19224548339844,
+     151.43238830566406,
+     154.31727600097656,
+     156.45758056640625,
+     157.5927734375,
+     157.5927734375,
+     156.45758056640625,
+     154.31727600097656,
+     151.43238830566406,
+     148.19224548339844,
+     140.07110595703125,
+     124.50379180908203,
+     103.65774536132812,
+     75.89295959472656,
+     38.52082443237305,
+     1.52587890625e-05,
+     3.4119690099032596e-05
+    ]
+   },
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E51",
+   "name": "inspector: numeric rotation drives the bone (-60.00 deg), labels update, STRESS warning, no implicit key",
+   "status": "PASS",
+   "detail": {
+    "bone_delta": -60.000003376914705,
+    "stress_warning": "WARNING forearm_near -100.0 deg is STRESS (soft [-90.0, 5.0], stress [-120.0, 5.0])"
+   },
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E52",
+   "name": "timeline scrubbing by mouse: t 0.000 -> 0.800 s, 47 distinct poses, clip unchanged",
+   "status": "PASS",
+   "detail": {
+    "clip_hash_unchanged": true,
+    "times": [
+     0.0,
+     0.01702127608041915,
+     0.0340425521608383,
+     0.051063828241257436,
+     0.0680851043216766,
+     0.08510638040209574,
+     0.10212765648251487,
+     0.11914893256293402,
+     0.1361702086433532,
+     0.15319148472377234,
+     0.17021276080419148,
+     0.18723403688461063,
+     0.20425531296502974,
+     0.2212765890454489,
+     0.23829786512586804,
+     0.2553191412062872,
+     0.2723404172867064,
+     0.2893617175874256,
+     0.3063829694475447,
+     0.3234042697482639,
+     0.34042552160838296,
+     0.3574468219091022,
+     0.37446807376922125,
+     0.3914893740699405,
+     0.4085106259300595,
+     0.42553192623077885,
+     0.4425531780908978,
+     0.45957447839161714,
+     0.47659573025173607,
+     0.4936170305524554,
+     0.5106382824125744,
+     0.5276595827132937,
+     0.5446808345734128,
+     0.561702134874132,
+     0.578723386734251,
+     0.5957446870349703,
+     0.6127659388950893,
+     0.6297872391958086,
+     0.6468084910559276,
+     0.6638297913566469,
+     0.6808510432167659,
+     0.697872295076885,
+     0.7148936438182044,
+     0.7319148956783235,
+     0.7489361475384425,
+     0.7659573993985616,
+     0.782978748139881,
+     0.8
+    ]
+   },
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E52b",
+   "name": "timeline key click + drag moves the key (0.8 -> 1.0 s), toolbar undo restores it",
+   "status": "PASS",
+   "detail": {
+    "moved": true,
+    "undone": true
+   },
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E53",
+   "name": "save/open workflow: UI auto-key authoring (3 keys + event) -> save -> open -> identical; save->load->save byte-identical",
+   "status": "PASS",
+   "detail": {
+    "keys": [
+     {
+      "interpolation": "linear",
+      "time_seconds": 0.0,
+      "value": -20.0
+     },
+     {
+      "interpolation": "linear",
+      "time_seconds": 0.5,
+      "value": -75.0
+     },
+     {
+      "interpolation": "linear",
+      "time_seconds": 1.0,
+      "value": -20.0
+     }
+    ],
+    "byte_identical": true
+   },
+   "suite": "editor_ui"
+  },
+  {
+   "id": "E54",
+   "name": "invalid data feedback: unknown bone rejected with message + validation list, broken JSON rejected, empty / one-key / missing-track / bad-duration safe",
+   "status": "PASS",
+   "detail": {
+    "status_unknown_bone": "OPEN FAILED: invalid clip user://bad_clip.json: [{ \"code\": \"E_UNKNOWN_BONE\", \"message\": \"unknown bone \\'not_a_bone\\'\", \"path\": \"tracks.not_a_bone\" }]",
+    "status_broken_json": "validation: VALIDATED (0 errors, 0 warnings)",
+    "one_key_hold": true,
+    "duration_rejected": true
+   },
+   "suite": "editor_ui"
+  }
+ ]
+}

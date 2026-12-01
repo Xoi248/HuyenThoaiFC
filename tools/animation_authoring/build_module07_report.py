@@ -281,6 +281,42 @@ def main():
         if p.name != "review_manifest.json":
             shutil.copy(p, DOCS / p.name)
     shutil.copy(OUT / "module07_report.md", DOCS / "module07_report.md")
+    # ---- review manifest (every listed path must exist)
+    st = jl(ROOT / "tools/repo/project_state.json", {})
+    def ent(p, role):
+        q = ROOT / p
+        return {"path": p, "role": role, "exists": q.exists(), "sha256": sha(q) if q.is_file() else None, "bytes": q.stat().st_size if q.is_file() else None}
+    groups = {
+        "REQUIRED_REVIEW": [ent("review/module07/module07_report.md", "report (Vietnamese)"), ent("review/module07/acceptance_report.json", "E00-E54 + review items"),
+                            ent("review/module07/validation_report.json", "probe validation"), ent("review/module07/regression_report.json", "regression 03.1-06.2"),
+                            ent("review/module07/benchmark.json", "benchmark + 06.2 comparison"), ent("review/module07/technical_debt_update.json", "TD changes")],
+        "VALIDATION_REPORTS": [ent(f"review/module07/{g}.json", g) for g in list(GROUPS) + ["gif_validation", "rest_pose_regression", "input_hash_manifest", "output_hash_manifest"]],
+        "IMAGES": [ent(str(p.relative_to(ROOT)), "review image") for p in sorted((OUT / "images").glob("*.png"))],
+        "GIFS": [ent(str(p.relative_to(ROOT)), "review GIF") for p in sorted((OUT / "gifs").glob("*.gif"))],
+        "DOCS": [ent(f"docs/animation/{d}", "guide") for d in ("ANIMATION_EDITOR_GUIDE.md", "ANIMATION_DATA_SCHEMA.md", "ANIMATION_AUTHORING_API.md",
+                                                             "ANIMATION_RUNTIME_ARCHITECTURE.md", "ANIMATION_VALIDATION_GUIDE.md")] + [ent("README.md", "readme")],
+        "SOURCE": [ent(p, "source") for p in ("scripts/animation/anim_rig.gd", "scripts/animation/anim_clip.gd", "scripts/animation/anim_validator.gd",
+                                             "scripts/animation/two_bone_ik.gd", "scripts/animation/anim_authoring.gd", "scripts/animation/anim_clip_library.gd",
+                                             "scripts/animation/anim_player.gd", "scripts/animation/anim_exporter.gd", "scripts/animation/editor/animation_editor.gd",
+                                             "scenes/tools/animation_editor/AnimationEditor.tscn", "tools/animation_authoring/anim_core.py",
+                                             "tools/animation_authoring/animation_tool.py", "tools/animation_authoring/godot/anim_cli.gd",
+                                             "tools/animation_authoring/build_probes.py", "tools/animation_authoring/rig_integrity.py")],
+        "DATA": [ent(str(p.relative_to(ROOT)), "animation data") for p in sorted((ROOT / "assets/animations").rglob("*")) if p.is_file() and p.suffix in (".json", ".tres")],
+        "RUNNERS": [ent(f"run_module07_verification.{x}", "runner") for x in ("sh", "ps1", "bat")],
+    }
+    missing = [e["path"] for g in groups.values() for e in g if not e["exists"]]
+    manifest = {"schema": "huyen_thoai_fc.review_manifest.v1", "module_id": "07", "status": "IMPLEMENTED_AWAITING_REVIEW (NOT APPROVED)",
+                "recommendation": recommendation, "approved": False, "approval_rule": "only the owner can approve; this manifest never marks APPROVED",
+                "repository": "https://github.com/Xoi248/HuyenThoaiFC", "branch": "module/07", "baseline_commit": st.get("m06_2_accepted"),
+                "baseline_tag": st.get("m06_2_tag"), "implementation_commit": st.get("m07_impl"), "pull_request": st.get("m07_pr"), "release_url": st.get("m07_release"),
+                "github_blockers": [x for x in (st.get("blockers") or "").split("|") if x],
+                "reading_order": ["review/module07/module07_report.md", "review/module07/acceptance_report.json", "review/module07/images/production_probe_contact_sheet.png",
+                                  "review/module07/gifs/", "docs/animation/ANIMATION_EDITOR_GUIDE.md", "docs/animation/ANIMATION_AUTHORING_API.md"],
+                "groups": groups, "missing_paths": missing}
+    wr("review_manifest.json", manifest)
+    if missing:
+        print("MISSING:", missing)
+        raise SystemExit(1)
     print(json.dumps({"recommendation": recommendation, "counts": counts, "fails": fails}, indent=1))
 
 
