@@ -23,7 +23,12 @@
    "from": "idle",
    "to": "walk",
    "blend_seconds": 0.3,
-   "phase_match": false
+   "phase_match": false,
+   "dest_window": [
+    0.65,
+    0.75
+   ],
+   "note": "walk starts inside its double-support phase (0.65-0.75 s of the 08.2 cycle = the 08.1 cycle origin), chosen by leg-pose match"
   },
   {
    "ground_policy": "ground_aware_v3",
@@ -109,7 +114,7 @@
    "id": "golden_action_idle",
    "from": "short_pass|normal_shot",
    "to": "idle",
-   "blend_seconds": 0.18,
+   "blend_seconds": 0.3,
    "phase_match": false
   },
   {

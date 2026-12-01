@@ -97,7 +97,8 @@ TRANSITIONS = {
 # Module 08.2 Golden transition profiles (measured: review/module08_2/transition_validation.json; experiments listed there)
 _G = {"ground_policy": "ground_aware_v3", "event_ownership": "target"}
 GOLDEN_TRANSITIONS = [
-    dict(_G, id="golden_idle_walk", **{"from": "idle", "to": "walk"}, blend_seconds=0.3, phase_match=False),
+    dict(_G, id="golden_idle_walk", **{"from": "idle", "to": "walk"}, blend_seconds=0.3, phase_match=False, dest_window=[0.65, 0.75],
+         note="walk starts inside its double-support phase (0.65-0.75 s of the 08.2 cycle = the 08.1 cycle origin), chosen by leg-pose match"),
     dict(_G, id="golden_walk_idle", **{"from": "walk", "to": "idle"}, blend_seconds=0.45, phase_match=False),
     dict(_G, id="golden_walk_run", **{"from": "walk", "to": "run"}, blend_seconds=0.4, phase_match=True),
     dict(_G, id="golden_run_walk", **{"from": "run", "to": "walk"}, blend_seconds=0.35, phase_match=True, phase_sync=True),
@@ -108,7 +109,7 @@ GOLDEN_TRANSITIONS = [
     dict(_G, id="golden_run_action", **{"from": "run|walk|sprint", "to": "short_pass|normal_shot"}, blend_seconds=0.3, phase_match=False,
          dest_window=[0.0, 0.15], note="destination start chosen in [0, 0.15] s by leg-pose match (support step of the anticipation); "
                                         "ball contact at 0.357 / 0.389 s always plays"),
-    dict(_G, id="golden_action_idle", **{"from": "short_pass|normal_shot", "to": "idle"}, blend_seconds=0.18, phase_match=False),
+    dict(_G, id="golden_action_idle", **{"from": "short_pass|normal_shot", "to": "idle"}, blend_seconds=0.3, phase_match=False),
     dict(_G, id="golden_action_run", **{"from": "short_pass|normal_shot", "to": "run|walk|sprint"}, blend_seconds=0.3, phase_match=False)]
 
 

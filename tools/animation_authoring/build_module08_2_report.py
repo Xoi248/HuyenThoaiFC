@@ -58,6 +58,62 @@ def holdout():
             "status": "PASS" if all(r["pass"] for r in rows) else "FAIL"}
 
 
+def md(gs, cba, lv, vis, t2, t3, tests, acc, cnt, fz, iso, bm, rp, hold, m8, r81, py8):
+    S = cba["summary"]
+    L = []
+    a = L.append
+    a("# Module 08.2 – Golden Motion Quality Gate (báo cáo ứng viên, chưa nghiệm thu)\n")
+    a("Phạm vi: **Golden Six**. Trạng thái dưới đây là của Golden scope; thư viện 30 clip KHÔNG được tuyên bố đạt.\n")
+    a("## Golden Six\n")
+    a("| Clip | Acquisition | Release | Loop F27 | Penetration | Foot lock | Geometry (min area) | Visual v3 | Ball contact | Runtime parity | Final |")
+    a("|---|---|---|---|---|---|---|---|---|---|---|")
+    for g in GOLDEN:
+        r = gs["clips"][g]
+        lp = f"{r['loop']['f27_deg_s']} deg/s" if r["loop"] else "–"
+        bc = r.get("ball_contact")
+        a(f"| {g} | {r['contact_acquisition']['boundaries']} biên, F11 fail {r['contact_acquisition']['f11_fail']}, gián đoạn {r['contact_acquisition']['true_discontinuities']} "
+          f"| {r['contact_release']['boundaries']} biên, F12 fail {r['contact_release']['f11_fail']}, gián đoạn {r['contact_release']['true_discontinuities']} | {lp} "
+          f"| {r['ground']['max_penetration_px']} px | {r['ground']['foot_lock_error_px']} px | 0 inversion, {round(r['geometry']['min_area_ratio'] or 0, 4)} "
+          f"| {r['visual']['status'] if r['visual'] else 'missing'} | {(bc['status'] + ', gap ' + str(bc['contact_distance_px']) + ' px') if bc else '–'} "
+          f"| {r['runtime_export_parity']['status']} | **{r['final_status']}** |")
+    a("\n## Global vs Golden (F11 / F12 / F27)\n")
+    a("| Phạm vi | Biên | F11 fail | F12 fail | Gián đoạn thật (boundary_v1) |")
+    a("|---|---|---|---|---|")
+    for reg, lab in (("v1", "Module 08"), ("v2", "Module 08.1"), ("v3", "Module 08.2")):
+        for sc, sl in (("global_30_main", "toàn thư viện 30"), ("golden_subset", "Golden subset"), ("frozen_24_main", "24 clip đóng băng")):
+            x = S[reg][sc]
+            a(f"| {lab} – {sl} | {x['boundaries']} | {x['f11_fail']} | {x['f12_fail']} | {x['true_discontinuities']} |")
+    a(f"\nF27 toàn thư viện: v1 {lv['global_f27']['v1']}, v2 {lv['global_f27']['v2']}, v3 {lv['global_f27']['v3']}; lỗi còn lại: {lv['global_failing']}\n")
+    a("## Transition (1x, 6 pha, metric V2 của 08.1)\n")
+    a("| Transition | Excess 08.1 → 08.2 (px) | Root pop 08.1 → 08.2 (px) | Penetration | Planted drift | Trạng thái |")
+    a("|---|---|---|---|---|---|")
+    ids = {"walk->run": "G16", "run->sprint": "G17", "sprint->run": "G18", "run->idle": "G19", "run->short_pass": "G20", "run->normal_shot": "G21"}
+    for k in sorted(t3):
+        tid = ids.get(k) or next((x for x in tests if tests[x]["name"].startswith(k + ":")), "")
+        a(f"| {k} | {t2[k]['max_excess_step_px']:.2f} → {t3[k]['max_excess_step_px']:.2f} | {t2[k]['max_root_pop_px']:.2f} → {t3[k]['max_root_pop_px']:.2f} "
+          f"| {t3[k]['max_pen']:.2f} | {t2[k]['planted_drift_excess_px']:.2f} → {t3[k]['planted_drift_excess_px']:.2f} | {tests.get(tid, {}).get('status', '')} |")
+    if vis:
+        sg = vis["ground_truth_summary"]
+        a(f"\n## Visual validator v3\nGround truth: TP {sg['TP']}, TN {sg['TN']}, FP {sg['FP']}, FN {sg['FN']}.\n")
+        a("| Fixture | Kỳ vọng | Kết quả | Ground truth |")
+        a("|---|---|---|---|")
+        for k, v in vis["ground_truth"].items():
+            a(f"| {k} | {v['expected']} | {v['outcome']} | {str(v.get('ground_truth'))[:150]} |")
+    a("\n## Acceptance criteria\n")
+    a("| ID | Tiêu chí | Trạng thái |")
+    a("|---|---|---|")
+    for k, (n, st) in acc.items():
+        a(f"| {k} | {n} | {st} |")
+    a(f"\nTổng: {cnt}\n")
+    a("## Regression / runtime / performance\n")
+    a(f"- Rig 47/47: {tests.get('G00', {}).get('status')}; rest pose: {rp and rp['status']}; frozen clips: {fz['status']} (changed {fz['changed']}).")
+    a(f"- Isolated regression (policy v1): {iso and iso.get('status')}, exit {iso and iso.get('exit_code_policy_v1')}, runner raw exit {iso and iso.get('runner_exit_raw')}.")
+    a(f"- Module 08 Godot suite (v3): {(m8 or {}).get('counts')}; Module 08 Python suite (v3): {(py8 or {}).get('counts')}; Module 08.1 Godot suite (v3): {(r81 or {}).get('counts')}.")
+    a(f"- Benchmark: {(bm or {}).get('summary')}.")
+    a(f"- Holdout (seed 8201): {hold['status']}.")
+    (OUT / "module08_2_report.md").write_text("\n".join(L) + "\n")
+
+
 def main() -> int:
     gs = jl(OUT / "golden_six_validation.json")
     cba = jl(OUT / "contact_boundary_analysis.json")
@@ -88,7 +144,9 @@ def main() -> int:
                         "B push-up-only correction": "pops slightly lower, excess unchanged", "C/D destination window + longer blends": "kept (dest_window for run->action)",
                         "E + baked correction envelope (ground_aware_v3)": "kept: run->idle pop 17.7 -> 7.6 px",
                         "F phase_sync for every locomotion pair": "kept only for run->walk (walk->run / run->sprint excess grew with the time-warped source)",
-                        "H/I/J run->sprint blend 0.15 / 0.4 / 0.55 s": "0.4 s kept (excess 15.9 -> 9.7 px, pop 2.3 px)"},
+                        "H/I/J run->sprint blend 0.15 / 0.4 / 0.55 s": "0.4 s kept (excess 15.9 -> 9.7 px, pop 2.3 px)",
+                        "K..T idle->walk / action->idle": "idle->walk: the 08.2 walk content alone raises the excess (4.39 px with the 08.1 profile); best found "
+                        "0.3 s + destination window 0.65-0.75 s (3.84 px excess, 1.22 px pop vs 08.1 2.97 / 1.82); action->idle 0.3 s"},
         "transitions": {k: {"v2_08_1": {x: t2[k][x] for x in ("profile", "max_step_px", "max_excess_step_px", "max_root_pop_px", "max_pen", "planted_drift_excess_px")},
                             "v3_08_2": {x: t3[k][x] for x in ("profile", "args", "max_step_px", "max_excess_step_px", "max_root_pop_px", "max_pen", "planted_drift_excess_px",
                                                                "joint_limit_violations", "dup_gameplay_events", "ball_contact_events", "root_drift_px", "dest_start_s", "worst")}}
@@ -108,7 +166,7 @@ def main() -> int:
             "tear_status", "counts", "max", "worst_frame", "coverage", "joint_counts")} for a in GOLDEN if a in vis["clips"]}})
     # ------------------------------------------------------------------------------------------------ runtime / regression / frozen
     wj("runtime_export_validation.json", {"golden": {a: {"export": gs["clips"][a]["runtime_export_parity"], "evaluate": gs["clips"][a]["evaluate_parity"]} for a in GOLDEN},
-        "godot_081_runtime_tests_v3": {k: v for k, v in {t["id"]: {"status": t["status"], "name": t["name"]} for t in (r81 or {}).get("tests", [])}.items()
+        "godot_081_runtime_tests_v3": {k: v for k, v in {t["id"]: {"status": t["status"], "name": t["name"]} for t in ((r81 or {}).get("results") or [])}.items()
                                          if k in ("R41", "R42", "R43", "R44", "R45", "R46", "R47")},
         "module08_runtime_tests_v3": {t["id"]: t["status"] for t in (m8 or {}).get("tests", []) if t["id"] in ("F26", "F30", "F31", "F32", "F33", "F34", "F35", "F36", "F37", "F46", "F47", "F48", "F49", "F50", "F51", "F52", "F53")}})
     wj("frozen_library_regression.json", {"manifest": "review/module08_2/frozen_clip_manifest.json", "status": fz["status"], "changed": fz["changed"],
@@ -154,6 +212,7 @@ def main() -> int:
         "approved": 0, "user_visual_approval": "NOT GRANTED (pending owner review)"})
     wj("validation_report.json", {"golden_tests_G": (gt or {}).get("counts"), "module08_python_v3": (py8 or {}).get("counts"), "module08_godot_v3": (m8 or {}).get("counts"),
         "module08_1_godot_v3": (r81 or {}).get("counts"), "golden_gate": gs["counts"], "holdout": hold["status"]})
+    md(gs, cba, lv, vis, t2, t3, tests, acc, cnt, fz, iso, bm, rp, hold, m8, r81, py8)
     print(json.dumps({"acceptance": cnt, "golden": {a: gs["clips"][a]["final_status"] for a in GOLDEN}, "G": (gt or {}).get("counts")}))
     return 0
 

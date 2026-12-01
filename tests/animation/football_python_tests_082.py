@@ -166,7 +166,7 @@ def main() -> int:
         rec("G37", "runtime export parity: canonical clip vs generated Godot Animation (240 Hz) vs AnimPlayer, Golden Six",
             all(v["status"] == "PASS" and v["events_match"] for v in ex.values()) and all(gs["clips"][a]["evaluate_parity"] == "PASS" for a in GOLDEN), ex)
     g81 = jl(RES / "m082/godot_081_v3.json")
-    gm = {t["id"]: t for t in (g81 or {}).get("tests", [])}
+    gm = {t["id"]: t for t in ((g81 or {}).get("results") or (g81 or {}).get("tests") or [])}
     m8 = jl(RES / "m082/football_godot_tests_v3.json")
     mm = {t["id"]: t for t in (m8 or {}).get("tests", [])}
     if t3:

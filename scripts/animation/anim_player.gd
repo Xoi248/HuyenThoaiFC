@@ -107,7 +107,7 @@ func play_with_profile(c: AnimClip, profile: Dictionary) -> void:
 		var ps: float = (time / clip.duration) - float(((clip.data.get("metadata", {}) as Dictionary).get("locomotion", {}) as Dictionary).get("contact_phase_near", 0.0))
 		var pt: float = float(((c.data.get("metadata", {}) as Dictionary).get("locomotion", {}) as Dictionary).get("contact_phase_near", 0.0))
 		start = fposmod(ps + pt, 1.0) * c.duration
-	if profile.has("dest_window") and clip != null and not c.looping:
+	if profile.has("dest_window") and clip != null:
 		start = _best_dest_start(c, profile["dest_window"])
 	ground_aware = bool(profile.get("ground_aware", false))
 	contact_priority = bool(profile.get("contact_priority", true))
