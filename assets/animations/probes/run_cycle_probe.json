@@ -1,0 +1,626 @@
+{
+ "schema": "huyen_thoai_fc.animation_clip",
+ "schema_version": 1,
+ "animation_id": "run_cycle_probe",
+ "animation_name": "run_cycle_probe",
+ "category": "locomotion",
+ "rig_family_id": "base_idle_34",
+ "compatible_rig_version": "06.2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "duration_seconds": 0.8,
+ "authoring_fps": 30,
+ "loop_mode": "loop",
+ "root_motion_mode": "in_place",
+ "quality_status": "DRAFT",
+ "tracks": {
+  "root": {
+   "position_delta_px": [
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.0,
+     "value": [
+      0.0,
+      -67.515274
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.033333,
+     "value": [
+      0.0,
+      -66.326526
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.066667,
+     "value": [
+      0.0,
+      -62.345774
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.1,
+     "value": [
+      0.0,
+      -55.01624
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.133333,
+     "value": [
+      0.0,
+      -55.269756
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.166667,
+     "value": [
+      0.0,
+      -46.154936
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.2,
+     "value": [
+      0.0,
+      -42.122422
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.233333,
+     "value": [
+      0.0,
+      -37.872431
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.266667,
+     "value": [
+      0.0,
+      -26.313606
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.3,
+     "value": [
+      0.0,
+      -17.92725
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.333333,
+     "value": [
+      0.0,
+      -27.835195
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.366667,
+     "value": [
+      0.0,
+      -33.538453
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.4,
+     "value": [
+      0.0,
+      -25.336211
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.433333,
+     "value": [
+      0.0,
+      -23.538453
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.466667,
+     "value": [
+      0.0,
+      -17.835195
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.5,
+     "value": [
+      0.0,
+      -7.92725
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.533333,
+     "value": [
+      0.0,
+      -26.313606
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.566667,
+     "value": [
+      0.0,
+      -37.872431
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.6,
+     "value": [
+      0.0,
+      -42.122422
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.633333,
+     "value": [
+      0.0,
+      -46.154936
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.666667,
+     "value": [
+      0.0,
+      -55.269756
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.7,
+     "value": [
+      0.0,
+      -65.01624
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.733333,
+     "value": [
+      0.0,
+      -72.345774
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.766667,
+     "value": [
+      0.0,
+      -76.326526
+     ]
+    },
+    {
+     "interpolation": "linear",
+     "time_seconds": 0.8,
+     "value": [
+      0.0,
+      -67.515274
+     ]
+    }
+   ]
+  },
+  "pelvis": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 5.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": -5.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": 5.0
+    }
+   ]
+  },
+  "spine": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 8.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": 8.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": 8.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": 8.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": 8.0
+    }
+   ]
+  },
+  "upper_arm_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 28.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": -28.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": 28.0
+    }
+   ]
+  },
+  "forearm_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": -80.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": -77.5
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": -75.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": -77.5
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": -80.0
+    }
+   ]
+  },
+  "upper_arm_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": -28.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": 28.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": -28.0
+    }
+   ]
+  },
+  "forearm_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": -75.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": -77.5
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": -80.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": -77.5
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": -75.0
+    }
+   ]
+  },
+  "thigh_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": -30.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": -7.5
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": 15.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": -7.5
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": -30.0
+    }
+   ]
+  },
+  "shin_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 100.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": 55.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": 10.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": 55.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": 100.0
+    }
+   ]
+  },
+  "foot_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": -10.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": 5.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": 20.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": 5.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": -10.0
+    }
+   ]
+  },
+  "thigh_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 15.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": -7.5
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": -30.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": -7.5
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": 15.0
+    }
+   ]
+  },
+  "shin_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 10.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": 55.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": 100.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": 55.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": 10.0
+    }
+   ]
+  },
+  "foot_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 20.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": 5.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": -10.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": 5.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": 20.0
+    }
+   ]
+  }
+ },
+ "events": [
+  {
+   "bone_id": "foot_far",
+   "event_id": "foot_contact_far",
+   "time_seconds": 0.0
+  },
+  {
+   "bone_id": "foot_near",
+   "event_id": "foot_contact_near",
+   "time_seconds": 0.4
+  }
+ ],
+ "metadata": {
+  "generated_from_spec": "run_cycle_probe",
+  "ground_bake": {
+   "clamped_feet": 0,
+   "frames": 25,
+   "root_y_range": [
+    -76.327,
+    -7.927
+   ],
+   "root_x_range": [
+    0.0,
+    0.0
+   ],
+   "x_lock_clamped_frames": 0,
+   "contacts": [
+    {
+     "from": 0.0,
+     "to": 0.1,
+     "sides": [
+      "far"
+     ],
+     "level": false
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "sides": [
+      "near"
+     ],
+     "level": false
+    },
+    {
+     "from": 0.8,
+     "to": 0.8,
+     "sides": [
+      "far"
+     ],
+     "level": false
+    }
+   ],
+   "flight_lift_px": 10
+  },
+  "purpose": "in-place run cycle from the Module 06 stride poses; push-off foot snapped to the ground, flight phase lifted 10 px; treadmill: the contact foot moves back",
+  "units_in_spec": "anatomical"
+ }
+}

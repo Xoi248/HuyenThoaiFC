@@ -1,0 +1,137 @@
+{
+ "spec_id": "knee_bend_probe",
+ "animation_id": "knee_bend_probe",
+ "duration_seconds": 2.4,
+ "loop": false,
+ "units": "anatomical",
+ "interpolation": "smooth",
+ "keys": [
+  {
+   "time_seconds": 0.0,
+   "pose": {
+    "shin_near": 0,
+    "thigh_near": 0,
+    "shin_far": 0,
+    "thigh_far": 0
+   }
+  },
+  {
+   "time_seconds": 0.3,
+   "pose": {
+    "shin_near": 40,
+    "thigh_near": 22,
+    "shin_far": 0,
+    "thigh_far": 0
+   }
+  },
+  {
+   "time_seconds": 0.6,
+   "pose": {
+    "shin_near": 100,
+    "thigh_near": 25,
+    "shin_far": 0,
+    "thigh_far": 0
+   }
+  },
+  {
+   "time_seconds": 0.9,
+   "pose": {
+    "shin_near": 40,
+    "thigh_near": 22,
+    "shin_far": 0,
+    "thigh_far": 0
+   }
+  },
+  {
+   "time_seconds": 1.2,
+   "pose": {
+    "shin_near": 0,
+    "thigh_near": 0,
+    "shin_far": 0,
+    "thigh_far": 0
+   }
+  },
+  {
+   "time_seconds": 1.5,
+   "pose": {
+    "shin_near": 0,
+    "thigh_near": 0,
+    "shin_far": 40,
+    "thigh_far": 22
+   }
+  },
+  {
+   "time_seconds": 1.8,
+   "pose": {
+    "shin_near": 0,
+    "thigh_near": 0,
+    "shin_far": 100,
+    "thigh_far": 25
+   }
+  },
+  {
+   "time_seconds": 2.1,
+   "pose": {
+    "shin_near": 0,
+    "thigh_near": 0,
+    "shin_far": 40,
+    "thigh_far": 22
+   }
+  },
+  {
+   "time_seconds": 2.4,
+   "pose": {
+    "shin_near": 0,
+    "thigh_near": 0,
+    "shin_far": 0,
+    "thigh_far": 0
+   }
+  }
+ ],
+ "ground_bake": {
+  "contacts": [
+   {
+    "from": 0.0,
+    "to": 1.2,
+    "sides": [
+     "far"
+    ],
+    "level": true,
+    "lock_x": true
+   },
+   {
+    "from": 1.2,
+    "to": 2.4,
+    "sides": [
+     "near"
+    ],
+    "level": true,
+    "lock_x": true
+   },
+   {
+    "from": 0.0,
+    "to": 0.0,
+    "sides": [
+     "near"
+    ]
+   },
+   {
+    "from": 1.2,
+    "to": 1.2,
+    "sides": [
+     "far"
+    ]
+   },
+   {
+    "from": 2.4,
+    "to": 2.4,
+    "sides": [
+     "far"
+    ]
+   }
+  ]
+ },
+ "metadata": {
+  "purpose": "knee flexion to the production limit 100 deg, one leg at a time while the other stands; knee_far +60 is an accepted 06.2 limitation"
+ }
+}

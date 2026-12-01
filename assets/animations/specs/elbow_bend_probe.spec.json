@@ -1,0 +1,34 @@
+{
+ "spec_id": "elbow_bend_probe",
+ "animation_id": "elbow_bend_probe",
+ "duration_seconds": 1.6,
+ "loop": false,
+ "units": "anatomical",
+ "interpolation": "smooth",
+ "keys": [
+  {
+   "time_seconds": 0.0,
+   "pose": {
+    "forearm_near": 0,
+    "forearm_far": 0
+   }
+  },
+  {
+   "time_seconds": 0.8,
+   "pose": {
+    "forearm_near": 90,
+    "forearm_far": 90
+   }
+  },
+  {
+   "time_seconds": 1.6,
+   "pose": {
+    "forearm_near": 0,
+    "forearm_far": 0
+   }
+  }
+ ],
+ "metadata": {
+  "purpose": "elbow flexion 0 -> 90 (production limit) -> 0, both sides; elbow_far 45-60 is an accepted 06.2 limitation"
+ }
+}

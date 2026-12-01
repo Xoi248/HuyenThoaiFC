@@ -1,0 +1,37 @@
+{
+ "spec_id": "shoulder_swing_probe",
+ "animation_id": "shoulder_swing_probe",
+ "duration_seconds": 1.6,
+ "loop": true,
+ "units": "anatomical",
+ "interpolation": "smooth",
+ "cycles": [
+  {
+   "bone": "upper_arm_near",
+   "center": 0,
+   "amplitude": 30,
+   "phase_deg": 0
+  },
+  {
+   "bone": "upper_arm_far",
+   "center": 0,
+   "amplitude": 30,
+   "phase_deg": 180
+  },
+  {
+   "bone": "forearm_near",
+   "center": 30,
+   "amplitude": 15,
+   "phase_deg": 0
+  },
+  {
+   "bone": "forearm_far",
+   "center": 30,
+   "amplitude": 15,
+   "phase_deg": 180
+  }
+ ],
+ "metadata": {
+  "purpose": "shoulder swing -30..+30 (production limit), arms in anti-phase"
+ }
+}

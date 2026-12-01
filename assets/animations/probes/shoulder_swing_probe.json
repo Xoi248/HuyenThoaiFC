@@ -1,0 +1,219 @@
+{
+ "schema": "huyen_thoai_fc.animation_clip",
+ "schema_version": 1,
+ "animation_id": "shoulder_swing_probe",
+ "animation_name": "shoulder_swing_probe",
+ "category": "probe",
+ "rig_family_id": "base_idle_34",
+ "compatible_rig_version": "06.2",
+ "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
+ "duration_seconds": 1.6,
+ "authoring_fps": 30,
+ "loop_mode": "loop",
+ "root_motion_mode": "in_place",
+ "quality_status": "DRAFT",
+ "tracks": {
+  "upper_arm_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": -21.213203
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": -30.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": -21.213203
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.0,
+     "value": 21.213203
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.2,
+     "value": 30.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.4,
+     "value": 21.213203
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.6,
+     "value": 0.0
+    }
+   ]
+  },
+  "forearm_near": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": -30.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": -40.606602
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": -45.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": -40.606602
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": -30.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.0,
+     "value": -19.393398
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.2,
+     "value": -15.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.4,
+     "value": -19.393398
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.6,
+     "value": -30.0
+    }
+   ]
+  },
+  "upper_arm_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": 21.213203
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": 30.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": 21.213203
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": 0.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.0,
+     "value": -21.213203
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.2,
+     "value": -30.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.4,
+     "value": -21.213203
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.6,
+     "value": 0.0
+    }
+   ]
+  },
+  "forearm_far": {
+   "rotation_delta_degrees": [
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.0,
+     "value": -30.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.2,
+     "value": -19.393398
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.4,
+     "value": -15.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.6,
+     "value": -19.393398
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 0.8,
+     "value": -30.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.0,
+     "value": -40.606602
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.2,
+     "value": -45.0
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.4,
+     "value": -40.606602
+    },
+    {
+     "interpolation": "smooth",
+     "time_seconds": 1.6,
+     "value": -30.0
+    }
+   ]
+  }
+ },
+ "events": [],
+ "metadata": {
+  "generated_from_spec": "shoulder_swing_probe",
+  "purpose": "shoulder swing -30..+30 (production limit), arms in anti-phase",
+  "units_in_spec": "anatomical"
+ }
+}

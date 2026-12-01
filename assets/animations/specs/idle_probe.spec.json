@@ -1,0 +1,91 @@
+{
+ "spec_id": "idle_probe",
+ "animation_id": "idle_probe",
+ "duration_seconds": 2.0,
+ "loop": true,
+ "category": "idle",
+ "units": "anatomical",
+ "interpolation": "smooth",
+ "keys": [
+  {
+   "time_seconds": 0.0,
+   "pose": {
+    "spine": 0,
+    "chest": 0,
+    "neck": 0,
+    "upper_arm_near": -4,
+    "upper_arm_far": 4,
+    "forearm_near": 12,
+    "forearm_far": 10,
+    "shin_near": 4,
+    "shin_far": 4,
+    "thigh_near": 2,
+    "thigh_far": 2
+   }
+  },
+  {
+   "time_seconds": 1.0,
+   "pose": {
+    "spine": 3,
+    "chest": 3,
+    "neck": 2,
+    "upper_arm_near": -2,
+    "upper_arm_far": 6,
+    "forearm_near": 16,
+    "forearm_far": 14,
+    "shin_near": 10,
+    "shin_far": 10,
+    "thigh_near": 5,
+    "thigh_far": 5
+   },
+   "ground": {
+    "plant": [
+     "near",
+     "far"
+    ],
+    "root_snap": true
+   }
+  },
+  {
+   "time_seconds": 2.0,
+   "pose": {
+    "spine": 0,
+    "chest": 0,
+    "neck": 0,
+    "upper_arm_near": -4,
+    "upper_arm_far": 4,
+    "forearm_near": 12,
+    "forearm_far": 10,
+    "shin_near": 4,
+    "shin_far": 4,
+    "thigh_near": 2,
+    "thigh_far": 2
+   },
+   "ground": {
+    "plant": [
+     "near",
+     "far"
+    ],
+    "root_snap": true
+   }
+  }
+ ],
+ "ground_bake": {
+  "contacts": [
+   {
+    "from": 0.0,
+    "to": 2.0,
+    "sides": [
+     "near",
+     "far"
+    ],
+    "level": true,
+    "lock_x": true
+   }
+  ]
+ },
+ "metadata": {
+  "purpose": "breathing idle; both feet planted (foot levelled + root height snapped by the ground helper)",
+  "ground_contact_expectation": "planted"
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "spec_id": "run_cycle_probe",
+ "animation_id": "run_cycle_probe",
+ "duration_seconds": 0.8,
+ "loop": true,
+ "category": "locomotion",
+ "units": "anatomical",
+ "interpolation": "smooth",
+ "keys": [
+  {
+   "time_seconds": 0.0,
+   "pose": {
+    "pelvis": 5,
+    "spine": 8,
+    "thigh_near": 30,
+    "shin_near": 100,
+    "foot_near": 10,
+    "thigh_far": -15,
+    "shin_far": 10,
+    "upper_arm_near": -28,
+    "forearm_near": 80,
+    "upper_arm_far": 28,
+    "forearm_far": 75,
+    "foot_far": -20
+   }
+  },
+  {
+   "time_seconds": 0.2,
+   "pose": {
+    "foot_far": -5.0,
+    "spine": 8.0,
+    "forearm_far": 77.5,
+    "upper_arm_near": 0.0,
+    "thigh_near": 7.5,
+    "upper_arm_far": 0.0,
+    "shin_near": 55.0,
+    "thigh_far": 7.5,
+    "shin_far": 55.0,
+    "forearm_near": 77.5,
+    "pelvis": 0.0,
+    "foot_near": -5.0
+   }
+  },
+  {
+   "time_seconds": 0.4,
+   "pose": {
+    "pelvis": -5,
+    "spine": 8,
+    "thigh_near": -15,
+    "shin_near": 10,
+    "thigh_far": 30,
+    "shin_far": 100,
+    "foot_far": 10,
+    "upper_arm_near": 28,
+    "forearm_near": 75,
+    "upper_arm_far": -28,
+    "forearm_far": 80,
+    "foot_near": -20
+   }
+  },
+  {
+   "time_seconds": 0.6,
+   "pose": {
+    "foot_far": -5.0,
+    "spine": 8.0,
+    "forearm_far": 77.5,
+    "upper_arm_near": 0.0,
+    "thigh_near": 7.5,
+    "upper_arm_far": 0.0,
+    "shin_near": 55.0,
+    "thigh_far": 7.5,
+    "shin_far": 55.0,
+    "forearm_near": 77.5,
+    "pelvis": 0.0,
+    "foot_near": -5.0
+   }
+  },
+  {
+   "time_seconds": 0.8,
+   "pose": {
+    "pelvis": 5,
+    "spine": 8,
+    "thigh_near": 30,
+    "shin_near": 100,
+    "foot_near": 10,
+    "thigh_far": -15,
+    "shin_far": 10,
+    "upper_arm_near": -28,
+    "forearm_near": 80,
+    "upper_arm_far": 28,
+    "forearm_far": 75,
+    "foot_far": -20
+   }
+  }
+ ],
+ "events": [
+  {
+   "event_id": "foot_contact_far",
+   "time_seconds": 0.0,
+   "bone_id": "foot_far"
+  },
+  {
+   "event_id": "foot_contact_near",
+   "time_seconds": 0.4,
+   "bone_id": "foot_near"
+  }
+ ],
+ "ground_bake": {
+  "contacts": [
+   {
+    "from": 0.0,
+    "to": 0.1,
+    "sides": [
+     "far"
+    ],
+    "level": false
+   },
+   {
+    "from": 0.4,
+    "to": 0.5,
+    "sides": [
+     "near"
+    ],
+    "level": false
+   },
+   {
+    "from": 0.8,
+    "to": 0.8,
+    "sides": [
+     "far"
+    ],
+    "level": false
+   }
+  ],
+  "flight_lift_px": 10
+ },
+ "metadata": {
+  "purpose": "in-place run cycle from the Module 06 stride poses; push-off foot snapped to the ground, flight phase lifted 10 px; treadmill: the contact foot moves back"
+ }
+}
