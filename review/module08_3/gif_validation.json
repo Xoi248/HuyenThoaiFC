@@ -19,9 +19,10 @@
     300,
     340
    ],
-   "bytes": 3763567,
-   "sha256": "19c2edb72e723dc873f2dfcefb15abaee20f6cf7515596806cf504d386ad78a9",
-   "status": "PASS"
+   "bytes": 2917439,
+   "sha256": "1c2d86089d0a2dd27e4d8fbbc180f7812d7a866c1fb8350bdccb5a961c9e70ba",
+   "status": "PASS",
+   "reencode": "gifsicle -O3 --lossy=150 --colors 128 (continuous sequence preview; frames and durations unchanged) to keep the package under 50 MB"
   },
   {
    "file": "review/module08_3/gifs/idle_golden_final.gif",
@@ -76,9 +77,10 @@
     1290,
     330
    ],
-   "bytes": 7734386,
-   "sha256": "25c6d7ae047d16bdc2f35e82abe545d83b9712affd8f8c3c2f34aac53843cf6b",
-   "status": "PASS"
+   "bytes": 6370547,
+   "sha256": "29208fb008e65d0d0525a2ff6ef90da71e1979f0db731e2a4031d41eadfabf79",
+   "status": "PASS",
+   "reencode": "gifsicle -O3 --lossy=150 --colors 96 (non-critical crowd preview; frames and durations unchanged) to keep the package near 50 MB"
   },
   {
    "file": "review/module08_3/gifs/normal_shot_golden_final.gif",
