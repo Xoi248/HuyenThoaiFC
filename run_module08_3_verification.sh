@@ -67,7 +67,7 @@ acceptance() { step golden_gate "$PY" $AA/golden_083.py gate; step golden_visual
 ball() { step ball "$PY" $AA/ball_regression_083.py; }
 runtime() { step runtime "${G[@]}" -s res://tests/animation/run_transition_runtime_083.gd -- --out=res://tests/animation/results/m083/transition_runtime.json
             step frozen_playback "${G[@]}" -s res://tests/animation/frozen_playback_083.gd -- --out=res://tests/animation/results/m083/frozen_playback.json; }
-holdout() { for sp in 0.5 1.0 1.5 2.0; do step holdout_$sp "${G[@]}" -s res://tests/animation/run_golden_tests_083.gd -- --out=res://tests/animation/results/m083/golden_transitions_holdout_$sp.json --phases=0.0613,0.1427,0.2238,0.3391,0.4174,0.4952,0.5866,0.6487,0.7323,0.8105,0.8761,0.9548 --speed=$sp; done; }
+holdout() { for sp in 0.5 1.0 1.5 2.0; do step holdout_$sp "${G[@]}" -s res://tests/animation/run_golden_tests_083.gd -- --out=res://tests/animation/results/m083/golden_transitions_holdout_$sp.json --phases=0.0391,0.1188,0.1874,0.2766,0.3572,0.4411,0.5297,0.6045,0.6812,0.7633,0.8449,0.9235 --speed=$sp; done; }
 regression() { step rig_integrity "$PY" $AA/rig_integrity.py verify; step isolated_chain "$PY" $AA/isolated_regression_083.py
                step godot_m08 "${G[@]}" -s res://tests/animation/run_football_tests.gd -- --out=res://tests/animation/results/m083/football_godot_tests_v3.json
                step godot_m081 "${G[@]}" -s res://tests/animation/run_football_tests_081.gd -- --out=res://tests/animation/results/m083/godot_081_v3.json

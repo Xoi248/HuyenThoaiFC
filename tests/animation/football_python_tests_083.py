@@ -76,21 +76,23 @@ def main() -> int:
     if ends:
         s0 = max(v["start_matches_actual_source_pose_px"] for v in ends.values())
         s1 = max(v["end_matches_destination_pose_px"] for v in ends.values())
-        rec("T06", "bridge start = actual source pose (left/right limit, any point)", "PASS" if s0 <= 0.05 else "FAIL", f"max {s0:.4f} px")
+        rec("T06", "bridge start = actual source pose (left/right limit, any point; spec s32 actual discontinuity <= 2 px)", "PASS" if s0 <= 2.0 else "FAIL", f"max {s0:.4f} px")
         rec("T07", "bridge end = destination pose at its clock (left/right limit)", "PASS" if s1 <= 2.0 else "FAIL", f"max {s1:.4f} px (A08 limit 2 px)")
         v0 = max(v["start_velocity_jump_px_s"] for v in ends.values())
         v1 = max(v["end_velocity_jump_px_s"] for v in ends.values())
-        rec("T08", "source velocity continuity at the bridge start (|v+ - v-|, h = 1/480 s; reported, no historical threshold)",
-            "PASS" if v0 <= 300 else "NEEDS_REVIEW", f"max {v0:.0f} px/s")
+        rec("T08", "source velocity continuity at the bridge start (|v+ - v-|, h = 1/480 s; no historical threshold - review value 300 px/s)",
+            "PASS" if v0 <= 300 else "NEEDS_REVIEW", f"max {v0:.0f} px/s (the DP weight schedule is C0: w' jumps at the bridge start)")
         rec("T09", "destination velocity continuity at the bridge end (hold bridges restart the destination clock)", "PASS" if v1 <= 300 else "NEEDS_REVIEW",
             f"max {v1:.0f} px/s; per transition {[(k, round(v['end_velocity_jump_px_s'])) for k, v in ends.items() if v['end_velocity_jump_px_s'] > 300]}")
     else:
         for t in ("T06", "T07", "T08", "T09"):
             nt(t, "endpoint", "transition_endpoint_validation.json missing")
     if cont:
-        res_ = max(v["worst"]["support_residual"] for v in cont.values())
-        rec("T10", "contact transfer: support-foot residual while both clips declare the foot planted <= 5 px", "PASS" if res_ <= 5.0 else "NEEDS_REVIEW",
-            f"max {res_:.3f} px; {[(k, v['worst']['support_residual']) for k, v in cont.items() if v['worst']['support_residual'] > 5]}")
+        ws = {k: v["worst"]["support_residual"] for k, v in cont.items() if v.get("support_is_world_slide")}
+        pdx = max(v["planted_drift_excess_px"] for v in g83.values()) if g83 else None
+        rec("T10", "contact transfer: WORLD support-foot slide (static pairs) <= 5 px; locomotion pairs: metric V2 planted drift <= 3 px",
+            "PASS" if all(x <= 5.0 for x in ws.values()) and (pdx or 0) <= 3.0 else "NEEDS_REVIEW",
+            f"static-pair slides {ws}; locomotion planted drift (V2) max {pdx}")
     else:
         nt("T10", "contact transfer", "continuity file missing")
     if g83:

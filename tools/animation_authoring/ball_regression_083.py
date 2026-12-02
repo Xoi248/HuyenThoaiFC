@@ -37,7 +37,7 @@ def check_case(case: dict, canonical_t: float, target_shift_px: float = 0.0) -> 
     for b in balls:
         if b.get("bridging"):
             v.append("ball_contact fired inside the bridge")
-        if abs(float(b["clip_time_at_event"]) - canonical_t) > FRAME + 1e-6:
+        if abs(float(b["clip_time_at_event"]) - canonical_t) > FRAME + 1e-4:     # the event fires inside the 1/240 s step that crosses it
             v.append(f"contact at destination time {b['clip_time_at_event']:.4f} != canonical {canonical_t:.4f}")
         if float(b.get("pose_diff_vs_canonical_px", 0.0)) > 0.05:
             v.append(f"pose at contact differs from the canonical pose by {b['pose_diff_vs_canonical_px']:.3f} px")

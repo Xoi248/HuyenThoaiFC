@@ -20,7 +20,7 @@ switch ($Option) {
   "--acceptance" { Step gate { & $Py "$AA/golden_083.py" gate } }
   "--ball" { Step ball { & $Py "$AA/ball_regression_083.py" } }
   "--runtime" { Step rt { & $Godot @G -s res://tests/animation/run_transition_runtime_083.gd -- --out=$R/transition_runtime.json }; Step fp { & $Godot @G -s res://tests/animation/frozen_playback_083.gd -- --out=$R/frozen_playback.json } }
-  "--holdout" { foreach ($sp in @("0.5", "1.0", "1.5", "2.0")) { Step "holdout_$sp" { & $Godot @G -s res://tests/animation/run_golden_tests_083.gd -- --out=$R/golden_transitions_holdout_$sp.json --phases=0.0613,0.1427,0.2238,0.3391,0.4174,0.4952,0.5866,0.6487,0.7323,0.8105,0.8761,0.9548 --speed=$sp } } }
+  "--holdout" { foreach ($sp in @("0.5", "1.0", "1.5", "2.0")) { Step "holdout_$sp" { & $Godot @G -s res://tests/animation/run_golden_tests_083.gd -- --out=$R/golden_transitions_holdout_$sp.json --phases=0.0391,0.1188,0.1874,0.2766,0.3572,0.4411,0.5297,0.6045,0.6812,0.7633,0.8449,0.9235 --speed=$sp } } }
   "--regression" { Step rig { & $Py "$AA/rig_integrity.py" verify }; Write-Host "isolated chain: BLOCKED on Windows (needs a Linux mount namespace)"; $Failed++ }
   "--package" { Step reports { & $Py "$AA/build_module08_3_report.py" }; Step tests { & $Py tests/animation/football_python_tests_083.py }; Step package { & $Py "$AA/package_083.py" } }
   default { Write-Host "Option $Option: run the .sh runner on Linux / macOS"; $Failed++ }

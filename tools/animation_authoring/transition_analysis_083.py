@@ -29,6 +29,7 @@ import transition_sim as S  # noqa: E402
 OUT = ROOT / "review/module08_3"
 TAB = ROOT / "assets/animations/registry/transition_bridges_v1.json"
 PROFILES_082 = ROOT / "assets/animations/registry/animation_transition_profiles_v3.json"
+STATIC = {"idle", "short_pass", "normal_shot"}
 DTS = {"1/30": 1 / 30, "1/60": 1 / 60, "1/120": 1 / 120, "1/240": 1 / 240, "1/480": 1 / 480}
 
 
@@ -180,8 +181,13 @@ def continuity(phases=None) -> dict:
             row["support_foot_residual_px"] = round(rmax, 3)
             worst["support_residual"] = max(worst["support_residual"], rmax)
             per.append(row)
+        static = src in STATIC and dst in STATIC
+        support_kind = ("WORLD foot slide (both clips static: character space = world space)" if static else
+                        "character-space displacement of an IN-PLACE locomotion foot (treadmill motion of the clips themselves, not a world slide; "
+                        "the world-space residual is metric V2 planted_drift in transition_validation.json)")
         res[key] = {"cases": per, "worst": {k: round(v, 4) for k, v in worst.items()}, "max_step_px_by_dt": {k: round(v, 3) for k, v in steps.items()},
-                    "status": "PASS" if worst["pos_disc_start"] <= 2.0 and worst["pos_disc_end"] <= 2.0 and worst["support_residual"] <= 5.0 else "NEEDS_REVIEW"}
+                    "support_metric": support_kind, "support_is_world_slide": static,
+                    "status": "PASS" if worst["pos_disc_start"] <= 2.0 and worst["pos_disc_end"] <= 2.0 and (not static or worst["support_residual"] <= 5.0) else "NEEDS_REVIEW"}
         ends[key] = {"start_matches_actual_source_pose_px": worst["pos_disc_start"], "end_matches_destination_pose_px": worst["pos_disc_end"],
                      "start_velocity_jump_px_s": worst["vel_jump_start"], "end_velocity_jump_px_s": worst["vel_jump_end"],
                      "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the "

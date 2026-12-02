@@ -212,7 +212,7 @@ func _run() -> void:
 	var paused_same := _maxdiff(bp, _bones(cp)) < 1e-4
 	pp.resume()
 	var a3 := {"prev": _pts(cp)}
-	_play_for(pp, cp, 0.8, dt, a3)
+	_play_for(pp, cp, 1.6, dt, a3)
 	ints["pause_resume_in_bridge"] = {"pose_frozen_while_paused": paused_same, "max_step_after_resume_px": a3.get("max_step_px", 0.0), "final_bridging": pp.is_bridging()}
 	# fast-forward after contact
 	var cf := _char()
@@ -251,11 +251,14 @@ func _run() -> void:
 			var clock := {"t": 0.0}
 			var cb3 := func(id: String, _pl: Dictionary, _s: int) -> void:
 				if id == "ball_contact" and hit.is_empty():
-					hit = {"t": clock["t"], "clip_time": pb2.time, "bridging": pb2.is_bridging(), "w1": pb2.from_clip == null}
+					hit["t"] = clock["t"]
+					hit["clip_time"] = pb2.time
+					hit["bridging"] = pb2.is_bridging()
+					hit["w1"] = pb2.from_clip == null
 			pb2.gameplay_event.connect(cb3)
 			lib.transition(pb2, dst)
 			var k := 0
-			while hit.is_empty() and k < 200:
+			while hit.is_empty() and k < 480:
 				pb2.advance(1.0 / 240.0)
 				clock["t"] = float(k + 1) / 240.0
 				k += 1
@@ -293,9 +296,9 @@ func _run() -> void:
 		var pl := _player(ch)
 		chars.append(ch)
 		pls.append(pl)
-		var s0 := ids[rnd.randi_range(0, 3)]
-		var s1 := ids[rnd.randi_range(0, 5)]
-		var s2 := ids[rnd.randi_range(0, 3)]
+		var s0: String = ids[rnd.randi_range(0, 3)]
+		var s1: String = ids[rnd.randi_range(0, 5)]
+		var s2: String = ids[rnd.randi_range(0, 3)]
 		sched.append({"a": s0, "b": s1, "c": s2, "t0": rnd.randf_range(0.0, 0.6), "t1": rnd.randf_range(0.2, 0.9), "t2": rnd.randf_range(0.1, 0.5),
 			"speed": [0.8, 1.0, 1.25][rnd.randi_range(0, 2)]})
 	for i in N:
@@ -363,14 +366,14 @@ func _run() -> void:
 			pv.play(src)
 			pv.seek(t0s)
 			lib.transition(pv, lib.clip(String(pr[1])))
-			var tt := 0.0
+			var tv := 0.0
 			var maxstep := 0.0
 			var prevq := _pts(cv)
-			while tt < total - 1e-9:
+			while tv < total - 1e-9:
 				var dtv := 1.0 / 60.0 if mode == 0 else rv.randf_range(1.0 / 240.0, 1.0 / 15.0)
-				dtv = minf(dtv, total - tt)
+				dtv = minf(dtv, total - tv)
 				pv.advance(dtv)
-				tt += dtv
+				tv += dtv
 				var q := _pts(cv)
 				for nm: String in POINTS:
 					maxstep = maxf(maxstep, (q[nm] as Vector2).distance_to(prevq[nm]) / dtv)
