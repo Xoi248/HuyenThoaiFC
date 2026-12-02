@@ -379,7 +379,7 @@
   {
    "module_id": "08.1",
    "name": "Football Motion Refinement & Contact Continuity",
-   "status": "IMPLEMENTED_AWAITING_REVIEW",
+   "status": "NEEDS_ANIMATION_REFINEMENT",
    "dependencies": [
     "08"
    ],
@@ -412,7 +412,7 @@
   {
    "module_id": "08.2",
    "name": "Golden Motion Quality Gate (Golden Six)",
-   "status": "IMPLEMENTED_AWAITING_REVIEW",
+   "status": "GOLDEN_GATE_NEEDS_REFINEMENT",
    "dependencies": [
     "08",
     "08.1"
@@ -444,13 +444,51 @@
    "note": "Golden scope only - not a full-library acceptance"
   },
   {
+   "module_id": "08.3",
+   "name": "Transition Finalization & Visual Acceptance (Golden scope)",
+   "status": "IMPLEMENTED_AWAITING_REVIEW",
+   "dependencies": [
+    "08",
+    "08.1",
+    "08.2"
+   ],
+   "branch": "module/08.3",
+   "implementation_commit": "ad93b9d7a922dc1dc70e18033c7b2a531c9b8c16",
+   "review_head_commit": null,
+   "approved_commit": null,
+   "approved_tag": null,
+   "user_acceptance": null,
+   "baseline_commit": "4db95fa52e1cf084baf37eecb5e9b90143b8e59f",
+   "review_dir": "review/module08_3",
+   "review_manifest": "review/module08_3/review_manifest.json",
+   "acceptance_criteria": "review/module08_3/acceptance_report.json",
+   "reports": [
+    "review/module08_3/module08_3_report.md",
+    "review/module08_3/GOLDEN_VISUAL_ACCEPTANCE.md"
+   ],
+   "runner": "run_module08_3_verification.sh",
+   "release_url": null,
+   "pr_url": null,
+   "technical_debt_refs": [
+    "TD-28",
+    "TD-32",
+    "TD-35",
+    "TD-36",
+    "TD-37",
+    "TD-38"
+   ],
+   "recommendation": "GOLDEN_GATE_NEEDS_REFINEMENT",
+   "note": "Golden scope only - not a full-library acceptance; not APPROVED"
+  },
+  {
    "module_id": "09",
    "name": "Character variants (face, kits, goalkeeper outfit)",
    "status": "NOT_STARTED",
    "dependencies": [
     "08",
     "08.1",
-    "08.2"
+    "08.2",
+    "08.3"
    ],
    "branch": "main",
    "implementation_commit": null,
@@ -467,7 +505,7 @@
    "release_url": null,
    "pr_url": null,
    "technical_debt_refs": [],
-   "note": "must not start before the owner accepts Module 08 / 08.1 / 08.2"
+   "note": "must not start before the owner accepts Module 08 / 08.1 / 08.2 / 08.3"
   }
  ]
 }

@@ -523,7 +523,7 @@
    "validator": "W_GROUND_PENETRATION"
   },
   "proposal": "Foot-locked transitions or transition clips authored with bake_ground; keep crossfade for upper body.",
-  "status": "PARTIALLY_RESOLVED",
+  "status": "RESOLVED_IN_GOLDEN_SCOPE",
   "history": [
    {
     "module": "07",
@@ -546,6 +546,12 @@
     "from": "PARTIALLY_RESOLVED",
     "to": "PARTIALLY_RESOLVED",
     "evidence": "Module 08.2 Golden scope (15 transitions, metric V2 unchanged): baked ground-correction envelope + destination pose window + per-transition blends: run->normal_shot excess 44.9 -> 21.9 px / root pop 20.5 -> 10.2 px, run->short_pass 37.7 -> 18.3 / 12.9 -> 10.6, run->idle 20.4 -> 10.6 / 17.7 -> 7.6, run->sprint 16.0 -> 9.7 / 4.0 -> 2.3; still above 3 px (no transition-specific pose sequence); frozen transitions unchanged"
+   },
+   {
+    "module": "08.3",
+    "from": "RESOLVED_IN_GOLDEN_SCOPE",
+    "to": "RESOLVED_IN_GOLDEN_SCOPE",
+    "evidence": "the 15 required Golden transitions use the contact-aware bridge (transition_bridges_v1.json): metric V2 15/15 <= 3 px, root pop 0, no penetration; every other pair keeps the 08.2 crossfade (library scope still open)"
    }
   ]
  },
@@ -663,6 +669,12 @@
     "from": "PARTIALLY_RESOLVED",
     "to": "PARTIALLY_RESOLVED",
     "evidence": "Module 08.2 validator v3: ground-truth fixtures TP 7 / TN 5 / FP 0 / FN 1 (missing line art not detected: boundary_fill measures the anti-aliased rim; hole metric limited to the trunk group; tear detector gates knees only; no verified occlusion fixture)"
+   },
+   {
+    "module": "08.3",
+    "from": "PARTIALLY_RESOLVED",
+    "to": "PARTIALLY_RESOLVED",
+    "evidence": "lineart_v1 (per part group, visibility-masked) added; 08.2 FN fixture now TP; scope and limits in visual_validator_holdout.json"
    }
   ]
  },
@@ -732,7 +744,7 @@
   "area": "animation / visual validation",
   "module_to_resolve": "08.x (owner decision)",
   "severity": "medium",
-  "status": "OPEN",
+  "status": "PARTIALLY_RESOLVED",
   "issue": "Visual validator v3 limits: missing-line-art defects not detected (FN), enclosed-hole metric only on the trunk part group (limb loops are natural openings), texture-tear detector proven only for knees (elbows / ankles reported only), no fixture proving occlusion handling",
   "evidence": "review/module08_2/visual_validator_ground_truth.json",
   "proposal": "per-part line-art census against the part texture (UV space) and per-part alpha hole test; occlusion fixture from a real game pose",
@@ -742,6 +754,12 @@
     "from": null,
     "to": "OPEN",
     "evidence": "created"
+   },
+   {
+    "module": "08.3",
+    "from": "PARTIALLY_RESOLVED",
+    "to": "PARTIALLY_RESOLVED",
+    "evidence": "missing line art detected (08.2 fixture TP, new segment fixture TP, holdouts 3/4 detected); remaining: thinned stroke with semi-transparent rim = FP, mostly occluded segment = FN, exposed internal outline outside lineart_v1, production rule needs a run >= rest baseline + 25 px"
    }
   ]
  },
@@ -760,6 +778,42 @@
     "from": null,
     "to": "OPEN",
     "evidence": "created"
+   },
+   {
+    "module": "08.3",
+    "from": "OPEN",
+    "to": "OPEN",
+    "evidence": "sprint geometry resolved in 08.3 (leg_far #221 0.019 -> 0.042, threshold 0.03 = production quality, 0.01 = degeneracy); walk hip-limit and normal_shot follow-through notes unchanged"
+   }
+  ]
+ },
+ {
+  "id": "TD-37",
+  "area": "animation / transition presentation latency",
+  "module_to_resolve": "match simulation integration (owner decision)",
+  "severity": "medium",
+  "status": "USER_ACCEPTANCE_REQUIRED",
+  "issue": "the Golden bridges keep metric V2 <= 3 px by spending time: request -> ball contact up to 0.87 s from run (action from rest 0.38-0.39 s), run -> idle up to 1.0577 s",
+  "history": [
+   {
+    "module": "08.3",
+    "to": "USER_ACCEPTANCE_REQUIRED",
+    "evidence": "review/module08_3/transition_latency_report.json"
+   }
+  ]
+ },
+ {
+  "id": "TD-38",
+  "area": "animation / Golden visual (deep flexion gaps)",
+  "module_to_resolve": "owner decision (accept or local motion refinement)",
+  "severity": "medium",
+  "status": "USER_ACCEPTANCE_REQUIRED",
+  "issue": "Golden visual dossier: knee / ankle transparent gaps at deep flexion ABOVE the 06.2 per-joint envelope (class V1) in walk, run, sprint, normal_shot",
+  "history": [
+   {
+    "module": "08.3",
+    "to": "USER_ACCEPTANCE_REQUIRED",
+    "evidence": "review/module08_3/golden_visual_acceptance.json"
    }
   ]
  }
