@@ -351,6 +351,19 @@ def md(acc, cnt, tv, lat, gs, ga, vis, tech, vis_gate, iso, bm, hist, upd):
     L += ["", "## 4. Visual validator", "", f"- Ground truth: {vis['ground_truth_summary']}", "",
           "## 5. Regression / performance", "", f"- Isolated chain: {iso and iso.get('status')} (policy exit {iso and iso.get('exit_code_policy_v1')}, raw runner exit {iso and iso.get('runner_exit_raw')})",
           f"- Historical suites on 08.3: {hist}", f"- Benchmark: {bm.get('summary')}", "", "## 6. Technical debt", "", f"- {upd}"]
+    try:
+        rec = json.load(open(ROOT / "PROJECT_STATUS.json")).get("module_08_3", {}).get("recommendation")
+    except Exception:
+        rec = None
+    cont = json.load(open(OUT / "transition_continuity_validation.json"))["transitions"]
+    slides = {k: v["worst"]["support_residual"] for k, v in cont.items() if v.get("support_is_world_slide")}
+    L += ["", "## 7. Recommendation", "", f"- **{rec or 'set by meta_083.py'}** (candidate; NOT approved, NOT READY_FOR_MODULE_09)",
+          "- Open items behind it:",
+          f"  - world support-foot slide in static pairs (A07 / T10): {slides}",
+          "  - holdout #2 (fresh phases, 1x): 13/15 <= 3 px (walk->idle 3.21, run->sprint 3.44) - the 6-phase 15/15 PASS does not generalise to every phase",
+          "  - bridge velocity jumps 120-1830 px/s at bridge start/end (C0 weight schedule; T08 / T09)",
+          "  - action latency from run: run->short_pass up to ~0.91 s, run->normal_shot ~0.83 s to ball contact (TD-37)",
+          "  - V1 visual groups in walk / run / sprint / normal_shot (deep-flexion line-art gaps beyond the 06.2 envelope, TD-38)"]
     (OUT / "module08_3_report.md").write_text("\n".join(L) + "\n")
 
 

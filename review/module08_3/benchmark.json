@@ -1,0 +1,3052 @@
+{
+ "status": "PASS",
+ "summary": {
+  "repetitions": {
+   "082": 3,
+   "083": 3
+  },
+  "registry_load_ms_median": {
+   "082": 2.73,
+   "083": 18.13
+  },
+  "golden_scenarios_bone_update_ratio_083_vs_082_max": 1.889,
+  "golden_transitions_22": {
+   "frame_ms_median": {
+    "082": {
+     "median": 35.529,
+     "min": 34.933,
+     "max": 36.013
+    },
+    "083": {
+     "median": 37.759,
+     "min": 37.128,
+     "max": 39.124
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 5.3,
+     "min": 5.11,
+     "max": 5.516
+    },
+    "083": {
+     "median": 8.156,
+     "min": 8.001,
+     "max": 8.423
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.31,
+     "min": 0.306,
+     "max": 0.314
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.536,
+     "min": 0.502,
+     "max": 0.543
+    }
+   }
+  },
+  "golden_simultaneous_22": {
+   "frame_ms_median": {
+    "082": {
+     "median": 31.868,
+     "min": 31.513,
+     "max": 32.662
+    },
+    "083": {
+     "median": 33.262,
+     "min": 32.288,
+     "max": 34.151
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 50.43,
+     "min": 47.122,
+     "max": 58.177
+    },
+    "083": {
+     "median": 48.004,
+     "min": 44.682,
+     "max": 48.006
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 4.476,
+     "min": 4.408,
+     "max": 4.652
+    },
+    "083": {
+     "median": 6.663,
+     "min": 6.542,
+     "max": 6.783
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.313,
+     "min": 0.309,
+     "max": 0.314
+    }
+   }
+  },
+  "non_golden_regressions": [],
+  "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "platforms_not_tested": [
+   "Windows",
+   "Android",
+   "iOS"
+  ]
+ },
+ "table": {
+  "1|idle": {
+   "frame_ms_median": {
+    "082": {
+     "median": 7.366,
+     "min": 7.036,
+     "max": 7.423
+    },
+    "083": {
+     "median": 7.214,
+     "min": 6.956,
+     "max": 7.562
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 11.059,
+     "min": 8.511,
+     "max": 11.482
+    },
+    "083": {
+     "median": 9.628,
+     "min": 7.968,
+     "max": 10.841
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 0.186,
+     "min": 0.186,
+     "max": 0.188
+    },
+    "083": {
+     "median": 0.187,
+     "min": 0.177,
+     "max": 0.195
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 0.262,
+     "min": 0.241,
+     "max": 0.274
+    },
+    "083": {
+     "median": 0.274,
+     "min": 0.229,
+     "max": 0.277
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    },
+    "083": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    },
+    "083": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    },
+    "083": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "1|locomotion": {
+   "frame_ms_median": {
+    "082": {
+     "median": 7.242,
+     "min": 7.08,
+     "max": 7.386
+    },
+    "083": {
+     "median": 7.517,
+     "min": 6.867,
+     "max": 7.701
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 10.729,
+     "min": 9.841,
+     "max": 11.273
+    },
+    "083": {
+     "median": 9.708,
+     "min": 8.086,
+     "max": 11.828
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 0.191,
+     "min": 0.189,
+     "max": 0.192
+    },
+    "083": {
+     "median": 0.199,
+     "min": 0.187,
+     "max": 0.21
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 0.279,
+     "min": 0.27,
+     "max": 0.279
+    },
+    "083": {
+     "median": 0.286,
+     "min": 0.224,
+     "max": 0.291
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    },
+    "083": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    },
+    "083": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    },
+    "083": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "1|independent": {
+   "frame_ms_median": {
+    "082": {
+     "median": 7.324,
+     "min": 6.894,
+     "max": 7.726
+    },
+    "083": {
+     "median": 7.299,
+     "min": 6.742,
+     "max": 8.031
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 11.075,
+     "min": 8.191,
+     "max": 11.786
+    },
+    "083": {
+     "median": 11.697,
+     "min": 7.211,
+     "max": 16.016
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 0.19,
+     "min": 0.18,
+     "max": 0.19
+    },
+    "083": {
+     "median": 0.193,
+     "min": 0.175,
+     "max": 0.194
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 0.3,
+     "min": 0.283,
+     "max": 0.311
+    },
+    "083": {
+     "median": 0.287,
+     "min": 0.283,
+     "max": 0.309
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    },
+    "083": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    },
+    "083": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    },
+    "083": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "1|action_heavy": {
+   "frame_ms_median": {
+    "082": {
+     "median": 7.612,
+     "min": 7.315,
+     "max": 7.794
+    },
+    "083": {
+     "median": 7.289,
+     "min": 6.945,
+     "max": 8.765
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 11.513,
+     "min": 8.2,
+     "max": 12.453
+    },
+    "083": {
+     "median": 10.746,
+     "min": 8.8,
+     "max": 12.602
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 0.202,
+     "min": 0.196,
+     "max": 0.203
+    },
+    "083": {
+     "median": 0.193,
+     "min": 0.184,
+     "max": 0.22
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 0.308,
+     "min": 0.288,
+     "max": 0.334
+    },
+    "083": {
+     "median": 0.286,
+     "min": 0.275,
+     "max": 0.345
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    },
+    "083": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    },
+    "083": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    },
+    "083": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "1|transition_linear": {
+   "frame_ms_median": {
+    "082": {
+     "median": 7.581,
+     "min": 7.199,
+     "max": 7.583
+    },
+    "083": {
+     "median": 7.063,
+     "min": 7.019,
+     "max": 7.761
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 11.144,
+     "min": 10.268,
+     "max": 11.894
+    },
+    "083": {
+     "median": 9.625,
+     "min": 8.133,
+     "max": 11.497
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 0.262,
+     "min": 0.226,
+     "max": 0.263
+    },
+    "083": {
+     "median": 0.224,
+     "min": 0.219,
+     "max": 0.256
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 0.616,
+     "min": 0.6,
+     "max": 0.647
+    },
+    "083": {
+     "median": 0.577,
+     "min": 0.545,
+     "max": 0.632
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    },
+    "083": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    },
+    "083": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    },
+    "083": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "1|transition_ground_aware": {
+   "frame_ms_median": {
+    "082": {
+     "median": 7.393,
+     "min": 7.192,
+     "max": 7.736
+    },
+    "083": {
+     "median": 7.322,
+     "min": 7.041,
+     "max": 7.644
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 10.542,
+     "min": 10.502,
+     "max": 10.555
+    },
+    "083": {
+     "median": 10.425,
+     "min": 9.593,
+     "max": 10.696
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 0.233,
+     "min": 0.219,
+     "max": 0.274
+    },
+    "083": {
+     "median": 0.242,
+     "min": 0.217,
+     "max": 0.29
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 0.734,
+     "min": 0.721,
+     "max": 0.803
+    },
+    "083": {
+     "median": 0.712,
+     "min": 0.69,
+     "max": 0.739
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    },
+    "083": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    },
+    "083": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    },
+    "083": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.067,
+     "min": 0.062,
+     "max": 0.07
+    },
+    "083": {
+     "median": 0.066,
+     "min": 0.062,
+     "max": 0.072
+    }
+   }
+  },
+  "1|golden_transitions": {
+   "frame_ms_median": {
+    "082": {
+     "median": 7.245,
+     "min": 7.236,
+     "max": 8.491
+    },
+    "083": {
+     "median": 7.593,
+     "min": 7.377,
+     "max": 7.715
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 13.481,
+     "min": 13.465,
+     "max": 15.531
+    },
+    "083": {
+     "median": 12.446,
+     "min": 12.231,
+     "max": 14.081
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 0.314,
+     "min": 0.305,
+     "max": 0.346
+    },
+    "083": {
+     "median": 0.593,
+     "min": 0.57,
+     "max": 0.598
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 6.433,
+     "min": 6.379,
+     "max": 7.573
+    },
+    "083": {
+     "median": 1.285,
+     "min": 1.198,
+     "max": 1.322
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    },
+    "083": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    },
+    "083": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    },
+    "083": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.437,
+     "min": 0.423,
+     "max": 0.445
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.582,
+     "min": 0.581,
+     "max": 0.598
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.047,
+     "min": 0.047,
+     "max": 0.051
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "1|golden_simultaneous": {
+   "frame_ms_median": {
+    "082": {
+     "median": 7.205,
+     "min": 7.119,
+     "max": 7.93
+    },
+    "083": {
+     "median": 7.576,
+     "min": 7.309,
+     "max": 8.027
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 12.402,
+     "min": 11.344,
+     "max": 15.065
+    },
+    "083": {
+     "median": 11.631,
+     "min": 9.043,
+     "max": 12.61
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 0.224,
+     "min": 0.205,
+     "max": 0.229
+    },
+    "083": {
+     "median": 0.212,
+     "min": 0.21,
+     "max": 0.261
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 0.536,
+     "min": 0.523,
+     "max": 0.614
+    },
+    "083": {
+     "median": 1.008,
+     "min": 0.86,
+     "max": 1.06
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    },
+    "083": {
+     "median": 10.0,
+     "min": 10.0,
+     "max": 10.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    },
+    "083": {
+     "median": 45.0,
+     "min": 45.0,
+     "max": 45.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    },
+    "083": {
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.48
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.509,
+     "min": 0.493,
+     "max": 0.526
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.673,
+     "min": 0.605,
+     "max": 0.727
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "11|idle": {
+   "frame_ms_median": {
+    "082": {
+     "median": 16.914,
+     "min": 15.295,
+     "max": 18.27
+    },
+    "083": {
+     "median": 16.357,
+     "min": 15.995,
+     "max": 19.646
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 23.591,
+     "min": 21.915,
+     "max": 26.431
+    },
+    "083": {
+     "median": 21.626,
+     "min": 21.598,
+     "max": 26.472
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 1.45,
+     "min": 1.353,
+     "max": 1.579
+    },
+    "083": {
+     "median": 1.455,
+     "min": 1.418,
+     "max": 1.629
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 2.312,
+     "min": 1.511,
+     "max": 2.314
+    },
+    "083": {
+     "median": 2.364,
+     "min": 1.731,
+     "max": 2.523
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    },
+    "083": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    },
+    "083": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 7.97,
+     "min": 7.68,
+     "max": 7.97
+    },
+    "083": {
+     "median": 7.68,
+     "min": 7.68,
+     "max": 7.97
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "11|locomotion": {
+   "frame_ms_median": {
+    "082": {
+     "median": 16.792,
+     "min": 16.341,
+     "max": 17.034
+    },
+    "083": {
+     "median": 18.146,
+     "min": 17.488,
+     "max": 18.172
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 23.953,
+     "min": 21.266,
+     "max": 24.103
+    },
+    "083": {
+     "median": 24.356,
+     "min": 23.92,
+     "max": 25.123
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 1.624,
+     "min": 1.541,
+     "max": 1.633
+    },
+    "083": {
+     "median": 1.736,
+     "min": 1.649,
+     "max": 1.768
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 2.117,
+     "min": 1.891,
+     "max": 2.437
+    },
+    "083": {
+     "median": 2.729,
+     "min": 2.469,
+     "max": 2.786
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    },
+    "083": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    },
+    "083": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 7.97,
+     "min": 7.68,
+     "max": 7.97
+    },
+    "083": {
+     "median": 7.68,
+     "min": 7.68,
+     "max": 7.97
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "11|independent": {
+   "frame_ms_median": {
+    "082": {
+     "median": 17.323,
+     "min": 15.914,
+     "max": 17.395
+    },
+    "083": {
+     "median": 17.778,
+     "min": 17.465,
+     "max": 19.062
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 24.273,
+     "min": 23.042,
+     "max": 25.308
+    },
+    "083": {
+     "median": 25.123,
+     "min": 23.678,
+     "max": 25.936
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 1.817,
+     "min": 1.614,
+     "max": 1.823
+    },
+    "083": {
+     "median": 1.868,
+     "min": 1.83,
+     "max": 1.99
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 2.191,
+     "min": 2.03,
+     "max": 2.363
+    },
+    "083": {
+     "median": 2.78,
+     "min": 2.752,
+     "max": 3.061
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    },
+    "083": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    },
+    "083": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 7.97,
+     "min": 7.68,
+     "max": 7.97
+    },
+    "083": {
+     "median": 7.68,
+     "min": 7.68,
+     "max": 7.97
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "11|action_heavy": {
+   "frame_ms_median": {
+    "082": {
+     "median": 16.452,
+     "min": 16.217,
+     "max": 17.962
+    },
+    "083": {
+     "median": 17.369,
+     "min": 16.862,
+     "max": 17.469
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 23.36,
+     "min": 23.196,
+     "max": 24.549
+    },
+    "083": {
+     "median": 23.213,
+     "min": 22.906,
+     "max": 24.98
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 1.663,
+     "min": 1.608,
+     "max": 1.756
+    },
+    "083": {
+     "median": 1.688,
+     "min": 1.612,
+     "max": 1.745
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 2.486,
+     "min": 2.059,
+     "max": 2.602
+    },
+    "083": {
+     "median": 2.592,
+     "min": 2.232,
+     "max": 2.846
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    },
+    "083": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    },
+    "083": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 7.97,
+     "min": 7.68,
+     "max": 7.97
+    },
+    "083": {
+     "median": 7.68,
+     "min": 7.68,
+     "max": 7.97
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "11|transition_linear": {
+   "frame_ms_median": {
+    "082": {
+     "median": 17.159,
+     "min": 16.427,
+     "max": 18.495
+    },
+    "083": {
+     "median": 17.272,
+     "min": 16.659,
+     "max": 17.542
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 22.713,
+     "min": 22.152,
+     "max": 27.295
+    },
+    "083": {
+     "median": 24.034,
+     "min": 22.477,
+     "max": 24.174
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 2.118,
+     "min": 1.949,
+     "max": 2.307
+    },
+    "083": {
+     "median": 2.061,
+     "min": 2.036,
+     "max": 2.132
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 2.949,
+     "min": 2.779,
+     "max": 3.714
+    },
+    "083": {
+     "median": 2.962,
+     "min": 2.941,
+     "max": 3.034
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    },
+    "083": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    },
+    "083": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 7.97,
+     "min": 7.68,
+     "max": 7.97
+    },
+    "083": {
+     "median": 7.68,
+     "min": 7.68,
+     "max": 7.97
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "11|transition_ground_aware": {
+   "frame_ms_median": {
+    "082": {
+     "median": 17.806,
+     "min": 16.847,
+     "max": 19.807
+    },
+    "083": {
+     "median": 17.619,
+     "min": 17.563,
+     "max": 18.775
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 26.128,
+     "min": 24.009,
+     "max": 28.511
+    },
+    "083": {
+     "median": 23.575,
+     "min": 23.275,
+     "max": 25.749
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 2.372,
+     "min": 2.34,
+     "max": 2.525
+    },
+    "083": {
+     "median": 2.345,
+     "min": 2.196,
+     "max": 2.742
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 4.143,
+     "min": 3.429,
+     "max": 4.302
+    },
+    "083": {
+     "median": 4.195,
+     "min": 3.289,
+     "max": 4.517
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    },
+    "083": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    },
+    "083": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 7.97,
+     "min": 7.68,
+     "max": 7.97
+    },
+    "083": {
+     "median": 7.68,
+     "min": 7.68,
+     "max": 7.97
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.485,
+     "min": 0.477,
+     "max": 0.499
+    },
+    "083": {
+     "median": 0.485,
+     "min": 0.456,
+     "max": 0.512
+    }
+   }
+  },
+  "11|golden_transitions": {
+   "frame_ms_median": {
+    "082": {
+     "median": 21.246,
+     "min": 20.806,
+     "max": 26.195
+    },
+    "083": {
+     "median": 22.962,
+     "min": 21.344,
+     "max": 23.219
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 44.749,
+     "min": 39.477,
+     "max": 55.513
+    },
+    "083": {
+     "median": 35.81,
+     "min": 33.173,
+     "max": 44.307
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 2.572,
+     "min": 2.376,
+     "max": 3.378
+    },
+    "083": {
+     "median": 4.214,
+     "min": 3.909,
+     "max": 4.286
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 22.273,
+     "min": 21.894,
+     "max": 30.763
+    },
+    "083": {
+     "median": 17.888,
+     "min": 16.802,
+     "max": 21.083
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    },
+    "083": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    },
+    "083": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 7.97,
+     "min": 7.68,
+     "max": 7.97
+    },
+    "083": {
+     "median": 7.68,
+     "min": 7.68,
+     "max": 7.97
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.326,
+     "min": 0.304,
+     "max": 0.329
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.523,
+     "min": 0.474,
+     "max": 0.569
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.325,
+     "min": 0.303,
+     "max": 0.353
+    },
+    "083": {
+     "median": 0.133,
+     "min": 0.12,
+     "max": 0.143
+    }
+   }
+  },
+  "11|golden_simultaneous": {
+   "frame_ms_median": {
+    "082": {
+     "median": 19.303,
+     "min": 16.904,
+     "max": 20.67
+    },
+    "083": {
+     "median": 18.412,
+     "min": 18.291,
+     "max": 18.803
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 32.008,
+     "min": 26.132,
+     "max": 32.712
+    },
+    "083": {
+     "median": 27.351,
+     "min": 27.33,
+     "max": 28.182
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 2.337,
+     "min": 1.872,
+     "max": 2.519
+    },
+    "083": {
+     "median": 3.07,
+     "min": 3.005,
+     "max": 3.201
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 4.807,
+     "min": 3.336,
+     "max": 8.878
+    },
+    "083": {
+     "median": 6.059,
+     "min": 5.774,
+     "max": 7.446
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    },
+    "083": {
+     "median": 80.0,
+     "min": 80.0,
+     "max": 80.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    },
+    "083": {
+     "median": 495.0,
+     "min": 495.0,
+     "max": 495.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 7.97,
+     "min": 7.68,
+     "max": 7.97
+    },
+    "083": {
+     "median": 7.68,
+     "min": 7.68,
+     "max": 7.97
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.324,
+     "min": 0.321,
+     "max": 0.325
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.514,
+     "min": 0.495,
+     "max": 0.516
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.082,
+     "min": 0.079,
+     "max": 0.093
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "22|idle": {
+   "frame_ms_median": {
+    "082": {
+     "median": 28.798,
+     "min": 27.715,
+     "max": 29.243
+    },
+    "083": {
+     "median": 27.077,
+     "min": 26.519,
+     "max": 27.091
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 35.545,
+     "min": 34.782,
+     "max": 37.595
+    },
+    "083": {
+     "median": 34.389,
+     "min": 33.683,
+     "max": 35.476
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 3.157,
+     "min": 3.077,
+     "max": 3.163
+    },
+    "083": {
+     "median": 2.948,
+     "min": 2.923,
+     "max": 3.041
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 4.528,
+     "min": 3.615,
+     "max": 4.822
+    },
+    "083": {
+     "median": 3.625,
+     "min": 3.428,
+     "max": 4.533
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    },
+    "083": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    },
+    "083": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 15.65,
+     "min": 15.65,
+     "max": 15.71
+    },
+    "083": {
+     "median": 15.71,
+     "min": 15.65,
+     "max": 15.71
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "22|locomotion": {
+   "frame_ms_median": {
+    "082": {
+     "median": 28.076,
+     "min": 27.724,
+     "max": 28.384
+    },
+    "083": {
+     "median": 26.965,
+     "min": 26.205,
+     "max": 27.403
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 34.501,
+     "min": 34.492,
+     "max": 37.375
+    },
+    "083": {
+     "median": 34.992,
+     "min": 34.729,
+     "max": 37.583
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 3.351,
+     "min": 3.259,
+     "max": 3.401
+    },
+    "083": {
+     "median": 3.116,
+     "min": 3.087,
+     "max": 3.242
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 3.947,
+     "min": 3.743,
+     "max": 4.396
+    },
+    "083": {
+     "median": 4.218,
+     "min": 3.627,
+     "max": 4.55
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    },
+    "083": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    },
+    "083": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 15.65,
+     "min": 15.65,
+     "max": 15.71
+    },
+    "083": {
+     "median": 15.71,
+     "min": 15.65,
+     "max": 15.71
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "22|independent": {
+   "frame_ms_median": {
+    "082": {
+     "median": 29.281,
+     "min": 27.704,
+     "max": 31.131
+    },
+    "083": {
+     "median": 28.658,
+     "min": 27.295,
+     "max": 30.801
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 37.135,
+     "min": 34.577,
+     "max": 40.756
+    },
+    "083": {
+     "median": 38.762,
+     "min": 36.061,
+     "max": 39.82
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 3.996,
+     "min": 3.891,
+     "max": 4.01
+    },
+    "083": {
+     "median": 3.925,
+     "min": 3.594,
+     "max": 4.095
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 5.226,
+     "min": 4.36,
+     "max": 6.201
+    },
+    "083": {
+     "median": 5.555,
+     "min": 4.553,
+     "max": 5.942
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    },
+    "083": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    },
+    "083": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 15.65,
+     "min": 15.65,
+     "max": 15.71
+    },
+    "083": {
+     "median": 15.71,
+     "min": 15.65,
+     "max": 15.71
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "22|action_heavy": {
+   "frame_ms_median": {
+    "082": {
+     "median": 29.242,
+     "min": 27.691,
+     "max": 29.257
+    },
+    "083": {
+     "median": 26.888,
+     "min": 26.548,
+     "max": 28.017
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 36.084,
+     "min": 34.284,
+     "max": 38.732
+    },
+    "083": {
+     "median": 34.748,
+     "min": 33.231,
+     "max": 36.077
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 3.521,
+     "min": 3.31,
+     "max": 3.533
+    },
+    "083": {
+     "median": 3.237,
+     "min": 3.232,
+     "max": 3.261
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 4.462,
+     "min": 3.842,
+     "max": 5.4
+    },
+    "083": {
+     "median": 4.304,
+     "min": 4.275,
+     "max": 4.508
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    },
+    "083": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    },
+    "083": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 15.65,
+     "min": 15.65,
+     "max": 15.71
+    },
+    "083": {
+     "median": 15.71,
+     "min": 15.65,
+     "max": 15.71
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "22|transition_linear": {
+   "frame_ms_median": {
+    "082": {
+     "median": 31.324,
+     "min": 28.851,
+     "max": 33.088
+    },
+    "083": {
+     "median": 28.961,
+     "min": 28.41,
+     "max": 29.07
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 37.475,
+     "min": 36.872,
+     "max": 40.404
+    },
+    "083": {
+     "median": 36.692,
+     "min": 35.925,
+     "max": 39.402
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 4.446,
+     "min": 4.119,
+     "max": 4.45
+    },
+    "083": {
+     "median": 4.059,
+     "min": 4.033,
+     "max": 4.224
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 6.359,
+     "min": 6.209,
+     "max": 7.02
+    },
+    "083": {
+     "median": 6.235,
+     "min": 5.868,
+     "max": 6.392
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    },
+    "083": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    },
+    "083": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 15.65,
+     "min": 15.65,
+     "max": 15.71
+    },
+    "083": {
+     "median": 15.71,
+     "min": 15.65,
+     "max": 15.71
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  },
+  "22|transition_ground_aware": {
+   "frame_ms_median": {
+    "082": {
+     "median": 30.272,
+     "min": 30.074,
+     "max": 31.702
+    },
+    "083": {
+     "median": 31.986,
+     "min": 29.685,
+     "max": 33.692
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 39.157,
+     "min": 37.746,
+     "max": 39.964
+    },
+    "083": {
+     "median": 42.749,
+     "min": 38.772,
+     "max": 43.512
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 4.546,
+     "min": 4.436,
+     "max": 4.646
+    },
+    "083": {
+     "median": 4.649,
+     "min": 4.548,
+     "max": 4.984
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 6.705,
+     "min": 6.461,
+     "max": 6.814
+    },
+    "083": {
+     "median": 7.908,
+     "min": 6.783,
+     "max": 8.985
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    },
+    "083": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    },
+    "083": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 15.65,
+     "min": 15.65,
+     "max": 15.71
+    },
+    "083": {
+     "median": 15.71,
+     "min": 15.65,
+     "max": 15.71
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.886,
+     "min": 0.881,
+     "max": 0.903
+    },
+    "083": {
+     "median": 0.941,
+     "min": 0.906,
+     "max": 0.998
+    }
+   }
+  },
+  "22|golden_transitions": {
+   "frame_ms_median": {
+    "082": {
+     "median": 35.529,
+     "min": 34.933,
+     "max": 36.013
+    },
+    "083": {
+     "median": 37.759,
+     "min": 37.128,
+     "max": 39.124
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 77.12,
+     "min": 75.49,
+     "max": 84.18
+    },
+    "083": {
+     "median": 61.077,
+     "min": 57.918,
+     "max": 62.157
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 5.3,
+     "min": 5.11,
+     "max": 5.516
+    },
+    "083": {
+     "median": 8.156,
+     "min": 8.001,
+     "max": 8.423
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 43.543,
+     "min": 43.522,
+     "max": 50.459
+    },
+    "083": {
+     "median": 28.385,
+     "min": 27.841,
+     "max": 28.583
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    },
+    "083": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    },
+    "083": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 15.65,
+     "min": 15.65,
+     "max": 15.71
+    },
+    "083": {
+     "median": 15.71,
+     "min": 15.65,
+     "max": 15.71
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.31,
+     "min": 0.306,
+     "max": 0.314
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.536,
+     "min": 0.502,
+     "max": 0.543
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.649,
+     "min": 0.645,
+     "max": 0.656
+    },
+    "083": {
+     "median": 0.258,
+     "min": 0.252,
+     "max": 0.263
+    }
+   }
+  },
+  "22|golden_simultaneous": {
+   "frame_ms_median": {
+    "082": {
+     "median": 31.868,
+     "min": 31.513,
+     "max": 32.662
+    },
+    "083": {
+     "median": 33.262,
+     "min": 32.288,
+     "max": 34.151
+    }
+   },
+   "frame_ms_p95": {
+    "082": {
+     "median": 50.43,
+     "min": 47.122,
+     "max": 58.177
+    },
+    "083": {
+     "median": 48.004,
+     "min": 44.682,
+     "max": 48.006
+    }
+   },
+   "bone_update_ms_median": {
+    "082": {
+     "median": 4.476,
+     "min": 4.408,
+     "max": 4.652
+    },
+    "083": {
+     "median": 6.663,
+     "min": 6.542,
+     "max": 6.783
+    }
+   },
+   "bone_update_ms_p95": {
+    "082": {
+     "median": 9.951,
+     "min": 9.132,
+     "max": 12.397
+    },
+    "083": {
+     "median": 12.145,
+     "min": 11.579,
+     "max": 12.196
+    }
+   },
+   "draw_calls_median": {
+    "082": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    },
+    "083": {
+     "median": 157.0,
+     "min": 157.0,
+     "max": 157.0
+    }
+   },
+   "node_count": {
+    "082": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    },
+    "083": {
+     "median": 990.0,
+     "min": 990.0,
+     "max": 990.0
+    }
+   },
+   "static_mem_delta_mb": {
+    "082": {
+     "median": 15.65,
+     "min": 15.65,
+     "max": 15.71
+    },
+    "083": {
+     "median": 15.71,
+     "min": 15.65,
+     "max": 15.71
+    }
+   },
+   "bridge_pose_ms_median": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.313,
+     "min": 0.309,
+     "max": 0.314
+    }
+   },
+   "bridge_pose_ms_p95": {
+    "082": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "083": {
+     "median": 0.502,
+     "min": 0.495,
+     "max": 0.505
+    }
+   },
+   "ground_correction_ms_median": {
+    "082": {
+     "median": 0.215,
+     "min": 0.169,
+     "max": 0.236
+    },
+    "083": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    }
+   }
+  }
+ },
+ "note": "llvmpipe software rendering under Xvfb, 2 CPUs: relative comparison on this machine only (NOT a mobile FPS estimate). Each scenario = 90 frames; 3 sequential runs per version; median of the run medians with min / max across runs (variability)."
+}

@@ -1,0 +1,105 @@
+{
+ "module": "08.3 Transition Finalization & Visual Acceptance",
+ "scope": "Golden Six + 15 Golden transitions ONLY",
+ "criteria": {
+  "A01": {
+   "name": "Base Rig 47/47",
+   "status": "PASS"
+  },
+  "A02": {
+   "name": "frozen library 25/25 (source + runtime)",
+   "status": "PASS"
+  },
+  "A03": {
+   "name": "rest pose: no new pixel difference",
+   "status": "PASS"
+  },
+  "A04": {
+   "name": "Golden F11 / F12 PASS",
+   "status": "PASS"
+  },
+  "A05": {
+   "name": "Golden F27 PASS",
+   "status": "PASS"
+  },
+  "A06": {
+   "name": "ground penetration <= 2 px (clips + transitions)",
+   "status": "PASS"
+  },
+  "A07": {
+   "name": "foot lock <= 5 px (planted intervals)",
+   "status": "NEEDS_REVIEW"
+  },
+  "A08": {
+   "name": "transition continuity: no actual discontinuity > 2 px / serious popping",
+   "status": "PASS"
+  },
+  "A09": {
+   "name": "transition metric V2: 15/15 <= 3 px",
+   "status": "PASS"
+  },
+  "A10": {
+   "name": "critical transitions (run->normal_shot, run->short_pass, run->idle, idle->walk)",
+   "status": "PASS"
+  },
+  "A11": {
+   "name": "sprint geometry: threshold reconciled, >= 0.03",
+   "status": "PASS"
+  },
+  "A12": {
+   "name": "sprint motion / contact / loop preserved",
+   "status": "PASS"
+  },
+  "A13": {
+   "name": "visual validator: missing line art detected, no regression on validated fixtures",
+   "status": "PASS"
+  },
+  "A14": {
+   "name": "visual acceptance dossiers for the 6 clips",
+   "status": "PASS"
+  },
+  "A15": {
+   "name": "ball contact independent target PASS",
+   "status": "PASS"
+  },
+  "A16": {
+   "name": "no duplicate / missed gameplay events",
+   "status": "PASS"
+  },
+  "A17": {
+   "name": "runtime parity (canonical == Godot playback)",
+   "status": "PASS"
+  },
+  "A18": {
+   "name": "22 characters independent",
+   "status": "PASS"
+  },
+  "A19": {
+   "name": "semantic regression policy 1.1 PASS, raw historical failure reported",
+   "status": "PASS"
+  },
+  "A20": {
+   "name": "evidence: code, data, lossless images, motion previews",
+   "status": "PASS"
+  }
+ },
+ "counts": {
+  "PASS": 19,
+  "NEEDS_REVIEW": 1
+ },
+ "golden_gates": {
+  "technical_gate": "NEEDS_REVIEW",
+  "visual_gate": "NEEDS_VISUAL_REFINEMENT",
+  "visual_per_clip": {
+   "idle": "TECHNICALLY_VALIDATED / READY_FOR_VISUAL_ACCEPTANCE",
+   "walk": "TECHNICALLY_VALIDATED / NEEDS_VISUAL_REFINEMENT",
+   "run": "TECHNICALLY_VALIDATED / NEEDS_VISUAL_REFINEMENT",
+   "sprint": "TECHNICALLY_VALIDATED / NEEDS_VISUAL_REFINEMENT",
+   "short_pass": "TECHNICALLY_VALIDATED / READY_FOR_VISUAL_ACCEPTANCE",
+   "normal_shot": "TECHNICALLY_VALIDATED / NEEDS_VISUAL_REFINEMENT"
+  },
+  "full_library_gate": "NOT EVALUATED AS PASS: 24 frozen clips keep their 08.1 status (per_clip_metrics.json); Module 08 not complete"
+ },
+ "approved": 0,
+ "user_visual_approval": "NOT GRANTED (pending owner review)"
+}

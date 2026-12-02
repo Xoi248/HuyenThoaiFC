@@ -1,0 +1,1433 @@
+{
+ "metric": "metric V2 (08.2 formula) at 1x / 6 source phases, Godot",
+ "transitions": {
+  "idle->walk": {
+   "baseline_08_2": {
+    "excess_step_px": 3.842,
+    "root_pop_px": 1.22,
+    "planted_drift_px": 2.671,
+    "penetration_px": 0.0
+   },
+   "candidate_08_3": {
+    "excess_step_px": 1.438,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 1.438,
+    "penetration_px": 0.0,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.15,
+    "median": 0.1833,
+    "max": 0.2
+   },
+   "destination_start_times": [
+    0.5167,
+    0.5333,
+    0.55,
+    0.5667
+   ],
+   "dest_modes": {
+    "play": 60,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.002,
+    "end": 0.0354
+   },
+   "velocity_jump_px_s": {
+    "start": 191.2,
+    "end": 451.7
+   },
+   "support_foot_residual_px": 23.7357,
+   "max_step_px_by_dt": {
+    "1/30": 71.525,
+    "1/60": 40.491,
+    "1/120": 20.865,
+    "1/240": 10.85,
+    "1/480": 5.554
+   },
+   "worst_case": {
+    "phase": 0.71,
+    "point": "foot_far",
+    "step_blend": 4.962806224823,
+    "step_destination": 3.52509641647339,
+    "step_source": 9.77039235294797e-05,
+    "tick": 11
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.270739801688873,
+    "worst": {
+     "phase": 0.88,
+     "tick": 6,
+     "triangle": {
+      "area_ratio": 0.270739801688873,
+      "part": "leg_near",
+      "triangle": 97
+     }
+    }
+   },
+   "latency": 0.2267,
+   "holdout": {
+    "0.5": 1.491,
+    "1.0": 2.749,
+    "1.5": 9.41,
+    "2.0": 13.694
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 23.74 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 13.69 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "walk->idle": {
+   "baseline_08_2": {
+    "excess_step_px": 5.983,
+    "root_pop_px": 6.86,
+    "planted_drift_px": 3.215,
+    "penetration_px": 0.0
+   },
+   "candidate_08_3": {
+    "excess_step_px": 1.92,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 1.92,
+    "penetration_px": 0.0,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.11666666666666667,
+    "median": 0.2167,
+    "max": 0.43333333333333335
+   },
+   "destination_start_times": [
+    0.0,
+    0.1,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "dest_modes": {
+    "play": 120,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0502,
+    "end": 0.0179
+   },
+   "velocity_jump_px_s": {
+    "start": 721.4,
+    "end": 1714.9
+   },
+   "support_foot_residual_px": 65.2514,
+   "max_step_px_by_dt": {
+    "1/30": 75.892,
+    "1/60": 42.0,
+    "1/120": 21.316,
+    "1/240": 10.747,
+    "1/480": 5.383
+   },
+   "worst_case": {
+    "phase": 0.37,
+    "point": "foot_near",
+    "step_blend": 4.04023265838623,
+    "step_destination": 0.0110352272167802,
+    "step_source": 2.12001848220825,
+    "tick": 1
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.214898413224522,
+    "worst": {
+     "phase": 0.05,
+     "tick": 2,
+     "triangle": {
+      "area_ratio": 0.214898413224522,
+      "part": "leg_far",
+      "triangle": 239
+     }
+    }
+   },
+   "latency": 0.355,
+   "holdout": {
+    "0.5": 1.477,
+    "1.0": 3.208,
+    "1.5": 4.114,
+    "2.0": 4.814
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 65.25 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 4.81 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "walk->run": {
+   "baseline_08_2": {
+    "excess_step_px": 10.691,
+    "root_pop_px": 2.224,
+    "planted_drift_px": 5.543,
+    "penetration_px": 0.073
+   },
+   "candidate_08_3": {
+    "excess_step_px": 2.281,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 1.777,
+    "penetration_px": 0.193,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.25,
+    "median": 0.35,
+    "max": 0.7
+   },
+   "destination_start_times": [
+    0.0333,
+    0.05,
+    0.0667,
+    0.1333,
+    0.15,
+    0.1667,
+    0.1833,
+    0.4333,
+    0.45,
+    0.4667,
+    0.4833,
+    0.5
+   ],
+   "dest_modes": {
+    "play": 117,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0376,
+    "end": 0.0416
+   },
+   "velocity_jump_px_s": {
+    "start": 1137.0,
+    "end": 911.0
+   },
+   "support_foot_residual_px": 121.9706,
+   "max_step_px_by_dt": {
+    "1/30": 113.791,
+    "1/60": 60.682,
+    "1/120": 30.418,
+    "1/240": 15.325,
+    "1/480": 7.667
+   },
+   "worst_case": {
+    "phase": 0.71,
+    "point": "head",
+    "step_blend": 4.07960224151611,
+    "step_destination": 1.35241937637329,
+    "step_source": 1.798588514328,
+    "tick": 2
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.0190745193660693,
+    "worst": {
+     "phase": 0.37,
+     "tick": 9,
+     "triangle": {
+      "area_ratio": 0.0190745193660693,
+      "part": "leg_far",
+      "triangle": 221
+     }
+    }
+   },
+   "latency": 0.6,
+   "holdout": {
+    "0.5": 1.169,
+    "1.0": 2.328,
+    "1.5": 3.379,
+    "2.0": 4.105
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 121.97 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 4.11 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "run->walk": {
+   "baseline_08_2": {
+    "excess_step_px": 6.85,
+    "root_pop_px": 0.975,
+    "planted_drift_px": 0.081,
+    "penetration_px": 0.001
+   },
+   "candidate_08_3": {
+    "excess_step_px": 2.763,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 1.497,
+    "penetration_px": 0.033,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.31666666666666665,
+    "median": 0.4333,
+    "max": 0.55
+   },
+   "destination_start_times": [
+    0.0833,
+    0.1,
+    0.1167,
+    0.1333,
+    0.15,
+    0.2167,
+    0.2333,
+    0.6167,
+    0.6333,
+    0.65,
+    0.6667,
+    0.7167,
+    0.75,
+    0.7667,
+    0.7833,
+    0.8,
+    0.8167
+   ],
+   "dest_modes": {
+    "play": 84,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0618,
+    "end": 0.0426
+   },
+   "velocity_jump_px_s": {
+    "start": 1602.0,
+    "end": 1480.4
+   },
+   "support_foot_residual_px": 96.1081,
+   "max_step_px_by_dt": {
+    "1/30": 77.754,
+    "1/60": 44.257,
+    "1/120": 23.484,
+    "1/240": 12.374,
+    "1/480": 6.681
+   },
+   "worst_case": {
+    "phase": 0.71,
+    "point": "foot_far",
+    "step_blend": 29.5404434204102,
+    "step_destination": 8.54191875457764,
+    "step_source": 26.7770614624023,
+    "tick": 20
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.0523681167040096,
+    "worst": {
+     "phase": 0.52,
+     "tick": 12,
+     "triangle": {
+      "area_ratio": 0.0523681167040096,
+      "part": "leg_far",
+      "triangle": 221
+     }
+    }
+   },
+   "latency": 0.5077,
+   "holdout": {
+    "0.5": 1.533,
+    "1.0": 2.184,
+    "1.5": 3.451,
+    "2.0": 4.219
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 96.11 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 4.22 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "run->sprint": {
+   "baseline_08_2": {
+    "excess_step_px": 9.653,
+    "root_pop_px": 2.308,
+    "planted_drift_px": 4.074,
+    "penetration_px": 0.013
+   },
+   "candidate_08_3": {
+    "excess_step_px": 2.013,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 1.89,
+    "penetration_px": 0.047,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.11666666666666667,
+    "median": 0.25,
+    "max": 0.6166666666666667
+   },
+   "destination_start_times": [
+    0.0,
+    0.0167,
+    0.0333,
+    0.05,
+    0.0667,
+    0.0833,
+    0.1,
+    0.1167,
+    0.1333,
+    0.1667,
+    0.1833,
+    0.2,
+    0.2167,
+    0.2333,
+    0.25,
+    0.2667,
+    0.2833,
+    0.3,
+    0.3167,
+    0.3333,
+    0.35,
+    0.3667,
+    0.4167,
+    0.4333,
+    0.45,
+    0.4667,
+    0.4833,
+    0.5
+   ],
+   "dest_modes": {
+    "play": 84,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0729,
+    "end": 0.0509
+   },
+   "velocity_jump_px_s": {
+    "start": 648.8,
+    "end": 669.4
+   },
+   "support_foot_residual_px": 124.6414,
+   "max_step_px_by_dt": {
+    "1/30": 176.978,
+    "1/60": 98.892,
+    "1/120": 51.4,
+    "1/240": 25.816,
+    "1/480": 13.081
+   },
+   "worst_case": {
+    "phase": 0.88,
+    "point": "foot_near",
+    "step_blend": 7.48872184753418,
+    "step_destination": 5.47593593597412,
+    "step_source": 3.16584491729736,
+    "tick": 8
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.0412495610334074,
+    "worst": {
+     "phase": 0.2,
+     "tick": 20,
+     "triangle": {
+      "area_ratio": 0.0412495610334074,
+      "part": "leg_far",
+      "triangle": 221
+     }
+    }
+   },
+   "latency": 0.5017,
+   "holdout": {
+    "0.5": 1.192,
+    "1.0": 3.44,
+    "1.5": 4.004,
+    "2.0": 4.564
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 124.64 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 4.56 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "sprint->run": {
+   "baseline_08_2": {
+    "excess_step_px": 3.551,
+    "root_pop_px": 1.145,
+    "planted_drift_px": 0.0,
+    "penetration_px": 0.095
+   },
+   "candidate_08_3": {
+    "excess_step_px": 1.994,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 0.0,
+    "penetration_px": 0.03,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.1,
+    "median": 0.15,
+    "max": 0.25
+   },
+   "destination_start_times": [
+    0.0,
+    0.0167,
+    0.0333,
+    0.05,
+    0.0667,
+    0.0833,
+    0.1,
+    0.1167,
+    0.1333,
+    0.15,
+    0.1667,
+    0.1833,
+    0.2,
+    0.2167,
+    0.2333,
+    0.25,
+    0.2667,
+    0.2833,
+    0.3,
+    0.3167,
+    0.3333,
+    0.35,
+    0.3667,
+    0.3833,
+    0.4,
+    0.4167,
+    0.45,
+    0.4833,
+    0.5,
+    0.5167,
+    0.5333,
+    0.55,
+    0.5667,
+    0.5833,
+    0.6,
+    0.6167,
+    0.6333,
+    0.65
+   ],
+   "dest_modes": {
+    "play": 62,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.1184,
+    "end": 0.0461
+   },
+   "velocity_jump_px_s": {
+    "start": 1011.3,
+    "end": 813.6
+   },
+   "support_foot_residual_px": 63.8212,
+   "max_step_px_by_dt": {
+    "1/30": 166.703,
+    "1/60": 92.086,
+    "1/120": 48.884,
+    "1/240": 24.831,
+    "1/480": 12.441
+   },
+   "worst_case": {
+    "phase": 0.05,
+    "point": "head",
+    "step_blend": 11.8266010284424,
+    "step_destination": 5.33496570587158,
+    "step_source": 9.83213901519775,
+    "tick": 4
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.0494842174725663,
+    "worst": {
+     "phase": 0.88,
+     "tick": 0,
+     "triangle": {
+      "area_ratio": 0.0494842174725663,
+      "part": "leg_far",
+      "triangle": 221
+     }
+    }
+   },
+   "latency": 0.2406,
+   "holdout": {
+    "0.5": 1.165,
+    "1.0": 2.005,
+    "1.5": 3.482,
+    "2.0": 4.721
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 63.82 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 4.72 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "run->idle": {
+   "baseline_08_2": {
+    "excess_step_px": 10.614,
+    "root_pop_px": 7.584,
+    "planted_drift_px": 6.049,
+    "penetration_px": 0.0
+   },
+   "candidate_08_3": {
+    "excess_step_px": 2.343,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 0.0,
+    "penetration_px": 0.009,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.5166666666666667,
+    "median": 0.6667,
+    "max": 0.8
+   },
+   "destination_start_times": [
+    0.0,
+    0.1,
+    0.4,
+    1.5
+   ],
+   "dest_modes": {
+    "play": 45,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0638,
+    "end": 0.0082
+   },
+   "velocity_jump_px_s": {
+    "start": 914.1,
+    "end": 825.5
+   },
+   "support_foot_residual_px": 111.5706,
+   "max_step_px_by_dt": {
+    "1/30": 98.034,
+    "1/60": 51.973,
+    "1/120": 26.59,
+    "1/240": 13.378,
+    "1/480": 6.902
+   },
+   "worst_case": {
+    "phase": 0.05,
+    "point": "head",
+    "step_blend": 3.17510485649109,
+    "step_destination": 0.376679420471191,
+    "step_source": 0.832134783267975,
+    "tick": 26
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.0585798049738305,
+    "worst": {
+     "phase": 0.88,
+     "tick": 18,
+     "triangle": {
+      "area_ratio": 0.0585798049738305,
+      "part": "leg_near",
+      "triangle": 98
+     }
+    }
+   },
+   "latency": 1.0577,
+   "holdout": {
+    "0.5": 1.182,
+    "1.0": 2.353,
+    "1.5": 3.179,
+    "2.0": 4.706
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 111.57 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 4.71 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "idle->short_pass": {
+   "baseline_08_2": {
+    "excess_step_px": 5.426,
+    "root_pop_px": 0.862,
+    "planted_drift_px": 0.986,
+    "penetration_px": 0.0
+   },
+   "candidate_08_3": {
+    "excess_step_px": 1.125,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 0.308,
+    "penetration_px": 0.003,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.08333333333333333,
+    "median": 0.0833,
+    "max": 0.08333333333333333
+   },
+   "destination_start_times": [
+    0.08
+   ],
+   "dest_modes": {
+    "play": 60,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0016,
+    "end": 0.0064
+   },
+   "velocity_jump_px_s": {
+    "start": 120.8,
+    "end": 372.5
+   },
+   "support_foot_residual_px": 1.5906,
+   "max_step_px_by_dt": {
+    "1/30": 106.171,
+    "1/60": 52.332,
+    "1/120": 24.424,
+    "1/240": 10.814,
+    "1/480": 5.328
+   },
+   "worst_case": {
+    "phase": 0.52,
+    "point": "head",
+    "step_blend": 1.77579617500305,
+    "step_destination": 0.651225447654724,
+    "step_source": 0.122325420379639,
+    "tick": 2
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.239847816511289,
+    "worst": {
+     "phase": 0.71,
+     "tick": 13,
+     "triangle": {
+      "area_ratio": 0.239847816511289,
+      "part": "leg_near",
+      "triangle": 97
+     }
+    }
+   },
+   "latency": 0.3333,
+   "holdout": {
+    "0.5": 0.882,
+    "1.0": 1.928,
+    "1.5": 2.958,
+    "2.0": 3.428
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "presentation latency +-0.044 s to the ball contact vs the action from rest",
+    "holdout max excess 3.43 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "run->short_pass": {
+   "baseline_08_2": {
+    "excess_step_px": 18.304,
+    "root_pop_px": 10.595,
+    "planted_drift_px": 2.216,
+    "penetration_px": 0.015
+   },
+   "candidate_08_3": {
+    "excess_step_px": 2.296,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 0.987,
+    "penetration_px": 0.009,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.21666666666666667,
+    "median": 0.425,
+    "max": 0.6166666666666667
+   },
+   "destination_start_times": [
+    0.0,
+    0.08
+   ],
+   "dest_modes": {
+    "play": 13,
+    "hold": 71
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0638,
+    "end": 0.046
+   },
+   "velocity_jump_px_s": {
+    "start": 635.2,
+    "end": 1832.4
+   },
+   "support_foot_residual_px": 69.3138,
+   "max_step_px_by_dt": {
+    "1/30": 133.439,
+    "1/60": 70.523,
+    "1/120": 35.815,
+    "1/240": 17.973,
+    "1/480": 9.001
+   },
+   "worst_case": {
+    "phase": 0.05,
+    "point": "head",
+    "step_blend": 3.04222536087036,
+    "step_destination": 0.746254205703735,
+    "step_source": 0.345043212175369,
+    "tick": 16
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.0439755132239583,
+    "worst": {
+     "phase": 0.71,
+     "tick": 3,
+     "triangle": {
+      "area_ratio": 0.0439755132239583,
+      "part": "leg_far",
+      "triangle": 221
+     }
+    }
+   },
+   "latency": 0.8667,
+   "holdout": {
+    "0.5": 1.8,
+    "1.0": 2.372,
+    "1.5": 3.441,
+    "2.0": 4.688
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 69.31 px > 5 px while both clips declare the foot planted",
+    "presentation latency +0.490 s to the ball contact vs the action from rest",
+    "holdout max excess 4.69 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "short_pass->idle": {
+   "baseline_08_2": {
+    "excess_step_px": 2.834,
+    "root_pop_px": 0.643,
+    "planted_drift_px": 1.639,
+    "penetration_px": 0.0
+   },
+   "candidate_08_3": {
+    "excess_step_px": 2.138,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 2.111,
+    "penetration_px": 0.001,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.08333333333333333,
+    "median": 0.3,
+    "max": 0.35
+   },
+   "destination_start_times": [
+    0.0,
+    0.1,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "dest_modes": {
+    "play": 79,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0314,
+    "end": 0.0012
+   },
+   "velocity_jump_px_s": {
+    "start": 420.5,
+    "end": 78.5
+   },
+   "support_foot_residual_px": 28.3459,
+   "max_step_px_by_dt": {
+    "1/30": 41.739,
+    "1/60": 23.904,
+    "1/120": 12.519,
+    "1/240": 6.352,
+    "1/480": 3.979
+   },
+   "worst_case": {
+    "phase": 0.05,
+    "point": "head",
+    "step_blend": 4.66444730758667,
+    "step_destination": 0.0698687434196472,
+    "step_source": 2.52688646316528,
+    "tick": 3
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.444553339717411,
+    "worst": {
+     "phase": 0.2,
+     "tick": 1,
+     "triangle": {
+      "area_ratio": 0.444553339717411,
+      "part": "pelvis",
+      "triangle": 308
+     }
+    }
+   },
+   "latency": 0.3415,
+   "holdout": {
+    "0.5": 1.19,
+    "1.0": 2.187,
+    "1.5": 3.333,
+    "2.0": 4.084
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 28.35 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 4.08 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "short_pass->run": {
+   "baseline_08_2": {
+    "excess_step_px": 11.952,
+    "root_pop_px": 5.874,
+    "planted_drift_px": 2.367,
+    "penetration_px": 0.0
+   },
+   "candidate_08_3": {
+    "excess_step_px": 2.11,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 2.11,
+    "penetration_px": 0.034,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.15,
+    "median": 0.4167,
+    "max": 0.75
+   },
+   "destination_start_times": [
+    0.05,
+    0.0667,
+    0.0833,
+    0.1,
+    0.1167,
+    0.15,
+    0.1667,
+    0.1833,
+    0.4333,
+    0.45,
+    0.4667,
+    0.4833,
+    0.5
+   ],
+   "dest_modes": {
+    "play": 78,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0314,
+    "end": 0.0201
+   },
+   "velocity_jump_px_s": {
+    "start": 354.8,
+    "end": 1002.2
+   },
+   "support_foot_residual_px": 136.3672,
+   "max_step_px_by_dt": {
+    "1/30": 116.092,
+    "1/60": 62.135,
+    "1/120": 31.244,
+    "1/240": 16.018,
+    "1/480": 8.151
+   },
+   "worst_case": {
+    "phase": 0.88,
+    "point": "foot_near",
+    "step_blend": 9.14157581329346,
+    "step_destination": 7.03157615661621,
+    "step_source": 0.0,
+    "tick": 39
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.0190736088759652,
+    "worst": {
+     "phase": 0.88,
+     "tick": 31,
+     "triangle": {
+      "area_ratio": 0.0190736088759652,
+      "part": "leg_far",
+      "triangle": 221
+     }
+    }
+   },
+   "latency": 0.7582,
+   "holdout": {
+    "0.5": 3.62,
+    "1.0": 2.306,
+    "1.5": 3.448,
+    "2.0": 3.869
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 136.37 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 3.87 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "idle->normal_shot": {
+   "baseline_08_2": {
+    "excess_step_px": 6.639,
+    "root_pop_px": 1.153,
+    "planted_drift_px": 1.195,
+    "penetration_px": 0.0
+   },
+   "candidate_08_3": {
+    "excess_step_px": 1.404,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 0.327,
+    "penetration_px": 0.017,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.05,
+    "median": 0.0667,
+    "max": 0.08333333333333333
+   },
+   "destination_start_times": [
+    0.08
+   ],
+   "dest_modes": {
+    "play": 60,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.002,
+    "end": 0.0324
+   },
+   "velocity_jump_px_s": {
+    "start": 158.3,
+    "end": 854.0
+   },
+   "support_foot_residual_px": 1.6571,
+   "max_step_px_by_dt": {
+    "1/30": 73.098,
+    "1/60": 39.213,
+    "1/120": 23.016,
+    "1/240": 10.213,
+    "1/480": 5.104
+   },
+   "worst_case": {
+    "phase": 0.05,
+    "point": "pelvis",
+    "step_blend": 2.51076292991638,
+    "step_destination": 1.10636067390442,
+    "step_source": 0.0609130859375,
+    "tick": 2
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.101933631652114,
+    "worst": {
+     "phase": 0.52,
+     "tick": 13,
+     "triangle": {
+      "area_ratio": 0.101933631652114,
+      "part": "leg_near",
+      "triangle": 309
+     }
+    }
+   },
+   "latency": 0.35,
+   "holdout": {
+    "0.5": 1.084,
+    "1.0": 2.055,
+    "1.5": 5.63,
+    "2.0": 3.209
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "presentation latency +-0.039 s to the ball contact vs the action from rest",
+    "holdout max excess 5.63 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "run->normal_shot": {
+   "baseline_08_2": {
+    "excess_step_px": 21.925,
+    "root_pop_px": 10.193,
+    "planted_drift_px": 2.37,
+    "penetration_px": 0.0
+   },
+   "candidate_08_3": {
+    "excess_step_px": 2.018,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 0.0,
+    "penetration_px": 0.018,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.13333333333333333,
+    "median": 0.3583,
+    "max": 0.5166666666666667
+   },
+   "destination_start_times": [
+    0.0,
+    0.08
+   ],
+   "dest_modes": {
+    "play": 4,
+    "hold": 80
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0595,
+    "end": 0.0758
+   },
+   "velocity_jump_px_s": {
+    "start": 1227.2,
+    "end": 1570.8
+   },
+   "support_foot_residual_px": 78.4645,
+   "max_step_px_by_dt": {
+    "1/30": 135.503,
+    "1/60": 71.957,
+    "1/120": 36.449,
+    "1/240": 18.306,
+    "1/480": 9.174
+   },
+   "worst_case": {
+    "phase": 0.37,
+    "point": "foot_far",
+    "step_blend": 23.3371887207031,
+    "step_destination": 0.0,
+    "step_source": 21.3190040588379,
+    "tick": 23
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.0561671284345503,
+    "worst": {
+     "phase": 0.05,
+     "tick": 19,
+     "triangle": {
+      "area_ratio": 0.0561671284345503,
+      "part": "leg_near",
+      "triangle": 98
+     }
+    }
+   },
+   "latency": 0.7667,
+   "holdout": {
+    "0.5": 1.189,
+    "1.0": 2.159,
+    "1.5": 2.941,
+    "2.0": 3.662
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 78.46 px > 5 px while both clips declare the foot planted",
+    "presentation latency +0.378 s to the ball contact vs the action from rest",
+    "holdout max excess 3.66 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "normal_shot->idle": {
+   "baseline_08_2": {
+    "excess_step_px": 4.662,
+    "root_pop_px": 0.614,
+    "planted_drift_px": 1.894,
+    "penetration_px": 0.0
+   },
+   "candidate_08_3": {
+    "excess_step_px": 1.825,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 1.614,
+    "penetration_px": 0.004,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.05,
+    "median": 0.3667,
+    "max": 0.5
+   },
+   "destination_start_times": [
+    0.0,
+    0.1,
+    0.4,
+    0.5
+   ],
+   "dest_modes": {
+    "play": 87,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.028,
+    "end": 0.0012
+   },
+   "velocity_jump_px_s": {
+    "start": 260.6,
+    "end": 93.7
+   },
+   "support_foot_residual_px": 32.7994,
+   "max_step_px_by_dt": {
+    "1/30": 29.187,
+    "1/60": 21.182,
+    "1/120": 11.097,
+    "1/240": 5.576,
+    "1/480": 2.82
+   },
+   "worst_case": {
+    "phase": 0.37,
+    "point": "head",
+    "step_blend": 10.5768632888794,
+    "step_destination": 0.0890899822115898,
+    "step_source": 8.75194835662842,
+    "tick": 3
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.399342482288125,
+    "worst": {
+     "phase": 0.2,
+     "tick": 0,
+     "triangle": {
+      "area_ratio": 0.399342482288125,
+      "part": "pelvis",
+      "triangle": 308
+     }
+    }
+   },
+   "latency": 0.4878,
+   "holdout": {
+    "0.5": 1.142,
+    "1.0": 1.95,
+    "1.5": 2.755,
+    "2.0": 3.367
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 32.80 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 3.37 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  },
+  "normal_shot->run": {
+   "baseline_08_2": {
+    "excess_step_px": 11.962,
+    "root_pop_px": 5.118,
+    "planted_drift_px": 2.46,
+    "penetration_px": 0.0
+   },
+   "candidate_08_3": {
+    "excess_step_px": 2.046,
+    "root_pop_px": 0.0,
+    "planted_drift_px": 2.046,
+    "penetration_px": 0.021,
+    "joint_limit_violations": 0,
+    "dup_gameplay_events": 0,
+    "ball_contact_events": [],
+    "logical_drift_px": 0.0
+   },
+   "selected_method": "golden_bridge_v1 (contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK))",
+   "duration": {
+    "min": 0.06666666666666667,
+    "median": 0.45,
+    "max": 0.6333333333333333
+   },
+   "destination_start_times": [
+    0.0667,
+    0.0833,
+    0.1,
+    0.1833,
+    0.2,
+    0.2167,
+    0.2333,
+    0.25,
+    0.2667,
+    0.4333,
+    0.45,
+    0.4667,
+    0.4833
+   ],
+   "dest_modes": {
+    "play": 81,
+    "hold": 0
+   },
+   "actual_discontinuity_px": {
+    "start": 0.0253,
+    "end": 0.0194
+   },
+   "velocity_jump_px_s": {
+    "start": 254.7,
+    "end": 1043.2
+   },
+   "support_foot_residual_px": 130.9225,
+   "max_step_px_by_dt": {
+    "1/30": 114.441,
+    "1/60": 60.737,
+    "1/120": 30.503,
+    "1/240": 15.321,
+    "1/480": 7.664
+   },
+   "worst_case": {
+    "phase": 0.88,
+    "point": "foot_near",
+    "step_blend": 8.73000621795654,
+    "step_destination": 6.68419027328491,
+    "step_source": 0.0,
+    "tick": 36
+   },
+   "geometry": {
+    "degenerate": 0,
+    "inverted": 0,
+    "min_area_ratio": 0.0190741468928449,
+    "worst": {
+     "phase": 0.88,
+     "tick": 29,
+     "triangle": {
+      "area_ratio": 0.0190741468928449,
+      "part": "leg_far",
+      "triangle": 221
+     }
+    }
+   },
+   "latency": 0.6406,
+   "holdout": {
+    "0.5": 1.276,
+    "1.0": 2.243,
+    "1.5": 3.199,
+    "2.0": 4.06
+   },
+   "performance": "see benchmark.json (bridge pose cost per character)",
+   "visual_status": "motion evidence: review/module08_3/gifs (critical 9) / other_six_transitions.gif",
+   "status_v2": "PASS",
+   "status": "PASS",
+   "remaining_limitations": [
+    "support-foot residual 130.92 px > 5 px while both clips declare the foot planted",
+    "holdout max excess 4.06 px (speeds 0.5-2.0, metric V2 is defined at 1x)"
+   ]
+  }
+ },
+ "counts": {
+  "v2_pass": 15,
+  "total": 15
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "note": "experiments measured during Module 08.3 (this session) before the final planner; kept as evidence of the method selection",
+ "crossfade_wait_search_min_px": 6.436,
+ "crossfade_wait_search": {
+  "transition": "run->normal_shot",
+  "source_phase": 0.52,
+  "grid": "wait 0..0.7 s (1/30), destination start 0..0.3 s (0.02), blend 0.08..0.3 s, smootherstep, ground_aware_v3",
+  "evaluations": 1166,
+  "best": {
+   "excess_px": 6.436,
+   "wait_s": 0.4,
+   "start_time": 0.04,
+   "blend_s": 0.16
+  }
+ },
+ "greedy": {
+  "run->normal_shot": 9.754,
+  "run->normal_shot_random_30_phases": 29.778,
+  "reason": "weight advanced greedily within the per-tick budget on the planned ticks; with a sub-frame offset of the request (exact-entry wait) the same schedule exceeded the budget (cancellations between the crossfade velocity and the source velocity are fragile)"
+ },
+ "greedy_cartesian_120hz": {
+  "run->normal_shot_d0.04": 4.27,
+  "run->normal_shot_d0.1": 5.7,
+  "reason": "holding w constant is not always feasible (non-linear FK / ground IK) - no lookahead"
+ },
+ "dp_planner_v2_godot": {
+  "idle->normal_shot": 3.03,
+  "idle->short_pass": 1.528,
+  "idle->walk": 2.428,
+  "normal_shot->idle": 1.825,
+  "normal_shot->run": 2.085,
+  "run->idle": 2.343,
+  "run->normal_shot": 2.018,
+  "run->short_pass": 2.296,
+  "run->sprint": 2.013,
+  "run->walk": 2.763,
+  "short_pass->idle": 2.138,
+  "short_pass->run": 2.136,
+  "sprint->run": 1.994,
+  "walk->idle": 2.256,
+  "walk->run": 2.281
+ },
+ "dp_planner_v2_finding": "idle->normal_shot 3.03 px: the 1/60 s frame that CONTAINS the bridge start was not covered by the DP windows (source pose before the start) -> planner v2.1 adds those windows; all 15 tables rebuilt",
+ "lookup_bug_fixed": "entries planned with a table wait > 0 were used at their own grid time (run->idle 18.9 px) -> lookup only accepts entries planned AT the grid time (Python + GDScript)"
+}

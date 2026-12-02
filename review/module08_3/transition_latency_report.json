@@ -1,0 +1,1271 @@
+{
+ "definition": "request at 0 s; wait = source keeps playing to the planned entry; bridge = crossfade; ball contact measured on the request timeline (Godot); presentation parameters, NOT match-simulation timing",
+ "transitions": {
+  "idle->normal_shot": {
+   "cases": [
+    {
+     "ball_contact_s": 0.3167,
+     "bridge_seconds": 0.0667,
+     "bridge_start_s": 0.0,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.3088,
+     "request_s": 0.0,
+     "wait_s": 0.0
+    },
+    {
+     "ball_contact_s": 0.3167,
+     "bridge_seconds": 0.05,
+     "bridge_start_s": 0.0,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.3088,
+     "request_s": 0.0,
+     "wait_s": 0.0
+    },
+    {
+     "ball_contact_s": 0.35,
+     "bridge_seconds": 0.0667,
+     "bridge_start_s": 0.0333,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.3088,
+     "request_s": 0.0,
+     "wait_s": 0.0267
+    },
+    {
+     "ball_contact_s": 0.35,
+     "bridge_seconds": 0.0833,
+     "bridge_start_s": 0.0333,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.3088,
+     "request_s": 0.0,
+     "wait_s": 0.0267
+    },
+    {
+     "ball_contact_s": 0.3333,
+     "bridge_seconds": 0.0667,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.3088,
+     "request_s": 0.0,
+     "wait_s": 0.0133
+    },
+    {
+     "ball_contact_s": 0.3167,
+     "bridge_seconds": 0.0667,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.3088,
+     "request_s": 0.0,
+     "wait_s": 0.0067
+    }
+   ],
+   "wait_s_max": 0.0267,
+   "bridge_s": [
+    0.0667,
+    0.05,
+    0.0667,
+    0.0833,
+    0.0667,
+    0.0667
+   ],
+   "request_to_ball_contact_s": [
+    0.3167,
+    0.3167,
+    0.35,
+    0.35,
+    0.3333,
+    0.3167
+   ],
+   "nominal_08_2_request_to_contact_s": null,
+   "destination_canonical_contact_s": 0.3888,
+   "max_presentation_latency_s": 0.35,
+   "latency_vs_action_from_rest_s": -0.0388
+  },
+  "idle->short_pass": {
+   "cases": [
+    {
+     "ball_contact_s": 0.3,
+     "bridge_seconds": 0.0833,
+     "bridge_start_s": 0.0,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.297,
+     "request_s": 0.0,
+     "wait_s": 0.0
+    },
+    {
+     "ball_contact_s": 0.3,
+     "bridge_seconds": 0.0833,
+     "bridge_start_s": 0.0,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.297,
+     "request_s": 0.0,
+     "wait_s": 0.0
+    },
+    {
+     "ball_contact_s": 0.3333,
+     "bridge_seconds": 0.0833,
+     "bridge_start_s": 0.0333,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.297,
+     "request_s": 0.0,
+     "wait_s": 0.0267
+    },
+    {
+     "ball_contact_s": 0.3333,
+     "bridge_seconds": 0.0833,
+     "bridge_start_s": 0.0333,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.297,
+     "request_s": 0.0,
+     "wait_s": 0.0267
+    },
+    {
+     "ball_contact_s": 0.3167,
+     "bridge_seconds": 0.0833,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.297,
+     "request_s": 0.0,
+     "wait_s": 0.0133
+    },
+    {
+     "ball_contact_s": 0.3167,
+     "bridge_seconds": 0.0833,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.297,
+     "request_s": 0.0,
+     "wait_s": 0.0067
+    }
+   ],
+   "wait_s_max": 0.0267,
+   "bridge_s": [
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833
+   ],
+   "request_to_ball_contact_s": [
+    0.3,
+    0.3,
+    0.3333,
+    0.3333,
+    0.3167,
+    0.3167
+   ],
+   "nominal_08_2_request_to_contact_s": null,
+   "destination_canonical_contact_s": 0.377,
+   "max_presentation_latency_s": 0.3333,
+   "latency_vs_action_from_rest_s": -0.0437
+  },
+  "idle->walk": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.1667,
+     "bridge_start_s": 0.0,
+     "destination_start_time": 0.5333,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.1667,
+     "request_s": 0.0,
+     "wait_s": 0.0
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.15,
+     "bridge_start_s": 0.0,
+     "destination_start_time": 0.55,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.15,
+     "request_s": 0.0,
+     "wait_s": 0.0
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.1833,
+     "bridge_start_s": 0.0333,
+     "destination_start_time": 0.5333,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.1833,
+     "request_s": 0.0,
+     "wait_s": 0.0267
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.2,
+     "bridge_start_s": 0.0333,
+     "destination_start_time": 0.5333,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.2,
+     "request_s": 0.0,
+     "wait_s": 0.0267
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.2,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.5667,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.2,
+     "request_s": 0.0,
+     "wait_s": 0.0133
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.1833,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.5167,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.1833,
+     "request_s": 0.0,
+     "wait_s": 0.0067
+    }
+   ],
+   "wait_s_max": 0.0267,
+   "bridge_s": [
+    0.1667,
+    0.15,
+    0.1833,
+    0.2,
+    0.2,
+    0.1833
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 0.2267
+  },
+  "normal_shot->idle": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.4833,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.4833,
+     "request_s": 0.0,
+     "wait_s": 0.0045
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.4333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.4333,
+     "request_s": 0.0,
+     "wait_s": 0.0059
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3833,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.3833,
+     "request_s": 0.0,
+     "wait_s": 0.0008
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.3333,
+     "request_s": 0.0,
+     "wait_s": 0.0022
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.3333,
+     "request_s": 0.0,
+     "wait_s": 0.0073
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.3333,
+     "request_s": 0.0,
+     "wait_s": 0.0022
+    }
+   ],
+   "wait_s_max": 0.0073,
+   "bridge_s": [
+    0.4833,
+    0.4333,
+    0.3833,
+    0.3333,
+    0.3333,
+    0.3333
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 0.4878
+  },
+  "normal_shot->run": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.35,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.45,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.35,
+     "request_s": 0.0,
+     "wait_s": 0.0045
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3667,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4333,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.3667,
+     "request_s": 0.0,
+     "wait_s": 0.0059
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.5,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4333,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.5,
+     "request_s": 0.0,
+     "wait_s": 0.0008
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.4833,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.45,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.4833,
+     "request_s": 0.0,
+     "wait_s": 0.0022
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.6333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0833,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.6333,
+     "request_s": 0.0,
+     "wait_s": 0.0073
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.6167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.1,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.6167,
+     "request_s": 0.0,
+     "wait_s": 0.0022
+    }
+   ],
+   "wait_s_max": 0.0073,
+   "bridge_s": [
+    0.35,
+    0.3667,
+    0.5,
+    0.4833,
+    0.6333,
+    0.6167
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 0.6406
+  },
+  "run->idle": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.6,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.6,
+     "request_s": 0.0,
+     "wait_s": 0.0067
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.6167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.6167,
+     "request_s": 0.0,
+     "wait_s": 0.0017
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.8,
+     "bridge_start_s": 0.2667,
+     "destination_start_time": 0.1,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.8,
+     "request_s": 0.0,
+     "wait_s": 0.2577
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.8,
+     "bridge_start_s": 0.1667,
+     "destination_start_time": 0.1,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.8,
+     "request_s": 0.0,
+     "wait_s": 0.1527
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.8,
+     "bridge_start_s": 0.0333,
+     "destination_start_time": 0.1,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.8,
+     "request_s": 0.0,
+     "wait_s": 0.0197
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.7167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.1,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.7167,
+     "request_s": 0.0,
+     "wait_s": 0.0007
+    }
+   ],
+   "wait_s_max": 0.2577,
+   "bridge_s": [
+    0.6,
+    0.6167,
+    0.8,
+    0.8,
+    0.8,
+    0.7167
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 1.0577
+  },
+  "run->normal_shot": {
+   "cases": [
+    {
+     "ball_contact_s": 0.4,
+     "bridge_seconds": 0.2333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.3888,
+     "request_s": 0.0,
+     "wait_s": 0.0067
+    },
+    {
+     "ball_contact_s": 0.5167,
+     "bridge_seconds": 0.2,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "hold",
+     "phase": 0.2,
+     "planned_latency_s": 0.5088,
+     "request_s": 0.0,
+     "wait_s": 0.0017
+    },
+    {
+     "ball_contact_s": 0.7667,
+     "bridge_seconds": 0.45,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "hold",
+     "phase": 0.37,
+     "planned_latency_s": 0.7588,
+     "request_s": 0.0,
+     "wait_s": 0.0077
+    },
+    {
+     "ball_contact_s": 0.6667,
+     "bridge_seconds": 0.35,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "hold",
+     "phase": 0.52,
+     "planned_latency_s": 0.6588,
+     "request_s": 0.0,
+     "wait_s": 0.0027
+    },
+    {
+     "ball_contact_s": 0.55,
+     "bridge_seconds": 0.2333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "hold",
+     "phase": 0.71,
+     "planned_latency_s": 0.5421,
+     "request_s": 0.0,
+     "wait_s": 0.003
+    },
+    {
+     "ball_contact_s": 0.75,
+     "bridge_seconds": 0.4333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "hold",
+     "phase": 0.88,
+     "planned_latency_s": 0.7421,
+     "request_s": 0.0,
+     "wait_s": 0.0007
+    }
+   ],
+   "wait_s_max": 0.0077,
+   "bridge_s": [
+    0.2333,
+    0.2,
+    0.45,
+    0.35,
+    0.2333,
+    0.4333
+   ],
+   "request_to_ball_contact_s": [
+    0.4,
+    0.5167,
+    0.7667,
+    0.6667,
+    0.55,
+    0.75
+   ],
+   "nominal_08_2_request_to_contact_s": null,
+   "destination_canonical_contact_s": 0.3888,
+   "max_presentation_latency_s": 0.7667,
+   "latency_vs_action_from_rest_s": 0.3779
+  },
+  "run->short_pass": {
+   "cases": [
+    {
+     "ball_contact_s": 0.4,
+     "bridge_seconds": 0.2833,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.377,
+     "request_s": 0.0,
+     "wait_s": 0.0067
+    },
+    {
+     "ball_contact_s": 0.3833,
+     "bridge_seconds": 0.3167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.377,
+     "request_s": 0.0,
+     "wait_s": 0.0017
+    },
+    {
+     "ball_contact_s": 0.8667,
+     "bridge_seconds": 0.55,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "hold",
+     "phase": 0.37,
+     "planned_latency_s": 0.847,
+     "request_s": 0.0,
+     "wait_s": 0.0077
+    },
+    {
+     "ball_contact_s": 0.75,
+     "bridge_seconds": 0.45,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "hold",
+     "phase": 0.52,
+     "planned_latency_s": 0.747,
+     "request_s": 0.0,
+     "wait_s": 0.0027
+    },
+    {
+     "ball_contact_s": 0.6333,
+     "bridge_seconds": 0.3333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "hold",
+     "phase": 0.71,
+     "planned_latency_s": 0.6303,
+     "request_s": 0.0,
+     "wait_s": 0.003
+    },
+    {
+     "ball_contact_s": 0.7667,
+     "bridge_seconds": 0.4667,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.08,
+     "mode": "hold",
+     "phase": 0.88,
+     "planned_latency_s": 0.7637,
+     "request_s": 0.0,
+     "wait_s": 0.0007
+    }
+   ],
+   "wait_s_max": 0.0077,
+   "bridge_s": [
+    0.2833,
+    0.3167,
+    0.55,
+    0.45,
+    0.3333,
+    0.4667
+   ],
+   "request_to_ball_contact_s": [
+    0.4,
+    0.3833,
+    0.8667,
+    0.75,
+    0.6333,
+    0.7667
+   ],
+   "nominal_08_2_request_to_contact_s": null,
+   "destination_canonical_contact_s": 0.377,
+   "max_presentation_latency_s": 0.8667,
+   "latency_vs_action_from_rest_s": 0.4897
+  },
+  "run->sprint": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.25,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0333,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.25,
+     "request_s": 0.0,
+     "wait_s": 0.0067
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.5,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.1167,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.5,
+     "request_s": 0.0,
+     "wait_s": 0.0017
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.2333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.2,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.2333,
+     "request_s": 0.0,
+     "wait_s": 0.0077
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.15,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.2667,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.15,
+     "request_s": 0.0,
+     "wait_s": 0.0027
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0333,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.3,
+     "request_s": 0.0,
+     "wait_s": 0.003
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.15,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4667,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.15,
+     "request_s": 0.0,
+     "wait_s": 0.0007
+    }
+   ],
+   "wait_s_max": 0.0077,
+   "bridge_s": [
+    0.25,
+    0.5,
+    0.2333,
+    0.15,
+    0.3,
+    0.15
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 0.5017
+  },
+  "run->walk": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.4167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.2167,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.4167,
+     "request_s": 0.0,
+     "wait_s": 0.0067
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.7833,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.3333,
+     "request_s": 0.0,
+     "wait_s": 0.0017
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.5,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.65,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.5,
+     "request_s": 0.0,
+     "wait_s": 0.0077
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.5,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.8167,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.5,
+     "request_s": 0.0,
+     "wait_s": 0.0027
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.4333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.1333,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.4333,
+     "request_s": 0.0,
+     "wait_s": 0.003
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.4833,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.1,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.4833,
+     "request_s": 0.0,
+     "wait_s": 0.0007
+    }
+   ],
+   "wait_s_max": 0.0077,
+   "bridge_s": [
+    0.4167,
+    0.3333,
+    0.5,
+    0.5,
+    0.4333,
+    0.4833
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 0.5077
+  },
+  "short_pass->idle": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.3,
+     "request_s": 0.0,
+     "wait_s": 0.0017
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.3167,
+     "request_s": 0.0,
+     "wait_s": 0.0077
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.3167,
+     "request_s": 0.0,
+     "wait_s": 0.0078
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.3167,
+     "request_s": 0.0,
+     "wait_s": 0.0055
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.3333,
+     "request_s": 0.0,
+     "wait_s": 0.0081
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.3333,
+     "request_s": 0.0,
+     "wait_s": 0.0082
+    }
+   ],
+   "wait_s_max": 0.0082,
+   "bridge_s": [
+    0.3,
+    0.3167,
+    0.3167,
+    0.3167,
+    0.3333,
+    0.3333
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 0.3415
+  },
+  "short_pass->run": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.2,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.1,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.2,
+     "request_s": 0.0,
+     "wait_s": 0.0017
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.35,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.45,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.35,
+     "request_s": 0.0,
+     "wait_s": 0.0077
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.5167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4333,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.5167,
+     "request_s": 0.0,
+     "wait_s": 0.0078
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.5,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.1,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.5,
+     "request_s": 0.0,
+     "wait_s": 0.0055
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.6333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0667,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.6333,
+     "request_s": 0.0,
+     "wait_s": 0.0081
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.75,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.05,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.75,
+     "request_s": 0.0,
+     "wait_s": 0.0082
+    }
+   ],
+   "wait_s_max": 0.0082,
+   "bridge_s": [
+    0.2,
+    0.35,
+    0.5167,
+    0.5,
+    0.6333,
+    0.75
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 0.7582
+  },
+  "sprint->run": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.2333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.2333,
+     "request_s": 0.0,
+     "wait_s": 0.0073
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.1667,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0833,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.1667,
+     "request_s": 0.0,
+     "wait_s": 0.0043
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.15,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.2,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.15,
+     "request_s": 0.0,
+     "wait_s": 0.0076
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.2,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.3167,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.2,
+     "request_s": 0.0,
+     "wait_s": 0.0046
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.1167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4167,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.1167,
+     "request_s": 0.0,
+     "wait_s": 0.0058
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.1333,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.5667,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.1333,
+     "request_s": 0.0,
+     "wait_s": 0.0007
+    }
+   ],
+   "wait_s_max": 0.0076,
+   "bridge_s": [
+    0.2333,
+    0.1667,
+    0.15,
+    0.2,
+    0.1167,
+    0.1333
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 0.2406
+  },
+  "walk->idle": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.1833,
+     "bridge_start_s": 0.0,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.1833,
+     "request_s": 0.0,
+     "wait_s": 0.0
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.2167,
+     "bridge_start_s": 0.0,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.2167,
+     "request_s": 0.0,
+     "wait_s": 0.0
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.1667,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.1667,
+     "request_s": 0.0,
+     "wait_s": 0.005
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.35,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.35,
+     "request_s": 0.0,
+     "wait_s": 0.005
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.1667,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.1667,
+     "request_s": 0.0,
+     "wait_s": 0.0067
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.2167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.0,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.2167,
+     "request_s": 0.0,
+     "wait_s": 0.0033
+    }
+   ],
+   "wait_s_max": 0.0067,
+   "bridge_s": [
+    0.1833,
+    0.2167,
+    0.1667,
+    0.35,
+    0.1667,
+    0.2167
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 0.355
+  },
+  "walk->run": {
+   "cases": [
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.6,
+     "bridge_start_s": 0.0,
+     "destination_start_time": 0.0667,
+     "mode": "play",
+     "phase": 0.05,
+     "planned_latency_s": 0.6,
+     "request_s": 0.0,
+     "wait_s": 0.0
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.25,
+     "bridge_start_s": 0.0,
+     "destination_start_time": 0.4833,
+     "mode": "play",
+     "phase": 0.2,
+     "planned_latency_s": 0.25,
+     "request_s": 0.0,
+     "wait_s": 0.0
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.4333,
+     "mode": "play",
+     "phase": 0.37,
+     "planned_latency_s": 0.3,
+     "request_s": 0.0,
+     "wait_s": 0.005
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3667,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.45,
+     "mode": "play",
+     "phase": 0.52,
+     "planned_latency_s": 0.3667,
+     "request_s": 0.0,
+     "wait_s": 0.005
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.3167,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.1333,
+     "mode": "play",
+     "phase": 0.71,
+     "planned_latency_s": 0.3167,
+     "request_s": 0.0,
+     "wait_s": 0.0067
+    },
+    {
+     "ball_contact_s": -1.0,
+     "bridge_seconds": 0.4,
+     "bridge_start_s": 0.0167,
+     "destination_start_time": 0.05,
+     "mode": "play",
+     "phase": 0.88,
+     "planned_latency_s": 0.4,
+     "request_s": 0.0,
+     "wait_s": 0.0033
+    }
+   ],
+   "wait_s_max": 0.0067,
+   "bridge_s": [
+    0.6,
+    0.25,
+    0.3,
+    0.3667,
+    0.3167,
+    0.4
+   ],
+   "request_to_ball_contact_s": [],
+   "nominal_08_2_request_to_contact_s": null,
+   "max_presentation_latency_s": 0.6
+  }
+ }
+}

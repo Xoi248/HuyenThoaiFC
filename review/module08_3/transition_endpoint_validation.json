@@ -1,0 +1,109 @@
+{
+ "transitions": {
+  "idle->walk": {
+   "start_matches_actual_source_pose_px": 0.002,
+   "end_matches_destination_pose_px": 0.0354,
+   "start_velocity_jump_px_s": 191.2,
+   "end_velocity_jump_px_s": 451.7,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "walk->idle": {
+   "start_matches_actual_source_pose_px": 0.0502,
+   "end_matches_destination_pose_px": 0.0179,
+   "start_velocity_jump_px_s": 721.4,
+   "end_velocity_jump_px_s": 1714.9,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "walk->run": {
+   "start_matches_actual_source_pose_px": 0.0376,
+   "end_matches_destination_pose_px": 0.0416,
+   "start_velocity_jump_px_s": 1137.0,
+   "end_velocity_jump_px_s": 911.0,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "run->walk": {
+   "start_matches_actual_source_pose_px": 0.0618,
+   "end_matches_destination_pose_px": 0.0426,
+   "start_velocity_jump_px_s": 1602.0,
+   "end_velocity_jump_px_s": 1480.4,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "run->sprint": {
+   "start_matches_actual_source_pose_px": 0.0729,
+   "end_matches_destination_pose_px": 0.0509,
+   "start_velocity_jump_px_s": 648.8,
+   "end_velocity_jump_px_s": 669.4,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "sprint->run": {
+   "start_matches_actual_source_pose_px": 0.1184,
+   "end_matches_destination_pose_px": 0.0461,
+   "start_velocity_jump_px_s": 1011.3,
+   "end_velocity_jump_px_s": 813.6,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "run->idle": {
+   "start_matches_actual_source_pose_px": 0.0638,
+   "end_matches_destination_pose_px": 0.0082,
+   "start_velocity_jump_px_s": 914.1,
+   "end_velocity_jump_px_s": 825.5,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "idle->short_pass": {
+   "start_matches_actual_source_pose_px": 0.0016,
+   "end_matches_destination_pose_px": 0.0064,
+   "start_velocity_jump_px_s": 120.8,
+   "end_velocity_jump_px_s": 372.5,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "run->short_pass": {
+   "start_matches_actual_source_pose_px": 0.0638,
+   "end_matches_destination_pose_px": 0.046,
+   "start_velocity_jump_px_s": 635.2,
+   "end_velocity_jump_px_s": 1832.4,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "short_pass->idle": {
+   "start_matches_actual_source_pose_px": 0.0314,
+   "end_matches_destination_pose_px": 0.0012,
+   "start_velocity_jump_px_s": 420.5,
+   "end_velocity_jump_px_s": 78.5,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "short_pass->run": {
+   "start_matches_actual_source_pose_px": 0.0314,
+   "end_matches_destination_pose_px": 0.0201,
+   "start_velocity_jump_px_s": 354.8,
+   "end_velocity_jump_px_s": 1002.2,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "idle->normal_shot": {
+   "start_matches_actual_source_pose_px": 0.002,
+   "end_matches_destination_pose_px": 0.0324,
+   "start_velocity_jump_px_s": 158.3,
+   "end_velocity_jump_px_s": 854.0,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "run->normal_shot": {
+   "start_matches_actual_source_pose_px": 0.0595,
+   "end_matches_destination_pose_px": 0.0758,
+   "start_velocity_jump_px_s": 1227.2,
+   "end_velocity_jump_px_s": 1570.8,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "normal_shot->idle": {
+   "start_matches_actual_source_pose_px": 0.028,
+   "end_matches_destination_pose_px": 0.0012,
+   "start_velocity_jump_px_s": 260.6,
+   "end_velocity_jump_px_s": 93.7,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  },
+  "normal_shot->run": {
+   "start_matches_actual_source_pose_px": 0.0253,
+   "end_matches_destination_pose_px": 0.0194,
+   "start_velocity_jump_px_s": 254.7,
+   "end_velocity_jump_px_s": 1043.2,
+   "note": "bridge start: w = 0 and lift = 0 -> the pose IS the actual source pose; bridge end: w = 1 and lift = 0 -> the pose IS the destination pose at its clock. A 'hold' bridge starts the destination clock at its end (velocity changes from the bridge velocity to the destination's own velocity at its start time)"
+  }
+ }
+}

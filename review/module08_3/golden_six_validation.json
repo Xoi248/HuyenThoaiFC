@@ -1,0 +1,947 @@
+{
+ "schema": "huyen_thoai_fc.golden_six_validation",
+ "module": "08.3",
+ "rule": "VALIDATED only when every Class A check passes and the visual validator (v3) is PASS or ACCEPTED_BASELINE_LIMITATION; APPROVED only by the owner. Golden status says nothing about the 24 frozen clips.",
+ "counts": {
+  "VALIDATED": 0,
+  "NEEDS_REVIEW": 6,
+  "REJECTED": 0
+ },
+ "clips": {
+  "idle": {
+   "animation_id": "idle",
+   "source_clip": "assets/animations/football/locomotion/idle.json",
+   "version": 1,
+   "duration_s": 2.0,
+   "loop": {
+    "metric_version": "seam_v1",
+    "duration_s": 2.0,
+    "f27_deg_s": 6.28,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_far",
+      6.3
+     ],
+     [
+      "thigh_far",
+      3.8
+     ],
+     [
+      "foot_far",
+      2.5
+     ],
+     [
+      "head",
+      1.1
+     ],
+     [
+      "upper_arm_near",
+      0.4
+     ]
+    ],
+    "by_h": {
+     "1/30": 6.28,
+     "1/60": 3.23,
+     "1/120": 1.63,
+     "1/240": 1.63,
+     "1/480": 1.63
+    },
+    "cycle_profile_1_30": {
+     "median": 3.1,
+     "max": 54.5,
+     "seam_rank_pct": 82.4
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": null,
+    "group": "A_golden"
+   },
+   "contact_acquisition": {
+    "boundaries": 2,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0,
+    "worst_snap_px": 0.002
+   },
+   "contact_release": {
+    "boundaries": 2,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0,
+    "worst_snap_px": 0.002
+   },
+   "ground": {
+    "max_penetration_px": 0.002,
+    "foot_lock_error_px": 0.029,
+    "foot_slide_world_px": 0.009
+   },
+   "geometry": {
+    "production_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.7670896837264886,
+    "samples": 721,
+    "min_area_ratio_vs_module06_0_03": "PASS"
+   },
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "runtime_export_parity": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 6.488679711512113e-05,
+    "events_match": true
+   },
+   "evaluate_parity": "PASS",
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "gap": "NEEDS_REVIEW",
+    "exposure": "PASS",
+    "tear": "PASS",
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 61,
+     "NEEDS_REVIEW": 1,
+     "REJECTED": 0
+    },
+    "max": {
+     "enclosed_hole_excess_px": 0,
+     "excess_px": 16,
+     "largest_component_px": 13,
+     "outline_breaks": 0,
+     "rec_unexpected_excess": 15,
+     "interior_outline_excess": 193,
+     "boundary_fill_excess": 47,
+     "tear_branch_excess": 7
+    },
+    "worst_frame": {
+     "t": 0.466667,
+     "why": "frame_30hz",
+     "status": "NEEDS_REVIEW",
+     "frame_png": "idle__014__full"
+    },
+    "samples": 62,
+    "largest_unsampled_interval_s": 0.0333,
+    "joint_counts": {
+     "elbow_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 48
+     },
+     "elbow_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 49
+     },
+     "shoulder_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 22
+     },
+     "wrist_far": {
+      "NEEDS_REVIEW": 1
+     },
+     "neck": {
+      "ACCEPTED_BASELINE_LIMITATION": 1
+     }
+    }
+   },
+   "class_a": [],
+   "class_b": [
+    "visual NEEDS_REVIEW (gap NEEDS_REVIEW, exposure PASS, tear PASS; worst t=0.466667)"
+   ],
+   "class_c": [],
+   "final_status": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW"
+  },
+  "walk": {
+   "animation_id": "walk",
+   "source_clip": "assets/animations/football_v3/locomotion/walk.json",
+   "version": 3,
+   "duration_s": 1.0,
+   "loop": {
+    "metric_version": "seam_v1",
+    "duration_s": 1.0,
+    "f27_deg_s": 20.32,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_near",
+      20.3
+     ],
+     [
+      "shin_far",
+      14.3
+     ],
+     [
+      "upper_arm_far",
+      13.2
+     ],
+     [
+      "upper_arm_near",
+      13.2
+     ],
+     [
+      "thigh_far",
+      11.0
+     ]
+    ],
+    "by_h": {
+     "1/30": 20.32,
+     "1/60": 46.29,
+     "1/120": 46.5,
+     "1/240": 3.31,
+     "1/480": 3.31
+    },
+    "cycle_profile_1_30": {
+     "median": 258.3,
+     "max": 1001.3,
+     "seam_rank_pct": 1.7
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": {
+     "rotated_by_s": 0.3,
+     "phase": 0.3,
+     "rule": "same periodic motion; the loop seam is placed at this phase of the solved cycle (golden_v3.rotate_loop)"
+    },
+    "group": "A_golden"
+   },
+   "contact_acquisition": {
+    "boundaries": 4,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0006,
+    "worst_snap_px": 2.351
+   },
+   "contact_release": {
+    "boundaries": 4,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0006,
+    "worst_snap_px": 1.439
+   },
+   "ground": {
+    "max_penetration_px": 0.004,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.048
+   },
+   "geometry": {
+    "production_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.17412493445169805,
+    "samples": 721,
+    "min_area_ratio_vs_module06_0_03": "PASS"
+   },
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "runtime_export_parity": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 2.7320756680051004e-05,
+    "events_match": true
+   },
+   "evaluate_parity": "PASS",
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "gap": "NEEDS_REVIEW",
+    "exposure": "NEEDS_REVIEW",
+    "tear": "NEEDS_REVIEW",
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 17,
+     "NEEDS_REVIEW": 37,
+     "REJECTED": 0
+    },
+    "max": {
+     "enclosed_hole_excess_px": 0,
+     "excess_px": 30,
+     "largest_component_px": 26,
+     "outline_breaks": 1,
+     "rec_unexpected_excess": 79,
+     "interior_outline_excess": 369,
+     "boundary_fill_excess": 101,
+     "tear_branch_excess": 13
+    },
+    "worst_frame": {
+     "t": 0.116667,
+     "why": "adaptive_subframe (48 px / frame)",
+     "status": "NEEDS_REVIEW",
+     "frame_png": "walk__006__full"
+    },
+    "samples": 54,
+    "largest_unsampled_interval_s": 0.0333,
+    "joint_counts": {
+     "shoulder_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 38
+     },
+     "elbow_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 39
+     },
+     "elbow_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 48
+     },
+     "knee_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 21,
+      "NEEDS_REVIEW": 7
+     },
+     "ankle_far": {
+      "NEEDS_REVIEW": 17
+     },
+     "knee_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 15
+     },
+     "wrist_far": {
+      "NEEDS_REVIEW": 1
+     }
+    }
+   },
+   "class_a": [],
+   "class_b": [
+    "visual NEEDS_REVIEW (gap NEEDS_REVIEW, exposure NEEDS_REVIEW, tear NEEDS_REVIEW; worst t=0.116667)"
+   ],
+   "class_c": [],
+   "final_status": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW"
+  },
+  "run": {
+   "animation_id": "run",
+   "source_clip": "assets/animations/football_v3/locomotion/run.json",
+   "version": 3,
+   "duration_s": 0.7,
+   "loop": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.7,
+    "f27_deg_s": 68.08,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "thigh_far",
+      68.1
+     ],
+     [
+      "foot_near",
+      59.3
+     ],
+     [
+      "shin_far",
+      28.6
+     ],
+     [
+      "upper_arm_near",
+      24.0
+     ],
+     [
+      "upper_arm_far",
+      24.0
+     ]
+    ],
+    "by_h": {
+     "1/30": 68.08,
+     "1/60": 34.04,
+     "1/120": 66.54,
+     "1/240": 18.97,
+     "1/480": 19.0
+    },
+    "cycle_profile_1_30": {
+     "median": 313.2,
+     "max": 1112.7,
+     "seam_rank_pct": 2.4
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": {
+     "rotated_by_s": 0.308333,
+     "phase": 0.440476,
+     "rule": "same periodic motion; the loop seam is placed at this phase of the solved cycle (golden_v3.rotate_loop)"
+    },
+    "group": "A_golden"
+   },
+   "contact_acquisition": {
+    "boundaries": 3,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0017,
+    "worst_snap_px": 3.662
+   },
+   "contact_release": {
+    "boundaries": 3,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.001,
+    "worst_snap_px": 1.583
+   },
+   "ground": {
+    "max_penetration_px": 0.197,
+    "foot_lock_error_px": 4.0,
+    "foot_slide_world_px": 0.109
+   },
+   "geometry": {
+    "production_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.09197785746926719,
+    "samples": 512,
+    "min_area_ratio_vs_module06_0_03": "PASS"
+   },
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "runtime_export_parity": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 1.730284401098934e-05,
+    "events_match": true
+   },
+   "evaluate_parity": "PASS",
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "gap": "NEEDS_REVIEW",
+    "exposure": "NEEDS_REVIEW",
+    "tear": "NEEDS_REVIEW",
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 0,
+     "NEEDS_REVIEW": 46,
+     "REJECTED": 0
+    },
+    "max": {
+     "enclosed_hole_excess_px": 0,
+     "excess_px": 50,
+     "largest_component_px": 57,
+     "outline_breaks": 2,
+     "rec_unexpected_excess": 99,
+     "interior_outline_excess": -59,
+     "boundary_fill_excess": 91,
+     "tear_branch_excess": 21
+    },
+    "worst_frame": {
+     "t": 0.416667,
+     "why": "adaptive_subframe (24 px / frame)",
+     "status": "NEEDS_REVIEW",
+     "frame_png": "run__025__full"
+    },
+    "samples": 46,
+    "largest_unsampled_interval_s": 0.024,
+    "joint_counts": {
+     "shoulder_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 20,
+      "NEEDS_REVIEW": 26
+     },
+     "elbow_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 46
+     },
+     "elbow_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 46
+     },
+     "knee_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 16,
+      "NEEDS_REVIEW": 3
+     },
+     "knee_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 24,
+      "NEEDS_REVIEW": 9
+     },
+     "ankle_far": {
+      "NEEDS_REVIEW": 24
+     },
+     "wrist_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 1,
+      "NEEDS_REVIEW": 1
+     }
+    }
+   },
+   "class_a": [],
+   "class_b": [
+    "visual NEEDS_REVIEW (gap NEEDS_REVIEW, exposure NEEDS_REVIEW, tear NEEDS_REVIEW; worst t=0.416667)"
+   ],
+   "class_c": [],
+   "final_status": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW"
+  },
+  "sprint": {
+   "animation_id": "sprint",
+   "source_clip": "assets/animations/football_v3_3/locomotion/sprint.json",
+   "version": 4,
+   "duration_s": 0.52,
+   "loop": {
+    "metric_version": "seam_v1",
+    "duration_s": 0.52,
+    "f27_deg_s": 141.73,
+    "f27_threshold_deg_s": 360.0,
+    "f27_pass": true,
+    "f27_top_bones": [
+     [
+      "shin_near",
+      141.7
+     ],
+     [
+      "foot_near",
+      140.2
+     ],
+     [
+      "thigh_near",
+      107.2
+     ],
+     [
+      "upper_arm_near",
+      68.9
+     ],
+     [
+      "upper_arm_far",
+      68.9
+     ]
+    ],
+    "by_h": {
+     "1/30": 141.73,
+     "1/60": 37.49,
+     "1/120": 35.09,
+     "1/240": 129.15,
+     "1/480": 129.15
+    },
+    "cycle_profile_1_30": {
+     "median": 535.1,
+     "max": 1016.9,
+     "seam_rank_pct": 3.3
+    },
+    "pose_gap_deg": 0.0,
+    "root_drift_px": [
+     0.0,
+     0.0
+    ],
+    "f27_warning_verbatim": false,
+    "cycle_origin": {
+     "rotated_by_s": 0.183333,
+     "phase": 0.352563,
+     "rule": "same periodic motion; the loop seam is placed at this phase of the solved cycle (golden_v3.rotate_loop)"
+    },
+    "group": "A_golden"
+   },
+   "contact_acquisition": {
+    "boundaries": 3,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0028,
+    "worst_snap_px": 4.694
+   },
+   "contact_release": {
+    "boundaries": 3,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0017,
+    "worst_snap_px": 4.729
+   },
+   "ground": {
+    "max_penetration_px": 0.046,
+    "foot_lock_error_px": 4.009,
+    "foot_slide_world_px": 0.267
+   },
+   "geometry": {
+    "production_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.04235305664587512,
+    "samples": 395,
+    "min_area_ratio_vs_module06_0_03": "PASS"
+   },
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "runtime_export_parity": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 1.730284401098934e-05,
+    "events_match": true
+   },
+   "evaluate_parity": "PASS",
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "gap": "NEEDS_REVIEW",
+    "exposure": "NEEDS_REVIEW",
+    "tear": "NEEDS_REVIEW",
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 1,
+     "NEEDS_REVIEW": 38,
+     "REJECTED": 0
+    },
+    "max": {
+     "enclosed_hole_excess_px": 0,
+     "excess_px": 34,
+     "largest_component_px": 25,
+     "outline_breaks": 3,
+     "rec_unexpected_excess": 96,
+     "interior_outline_excess": 126,
+     "boundary_fill_excess": 102,
+     "tear_branch_excess": 24
+    },
+    "worst_frame": {
+     "t": 0.233333,
+     "why": "frame_30hz",
+     "status": "NEEDS_REVIEW",
+     "frame_png": "sprint__017__full"
+    },
+    "samples": 39,
+    "largest_unsampled_interval_s": 0.0167,
+    "joint_counts": {
+     "shoulder_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 15,
+      "NEEDS_REVIEW": 24
+     },
+     "elbow_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 38
+     },
+     "elbow_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 39
+     },
+     "knee_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 9
+     },
+     "knee_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 23,
+      "NEEDS_REVIEW": 5
+     },
+     "ankle_far": {
+      "NEEDS_REVIEW": 18
+     },
+     "wrist_far": {
+      "NEEDS_REVIEW": 1
+     }
+    }
+   },
+   "class_a": [],
+   "class_b": [
+    "visual NEEDS_REVIEW (gap NEEDS_REVIEW, exposure NEEDS_REVIEW, tear NEEDS_REVIEW; worst t=0.233333)"
+   ],
+   "class_c": [],
+   "final_status": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW"
+  },
+  "short_pass": {
+   "animation_id": "short_pass",
+   "source_clip": "assets/animations/football_v3/passing/short_pass.json",
+   "version": 3,
+   "duration_s": 0.652,
+   "loop": null,
+   "contact_acquisition": {
+    "boundaries": 2,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0,
+    "worst_snap_px": 1.895
+   },
+   "contact_release": {
+    "boundaries": 2,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0001,
+    "worst_snap_px": 2.818
+   },
+   "ground": {
+    "max_penetration_px": 0.083,
+    "foot_lock_error_px": 0.014,
+    "foot_slide_world_px": 0.08
+   },
+   "geometry": {
+    "production_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.23984781651128873,
+    "samples": 238,
+    "min_area_ratio_vs_module06_0_03": "PASS"
+   },
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "runtime_export_parity": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 1.730284401098934e-05,
+    "events_match": true
+   },
+   "evaluate_parity": "PASS",
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "gap": "NEEDS_REVIEW",
+    "exposure": "NEEDS_REVIEW",
+    "tear": "ACCEPTED_BASELINE_LIMITATION",
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 9,
+     "NEEDS_REVIEW": 29,
+     "REJECTED": 0
+    },
+    "max": {
+     "enclosed_hole_excess_px": 0,
+     "excess_px": 44,
+     "largest_component_px": 33,
+     "outline_breaks": 0,
+     "rec_unexpected_excess": 59,
+     "interior_outline_excess": 447,
+     "boundary_fill_excess": 112,
+     "tear_branch_excess": 9
+    },
+    "worst_frame": {
+     "t": 0.316667,
+     "why": "adaptive_subframe (83 px / frame)",
+     "status": "NEEDS_REVIEW",
+     "frame_png": "short_pass__017__full"
+    },
+    "samples": 38,
+    "largest_unsampled_interval_s": 0.0333,
+    "joint_counts": {
+     "elbow_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 33
+     },
+     "elbow_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 35
+     },
+     "knee_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 11
+     },
+     "ankle_far": {
+      "NEEDS_REVIEW": 3
+     },
+     "shoulder_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 16
+     },
+     "neck": {
+      "ACCEPTED_BASELINE_LIMITATION": 11
+     }
+    }
+   },
+   "ball_contact": {
+    "event_time_s": 0.377,
+    "instep_at_event": [
+     -124.67,
+     -46.59
+    ],
+    "target_centre": [
+     -84.666,
+     -40.0
+    ],
+    "contact_distance_px": 0.54,
+    "overlap_px": 0.0,
+    "closest_approach_time_s": 0.377,
+    "timing_error_s": 0.0,
+    "instep_speed_px_s": 1661.0,
+    "direction_cos": 0.999,
+    "suggested_direction": [
+     1.0,
+     0.0
+    ],
+    "checks": {
+     "touch": true,
+     "overlap": true,
+     "timing": true,
+     "direction": true
+    },
+    "status": "PASS",
+    "target": {
+     "centre": [
+      -84.666,
+      -40.0
+     ],
+     "radius_px": 40.0,
+     "support_plant_x": 64.0,
+     "support_shift_px": 23.615,
+     "rest_instep_x": -108.282,
+     "rule": "ground ball beside the support foot (moved with the support step), centred below the rest instep of the kicking leg",
+     "independent_of": "the evaluated clip (rig rest + motion spec only)"
+    },
+    "negatives": {
+     "target_moved_80px": {
+      "status": "FAIL",
+      "detected": true,
+      "contact_distance_px": 80.18,
+      "timing_error_s": 0.075
+     },
+     "event_moved_+0.1s": {
+      "status": "FAIL",
+      "detected": true,
+      "contact_distance_px": -30.54,
+      "timing_error_s": -0.1
+     },
+     "kick_leg_frozen_event_still_fires": {
+      "status": "FAIL",
+      "detected": true,
+      "contact_distance_px": 342.11,
+      "timing_error_s": -0.1
+     },
+     "target_30px_into_foot": {
+      "status": "FAIL",
+      "detected": true,
+      "contact_distance_px": -29.46,
+      "timing_error_s": 0.075
+     }
+    }
+   },
+   "class_a": [],
+   "class_b": [
+    "visual NEEDS_REVIEW (gap NEEDS_REVIEW, exposure NEEDS_REVIEW, tear ACCEPTED_BASELINE_LIMITATION; worst t=0.316667)"
+   ],
+   "class_c": [],
+   "final_status": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW"
+  },
+  "normal_shot": {
+   "animation_id": "normal_shot",
+   "source_clip": "assets/animations/football_v3/shooting/normal_shot.json",
+   "version": 3,
+   "duration_s": 0.72,
+   "loop": null,
+   "contact_acquisition": {
+    "boundaries": 2,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0,
+    "worst_snap_px": 0.949
+   },
+   "contact_release": {
+    "boundaries": 2,
+    "f11_fail": 0,
+    "true_discontinuities": 0,
+    "max_position_jump_px": 0.0004,
+    "worst_snap_px": 2.785
+   },
+   "ground": {
+    "max_penetration_px": 0.053,
+    "foot_lock_error_px": 0.37,
+    "foot_slide_world_px": 0.147
+   },
+   "geometry": {
+    "production_inversion_or_degenerate": 0,
+    "min_area_ratio": 0.053122998466704194,
+    "samples": 262,
+    "min_area_ratio_vs_module06_0_03": "PASS"
+   },
+   "python_validation": "VALIDATED",
+   "godot_validation": "VALIDATED",
+   "runtime_export_parity": {
+    "status": "PASS",
+    "max_rotation_diff_deg": 2.3051888448793034e-05,
+    "events_match": true
+   },
+   "evaluate_parity": "PASS",
+   "visual": {
+    "status": "NEEDS_REVIEW",
+    "gap": "NEEDS_REVIEW",
+    "exposure": "NEEDS_REVIEW",
+    "tear": "NEEDS_REVIEW",
+    "counts": {
+     "PASS": 0,
+     "ACCEPTED_BASELINE_LIMITATION": 7,
+     "NEEDS_REVIEW": 34,
+     "REJECTED": 0
+    },
+    "max": {
+     "enclosed_hole_excess_px": 0,
+     "excess_px": 44,
+     "largest_component_px": 50,
+     "outline_breaks": 1,
+     "rec_unexpected_excess": 96,
+     "interior_outline_excess": 496,
+     "boundary_fill_excess": 130,
+     "tear_branch_excess": 15
+    },
+    "worst_frame": {
+     "t": 0.25,
+     "why": "adaptive_subframe (141 px / frame)",
+     "status": "NEEDS_REVIEW",
+     "frame_png": "normal_shot__014__full"
+    },
+    "samples": 41,
+    "largest_unsampled_interval_s": 0.0333,
+    "joint_counts": {
+     "elbow_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 35
+     },
+     "elbow_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 40
+     },
+     "shoulder_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 20
+     },
+     "ankle_far": {
+      "NEEDS_REVIEW": 6
+     },
+     "knee_far": {
+      "ACCEPTED_BASELINE_LIMITATION": 2
+     },
+     "knee_near": {
+      "ACCEPTED_BASELINE_LIMITATION": 9,
+      "NEEDS_REVIEW": 1
+     },
+     "neck": {
+      "ACCEPTED_BASELINE_LIMITATION": 12
+     }
+    }
+   },
+   "ball_contact": {
+    "event_time_s": 0.3888,
+    "instep_at_event": [
+     -123.29,
+     -46.13
+    ],
+    "target_centre": [
+     -78.666,
+     -40.0
+    ],
+    "contact_distance_px": 5.04,
+    "overlap_px": 0.0,
+    "closest_approach_time_s": 0.3888,
+    "timing_error_s": 0.0,
+    "instep_speed_px_s": 3366.9,
+    "direction_cos": 0.984,
+    "suggested_direction": [
+     1.0,
+     -0.1
+    ],
+    "checks": {
+     "touch": true,
+     "overlap": true,
+     "timing": true,
+     "direction": true
+    },
+    "status": "PASS",
+    "target": {
+     "centre": [
+      -78.666,
+      -40.0
+     ],
+     "radius_px": 40.0,
+     "support_plant_x": 70.0,
+     "support_shift_px": 29.615,
+     "rest_instep_x": -108.282,
+     "rule": "ground ball beside the support foot (moved with the support step), centred below the rest instep of the kicking leg",
+     "independent_of": "the evaluated clip (rig rest + motion spec only)"
+    },
+    "negatives": {
+     "target_moved_80px": {
+      "status": "FAIL",
+      "detected": true,
+      "contact_distance_px": 84.77,
+      "timing_error_s": 0.0375
+     },
+     "event_moved_+0.1s": {
+      "status": "FAIL",
+      "detected": true,
+      "contact_distance_px": -21.63,
+      "timing_error_s": 0.07917
+     },
+     "kick_leg_frozen_event_still_fires": {
+      "status": "FAIL",
+      "detected": true,
+      "contact_distance_px": 513.74,
+      "timing_error_s": -0.1
+     },
+     "target_30px_into_foot": {
+      "status": "FAIL",
+      "detected": true,
+      "contact_distance_px": -24.96,
+      "timing_error_s": 0.03333
+     }
+    }
+   },
+   "class_a": [],
+   "class_b": [
+    "visual NEEDS_REVIEW (gap NEEDS_REVIEW, exposure NEEDS_REVIEW, tear NEEDS_REVIEW; worst t=0.25)"
+   ],
+   "class_c": [],
+   "final_status": "NEEDS_REVIEW",
+   "visual_review_status": "PENDING_OWNER_REVIEW"
+  }
+ }
+}

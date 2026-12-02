@@ -1,0 +1,51 @@
+{
+ "accepted_rig": {
+  "exit": 0,
+  "out": "PASS 47 files [] []\n"
+ },
+ "frozen_library": "PASS",
+ "frozen_playback": {
+  "status": "PASS",
+  "clips": 25,
+  "max_bone_diff_px": 0.0001220703125
+ },
+ "isolated_chain": {
+  "status": "PASS",
+  "exit_code_policy_v1": 0,
+  "runner_exit_raw": 1,
+  "historical_byte_check": {
+   "script": "tools/character_factory/deformation_refine/regression_06_2.py (unchanged)",
+   "status": "FAIL",
+   "violations": [
+    "assets/characters/base/metadata/assembly_validation_report_v2.json",
+    "assets/characters/base/parts_completed_v3/leg_near_v3.png.import"
+   ],
+   "all_violations_semantically_identical_under_policy": true
+  },
+  "unexplained_differences": [],
+  "runner_outputs_leaked_into_repo": [],
+  "tested_commit": "b4653c7cbe9e8ebea4e2d2cdf04d096a06d0f11a"
+ },
+ "policy": "tests/animation/baseline/regression_comparison_policy_v1.json (version 1.1, unchanged)",
+ "historical_suites_on_08_3": {
+  "module08_godot": {
+   "PASS": 38
+  },
+  "module08_1_godot": {
+   "FAIL": 3,
+   "NEEDS_REVIEW": 1,
+   "PASS": 9
+  },
+  "module08_python": {
+   "PASS": 26,
+   "FAIL": 2,
+   "NEEDS_REVIEW": 2
+  },
+  "module08_2_golden_tests": {
+   "PASS": 31,
+   "NEEDS_REVIEW": 23,
+   "FAIL": 1
+  }
+ },
+ "note": "raw historical byte check still FAILS (timestamps, Godot uid) and is reported unchanged; the policy exit is the semantic result"
+}

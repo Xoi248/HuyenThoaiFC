@@ -1,0 +1,761 @@
+{
+ "module": "08.3 - Transition Finalization & Visual Acceptance (Golden scope)",
+ "objective": "15 Golden transitions (contact-aware bridge), sprint geometry (local refinement), visual validator line art, Golden visual acceptance dossier; 25 frozen clips + 5 Golden clips unchanged; Base Rig unchanged",
+ "baseline_commit": "4db95fa52e1cf084baf37eecb5e9b90143b8e59f",
+ "candidate_commit": "ad93b9d7a922dc1dc70e18033c7b2a531c9b8c16",
+ "tested_commit": "ad93b9d7a922dc1dc70e18033c7b2a531c9b8c16",
+ "handover_commit": "recorded in GIT_INFO.json (zip) and the PR (no self-reference)",
+ "accepted_rig_reference": "tests/animation/baseline/accepted_rig_manifest.json",
+ "frozen_library_manifest": "review/module08_3/frozen_library_regression.json",
+ "required_reading": [
+  "review/module08_3/module08_3_report.md",
+  "review/module08_3/acceptance_report.json",
+  "review/module08_3/GOLDEN_VISUAL_ACCEPTANCE.md",
+  "docs/animation/TRANSITION_BRIDGE_08_3.md",
+  "PROJECT_CONTEXT.md",
+  "PROJECT_STATUS.json"
+ ],
+ "source_changes": [
+  {
+   "status": "A",
+   "path": "run_module08_3_verification.bat"
+  },
+  {
+   "status": "A",
+   "path": "run_module08_3_verification.ps1"
+  },
+  {
+   "status": "A",
+   "path": "run_module08_3_verification.sh"
+  },
+  {
+   "status": "M",
+   "path": "scripts/animation/anim_player.gd"
+  },
+  {
+   "status": "M",
+   "path": "scripts/animation/contacts/foot_contacts.gd"
+  },
+  {
+   "status": "M",
+   "path": "scripts/animation/runtime/football_anim_library.gd"
+  },
+  {
+   "status": "A",
+   "path": "scripts/animation/runtime/transition_bridge.gd"
+  },
+  {
+   "status": "A",
+   "path": "tests/animation/benchmark_083.gd"
+  },
+  {
+   "status": "A",
+   "path": "tests/animation/football_python_tests_083.py"
+  },
+  {
+   "status": "M",
+   "path": "tests/animation/frame_render.gd"
+  },
+  {
+   "status": "A",
+   "path": "tests/animation/frozen_playback_083.gd"
+  },
+  {
+   "status": "A",
+   "path": "tests/animation/run_golden_tests_083.gd"
+  },
+  {
+   "status": "A",
+   "path": "tests/animation/run_transition_runtime_083.gd"
+  },
+  {
+   "status": "A",
+   "path": "tests/animation/sprint_geometry_083.gd"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/ball_regression_083.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/build_module08_3_report.py"
+  },
+  {
+   "status": "M",
+   "path": "tools/animation_authoring/golden_082.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/golden_083.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/golden_visual_083.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/isolated_regression_083.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/lineart_v1.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/manifest_083.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/meta_083.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/package_083.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/review_083.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/sprint_refine_083.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/transition_analysis_083.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/transition_bridge.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/transition_sim.py"
+  },
+  {
+   "status": "A",
+   "path": "tools/animation_authoring/visual_validator_083.py"
+  }
+ ],
+ "dependency_files": [
+  "assets/animations/registry/football_animation_registry_v3.json",
+  "assets/animations/registry/animation_transition_profiles_v3.json",
+  "assets/animations/football_v3/motion_specifications_v3.json",
+  "tests/animation/baseline/regression_comparison_policy_v1.json",
+  "assets/animations/registry/transition_bridges_v1.json",
+  "assets/animations/football_v3_3/locomotion/sprint.json",
+  "assets/animations/rig/foot_contact_definition.json",
+  "assets/animations/rig/ball_contact_definition.json",
+  "tests/animation/baseline/accepted_rig_manifest.json",
+  "tests/deformation_refine/results_06_2/deformation_metrics.json"
+ ],
+ "animation_clip_changes": [
+  {
+   "animation_id": "idle",
+   "source_clip": "assets/animations/football/locomotion/idle.json",
+   "runtime_resource": "assets/animations/runtime/football/idle.tres",
+   "version": 1,
+   "golden_scope": true,
+   "frozen_at": "Module 08 (v1, carried over)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "walk",
+   "source_clip": "assets/animations/football_v3/locomotion/walk.json",
+   "runtime_resource": "assets/animations/runtime/football_v3/walk.tres",
+   "version": 3,
+   "golden_scope": true,
+   "frozen_at": null,
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "run",
+   "source_clip": "assets/animations/football_v3/locomotion/run.json",
+   "runtime_resource": "assets/animations/runtime/football_v3/run.tres",
+   "version": 3,
+   "golden_scope": true,
+   "frozen_at": null,
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "sprint",
+   "source_clip": "assets/animations/football_v3_3/locomotion/sprint.json",
+   "runtime_resource": "assets/animations/runtime/football_v3_3/sprint.tres",
+   "version": 4,
+   "golden_scope": true,
+   "frozen_at": null,
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "run_start",
+   "source_clip": "assets/animations/football_v2/locomotion/run_start.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/run_start.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "run_stop",
+   "source_clip": "assets/animations/football_v2/locomotion/run_stop.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/run_stop.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "dribble_run",
+   "source_clip": "assets/animations/football_v2/ball_control/dribble_run.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/dribble_run.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "receive_ball",
+   "source_clip": "assets/animations/football_v2/ball_control/receive_ball.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/receive_ball.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "short_pass",
+   "source_clip": "assets/animations/football_v3/passing/short_pass.json",
+   "runtime_resource": "assets/animations/runtime/football_v3/short_pass.tres",
+   "version": 3,
+   "golden_scope": true,
+   "frozen_at": null,
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "long_pass",
+   "source_clip": "assets/animations/football_v2/passing/long_pass.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/long_pass.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "normal_shot",
+   "source_clip": "assets/animations/football_v3/shooting/normal_shot.json",
+   "runtime_resource": "assets/animations/runtime/football_v3/normal_shot.tres",
+   "version": 3,
+   "golden_scope": true,
+   "frozen_at": null,
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "power_shot",
+   "source_clip": "assets/animations/football_v2/shooting/power_shot.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/power_shot.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "standing_tackle",
+   "source_clip": "assets/animations/football_v2/defending/standing_tackle.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/standing_tackle.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "jump",
+   "source_clip": "assets/animations/football_v2/aerial/jump.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/jump.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "landing",
+   "source_clip": "assets/animations/football_v2/aerial/landing.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/landing.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "celebration",
+   "source_clip": "assets/animations/football_v2/reactions/celebration.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/celebration.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "gk_ready",
+   "source_clip": "assets/animations/football_v2/goalkeeper/gk_ready.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/gk_ready.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "gk_catch",
+   "source_clip": "assets/animations/football_v2/goalkeeper/gk_catch.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/gk_catch.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "dribble_walk",
+   "source_clip": "assets/animations/football_v2/ball_control/dribble_walk.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/dribble_walk.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "trap_ball",
+   "source_clip": "assets/animations/football_v2/ball_control/trap_ball.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/trap_ball.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "turn_with_ball",
+   "source_clip": "assets/animations/football_v2/ball_control/turn_with_ball.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/turn_with_ball.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "through_pass",
+   "source_clip": "assets/animations/football_v2/passing/through_pass.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/through_pass.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "volley",
+   "source_clip": "assets/animations/football_v2/shooting/volley.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/volley.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "sliding_tackle",
+   "source_clip": "assets/animations/football_v2/defending/sliding_tackle.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/sliding_tackle.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "block",
+   "source_clip": "assets/animations/football_v2/defending/block.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/block.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "interception",
+   "source_clip": "assets/animations/football_v2/defending/interception.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/interception.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "header",
+   "source_clip": "assets/animations/football_v2/aerial/header.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/header.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "disappointed",
+   "source_clip": "assets/animations/football_v2/reactions/disappointed.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/disappointed.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "hit_reaction",
+   "source_clip": "assets/animations/football_v2/reactions/hit_reaction.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/hit_reaction.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "gk_dive",
+   "source_clip": "assets/animations/football_v2/goalkeeper/gk_dive.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/gk_dive.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  },
+  {
+   "animation_id": "gk_recover",
+   "source_clip": "assets/animations/football_v2/goalkeeper/gk_recover.json",
+   "runtime_resource": "assets/animations/runtime/football_v2/gk_recover.tres",
+   "version": 2,
+   "golden_scope": false,
+   "frozen_at": "Module 08.1 (v2)",
+   "validation_status": "NEEDS_REVIEW"
+  }
+ ],
+ "transition_definitions": [
+  "assets/animations/registry/transition_bridges_v1.json",
+  "review/module08_3/transition_bridge_definitions.json"
+ ],
+ "sprint_changes": [
+  "tools/animation_authoring/sprint_refine_083.py",
+  "assets/animations/football_v3_3/locomotion/sprint.json",
+  "review/module08_3/sprint_local_refinement.json"
+ ],
+ "validator_changes": [
+  "tools/animation_authoring/lineart_v1.py",
+  "tools/animation_authoring/visual_validator_083.py"
+ ],
+ "per_clip_visual_acceptance": "review/module08_3/golden_visual_acceptance.json",
+ "contact_system_changes": [
+  "scripts/animation/runtime/transition_bridge.gd",
+  "scripts/animation/anim_player.gd",
+  "scripts/animation/contacts/foot_contacts.gd"
+ ],
+ "transition_changes": [
+  "scripts/animation/runtime/football_anim_library.gd",
+  "tools/animation_authoring/transition_bridge.py",
+  "tools/animation_authoring/transition_sim.py"
+ ],
+ "validation_changes": [
+  "tests/animation/run_golden_tests_083.gd",
+  "tests/animation/run_transition_runtime_083.gd",
+  "tests/animation/frozen_playback_083.gd",
+  "tests/animation/benchmark_083.gd",
+  "tests/animation/football_python_tests_083.py",
+  "tools/animation_authoring/isolated_regression_083.py"
+ ],
+ "acceptance_criteria": "review/module08_3/acceptance_report.json",
+ "reports": [
+  "review/module08_3/acceptance_report.json",
+  "review/module08_3/ball_contact_regression.json",
+  "review/module08_3/benchmark.json",
+  "review/module08_3/contact_boundary_analysis.json",
+  "review/module08_3/frozen_library_regression.json",
+  "review/module08_3/gif_validation.json",
+  "review/module08_3/golden_six_validation.json",
+  "review/module08_3/golden_visual_acceptance.json",
+  "review/module08_3/hash_manifest.json",
+  "review/module08_3/holdout_validation.json",
+  "review/module08_3/loop_velocity_validation.json",
+  "review/module08_3/per_clip_metrics.json",
+  "review/module08_3/regression_report.json",
+  "review/module08_3/rest_pose_regression.json",
+  "review/module08_3/review_manifest.json",
+  "review/module08_3/sprint_geometry_analysis.json",
+  "review/module08_3/sprint_geometry_threshold_reconciliation.json",
+  "review/module08_3/sprint_local_refinement.json",
+  "review/module08_3/sprint_regression.json",
+  "review/module08_3/technical_debt_update.json",
+  "review/module08_3/transition_baseline_audit.json",
+  "review/module08_3/transition_bridge_definitions.json",
+  "review/module08_3/transition_continuity_validation.json",
+  "review/module08_3/transition_endpoint_validation.json",
+  "review/module08_3/transition_event_validation.json",
+  "review/module08_3/transition_latency_report.json",
+  "review/module08_3/transition_method_experiments.json",
+  "review/module08_3/transition_method_selection.json",
+  "review/module08_3/transition_validation.json",
+  "review/module08_3/validation_report.json",
+  "review/module08_3/visual_validator_ground_truth.json",
+  "review/module08_3/visual_validator_holdout.json",
+  "review/module08_3/module08_3_report.md",
+  "review/module08_3/GOLDEN_VISUAL_ACCEPTANCE.md"
+ ],
+ "visual_evidence": {
+  "images": [
+   "review/module08_3/images/ball_contact_after_transition.png",
+   "review/module08_3/images/golden_six_gameplay_scale.png",
+   "review/module08_3/images/golden_visual_warning_overview.png",
+   "review/module08_3/images/idle_to_walk_before_after.png",
+   "review/module08_3/images/idle_wrist_warning.png",
+   "review/module08_3/images/missing_lineart_before_after.png",
+   "review/module08_3/images/multi_instance_preview.png",
+   "review/module08_3/images/rest_pose_regression.png",
+   "review/module08_3/images/run_to_idle_before_after.png",
+   "review/module08_3/images/run_to_normal_shot_before_after.png",
+   "review/module08_3/images/run_to_short_pass_before_after.png",
+   "review/module08_3/images/run_to_sprint_before_after.png",
+   "review/module08_3/images/sprint_gameplay_scale.png",
+   "review/module08_3/images/sprint_geometry_before_after.png",
+   "review/module08_3/images/sprint_to_run_before_after.png",
+   "review/module08_3/images/sprint_worst_triangle_overlay.png",
+   "review/module08_3/images/transition_bridge_phase_sheet.png",
+   "review/module08_3/images/transition_endpoint_comparison.png",
+   "review/module08_3/images/transition_foot_trajectory.png",
+   "review/module08_3/images/transition_overview.png",
+   "review/module08_3/images/transition_root_trajectory.png",
+   "review/module08_3/images/visual_validator_holdout_fixtures.png"
+  ],
+  "gifs": [
+   "review/module08_3/gifs/golden_transition_sequence.gif",
+   "review/module08_3/gifs/idle_golden_final.gif",
+   "review/module08_3/gifs/idle_to_walk.gif",
+   "review/module08_3/gifs/multi_character_transition_preview.gif",
+   "review/module08_3/gifs/normal_shot_golden_final.gif",
+   "review/module08_3/gifs/normal_shot_to_run.gif",
+   "review/module08_3/gifs/other_six_transitions.gif",
+   "review/module08_3/gifs/run_golden_final.gif",
+   "review/module08_3/gifs/run_to_idle.gif",
+   "review/module08_3/gifs/run_to_normal_shot.gif",
+   "review/module08_3/gifs/run_to_normal_shot_ball_contact.gif",
+   "review/module08_3/gifs/run_to_short_pass.gif",
+   "review/module08_3/gifs/run_to_short_pass_ball_contact.gif",
+   "review/module08_3/gifs/run_to_sprint.gif",
+   "review/module08_3/gifs/short_pass_golden_final.gif",
+   "review/module08_3/gifs/short_pass_to_run.gif",
+   "review/module08_3/gifs/sprint_5_cycles.gif",
+   "review/module08_3/gifs/sprint_geometry_before_after.gif",
+   "review/module08_3/gifs/sprint_golden_final.gif",
+   "review/module08_3/gifs/sprint_moving_preview.gif",
+   "review/module08_3/gifs/sprint_to_run.gif",
+   "review/module08_3/gifs/walk_golden_final.gif",
+   "review/module08_3/gifs/walk_to_run.gif"
+  ],
+  "note": "PNG / GIF are git-ignored and shipped in module08_3_review_light.zip; lossless evidence in tests/animation/results/m083/lossless (zip)"
+ },
+ "test_reports": [
+  "tests/animation/results/m083/golden_tests_083.json",
+  "tests/animation/results/m083/golden_transitions_v083.json",
+  "tests/animation/results/m083/transition_runtime.json"
+ ],
+ "regression_reports": [
+  "review/module08_3/regression_report.json",
+  "tests/animation/results/regression_isolation_083.json"
+ ],
+ "performance_reports": [
+  "review/module08_3/benchmark.json"
+ ],
+ "technical_debt": [
+  "assets/characters/base/metadata/technical_debt.json",
+  "review/module08_3/technical_debt_update.json"
+ ],
+ "reproduction": [
+  "./run_module08_3_verification.sh --all",
+  "./run_module08_3_verification.sh --transition run->normal_shot"
+ ],
+ "known_issues": "see module08_3_report.md, acceptance_report.json and GOLDEN_VISUAL_ACCEPTANCE.md (no threshold relaxed)",
+ "all_paths": [
+  "PROJECT_CONTEXT.md",
+  "PROJECT_STATUS.json",
+  "assets/animations/football/locomotion/idle.json",
+  "assets/animations/football_v2/aerial/header.json",
+  "assets/animations/football_v2/aerial/jump.json",
+  "assets/animations/football_v2/aerial/landing.json",
+  "assets/animations/football_v2/ball_control/dribble_run.json",
+  "assets/animations/football_v2/ball_control/dribble_walk.json",
+  "assets/animations/football_v2/ball_control/receive_ball.json",
+  "assets/animations/football_v2/ball_control/trap_ball.json",
+  "assets/animations/football_v2/ball_control/turn_with_ball.json",
+  "assets/animations/football_v2/defending/block.json",
+  "assets/animations/football_v2/defending/interception.json",
+  "assets/animations/football_v2/defending/sliding_tackle.json",
+  "assets/animations/football_v2/defending/standing_tackle.json",
+  "assets/animations/football_v2/goalkeeper/gk_catch.json",
+  "assets/animations/football_v2/goalkeeper/gk_dive.json",
+  "assets/animations/football_v2/goalkeeper/gk_ready.json",
+  "assets/animations/football_v2/goalkeeper/gk_recover.json",
+  "assets/animations/football_v2/locomotion/run_start.json",
+  "assets/animations/football_v2/locomotion/run_stop.json",
+  "assets/animations/football_v2/passing/long_pass.json",
+  "assets/animations/football_v2/passing/through_pass.json",
+  "assets/animations/football_v2/reactions/celebration.json",
+  "assets/animations/football_v2/reactions/disappointed.json",
+  "assets/animations/football_v2/reactions/hit_reaction.json",
+  "assets/animations/football_v2/shooting/power_shot.json",
+  "assets/animations/football_v2/shooting/volley.json",
+  "assets/animations/football_v3/locomotion/run.json",
+  "assets/animations/football_v3/locomotion/walk.json",
+  "assets/animations/football_v3/motion_specifications_v3.json",
+  "assets/animations/football_v3/passing/short_pass.json",
+  "assets/animations/football_v3/shooting/normal_shot.json",
+  "assets/animations/football_v3_3/locomotion/sprint.json",
+  "assets/animations/registry/animation_transition_profiles_v3.json",
+  "assets/animations/registry/football_animation_registry_v3.json",
+  "assets/animations/registry/transition_bridges_v1.json",
+  "assets/animations/rig/ball_contact_definition.json",
+  "assets/animations/rig/foot_contact_definition.json",
+  "assets/animations/runtime/football/idle.tres",
+  "assets/animations/runtime/football_v2/block.tres",
+  "assets/animations/runtime/football_v2/celebration.tres",
+  "assets/animations/runtime/football_v2/disappointed.tres",
+  "assets/animations/runtime/football_v2/dribble_run.tres",
+  "assets/animations/runtime/football_v2/dribble_walk.tres",
+  "assets/animations/runtime/football_v2/gk_catch.tres",
+  "assets/animations/runtime/football_v2/gk_dive.tres",
+  "assets/animations/runtime/football_v2/gk_ready.tres",
+  "assets/animations/runtime/football_v2/gk_recover.tres",
+  "assets/animations/runtime/football_v2/header.tres",
+  "assets/animations/runtime/football_v2/hit_reaction.tres",
+  "assets/animations/runtime/football_v2/interception.tres",
+  "assets/animations/runtime/football_v2/jump.tres",
+  "assets/animations/runtime/football_v2/landing.tres",
+  "assets/animations/runtime/football_v2/long_pass.tres",
+  "assets/animations/runtime/football_v2/power_shot.tres",
+  "assets/animations/runtime/football_v2/receive_ball.tres",
+  "assets/animations/runtime/football_v2/run_start.tres",
+  "assets/animations/runtime/football_v2/run_stop.tres",
+  "assets/animations/runtime/football_v2/sliding_tackle.tres",
+  "assets/animations/runtime/football_v2/standing_tackle.tres",
+  "assets/animations/runtime/football_v2/through_pass.tres",
+  "assets/animations/runtime/football_v2/trap_ball.tres",
+  "assets/animations/runtime/football_v2/turn_with_ball.tres",
+  "assets/animations/runtime/football_v2/volley.tres",
+  "assets/animations/runtime/football_v3/normal_shot.tres",
+  "assets/animations/runtime/football_v3/run.tres",
+  "assets/animations/runtime/football_v3/short_pass.tres",
+  "assets/animations/runtime/football_v3/walk.tres",
+  "assets/animations/runtime/football_v3_3/sprint.tres",
+  "docs/animation/TRANSITION_BRIDGE_08_3.md",
+  "review/module08_3/GOLDEN_VISUAL_ACCEPTANCE.md",
+  "review/module08_3/acceptance_report.json",
+  "review/module08_3/ball_contact_regression.json",
+  "review/module08_3/benchmark.json",
+  "review/module08_3/contact_boundary_analysis.json",
+  "review/module08_3/frozen_library_regression.json",
+  "review/module08_3/gif_validation.json",
+  "review/module08_3/gifs/golden_transition_sequence.gif",
+  "review/module08_3/gifs/idle_golden_final.gif",
+  "review/module08_3/gifs/idle_to_walk.gif",
+  "review/module08_3/gifs/multi_character_transition_preview.gif",
+  "review/module08_3/gifs/normal_shot_golden_final.gif",
+  "review/module08_3/gifs/normal_shot_to_run.gif",
+  "review/module08_3/gifs/other_six_transitions.gif",
+  "review/module08_3/gifs/run_golden_final.gif",
+  "review/module08_3/gifs/run_to_idle.gif",
+  "review/module08_3/gifs/run_to_normal_shot.gif",
+  "review/module08_3/gifs/run_to_normal_shot_ball_contact.gif",
+  "review/module08_3/gifs/run_to_short_pass.gif",
+  "review/module08_3/gifs/run_to_short_pass_ball_contact.gif",
+  "review/module08_3/gifs/run_to_sprint.gif",
+  "review/module08_3/gifs/short_pass_golden_final.gif",
+  "review/module08_3/gifs/short_pass_to_run.gif",
+  "review/module08_3/gifs/sprint_5_cycles.gif",
+  "review/module08_3/gifs/sprint_geometry_before_after.gif",
+  "review/module08_3/gifs/sprint_golden_final.gif",
+  "review/module08_3/gifs/sprint_moving_preview.gif",
+  "review/module08_3/gifs/sprint_to_run.gif",
+  "review/module08_3/gifs/walk_golden_final.gif",
+  "review/module08_3/gifs/walk_to_run.gif",
+  "review/module08_3/golden_six_validation.json",
+  "review/module08_3/golden_visual_acceptance.json",
+  "review/module08_3/hash_manifest.json",
+  "review/module08_3/holdout_validation.json",
+  "review/module08_3/images/ball_contact_after_transition.png",
+  "review/module08_3/images/golden_six_gameplay_scale.png",
+  "review/module08_3/images/golden_visual_warning_overview.png",
+  "review/module08_3/images/idle_to_walk_before_after.png",
+  "review/module08_3/images/idle_wrist_warning.png",
+  "review/module08_3/images/missing_lineart_before_after.png",
+  "review/module08_3/images/multi_instance_preview.png",
+  "review/module08_3/images/rest_pose_regression.png",
+  "review/module08_3/images/run_to_idle_before_after.png",
+  "review/module08_3/images/run_to_normal_shot_before_after.png",
+  "review/module08_3/images/run_to_short_pass_before_after.png",
+  "review/module08_3/images/run_to_sprint_before_after.png",
+  "review/module08_3/images/sprint_gameplay_scale.png",
+  "review/module08_3/images/sprint_geometry_before_after.png",
+  "review/module08_3/images/sprint_to_run_before_after.png",
+  "review/module08_3/images/sprint_worst_triangle_overlay.png",
+  "review/module08_3/images/transition_bridge_phase_sheet.png",
+  "review/module08_3/images/transition_endpoint_comparison.png",
+  "review/module08_3/images/transition_foot_trajectory.png",
+  "review/module08_3/images/transition_overview.png",
+  "review/module08_3/images/transition_root_trajectory.png",
+  "review/module08_3/images/visual_validator_holdout_fixtures.png",
+  "review/module08_3/loop_velocity_validation.json",
+  "review/module08_3/module08_3_report.md",
+  "review/module08_3/per_clip_metrics.json",
+  "review/module08_3/regression_report.json",
+  "review/module08_3/rest_pose_regression.json",
+  "review/module08_3/review_manifest.json",
+  "review/module08_3/sprint_geometry_analysis.json",
+  "review/module08_3/sprint_geometry_threshold_reconciliation.json",
+  "review/module08_3/sprint_local_refinement.json",
+  "review/module08_3/sprint_regression.json",
+  "review/module08_3/technical_debt_update.json",
+  "review/module08_3/transition_baseline_audit.json",
+  "review/module08_3/transition_bridge_definitions.json",
+  "review/module08_3/transition_continuity_validation.json",
+  "review/module08_3/transition_endpoint_validation.json",
+  "review/module08_3/transition_event_validation.json",
+  "review/module08_3/transition_latency_report.json",
+  "review/module08_3/transition_method_experiments.json",
+  "review/module08_3/transition_method_selection.json",
+  "review/module08_3/transition_validation.json",
+  "review/module08_3/validation_report.json",
+  "review/module08_3/visual_validator_ground_truth.json",
+  "review/module08_3/visual_validator_holdout.json",
+  "run_module08_3_verification.bat",
+  "run_module08_3_verification.ps1",
+  "run_module08_3_verification.sh",
+  "scripts/animation/anim_player.gd",
+  "scripts/animation/contacts/foot_contacts.gd",
+  "scripts/animation/runtime/football_anim_library.gd",
+  "scripts/animation/runtime/transition_bridge.gd",
+  "tests/animation/baseline/accepted_rig_manifest.json",
+  "tests/animation/baseline/regression_comparison_policy_v1.json",
+  "tests/animation/benchmark_083.gd",
+  "tests/animation/football_python_tests_083.py",
+  "tests/animation/frame_render.gd",
+  "tests/animation/frozen_playback_083.gd",
+  "tests/animation/run_golden_tests_083.gd",
+  "tests/animation/run_transition_runtime_083.gd",
+  "tests/animation/sprint_geometry_083.gd",
+  "tests/deformation_refine/results_06_2/deformation_metrics.json",
+  "tools/animation_authoring/ball_regression_083.py",
+  "tools/animation_authoring/build_module08_3_report.py",
+  "tools/animation_authoring/golden_082.py",
+  "tools/animation_authoring/golden_083.py",
+  "tools/animation_authoring/golden_visual_083.py",
+  "tools/animation_authoring/isolated_regression_083.py",
+  "tools/animation_authoring/lineart_v1.py",
+  "tools/animation_authoring/manifest_083.py",
+  "tools/animation_authoring/meta_083.py",
+  "tools/animation_authoring/package_083.py",
+  "tools/animation_authoring/review_083.py",
+  "tools/animation_authoring/sprint_refine_083.py",
+  "tools/animation_authoring/transition_analysis_083.py",
+  "tools/animation_authoring/transition_bridge.py",
+  "tools/animation_authoring/transition_sim.py",
+  "tools/animation_authoring/visual_validator_083.py"
+ ],
+ "missing_paths": []
+}

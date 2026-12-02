@@ -1,0 +1,140 @@
+{
+ "clip_08_2": "res://assets/animations/football_v3/locomotion/sprint.json",
+ "hz": 240.0,
+ "worst_08_2": {
+  "area_ratio": 0.0191922117081155,
+  "leg_angles_deg": {
+   "foot_far": 17.9931450707943,
+   "foot_near": -20.0,
+   "pelvis": 8.80486271690868,
+   "root": 0.0,
+   "shin_far": 99.9865169138469,
+   "shin_near": 37.3045059275258,
+   "thigh_far": 9.08638346532277,
+   "thigh_near": -27.9662482241421
+  },
+  "part": "leg_far",
+  "production_class": "PRODUCTION",
+  "t": 0.4625,
+  "texture": "res://assets/characters/base/parts_completed_v2/leg_far.png",
+  "texture_size": [
+   148,
+   335
+  ],
+  "triangle": 221,
+  "vertices": [
+   {
+    "bone_weights": {
+     "shin_far": 0.4719,
+     "thigh_far": 0.5281
+    },
+    "deformed": [
+     -2.49238586425781,
+     -300.056884765625
+    ],
+    "id": 108,
+    "rest": [
+     -2.96000003814697,
+     -295.621337890625
+    ],
+    "uv": [
+     19.8215999603271,
+     138.378692626953
+    ]
+   },
+   {
+    "bone_weights": {
+     "shin_far": 0.5731,
+     "thigh_far": 0.4269
+    },
+    "deformed": [
+     3.44152450561523,
+     -308.123840332031
+    ],
+    "id": 14,
+    "rest": [
+     -11.2815971374512,
+     -294.500030517578
+    ],
+    "uv": [
+     11.5,
+     139.5
+    ]
+   },
+   {
+    "bone_weights": {
+     "shin_far": 0.4579,
+     "thigh_far": 0.5421
+    },
+    "deformed": [
+     1.91039848327637,
+     -305.706939697266
+    ],
+    "id": 13,
+    "rest": [
+     -7.2815990447998,
+     -307.500030517578
+    ],
+    "uv": [
+     15.5,
+     126.5
+    ]
+   }
+  ]
+ },
+ "triangle_texture": {
+  "uv_pixels": 54,
+  "alpha_min": 0,
+  "alpha_mean": 34.0,
+  "alpha_max": 255,
+  "dark_outline_px": 6,
+  "class": "MIXED_ALPHA"
+ },
+ "triangles_below_0_03_08_2": {
+  "leg_far:221": {
+   "first": 0.454166666666667,
+   "last": 0.508333333333333,
+   "min": 0.0191922117081155,
+   "samples": 14
+  }
+ },
+ "interval_below_0_03_s": [
+  0.454166666666667,
+  0.508333333333333
+ ],
+ "phase": "far-leg recovery swing (far foot released at 0.342 s, next far contact at 0.207 s of the next cycle): heel toward the buttock, shin_far at its production soft limit (100 deg)",
+ "classification": "MIXED_ALPHA triangle compression at the back of the far knee caused by the animation pose (knee flexion at the soft limit); geometry limitation of the accepted mesh at that angle, not an inversion",
+ "sensitivity_shin_far_deg_to_ratio": {
+  "100": 0.0191,
+  "97": 0.0456,
+  "95": 0.0638,
+  "92": 0.092,
+  "90": 0.1113
+ },
+ "after_08_3": {
+  "clip": "res://assets/animations/football_v3_3/locomotion/sprint.json",
+  "worst": {
+   "area_ratio": 0.0423541234827648,
+   "leg_angles_deg": {
+    "foot_far": 17.9931450707943,
+    "foot_near": -20.0,
+    "pelvis": 8.80486271690868,
+    "root": 0.0,
+    "shin_far": 97.3501937225822,
+    "shin_near": 37.3045059275258,
+    "thigh_far": 9.08638346532277,
+    "thigh_near": -27.9662482241421
+   },
+   "part": "leg_far",
+   "production_class": "PRODUCTION",
+   "t": 0.4625,
+   "texture": "res://assets/characters/base/parts_completed_v2/leg_far.png",
+   "texture_size": [
+    148,
+    335
+   ],
+   "triangle": 221
+  },
+  "triangles_below_0_03": {}
+ }
+}

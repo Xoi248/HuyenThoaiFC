@@ -1,0 +1,17 @@
+{
+ "metric": {
+  "runtime (AnimValidator.geometry, library gate)": "signed area ratio deformed / rest of EVERY triangle of the 7 skinned parts (visible and transparent-padding triangles alike), worst over the samples",
+  "module06 (deformation_audit.cpu_metrics)": "same signed area ratio, triangles whose centroid lies within 1.6 x joint radius of the audited joint, production poses",
+  "formula_identical": true,
+  "scope_difference": "runtime = whole mesh, Module 06 = joint neighbourhood (the sprint triangle is at the far knee: inside both scopes)"
+ },
+ "thresholds_source": "tools/character_factory/auto_weights/weight_config_v2.json quality_thresholds.production",
+ "degenerate_area_ratio": 0.01,
+ "min_area_ratio_quality": 0.03,
+ "meaning": {
+  "0.01": "DEGENERACY threshold (a triangle collapsing to < 1 % area; AnimValidator counts it as 'degenerate', production FAIL level)",
+  "0.03": "production DEFORMATION QUALITY threshold (Module 06: 'Elbow/knee creases are allowed to compress to 3 % area (inner fold) but never invert'; below it = NEEDS_REVIEW)"
+ },
+ "conclusion": "0.01 and 0.03 are NOT the same criterion: 0.01 = degeneracy, 0.03 = production quality. The Module 08.2 label 'library threshold 0.01 PASS' only proves non-degeneracy; the applicable production quality threshold is 0.03 and the 08.2 sprint (0.0192) did not meet it (NEEDS_REVIEW, not PASS).",
+ "applied_in_08_3": "min_area_ratio >= 0.03 required for the Golden sprint (no threshold lowered)"
+}
