@@ -313,8 +313,8 @@
    "priority": "P0",
    "rig_family_id": "base_body_v2",
    "rig_signature": "bbd307762fb543d357437605bff65b423fdec217ef40c1ccb6e035cbc4d7bfb7",
-   "source_clip": "assets/animations/football_v3/locomotion/sprint.json",
-   "runtime_resource": "assets/animations/runtime/football_v3/sprint.tres",
+   "source_clip": "assets/animations/football_v3_3/locomotion/sprint.json",
+   "runtime_resource": "assets/animations/runtime/football_v3_3/sprint.tres",
    "duration_seconds": 0.52,
    "authoring_fps": 30,
    "loop_mode": "loop",
@@ -405,14 +405,21 @@
    "godot_validation": "VALIDATED",
    "visual_review_status": "PENDING_OWNER_REVIEW",
    "quality_status": "DRAFT",
-   "version": 3,
-   "content_hash": "d75e68ab4c7af2ce99d48a07c57fe6a3295811827d9ff3b3fd6dc542e164181d",
+   "version": 4,
+   "content_hash": "9863bf1e1ad20977cbaf4bbedacac4c0c55a42670658fcded127b06e7b2ecb92",
    "spec_sha256": "06a07bfc5b81d8492aab48a6623a220e934d0f7448d677999d4ab6d751d80f7f",
    "golden_scope": true,
    "baseline_v2_entry": {
     "source_clip": "assets/animations/football_v2/locomotion/sprint.json",
     "content_hash": "731f64cf264d8e23a0d8a58e6b956cddab9dd7e108737d5d2a1b3477d88287bf"
-   }
+   },
+   "baseline_v3_entry": {
+    "source_clip": "assets/animations/football_v3/locomotion/sprint.json",
+    "runtime_resource": "assets/animations/runtime/football_v3/sprint.tres",
+    "content_hash": "d75e68ab4c7af2ce99d48a07c57fe6a3295811827d9ff3b3fd6dc542e164181d",
+    "version": 3
+   },
+   "local_refinement": "Module 08.3: shin_far keys > 94 deg remapped (smooth saturation, peak 100 -> 97.35 deg) - leg_far triangle 221 area ratio 0.019 -> 0.042 (review/module08_3/sprint_local_refinement.json)"
   },
   {
    "animation_id": "run_start",
@@ -3940,5 +3947,7 @@
    "frozen_at": "Module 08.1 (v2)"
   }
  ],
- "supporting_rule": "supporting clips (e.g. gk_recover) complete a transition of a main clip; they are NOT part of the 30-clip main library"
+ "supporting_rule": "supporting clips (e.g. gk_recover) complete a transition of a main clip; they are NOT part of the 30-clip main library",
+ "transition_bridges": "assets/animations/registry/transition_bridges_v1.json",
+ "transition_bridges_rule": "Module 08.3: the 15 required Golden transitions use the baked contact-aware bridge (FootballAnimLibrary.transition); any other pair, and an interrupted transition, keeps animation_transition_profiles_v3.json"
 }

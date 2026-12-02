@@ -33,6 +33,10 @@ import transition_sim as S  # noqa: E402
 
 OUT = ROOT / "assets/animations/registry/transition_bridges_v1.json"
 THR = 2.4                 # planner budget (px / tick); the acceptance threshold of metric V2 is 3 px - margin for runtime float differences
+# planner v2.2: larger margin where the transition holdout #1 (12 random phases) showed sub-frame sampling sensitivity of short, fast bridges
+# (bridge starting inside a 1/60 s frame): idle -> walk 5.05, idle -> normal_shot 3.14, walk -> idle 3.02 px. Holdout #1 is therefore
+# reported as USED FOR TUNING and a new holdout (#2, other phases) is the independent evidence.
+THR_OVERRIDE = {"idle->walk": 1.6, "idle->short_pass": 1.8, "idle->normal_shot": 1.6, "walk->idle": 2.0}
 LIFT_UP, LIFT_DOWN = 1.2, 1.0
 GRID = {"idle": 1 / 30, "walk": 1 / 120, "run": 1 / 120, "sprint": 1 / 120, "short_pass": 1 / 120, "normal_shot": 1 / 120}
 HZ = 120.0
@@ -57,6 +61,7 @@ def dest_candidates(a, s, b):
 def plan_entry(args):
     """all candidate entries at source time s' -> best feasible (latency, ticks, d, mode, schedule) or None, plus the best-effort fallback"""
     src, dst, s = args
+    thr = THR_OVERRIDE.get(f"{src}->{dst}", THR)
     L = S.library()
     a, b = L[src], L[dst]
     best = fallback = None
@@ -64,7 +69,7 @@ def plan_entry(args):
     for d in dest_candidates(a, s, b):
         for mode in modes:
             dl = int(math.floor((b.ball["time_seconds"] - d) * 60)) - 3 if (b.ball and mode == "play") else None
-            sc = S.schedule_dp(a, s, b, d, thr=THR, max_ticks=MAX_TICKS, dest_mode=mode, deadline_ticks=dl, ik=True, hz=HZ)
+            sc = S.schedule_dp(a, s, b, d, thr=thr, max_ticks=MAX_TICKS, dest_mode=mode, deadline_ticks=dl, ik=True, hz=HZ)
             lat = (sc["ticks"] / 60 if mode == "hold" else 0.0) + (b.ball["time_seconds"] - d) if b.ball else sc["ticks"] / 60
             cand = (round(lat, 6), sc["ticks"], d, mode, sc)
             if sc["complete"] and (best is None or cand[:3] < best[:3]):
@@ -108,7 +113,7 @@ def build_one(src: str, dst: str, jobs: int = 2) -> dict:
     reg = {e["animation_id"]: e for e in json.loads(S.REG.read_text())["animations"]}
     inputs = {c: hashlib.sha256((ROOT / reg[c]["source_clip"]).read_bytes()).hexdigest() for c in (src, dst)}
     return {"transition_id": f"{src}->{dst}", "input_clip_sha256": inputs, "source_clip_id": src, "destination_clip_id": dst, "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
-            "grid_seconds": step, "source_loop": a.loop, "ik": True, "planner": {"thr_px": THR, "lift_up_px": LIFT_UP, "lift_down_px": LIFT_DOWN,
+            "grid_seconds": step, "source_loop": a.loop, "ik": True, "planner": {"thr_px": THR_OVERRIDE.get(f"{src}->{dst}", THR), "planner_version": "2.2", "lift_up_px": LIFT_UP, "lift_down_px": LIFT_DOWN,
             "max_wait_s": max_wait, "max_frames": MAX_TICKS, "tick_hz": HZ}, "entries": entries,
             "feasible_entries": sum(e["status"] == "FEASIBLE" for e in entries), "build_seconds": round(time.time() - t0, 1)}
 
