@@ -38,7 +38,51 @@ def med(x):
     return round(st.median(x), 4) if x else None
 
 
+def benchmark() -> dict:
+    runs = {v: [jl(M83 / f"benchmark_{v}_{i}.json") for i in (1, 2, 3)] for v in ("082", "083")}
+    runs = {v: [r for r in rs if r] for v, rs in runs.items()}
+    if not runs["082"] or not runs["083"]:
+        return {"status": "NOT_TESTED", "summary": "benchmark runs missing"}
+    rows = {}
+    for v, rs in runs.items():
+        for r in rs:
+            for x in r["runs"]:
+                key = f"{x['instances']}|{x['scenario']}"
+                d = rows.setdefault(key, {}).setdefault(v, {})
+                for m in ("frame_ms_median", "frame_ms_p95", "bone_update_ms_median", "bone_update_ms_p95", "draw_calls_median", "node_count",
+                          "static_mem_delta_mb", "bridge_pose_ms_median", "bridge_pose_ms_p95", "ground_correction_ms_median"):
+                    d.setdefault(m, []).append(x.get(m))
+    table = {}
+    worst_ratio, notes = 0.0, []
+    for key, d in rows.items():
+        t = {}
+        for m in d["083"]:
+            a = [x for x in d.get("082", {}).get(m, []) if x is not None]
+            b = [x for x in d["083"][m] if x is not None]
+            t[m] = {"082": {"median": med(a), "min": min(a) if a else None, "max": max(a) if a else None},
+                    "083": {"median": med(b), "min": min(b) if b else None, "max": max(b) if b else None}}
+        table[key] = t
+        n, scen = key.split("|")
+        u2, u3 = t["bone_update_ms_median"]["082"], t["bone_update_ms_median"]["083"]
+        if not scen.startswith("golden") and u2["median"]:
+            spread = max((u2["max"] - u2["min"]), (u3["max"] - u3["min"]), 0.05)
+            if u3["median"] - u2["median"] > spread + 0.1 * u2["median"]:
+                notes.append(f"{key}: bone update {u2['median']} -> {u3['median']} ms (beyond run-to-run spread {spread:.3f})")
+        if scen.startswith("golden") and u2["median"]:
+            worst_ratio = max(worst_ratio, u3["median"] / u2["median"])
+    cold = {v: [r["clip_load"]["registry_ms"] for r in rs] for v, rs in runs.items()}
+    summ = {"repetitions": {v: len(rs) for v, rs in runs.items()}, "registry_load_ms_median": {v: med(x) for v, x in cold.items()},
+            "golden_scenarios_bone_update_ratio_083_vs_082_max": round(worst_ratio, 3),
+            "golden_transitions_22": {k: table["22|golden_transitions"][k] for k in ("frame_ms_median", "bone_update_ms_median", "bridge_pose_ms_median", "bridge_pose_ms_p95")},
+            "golden_simultaneous_22": {k: table["22|golden_simultaneous"][k] for k in ("frame_ms_median", "frame_ms_p95", "bone_update_ms_median", "bridge_pose_ms_median")},
+            "non_golden_regressions": notes, "adapter": runs["083"][0].get("adapter"), "platforms_not_tested": ["Windows", "Android", "iOS"]}
+    return {"status": "PASS" if not notes else "NEEDS_REVIEW", "summary": summ, "table": table,
+            "note": "llvmpipe software rendering under Xvfb, 2 CPUs: relative comparison on this machine only (NOT a mobile FPS estimate). Each scenario = "
+                    "90 frames; 3 sequential runs per version; median of the run medians with min / max across runs (variability)."}
+
+
 def main() -> int:
+    wj("benchmark.json", benchmark())
     g83 = jl(M83 / "golden_transitions_v083.json")["transitions"]
     g82 = jl(RES / "m082/golden_transitions_v3.json")["transitions"]
     g82r = (jl(M83 / "golden_transitions_082_rerun.json") or {}).get("transitions", {})
@@ -188,8 +232,11 @@ def main() -> int:
     # ---------------------------------------------------------------- holdout / regression / benchmark
     wj("holdout_validation.json", {"transitions": {sp: {k: {"excess_px": round(v["max_excess_step_px"], 3), "pop_px": round(v["max_root_pop_px"], 3), "pen_px": round(v["max_pen"], 3),
                                                             "dup": v["dup_gameplay_events"], "ball": v["ball_contact_events"]} for k, v in h.items()} for sp, h in hold.items()},
-                                   "phases": [0.0613, 0.1427, 0.2238, 0.3391, 0.4174, 0.4952, 0.5866, 0.6487, 0.7323, 0.8105, 0.8761, 0.9548],
-                                   "phase_seed_note": "12 phases fixed before any holdout run, none equal to the 6 test phases",
+                                   "phases": [0.0391, 0.1188, 0.1874, 0.2766, 0.3572, 0.4411, 0.5297, 0.6045, 0.6812, 0.7633, 0.8449, 0.9235],
+                                   "phase_seed_note": "holdout #2: 12 phases chosen AFTER the planner v2.2 margin change, none equal to the 6 test phases; never used for tuning",
+                                   "holdout_1_used_for_tuning": {"phases": [0.0613, 0.1427, 0.2238, 0.3391, 0.4174, 0.4952, 0.5866, 0.6487, 0.7323, 0.8105, 0.8761, 0.9548],
+                                                                 "result_before_tuning": {k: round(v["max_excess_step_px"], 3) for k, v in (jl(M83 / "golden_transitions_holdout1_used_for_tuning.json") or {}).get("transitions", {}).items()},
+                                                                 "tuning": "planner v2.2 margins (idle->walk 1.6, idle->short_pass 1.8, idle->normal_shot 1.6, walk->idle 2.0 px) after this holdout"},
                                    "variable_dt": rt and rt["variable_dt"], "multi_22": rt and {k2: rt["multi_22"][k2] for k2 in ("status", "max_bone_diff_vs_solo_px", "logical_position_change_px", "seed")},
                                    "interrupts": rt and list(rt["interrupts"]), "visual_holdout": "visual_validator_holdout.json"})
     iso = jl(RES / "regression_isolation_083.json")

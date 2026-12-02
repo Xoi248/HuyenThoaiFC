@@ -239,7 +239,7 @@ def ball_gifs():
             im = Image.open(TMP / name / name / f"{k:03d}.png").convert("RGB")
             src.append(im.copy())
             d = ImageDraw.Draw(im)
-            cx, cy = R.to_screen(xf, tgt["center"])
+            cx, cy = R.to_screen(xf, tgt["centre"])
             rr = tgt["radius_px"] * sc
             col = (240, 240, 240)
             if st.get("clip") == b and abs(float(st.get("t", 0)) - bc) <= 0.5 / FPS + 1e-6:
