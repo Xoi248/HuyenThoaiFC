@@ -24,6 +24,7 @@ var use_bridge := true
 var phases_arg := []
 var speed_arg := 1.0
 var trace_phase := 0.37
+var only := []
 var override := {}
 var lib: FootballAnimLibrary
 var rig: AnimRig
@@ -34,6 +35,8 @@ func _initialize() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out_path = a.substr(6)
+		if a.begins_with("--only="):
+			only = Array(a.substr(7).split(","))
 		if a == "--no-bridge":
 			use_bridge = false
 		if a.begins_with("--phases="):
@@ -122,6 +125,8 @@ func _run() -> void:
 	var res := {}
 	for row: Array in MATRIX:
 		var key := "%s->%s" % row
+		if not only.is_empty() and not (key in only):
+			continue
 		var a := lib.clip(String(row[0]))
 		var b := lib.clip(String(row[1]))
 		var prof: Dictionary = override.get(key, lib.profile_for(a, b))

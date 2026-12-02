@@ -53,6 +53,15 @@ def clip(aid):
     return A.load(ROOT / ENT[aid]["source_clip"])
 
 
+PAL = [(110, 210, 120), (240, 90, 90), (120, 170, 255), (240, 190, 70), (200, 120, 230), (90, 220, 220), (230, 230, 230), (160, 160, 170)]
+
+
+def _plot(path, title, series, ylab="px"):
+    """series = [(label, [(x, y), ...])] -> review_081.plot_series format, fixed palette"""
+    RP.plot_series(path, title, [(lab, [x for x, _ in pts], [y for _, y in pts], PAL[i % len(PAL)]) for i, (lab, pts) in enumerate(series)], ylab=ylab,
+                   w=1500, h=560)
+
+
 def _tok(tok, e):
     return tok == "*" or any(t in (e["animation_id"], e.get("transition_profile")) for t in tok.split("|"))
 
@@ -332,7 +341,7 @@ def data_images():
             if tr:
                 series_r.append((f"{k} {tag}", [(p["t"], p["dy"]) for p in tr]))
     if series_r:
-        RP.plot_series(IMG / "transition_root_trajectory.png", "Visual root correction (ground_dy, px) during the transition, source phase 0.37 (Godot)", series_r)
+        _plot(IMG / "transition_root_trajectory.png", "Visual root correction (ground_dy, px) during the transition, source phase 0.37 (Godot)", series_r)
     for k in ("run->normal_shot", "run->idle"):
         for tag, g in (("08.2", g82), ("08.3", g83)):
             tr = g[k].get("pose_trace") or []
@@ -345,20 +354,20 @@ def data_images():
             if pts:
                 series_f.append((f"{k} {tag} ankle_near y", pts))
     if series_f:
-        RP.plot_series(IMG / "transition_foot_trajectory.png", "Near ankle height (character y, px, up = negative) during the transition (Godot pose trace)", series_f)
+        _plot(IMG / "transition_foot_trajectory.png", "Near ankle height (character y, px, up = negative) during the transition (Godot pose trace)", series_f)
     tabs = json.loads((ROOT / "assets/animations/registry/transition_bridges_v1.json").read_text())["transitions"]
     ser = []
     for k in ("run->normal_shot", "run->short_pass", "run->idle", "idle->walk"):
         e = tabs[k]["entries"][len(tabs[k]["entries"]) // 3]
         hz = tabs[k]["planner"]["tick_hz"]
         ser.append((f"{k} w (entry {e['source_time']:.3f}s, {e['dest_mode']})", [(i / hz, v) for i, v in enumerate(e["w"])]))
-    RP.plot_series(IMG / "transition_endpoint_comparison.png", "Baked bridge weight w(t): 0 at the actual source pose, 1 at the destination pose (endpoints exact)", ser, ylab="w")
+    _plot(IMG / "transition_endpoint_comparison.png", "Baked bridge weight w(t): 0 at the actual source pose, 1 at the destination pose (endpoints exact)", ser, ylab="w")
 
 
 def sprint_images():
     v2 = json.loads((ROOT / "tests/animation/results/m083/sprint_geometry_v082.json").read_text())
     v3 = json.loads((ROOT / "tests/animation/results/m083/sprint_geometry_v083.json").read_text())
-    RP.plot_series(IMG / "sprint_geometry_before_after.png", "Sprint: worst triangle area ratio over the cycle (Godot skinning, 240 Hz); dashed = 0.03 production, 0.01 degeneracy",
+    _plot(IMG / "sprint_geometry_before_after.png", "Sprint: worst triangle area ratio over the cycle (Godot skinning, 240 Hz); dashed = 0.03 production, 0.01 degeneracy",
                    [("08.2 sprint", [(s["t"], s["min_area_ratio"]) for s in v2["samples"]]), ("08.3 sprint (v4)", [(s["t"], s["min_area_ratio"]) for s in v3["samples"]]),
                     ("0.03", [(0, 0.03), (0.52, 0.03)]), ("0.01", [(0, 0.01), (0.52, 0.01)])], ylab="ratio")
     w = v2["worst"]
