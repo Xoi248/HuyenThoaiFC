@@ -1,0 +1,506 @@
+{
+ "definition": "assets/animations/rig/foot_contact_definition.json",
+ "tests": [
+  {
+   "detail": {
+    "far": {
+     "clearance_px": 5.340576171875e-05,
+     "heel_gap": 6.103515625e-05,
+     "lowest_y": -10.0000534057617,
+     "penetration_px": 0.0,
+     "state": "PLANTED",
+     "toe_gap": 7.62939453125e-05
+    },
+    "near": {
+     "clearance_px": 1.52587890625e-05,
+     "heel_gap": 1.52587890625e-05,
+     "lowest_y": -1.52587890625e-05,
+     "penetration_px": 0.0,
+     "state": "PLANTED",
+     "toe_gap": 0.0
+    }
+   },
+   "id": "F06",
+   "name": "foot contact points: rest pose -> both boot outlines exactly on their ground lines (sum error 0.0001 px), state PLANTED",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": null,
+   "id": "F07",
+   "name": "ground penetration detection (negative fixture: root pushed 10 px into the pitch): measured 10.000 / 10.000 px",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "block": 0.0,
+    "celebration": 0.037,
+    "disappointed": 0.0,
+    "dribble_run": 0.012,
+    "dribble_walk": 0.695,
+    "gk_catch": 0.0,
+    "gk_dive": 0.0,
+    "gk_ready": 0.0,
+    "header": 0.012,
+    "hit_reaction": 0.0,
+    "idle": 0.0,
+    "interception": 0.008,
+    "jump": 0.0,
+    "landing": 0.0,
+    "long_pass": 0.0,
+    "normal_shot": 0.0,
+    "power_shot": 0.012,
+    "receive_ball": 0.0,
+    "run": 0.042,
+    "run_start": 0.0,
+    "run_stop": 0.0,
+    "short_pass": 0.0,
+    "sliding_tackle": 0.0,
+    "sprint": 0.021,
+    "standing_tackle": 0.004,
+    "through_pass": 0.023,
+    "trap_ball": 0.0,
+    "turn_with_ball": 0.043,
+    "volley": 0.0,
+    "walk": 0.0
+   },
+   "id": "F08",
+   "name": "planted / ground validation at runtime (60 Hz playback of every clip on the real Bone2D chain): max penetration 0.70 px; clips over 2 px: []",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "id": "F41",
+   "name": "ground checks: authoring (4 subframes) + runtime (60 Hz) penetration <= 2 px; over: {}",
+   "status": "PASS",
+   "detail": {
+    "idle": 0.002,
+    "walk": 0.046,
+    "run": 0.08,
+    "sprint": 0.113,
+    "run_start": 0.106,
+    "run_stop": 0.059,
+    "dribble_run": 0.097,
+    "receive_ball": 0.002,
+    "short_pass": 0.052,
+    "long_pass": 0.184,
+    "normal_shot": 0.132,
+    "power_shot": 0.162,
+    "standing_tackle": 0.077,
+    "jump": 0.118,
+    "landing": 0.1,
+    "celebration": 0.17,
+    "gk_ready": 0.005,
+    "gk_catch": 0.081,
+    "dribble_walk": 0.695,
+    "trap_ball": 0.025,
+    "turn_with_ball": 0.07,
+    "through_pass": 0.112,
+    "volley": 0.119,
+    "sliding_tackle": 0.232,
+    "block": 0.048,
+    "interception": 0.147,
+    "header": 0.149,
+    "disappointed": 0.006,
+    "hit_reaction": 0.294,
+    "gk_dive": 0.072
+   },
+   "suite": "python"
+  }
+ ],
+ "per_clip": {
+  "idle": {
+   "max_penetration_px": 0.002,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 0.029,
+   "foot_slide_world_px": 0.009,
+   "worst": {
+    "px": 0.002,
+    "t": 0.046666667,
+    "side": "near",
+    "on_frame": false
+   }
+  },
+  "walk": {
+   "max_penetration_px": 0.046,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 10.0,
+   "foot_slide_world_px": 0.416,
+   "worst": {
+    "px": 0.046,
+    "t": 0.38,
+    "side": "near",
+    "on_frame": false
+   }
+  },
+  "run": {
+   "max_penetration_px": 0.08,
+   "runtime_60hz_penetration_px": 0.042,
+   "foot_lock_error_px": 5.973,
+   "foot_slide_world_px": 2.234,
+   "worst": {
+    "px": 0.08,
+    "t": 0.246666667,
+    "side": "near",
+    "on_frame": false
+   }
+  },
+  "sprint": {
+   "max_penetration_px": 0.113,
+   "runtime_60hz_penetration_px": 0.021,
+   "foot_lock_error_px": 5.84,
+   "foot_slide_world_px": 1.061,
+   "worst": {
+    "px": 0.113,
+    "t": 0.16,
+    "side": "near",
+    "on_frame": false
+   }
+  },
+  "run_start": {
+   "max_penetration_px": 0.106,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.481,
+   "foot_slide_world_px": 0.453,
+   "worst": {
+    "px": 0.106,
+    "t": 0.093333333,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "run_stop": {
+   "max_penetration_px": 0.059,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.018,
+   "foot_slide_world_px": 0.578,
+   "worst": {
+    "px": 0.059,
+    "t": 0.12,
+    "side": "near",
+    "on_frame": false
+   }
+  },
+  "dribble_run": {
+   "max_penetration_px": 0.097,
+   "runtime_60hz_penetration_px": 0.012,
+   "foot_lock_error_px": 4.588,
+   "foot_slide_world_px": 1.06,
+   "worst": {
+    "px": 0.097,
+    "t": 0.126666667,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "receive_ball": {
+   "max_penetration_px": 0.002,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.464,
+   "foot_slide_world_px": 0.585,
+   "worst": {
+    "px": 0.002,
+    "t": 0.186666667,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "short_pass": {
+   "max_penetration_px": 0.052,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.461,
+   "foot_slide_world_px": 0.365,
+   "worst": {
+    "px": 0.052,
+    "t": 0.38,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "long_pass": {
+   "max_penetration_px": 0.184,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.458,
+   "foot_slide_world_px": 0.872,
+   "worst": {
+    "px": 0.184,
+    "t": 0.446666667,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "normal_shot": {
+   "max_penetration_px": 0.132,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.458,
+   "foot_slide_world_px": 1.238,
+   "worst": {
+    "px": 0.132,
+    "t": 0.386666667,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "power_shot": {
+   "max_penetration_px": 0.162,
+   "runtime_60hz_penetration_px": 0.012,
+   "foot_lock_error_px": 3.458,
+   "foot_slide_world_px": 1.432,
+   "worst": {
+    "px": 0.162,
+    "t": 0.573333333,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "standing_tackle": {
+   "max_penetration_px": 0.077,
+   "runtime_60hz_penetration_px": 0.004,
+   "foot_lock_error_px": 0.446,
+   "foot_slide_world_px": 0.451,
+   "worst": {
+    "px": 0.077,
+    "t": 0.213333333,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "jump": {
+   "max_penetration_px": 0.118,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 8.222,
+   "foot_slide_world_px": 1.459,
+   "worst": {
+    "px": 0.118,
+    "t": 0.186666667,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "landing": {
+   "max_penetration_px": 0.1,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.524,
+   "foot_slide_world_px": 0.424,
+   "worst": {
+    "px": 0.1,
+    "t": 0.22,
+    "side": "near",
+    "on_frame": false
+   }
+  },
+  "celebration": {
+   "max_penetration_px": 0.17,
+   "runtime_60hz_penetration_px": 0.037,
+   "foot_lock_error_px": 9.868,
+   "foot_slide_world_px": 1.789,
+   "worst": {
+    "px": 0.17,
+    "t": 0.286666667,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "gk_ready": {
+   "max_penetration_px": 0.005,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.483,
+   "foot_slide_world_px": 0.174,
+   "worst": {
+    "px": 0.005,
+    "t": 1.013333333,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "gk_catch": {
+   "max_penetration_px": 0.081,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.466,
+   "foot_slide_world_px": 0.517,
+   "worst": {
+    "px": 0.081,
+    "t": 0.286666667,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "dribble_walk": {
+   "max_penetration_px": 0.251,
+   "runtime_60hz_penetration_px": 0.695,
+   "foot_lock_error_px": 4.434,
+   "foot_slide_world_px": 2.044,
+   "worst": {
+    "px": 0.251,
+    "t": 0.36,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "trap_ball": {
+   "max_penetration_px": 0.025,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.454,
+   "foot_slide_world_px": 0.174,
+   "worst": {
+    "px": 0.025,
+    "t": 0.086666667,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "turn_with_ball": {
+   "max_penetration_px": 0.07,
+   "runtime_60hz_penetration_px": 0.043,
+   "foot_lock_error_px": 4.431,
+   "foot_slide_world_px": 7.291,
+   "worst": {
+    "px": 0.07,
+    "t": 0.28,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "through_pass": {
+   "max_penetration_px": 0.112,
+   "runtime_60hz_penetration_px": 0.023,
+   "foot_lock_error_px": 3.463,
+   "foot_slide_world_px": 1.551,
+   "worst": {
+    "px": 0.112,
+    "t": 0.22,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "volley": {
+   "max_penetration_px": 0.119,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.458,
+   "foot_slide_world_px": 0.531,
+   "worst": {
+    "px": 0.119,
+    "t": 0.12,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "sliding_tackle": {
+   "max_penetration_px": 0.232,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 22.946,
+   "foot_slide_world_px": 3.957,
+   "worst": {
+    "px": 0.232,
+    "t": 0.32,
+    "side": "near",
+    "on_frame": false
+   }
+  },
+  "block": {
+   "max_penetration_px": 0.048,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 0.077,
+   "foot_slide_world_px": 0.371,
+   "worst": {
+    "px": 0.048,
+    "t": 0.34,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "interception": {
+   "max_penetration_px": 0.147,
+   "runtime_60hz_penetration_px": 0.008,
+   "foot_lock_error_px": 3.0,
+   "foot_slide_world_px": 0.811,
+   "worst": {
+    "px": 0.147,
+    "t": 0.486666667,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "header": {
+   "max_penetration_px": 0.149,
+   "runtime_60hz_penetration_px": 0.012,
+   "foot_lock_error_px": 4.382,
+   "foot_slide_world_px": 0.662,
+   "worst": {
+    "px": 0.149,
+    "t": 0.18,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "disappointed": {
+   "max_penetration_px": 0.006,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 3.0,
+   "foot_slide_world_px": 0.24,
+   "worst": {
+    "px": 0.006,
+    "t": 0.14,
+    "side": "near",
+    "on_frame": false
+   }
+  },
+  "hit_reaction": {
+   "max_penetration_px": 0.294,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 0.713,
+   "foot_slide_world_px": 0.329,
+   "worst": {
+    "px": 0.294,
+    "t": 0.18,
+    "side": "far",
+    "on_frame": false
+   }
+  },
+  "gk_dive": {
+   "max_penetration_px": 0.072,
+   "runtime_60hz_penetration_px": 0.0,
+   "foot_lock_error_px": 4.47,
+   "foot_slide_world_px": 0.976,
+   "worst": {
+    "px": 0.072,
+    "t": 0.26,
+    "side": "far",
+    "on_frame": false
+   }
+  }
+ },
+ "runtime_60hz": {
+  "block": 0.0,
+  "celebration": 0.037,
+  "disappointed": 0.0,
+  "dribble_run": 0.012,
+  "dribble_walk": 0.695,
+  "gk_catch": 0.0,
+  "gk_dive": 0.0,
+  "gk_ready": 0.0,
+  "header": 0.012,
+  "hit_reaction": 0.0,
+  "idle": 0.0,
+  "interception": 0.008,
+  "jump": 0.0,
+  "landing": 0.0,
+  "long_pass": 0.0,
+  "normal_shot": 0.0,
+  "power_shot": 0.012,
+  "receive_ball": 0.0,
+  "run": 0.042,
+  "run_start": 0.0,
+  "run_stop": 0.0,
+  "short_pass": 0.0,
+  "sliding_tackle": 0.0,
+  "sprint": 0.021,
+  "standing_tackle": 0.004,
+  "through_pass": 0.023,
+  "trap_ball": 0.0,
+  "turn_with_ball": 0.043,
+  "volley": 0.0,
+  "walk": 0.0
+ }
+}

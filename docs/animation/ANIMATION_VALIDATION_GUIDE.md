@@ -33,3 +33,21 @@ python3 tools/animation_authoring/animation_tool.py validate --clip X.json --fas
 - Vết nứt texture tại khớp gối/khuỷu ở góc lớn (giới hạn của rig 06.2 đã nghiệm thu có điều kiện) – geometry check chỉ bắt tam giác lật/suy biến,
   không bắt seam texture. elbow_bend_probe có min area ratio 0.032 (gần ngưỡng 0.01) → cần xem ảnh.
 - Hiệu năng trên thiết bị thật (Windows/mobile NOT_TESTED).
+
+## Module 08 – mức kiểm tra và quality gate
+| Mức | Gồm | Công cụ |
+|---|---|---|
+| FAST | schema, joint limits (key + sample), transform policy, ground cơ bản | `animation_tool.py validate --fast`, `anim_core.validate` |
+| FULL | FAST + continuous (frames + key boundaries + 4 subframes), geometry Godot trên skinning accepted, ground contact theo outline giày, events, visual Godot-rendered (frame xấu nhất), export parity | `animation_tool.py batch` + `visual_validator.py --clips <id>` |
+| BATCH | FULL cho nhiều clip, worst cases, contact sheets, report máy đọc | `run_module08_verification.sh --validate-all` |
+
+Visual validator (`tools/animation_authoring/visual_validator.py`) dùng lại metric gap của Module 06/06.2 (closing r = 4 trừ opaque, excess so với rest,
+largest component) trên **render production đầy đủ** ở độ phân giải nguồn, theo ROI từng khớp (cổ, vai, khuỷu, cổ tay, eo, hông, gối, cổ chân/giày),
+cộng outline breaks và tỉ lệ silhouette. Phân loại so với **envelope 06.2 đã nghiệm thu theo từng khớp**: PASS / ACCEPTED_BASELINE_LIMITATION /
+NEEDS_REVIEW / REJECTED. "Hidden reconstruction visibility" và "texture exposure" cần render pass tô màu từng phần – **chưa tích hợp** (F44 NOT_TESTED, TD-32).
+Không có ngưỡng nào bị hạ; 0 tam giác lật **không đủ** để clip hợp lệ.
+
+Quality gate (`football_gate.py`): REJECTED khi validator REJECTED / tam giác production lật / parity lỗi / visual REJECTED; NEEDS_REVIEW khi có
+warning, xuyên sân > 2 px (authoring hoặc runtime 60 Hz), foot lock > 5 px, world slide > 5 px, visual NEEDS_REVIEW hoặc thiếu bằng chứng;
+VALIDATED khi mọi đo lường đạt. APPROVED chỉ do chủ dự án.
+Negative fixtures (`football_python_tests.py` N01–N12, `visual_validator.py --fixtures`) chứng minh validator bắt được lỗi thật.

@@ -6,7 +6,7 @@ extends RefCounted
 
 const LOOP_MODES := ["loop", "once"]
 const ROOT_MODES := ["in_place"]
-const CATEGORIES := ["probe", "locomotion", "action", "idle", "transition", "test"]
+const CATEGORIES := ["probe", "locomotion", "action", "idle", "transition", "test", "ball_control", "passing", "shooting", "defending", "aerial", "reaction", "goalkeeper"]
 const QUALITY := ["DRAFT", "VALIDATED", "NEEDS_REVIEW", "REJECTED", "APPROVED"]
 const TRACK_TYPES := ["rotation_delta_degrees", "position_delta_px", "scale"]
 const REQUIRED := ["schema", "schema_version", "animation_id", "rig_family_id", "compatible_rig_version", "rig_signature", "duration_seconds",

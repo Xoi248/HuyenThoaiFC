@@ -1,0 +1,54 @@
+{
+ "schema": "huyen_thoai_fc.animation_quality_profiles",
+ "schema_version": 1,
+ "rule": "accepted thresholds are never lowered to make a clip pass; a clip is VALIDATED only when every FULL check passes; APPROVED only by the owner",
+ "levels": {
+  "FAST": {
+   "checks": [
+    "schema",
+    "joint limits (keys + samples)",
+    "transform policy",
+    "basic ground (frames)"
+   ],
+   "subframes": 0
+  },
+  "FULL": {
+   "checks": [
+    "FAST",
+    "continuous motion (frames + key boundaries + 4 subframes)",
+    "Godot geometry on the accepted skinning",
+    "outline-based ground contact",
+    "events",
+    "Godot-rendered visual deformation (worst frames)",
+    "runtime export parity"
+   ],
+   "subframes": 4
+  },
+  "BATCH": {
+   "checks": [
+    "FULL for many clips",
+    "worst cases",
+    "contact sheets",
+    "machine-readable reports"
+   ]
+  }
+ },
+ "thresholds": {
+  "ground_penetration_px": 2.0,
+  "contact_tolerance_px": 4.0,
+  "planted_foot_slide_world_px": 5.0,
+  "foot_lock_error_px": 5.0,
+  "min_triangle_area_ratio": 0.01,
+  "production_inverted_triangles": 0,
+  "production_degenerate_triangles": 0,
+  "export_parity_deg": 0.5,
+  "visual_gap": "per joint ROI, excess over the accepted rest render: PASS <= 5 px excess and <= 4 px largest component; within the 06.2 v13 per-joint envelope = ACCEPTED_BASELINE_LIMITATION; above = NEEDS_REVIEW; largest > max(3 x envelope, 150 px) = REJECTED (tools/animation_authoring/visual_validator.py)",
+  "silhouette_opaque_ratio": [
+   0.7,
+   1.12
+  ],
+  "loop_pose_discontinuity_deg": 0.01,
+  "loop_seam_velocity_deg_s": 360.0,
+  "source": "Module 07 profile (contact 4 px, penetration 2 px), Module 06.2 geometry thresholds, Module 08 spec (foot lock 5 px)"
+ }
+}

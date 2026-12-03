@@ -1,0 +1,1121 @@
+{
+ "target_clips": 30,
+ "created": 30,
+ "validated": 1,
+ "needs_review": 29,
+ "rejected": 0,
+ "not_done": 0,
+ "core_p0": {
+  "target": 18,
+  "created": 18,
+  "validated": 1
+ },
+ "extended_p1": {
+  "target": 12,
+  "created": 12,
+  "validated": 0
+ },
+ "user_visual_acceptance": "PENDING (no clip APPROVED)",
+ "clips": [
+  {
+   "animation_id": "idle",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 2.0,
+   "loop_mode": "loop",
+   "events": 1,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "ACCEPTED_BASELINE_LIMITATION",
+   "runtime_export": "PASS",
+   "final_status": "VALIDATED",
+   "reasons": []
+  },
+  {
+   "animation_id": "walk",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 1.0,
+   "loop_mode": "loop",
+   "events": 5,
+   "contact_validation": "NEEDS_REVIEW",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 10.00 px",
+    "visual NEEDS_REVIEW at t=0.333333 (elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "run",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.7,
+   "loop_mode": "loop",
+   "events": 5,
+   "contact_validation": "NEEDS_REVIEW",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "godot W_GROUND_PENETRATION",
+    "planted foot lock error 5.97 px",
+    "visual NEEDS_REVIEW at t=0.175 (neck, shoulder_far, elbow_near, elbow_far, knee_far)"
+   ]
+  },
+  {
+   "animation_id": "sprint",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.52,
+   "loop_mode": "loop",
+   "events": 5,
+   "contact_validation": "NEEDS_REVIEW",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "python W_LOOP_VELOCITY",
+    "godot W_LOOP_VELOCITY",
+    "godot W_GROUND_PENETRATION",
+    "planted foot lock error 5.84 px",
+    "visual NEEDS_REVIEW at t=0.333333 (neck, shoulder_far, elbow_near, knee_near, knee_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "run_start",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.34,
+   "loop_mode": "once",
+   "events": 5,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.166667 (neck, elbow_near, elbow_far, knee_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "run_stop",
+   "category": "locomotion",
+   "priority": "P0",
+   "duration_seconds": 0.42,
+   "loop_mode": "once",
+   "events": 4,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.0 (neck, shoulder_far, elbow_near, knee_near)"
+   ]
+  },
+  {
+   "animation_id": "dribble_run",
+   "category": "ball_control",
+   "priority": "P0",
+   "duration_seconds": 0.74,
+   "loop_mode": "loop",
+   "events": 6,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "python W_LOOP_VELOCITY",
+    "godot W_LOOP_VELOCITY",
+    "godot W_GROUND_PENETRATION",
+    "visual NEEDS_REVIEW at t=0.6 (shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "receive_ball",
+   "category": "ball_control",
+   "priority": "P0",
+   "duration_seconds": 0.5,
+   "loop_mode": "once",
+   "events": 5,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.15 (shoulder_far, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "short_pass",
+   "category": "passing",
+   "priority": "P0",
+   "duration_seconds": 0.55,
+   "loop_mode": "once",
+   "events": 8,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "long_pass",
+   "category": "passing",
+   "priority": "P0",
+   "duration_seconds": 0.8,
+   "loop_mode": "once",
+   "events": 8,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.266667 (neck, shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "normal_shot",
+   "category": "shooting",
+   "priority": "P0",
+   "duration_seconds": 0.72,
+   "loop_mode": "once",
+   "events": 8,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.3 (neck, shoulder_far, elbow_near, elbow_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "power_shot",
+   "category": "shooting",
+   "priority": "P0",
+   "duration_seconds": 0.96,
+   "loop_mode": "once",
+   "events": 8,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "godot W_GROUND_PENETRATION",
+    "visual NEEDS_REVIEW at t=0.133333 (shoulder_far, elbow_near, elbow_far, knee_near, knee_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "standing_tackle",
+   "category": "defending",
+   "priority": "P0",
+   "duration_seconds": 0.6,
+   "loop_mode": "once",
+   "events": 5,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.108 (neck, shoulder_far, elbow_near, elbow_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "jump",
+   "category": "aerial",
+   "priority": "P0",
+   "duration_seconds": 0.62,
+   "loop_mode": "once",
+   "events": 5,
+   "contact_validation": "NEEDS_REVIEW",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 8.22 px",
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "landing",
+   "category": "aerial",
+   "priority": "P0",
+   "duration_seconds": 0.36,
+   "loop_mode": "once",
+   "events": 6,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "celebration",
+   "category": "reaction",
+   "priority": "P0",
+   "duration_seconds": 1.6,
+   "loop_mode": "once",
+   "events": 9,
+   "contact_validation": "NEEDS_REVIEW",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "godot W_GROUND_PENETRATION",
+    "planted foot lock error 9.87 px",
+    "visual NEEDS_REVIEW at t=1.333333 (neck, shoulder_far, elbow_near, elbow_far)"
+   ]
+  },
+  {
+   "animation_id": "gk_ready",
+   "category": "goalkeeper",
+   "priority": "P0",
+   "duration_seconds": 1.4,
+   "loop_mode": "loop",
+   "events": 1,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.0 (neck, elbow_near, elbow_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "gk_catch",
+   "category": "goalkeeper",
+   "priority": "P0",
+   "duration_seconds": 0.6,
+   "loop_mode": "once",
+   "events": 3,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.252 (neck, shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "dribble_walk",
+   "category": "ball_control",
+   "priority": "P1",
+   "duration_seconds": 1.0,
+   "loop_mode": "loop",
+   "events": 6,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "godot W_GROUND_PENETRATION",
+    "visual NEEDS_REVIEW at t=0.52 (shoulder_far, elbow_near, elbow_far, knee_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "trap_ball",
+   "category": "ball_control",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "loop_mode": "once",
+   "events": 5,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "godot W_GROUND_PENETRATION",
+    "visual NEEDS_REVIEW at t=0.41 (neck, elbow_near, elbow_far, wrist_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "turn_with_ball",
+   "category": "ball_control",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "loop_mode": "once",
+   "events": 5,
+   "contact_validation": "NEEDS_REVIEW",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot world slide 7.29 px",
+    "visual NEEDS_REVIEW at t=0.133333 (elbow_near, elbow_far)"
+   ]
+  },
+  {
+   "animation_id": "through_pass",
+   "category": "passing",
+   "priority": "P1",
+   "duration_seconds": 0.56,
+   "loop_mode": "once",
+   "events": 8,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.1848 (neck, shoulder_far, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "volley",
+   "category": "shooting",
+   "priority": "P1",
+   "duration_seconds": 0.8,
+   "loop_mode": "once",
+   "events": 9,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "godot W_GROUND_PENETRATION",
+    "visual NEEDS_REVIEW at t=0.384 (shoulder_far, elbow_near, elbow_far, knee_near)"
+   ]
+  },
+  {
+   "animation_id": "sliding_tackle",
+   "category": "defending",
+   "priority": "P1",
+   "duration_seconds": 1.0,
+   "loop_mode": "once",
+   "events": 9,
+   "contact_validation": "NEEDS_REVIEW",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "godot W_GROUND_PENETRATION",
+    "planted foot lock error 22.95 px",
+    "visual NEEDS_REVIEW at t=0.18 (neck, elbow_far, knee_near)"
+   ]
+  },
+  {
+   "animation_id": "block",
+   "category": "defending",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "loop_mode": "once",
+   "events": 3,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.3 (neck, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "interception",
+   "category": "defending",
+   "priority": "P1",
+   "duration_seconds": 0.5,
+   "loop_mode": "once",
+   "events": 5,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.466667 (shoulder_far, elbow_near, elbow_far, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "header",
+   "category": "aerial",
+   "priority": "P1",
+   "duration_seconds": 0.72,
+   "loop_mode": "once",
+   "events": 5,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.4 (neck, shoulder_far, elbow_near, elbow_far)"
+   ]
+  },
+  {
+   "animation_id": "disappointed",
+   "category": "reaction",
+   "priority": "P1",
+   "duration_seconds": 1.2,
+   "loop_mode": "once",
+   "events": 3,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "godot W_GROUND_PENETRATION",
+    "visual NEEDS_REVIEW at t=0.72 (shoulder_far, elbow_near, knee_near, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "hit_reaction",
+   "category": "reaction",
+   "priority": "P1",
+   "duration_seconds": 0.4,
+   "loop_mode": "once",
+   "events": 3,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.133333 (neck, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  {
+   "animation_id": "gk_dive",
+   "category": "goalkeeper",
+   "priority": "P1",
+   "duration_seconds": 1.0,
+   "loop_mode": "once",
+   "events": 6,
+   "contact_validation": "PASS",
+   "geometry": "PASS",
+   "visual": "NEEDS_REVIEW",
+   "runtime_export": "PASS",
+   "final_status": "NEEDS_REVIEW",
+   "reasons": [
+    "godot W_GROUND_PENETRATION",
+    "visual NEEDS_REVIEW at t=0.5 (neck, shoulder_far, elbow_near, elbow_far, knee_far)"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "F22",
+   "name": "registry validation: schema v1, 30 entries, source paths + content hashes match, runtime resources present=True, 30 action ids all resolve",
+   "status": "PASS",
+   "detail": null,
+   "suite": "python"
+  },
+  {
+   "id": "F23",
+   "name": "clip compatibility: 30 clips pass the Python validator on the accepted rig (not REJECTED)",
+   "status": "PASS",
+   "detail": {
+    "idle": "VALIDATED",
+    "walk": "VALIDATED",
+    "run": "VALIDATED",
+    "sprint": "NEEDS_REVIEW",
+    "run_start": "VALIDATED",
+    "run_stop": "VALIDATED",
+    "dribble_run": "NEEDS_REVIEW",
+    "receive_ball": "VALIDATED",
+    "short_pass": "VALIDATED",
+    "long_pass": "VALIDATED",
+    "normal_shot": "VALIDATED",
+    "power_shot": "VALIDATED",
+    "standing_tackle": "VALIDATED",
+    "jump": "VALIDATED",
+    "landing": "VALIDATED",
+    "celebration": "VALIDATED",
+    "gk_ready": "VALIDATED",
+    "gk_catch": "VALIDATED",
+    "dribble_walk": "VALIDATED",
+    "trap_ball": "VALIDATED",
+    "turn_with_ball": "VALIDATED",
+    "through_pass": "VALIDATED",
+    "volley": "VALIDATED",
+    "sliding_tackle": "VALIDATED",
+    "block": "VALIDATED",
+    "interception": "VALIDATED",
+    "header": "VALIDATED",
+    "disappointed": "VALIDATED",
+    "hit_reaction": "VALIDATED",
+    "gk_dive": "VALIDATED"
+   },
+   "suite": "python"
+  },
+  {
+   "id": "F24",
+   "name": "motion specification -> canonical clip by code: regenerating short_pass + landing from their specs reproduces the stored bytes; every clip's spec_sha256 matches its current spec",
+   "status": "PASS",
+   "detail": {
+    "regenerated_identical": {
+     "short_pass": true,
+     "landing": true
+    },
+    "spec_links_ok": true
+   },
+   "suite": "python"
+  },
+  {
+   "id": "F25",
+   "name": "canonical serialization: dumps(load(file)) == file for all 30 clips",
+   "status": "PASS",
+   "detail": null,
+   "suite": "python"
+  },
+  {
+   "id": "F27",
+   "name": "locomotion loops: 7 loop clips seamless (pose + velocity seam, root drift)",
+   "status": "FAIL",
+   "detail": {
+    "idle": [],
+    "walk": [],
+    "run": [],
+    "sprint": [
+     "W_LOOP_VELOCITY"
+    ],
+    "dribble_run": [
+     "W_LOOP_VELOCITY"
+    ],
+    "gk_ready": [],
+    "dribble_walk": []
+   },
+   "suite": "python"
+  },
+  {
+   "id": "F28",
+   "name": "action phases: every action clip has >= 3 phases (anticipation .. recovery) and its gameplay-equivalent event lies in a contact phase",
+   "status": "PASS",
+   "detail": {
+    "run_start": {
+     "phases": [
+      "anticipation",
+      "push_off",
+      "to_locomotion"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "run_stop": {
+     "phases": [
+      "braking",
+      "weight_transfer",
+      "recovery"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "receive_ball": {
+     "phases": [
+      "preparation",
+      "contact",
+      "absorb",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "short_pass": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "long_pass": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "normal_shot": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "power_shot": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "standing_tackle": {
+     "phases": [
+      "approach",
+      "weight_shift",
+      "reach",
+      "contact",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "tackle_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "jump": {
+     "phases": [
+      "crouch",
+      "push_off",
+      "airborne",
+      "apex",
+      "descent"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "landing": {
+     "phases": [
+      "descent",
+      "impact",
+      "stabilization",
+      "recovery"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "celebration": {
+     "phases": [
+      "anticipation",
+      "jump",
+      "fist_pump",
+      "recovery"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "gk_catch": {
+     "phases": [
+      "anticipation",
+      "reach",
+      "contact",
+      "absorb",
+      "stabilization"
+     ],
+     "gameplay_events": [
+      "catch_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "trap_ball": {
+     "phases": [
+      "preparation",
+      "contact",
+      "control",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "turn_with_ball": {
+     "phases": [
+      "weight_shift",
+      "touch",
+      "drive_out",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "through_pass": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "volley": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "sliding_tackle": {
+     "phases": [
+      "approach",
+      "drop",
+      "slide",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "tackle_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "block": {
+     "phases": [
+      "bracing",
+      "contact",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "block_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "interception": {
+     "phases": [
+      "read",
+      "lunge",
+      "contact",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "header": {
+     "phases": [
+      "anticipation",
+      "rise",
+      "contact",
+      "follow_through",
+      "descent"
+     ],
+     "gameplay_events": [
+      "header_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "disappointed": {
+     "phases": [
+      "react",
+      "slump",
+      "recovery"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "hit_reaction": {
+     "phases": [
+      "recoil",
+      "balance",
+      "recovery"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "gk_dive": {
+     "phases": [
+      "load",
+      "push_off",
+      "extension",
+      "save",
+      "landing"
+     ],
+     "gameplay_events": [
+      "save_contact"
+     ],
+     "event_in_contact_phase": true
+    }
+   },
+   "suite": "python"
+  },
+  {
+   "id": "F29",
+   "name": "distinct clip content: pose-space RMS distance of the required pairs >= 4 deg (min pair 5.78); closest pair overall (5.78, 'interception', 'standing_tackle')",
+   "status": "PASS",
+   "detail": {
+    "pairs": {
+     "walk~run": 24.68,
+     "run~sprint": 9.41,
+     "run~dribble_run": 11.39,
+     "short_pass~long_pass": 8.1,
+     "short_pass~through_pass": 6.82,
+     "normal_shot~power_shot": 8.29,
+     "standing_tackle~interception": 5.78,
+     "jump~header": 10.27,
+     "celebration~hit_reaction": 14.5,
+     "gk_catch~gk_dive": 17.52,
+     "receive_ball~trap_ball": 6.86,
+     "block~interception": 14.82
+    },
+    "closest_5": [
+     [
+      5.78,
+      "interception",
+      "standing_tackle"
+     ],
+     [
+      5.87,
+      "long_pass",
+      "normal_shot"
+     ],
+     [
+      6.03,
+      "dribble_walk",
+      "walk"
+     ],
+     [
+      6.82,
+      "short_pass",
+      "through_pass"
+     ],
+     [
+      6.86,
+      "receive_ball",
+      "trap_ball"
+     ]
+    ]
+   },
+   "suite": "python"
+  },
+  {
+   "id": "F55",
+   "name": "AI authoring API: a new motion spec (not in the library) -> canonical clip by code, validator VALIDATED, penetration 0.0 px",
+   "status": "PASS",
+   "detail": {
+    "validation": "VALIDATED",
+    "warnings": []
+   },
+   "suite": "python"
+  },
+  {
+   "id": "F56",
+   "name": "headless generation: the whole library is built by football_library.py build (no GUI, no manual key) and exported by the Godot batch",
+   "status": "PASS",
+   "detail": {
+    "batch_status": "PASS"
+   },
+   "suite": "python"
+  },
+  {
+   "id": "F57",
+   "name": "batch validation: Godot batch over 30 clips (validate + evaluate + export) status PASS",
+   "status": "PASS",
+   "detail": {
+    "idle.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "walk.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "run.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "sprint.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "run_start.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "run_stop.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "dribble_run.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "receive_ball.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "short_pass.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "long_pass.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "normal_shot.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "power_shot.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "standing_tackle.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "jump.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "landing.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "celebration.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "gk_ready.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "gk_catch.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "dribble_walk.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "trap_ball.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "turn_with_ball.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "through_pass.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "volley.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "sliding_tackle.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "block.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "interception.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "header.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "disappointed.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "hit_reaction.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "gk_dive.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    }
+   },
+   "suite": "python"
+  }
+ ]
+}

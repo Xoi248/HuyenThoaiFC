@@ -1,0 +1,124 @@
+{
+ "coverage": [
+  {
+   "metric": "schema / version / rig signature",
+   "module07": "M07",
+   "module08": "M08"
+  },
+  {
+   "metric": "joint limits on keys",
+   "module07": "M07",
+   "module08": "M08"
+  },
+  {
+   "metric": "joint limits on samples (continuous)",
+   "module07": "M07",
+   "module08": "M08"
+  },
+  {
+   "metric": "forbidden scale / translation",
+   "module07": "M07",
+   "module08": "M08"
+  },
+  {
+   "metric": "loop continuity + seam velocity",
+   "module07": "M07",
+   "module08": "M08"
+  },
+  {
+   "metric": "events (time, order, loop end, duplicates)",
+   "module07": "M07",
+   "module08": "M08"
+  },
+  {
+   "metric": "triangle inversion",
+   "module07": "M07 (Godot geometry)",
+   "module08": "M08"
+  },
+  {
+   "metric": "degenerate triangles",
+   "module07": "M07",
+   "module08": "M08"
+  },
+  {
+   "metric": "minimum triangle area ratio",
+   "module07": "M07",
+   "module08": "M08"
+  },
+  {
+   "metric": "maximum edge stretch",
+   "module07": "M07",
+   "module08": "M08"
+  },
+  {
+   "metric": "minimum edge stretch / area compression",
+   "module07": "partial (min area ratio)",
+   "module08": "M08 (min area ratio, reported per clip)"
+  },
+  {
+   "metric": "ground penetration",
+   "module07": "M07 (bone points)",
+   "module08": "M08 (boot outline, 4 subframes)"
+  },
+  {
+   "metric": "planted foot displacement / world slide",
+   "module07": "no",
+   "module08": "M08"
+  },
+  {
+   "metric": "foot-lock residual + IK limit saturation",
+   "module07": "authoring log only",
+   "module08": "M08 (solver log + measure)"
+  },
+  {
+   "metric": "contact states PLANTED/TOE/HEEL/SWING/AIRBORNE",
+   "module07": "no",
+   "module08": "M08"
+  },
+  {
+   "metric": "transparent joint gaps (06 metric)",
+   "module07": "no",
+   "module08": "M08 visual validator"
+  },
+  {
+   "metric": "largest connected gap component",
+   "module07": "no",
+   "module08": "M08 visual validator"
+  },
+  {
+   "metric": "outline discontinuity",
+   "module07": "no",
+   "module08": "M08 visual validator (dark-stroke components vs rest)"
+  },
+  {
+   "metric": "silhouette distortion",
+   "module07": "no",
+   "module08": "M08 (opaque ratio vs rest)"
+  },
+  {
+   "metric": "head-neck / shoulder / waist / hip / sock-boot seams",
+   "module07": "no",
+   "module08": "M08 (joint ROIs neck, shoulders, waist, hips, ankles)"
+  },
+  {
+   "metric": "hidden reconstruction visibility",
+   "module07": "no",
+   "module08": "NOT_INTEGRATED (needs per-part tinted passes)"
+  },
+  {
+   "metric": "texture exposure",
+   "module07": "no",
+   "module08": "NOT_INTEGRATED (same reason)"
+  },
+  {
+   "metric": "runtime export parity",
+   "module07": "M07",
+   "module08": "M08"
+  },
+  {
+   "metric": "crossfade ground contact",
+   "module07": "no",
+   "module08": "M08 F13-F20"
+  }
+ ]
+}

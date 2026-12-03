@@ -2,7 +2,7 @@
  "schema": "huyen_thoai_fc.project_status.v1",
  "repository": "https://github.com/Xoi248/HuyenThoaiFC",
  "current_module": "08",
- "current_module_status": "NOT_STARTED",
+ "current_module_status": "IMPLEMENTED_AWAITING_REVIEW",
  "current_branch": "module/08",
  "module_06_2": {
   "status": "ACCEPTED_WITH_CONDITIONS",
@@ -34,28 +34,28 @@
   "branch": "module/07",
   "implementation_commit": "72143c0488aa01d1316679fa800bd0a1afb3cfdf",
   "handover_commit": "a6efef36979a454ae0322fcced3116895916ab04",
-  "accepted_commit": null,
-  "accepted_tag": null,
+  "accepted_commit": "752d7d46a2aff0702a6c958d9bd8aca82f7923cc",
+  "accepted_tag": "module-07-accepted-conditional",
   "pr": "https://github.com/Xoi248/HuyenThoaiFC/pull/2",
   "release": null,
   "test_result_recommendation": "READY_WITH_ACCEPTANCE_REQUIRED"
  },
  "module_08": {
-  "status": "NOT_STARTED",
+  "status": "IMPLEMENTED_AWAITING_REVIEW",
   "branch": "module/08",
-  "implementation_commit": null,
-  "handover_commit": null,
-  "pr": null,
+  "implementation_commit": "8471f8da74e67172c6aced7d6b18fc783cae9a4b",
+  "handover_commit": "db11ca0d618a854ef0c3915909c9b83842aebf98",
+  "pr": "https://github.com/Xoi248/HuyenThoaiFC/pull/3",
   "release": null,
-  "recommendation": null,
-  "library": null
+  "recommendation": "NEEDS_ANIMATION_REFINEMENT",
+  "library": "30 clips: 1 VALIDATED, 29 NEEDS_REVIEW, 0 REJECTED (gate); none APPROVED"
  },
  "latest_approved_commit": "850783e",
  "latest_approved_tag": "baseline-modules-01-06-accepted",
  "latest_conditionally_accepted": {
   "module": "07",
-  "commit": null,
-  "tag": null
+  "commit": "752d7d46a2aff0702a6c958d9bd8aca82f7923cc",
+  "tag": "module-07-accepted-conditional"
  },
  "modules": {
   "01": "ACCEPTED",
@@ -70,7 +70,7 @@
   "06.1": "FAILED_NEEDS_MODULE_06_2",
   "06.2": "ACCEPTED_WITH_CONDITIONS",
   "07": "ACCEPTED_WITH_CONDITIONS",
-  "08": "NOT_STARTED",
+  "08": "IMPLEMENTED_AWAITING_REVIEW",
   "09": "NOT_STARTED"
  },
  "technical_debt_open": [
@@ -92,14 +92,17 @@
   "TD-25",
   "TD-26",
   "TD-27",
-  "TD-28",
-  "TD-29",
-  "TD-30"
+  "TD-30",
+  "TD-31",
+  "TD-32",
+  "TD-33",
+  "TD-34"
  ],
  "next_module": "09 (blocked until the owner accepts Module 08)",
  "github_blockers": [
-  "tag module-06.2-accepted-conditional: annotated tag created locally on c8a0df2, push refused by the session proxy (git push tags disconnects; REST git/tags 403)",
-  "prerelease module-07-review-1: not created - releases API returns 403 for this session type and the desktop built-in browser is not available in this chat; review images/GIFs are committed in review/module07 and packed in module07_review_light.zip"
+  "tags module-06.2-accepted-conditional (c8a0df2) and module-07-accepted-conditional (752d7d4): annotated tags created locally, push refused by the session proxy (git push tag disconnects; REST git/tags + git/refs denied)",
+  "GitHub Releases: API returns 403 for this session type (module-07-review-1 and later prereleases not created)",
+  "prerelease module-08-review-1: releases API 403 for this session type"
  ],
  "approval_rule": "no module is APPROVED without the owner's explicit decision; ACCEPTED_WITH_CONDITIONS is not PASS"
 }

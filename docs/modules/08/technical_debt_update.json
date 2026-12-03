@@ -1,0 +1,94 @@
+{
+ "rule": "no TD closed because a module moved on; RESOLVED_PENDING_ACCEPTANCE needs the owner",
+ "changes": [
+  {
+   "id": "TD-10",
+   "to": "PARTIALLY_RESOLVED",
+   "note": "08: run_module08_verification.ps1/.bat written, NOT_TESTED",
+   "status_before_module08": "PARTIALLY_RESOLVED"
+  },
+  {
+   "id": "TD-17",
+   "to": "OPEN",
+   "note": "08: benchmark on llvmpipe only",
+   "status_before_module08": "OPEN"
+  },
+  {
+   "id": "TD-22",
+   "to": "PARTIALLY_RESOLVED",
+   "note": "Module 08 visual validator classifies seams vs the 06.2 envelope; rig unchanged",
+   "status_before_module08": "PARTIALLY_RESOLVED"
+  },
+  {
+   "id": "TD-28",
+   "to": "RESOLVED_PENDING_ACCEPTANCE",
+   "note": "08D ground-aware crossfade: transition matrix max 0.12 px, holdout 0.52 px (linear: 41.2 px); visual review of the correction pending",
+   "status_before_module08": "OPEN"
+  },
+  {
+   "id": "TD-29",
+   "to": "RESOLVED_PENDING_ACCEPTANCE",
+   "note": "kick_probe_v2 (same keys/contract): penetration 0.126 px, support lock error 3.0 px, world slide 0.753 px, LIMIT_REACHED samples 0",
+   "status_before_module08": "OPEN"
+  },
+  {
+   "id": "TD-30",
+   "to": "OPEN",
+   "note": "Module 08 added the registry browser panel; curve editor / box select / event + pose rename UI still missing",
+   "status_before_module08": "OPEN"
+  },
+  {
+   "id": "TD-31",
+   "to": "OPEN",
+   "note": "gate reasons listed per clip",
+   "status_before_module08": null
+  },
+  {
+   "id": "TD-32",
+   "to": "OPEN",
+   "note": "reported, not hidden",
+   "status_before_module08": null
+  },
+  {
+   "id": "TD-33",
+   "to": "OPEN",
+   "note": "limitation documented",
+   "status_before_module08": null
+  },
+  {
+   "id": "TD-34",
+   "to": "OPEN",
+   "note": "regression_verify / regression_06_1_outputs exit 1 inside the worktree: mesh_definition*.json store ABSOLUTE texture paths (/tmp/htfc_m08_regression/... vs /home/claude/huyen_thoai_fc/...), mesh_coverage_report*.json lose the 'rigid_sweep_module04' block and character_assembly python_definition_repo",
+   "status_before_module08": null
+  }
+ ],
+ "open_after": [
+  "TD-01",
+  "TD-02",
+  "TD-03",
+  "TD-04",
+  "TD-06",
+  "TD-07",
+  "TD-08",
+  "TD-10",
+  "TD-11",
+  "TD-13",
+  "TD-14",
+  "TD-15",
+  "TD-16",
+  "TD-17",
+  "TD-23",
+  "TD-22",
+  "TD-24",
+  "TD-25",
+  "TD-26",
+  "TD-27",
+  "TD-28",
+  "TD-29",
+  "TD-30",
+  "TD-31",
+  "TD-32",
+  "TD-33",
+  "TD-34"
+ ]
+}

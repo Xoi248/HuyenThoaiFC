@@ -14,6 +14,9 @@ extends Node
 ##   * loop: an event at 0.0 fires at every cycle start; events exactly at duration are rejected by the validator
 
 signal anim_event(event_id: String, time_seconds: float, payload: Dictionary, bone_id: Variant)
+## Module 08: gameplay-equivalent events (ball / tackle / block / header / catch / save contact) are emitted at most ONCE per
+## play instance (play_serial), even across seek(dispatch) / loops / blends; presentation events keep the Module 07 policy.
+signal gameplay_event(event_id: String, payload: Dictionary, play_serial: int)
 signal finished(animation_id: String)
 signal looped(animation_id: String, cycle: int)
 
@@ -36,6 +39,15 @@ var _touched: Dictionary = {}           # bones this player has set (reset to re
 var _rig: AnimRig = null
 var dispatched: Array = []              # optional log for tests (enable record_events)
 var record_events := false
+# ---- Module 08: transitions / ground-aware blending / event ownership / interrupt policy
+const GAMEPLAY_EVENTS := ["ball_contact", "tackle_contact", "block_contact", "header_contact", "catch_contact", "save_contact"]
+var ground_aware := false               # current transition corrects ground contact (08D)
+var contact_priority := true            # keep a foot planted when BOTH clips declare it PLANTED
+var ground_dy := 0.0                    # visual root correction applied this frame (px, character space; negative = up)
+var ground_dy_max := 0.0                # largest |correction| during the current transition (diagnostics)
+var play_serial := 0
+var _gameplay_fired := {}               # event_id -> true for the current play_serial
+var correction_us := 0                  # cost of the last ground correction (benchmark)
 
 
 func setup(c: RiggedCharacter, rig: AnimRig = null) -> void:
@@ -62,12 +74,67 @@ func play(c: AnimClip, from_start: bool = true, blend_seconds: float = 0.0) -> v
 		blend_duration = 0.0
 	clip = c
 	cycles = 0
+	play_serial += 1
+	_gameplay_fired.clear()
+	ground_dy_max = 0.0
 	if from_start:
 		time = 0.0
 	state = State.PLAYING
 	if from_start:
 		_fire_range(-1.0, 0.0)        # events at t == 0
 	_apply()
+
+
+## Module 08 transition entry point. profile: {blend_seconds, ground_aware, contact_priority, phase_match, start_time}
+## phase_match (loop -> loop): the target starts at the source's normalized cycle phase, aligned on metadata.locomotion.contact_phase_near
+func play_with_profile(c: AnimClip, profile: Dictionary) -> void:
+	if c == null:
+		return
+	var start := float(profile.get("start_time", 0.0))
+	if bool(profile.get("phase_match", false)) and clip != null and clip.looping and c.looping:
+		var ps: float = (time / clip.duration) - float(((clip.data.get("metadata", {}) as Dictionary).get("locomotion", {}) as Dictionary).get("contact_phase_near", 0.0))
+		var pt: float = float(((c.data.get("metadata", {}) as Dictionary).get("locomotion", {}) as Dictionary).get("contact_phase_near", 0.0))
+		start = fposmod(ps + pt, 1.0) * c.duration
+	ground_aware = bool(profile.get("ground_aware", false))
+	contact_priority = bool(profile.get("contact_priority", true))
+	play(c, start <= 0.0, float(profile.get("blend_seconds", 0.0)))
+	if start > 0.0:
+		time = start                # no events fire for the skipped part (phase-matched entry)
+		_apply()
+
+
+## interrupt policy (presentation only - the match simulation always wins): returns {"allowed", "reason", "phase"}
+## clip metadata.phases = [{name, from, to}] and metadata.interrupt = {phase_name: "interruptible" | "on_force" | "after_contact"}
+func can_interrupt(force: bool = false) -> Dictionary:
+	if clip == null or state != State.PLAYING:
+		return {"allowed": true, "reason": "idle", "phase": ""}
+	var md: Dictionary = clip.data.get("metadata", {})
+	var ph := ""
+	for p: Variant in md.get("phases", []):
+		var pd: Dictionary = p
+		if time >= float(pd["from"]) - 1e-6 and time < float(pd["to"]) - 1e-6:
+			ph = String(pd["name"])
+	var pol := String((md.get("interrupt", {}) as Dictionary).get(ph, "interruptible"))
+	if pol == "interruptible" or force:
+		return {"allowed": true, "reason": "forced by gameplay" if force and pol != "interruptible" else pol, "phase": ph}
+	return {"allowed": false, "reason": pol, "phase": ph}
+
+
+## jump the presentation to the start of a named phase (e.g. "recovery") without dispatching skipped events
+func fast_forward_to(phase_name: String) -> bool:
+	if clip == null:
+		return false
+	for p: Variant in (clip.data.get("metadata", {}) as Dictionary).get("phases", []):
+		if String((p as Dictionary)["name"]) == phase_name:
+			seek(float((p as Dictionary)["from"]))
+			return true
+	return false
+
+
+func debug_state() -> Dictionary:
+	return {"clip": clip.animation_id if clip != null else "", "t": time, "from": from_clip.animation_id if from_clip != null else "",
+		"w": clampf(blend_elapsed / blend_duration, 0.0, 1.0) if from_clip != null and blend_duration > 0.0 else 1.0,
+		"ground_dy": ground_dy, "state": state_name(), "serial": play_serial}
 
 
 func pause() -> void:
@@ -166,9 +233,15 @@ func _fire_range(t0: float, t1: float) -> void:
 	for e: Dictionary in clip.events:
 		var te := float(e["time_seconds"])
 		if te > t0 + 1e-9 and te <= t1 + 1e-9:
+			var eid := String(e["event_id"])
 			if record_events:
-				dispatched.append({"event_id": e["event_id"], "time_seconds": te, "cycle": cycles})
-			anim_event.emit(String(e["event_id"]), te, e["payload"], e["bone_id"])
+				dispatched.append({"event_id": eid, "time_seconds": te, "cycle": cycles, "serial": play_serial})
+			anim_event.emit(eid, te, e["payload"], e["bone_id"])
+			if eid in GAMEPLAY_EVENTS:
+				var key := "%s@%d" % [eid, cycles if is_looping() else 0]
+				if not _gameplay_fired.has(key):
+					_gameplay_fired[key] = true
+					gameplay_event.emit(eid, e["payload"], play_serial)
 
 
 func current_pose() -> Dictionary:
@@ -214,6 +287,44 @@ func _apply() -> void:
 		_touched[b] = true
 	for b: Variant in _touched.keys():
 		pc.set_bone_pose(String(b), {"rotation": deg_to_rad(float(rot.get(b, 0.0))), "position": pos.get(b, Vector2.ZERO)})
+	ground_dy = 0.0
+	if ground_aware and from_clip != null:
+		_ground_correct(rot, pos)
+
+
+## 08D ground-aware blending: the blended pose is corrected ONLY through the visual root offset, ONLY while a crossfade runs.
+## 1) no foot may penetrate its ground line (raise by the deepest penetration);
+## 2) contact priority: a side that BOTH clips declare PLANTED at their current times is brought back down to the ground if the
+##    blend left it floating, as long as no other foot would penetrate. The correction is a continuous function of the blended
+##    pose, so it is 0 at w = 0 / w = 1 for ground-valid clips (no snap) and never accumulates (recomputed from scratch every frame).
+func _ground_correct(rot: Dictionary, pos: Dictionary) -> void:
+	var t0 := Time.get_ticks_usec()
+	var fc := FootContacts.get_default()
+	var smp := fc.sample(character)
+	var pen := 0.0
+	var clear_min := 1e20
+	for s: String in FootContacts.SIDES:
+		pen = maxf(pen, float(smp[s]["penetration_px"]))
+		clear_min = minf(clear_min, float(smp[s]["clearance_px"]))
+	var dy := -pen
+	if pen <= 0.0 and contact_priority:
+		var want := 1e20
+		for s: String in FootContacts.SIDES:
+			if FootContacts.declared(clip, s, time) == "PLANTED" and FootContacts.declared(from_clip, s, from_time) == "PLANTED":
+				want = minf(want, float(smp[s]["clearance_px"]))
+		if want < 1e19 and want > 0.0:
+			dy = minf(want, clear_min)
+	if absf(dy) > 1e-6:
+		var pol: Dictionary = (_rig.profile.get("translation_policy", {}) as Dictionary).get("root", {})
+		var r0: Vector2 = pos.get("root", Vector2.ZERO)
+		var ny := r0.y + dy
+		if pol.has("y_px"):
+			ny = clampf(ny, float(pol["y_px"][0]), float(pol["y_px"][1]))
+		ground_dy = ny - r0.y
+		_touched["root"] = true
+		character.pose.set_bone_pose("root", {"rotation": deg_to_rad(float(rot.get("root", 0.0))), "position": Vector2(r0.x, ny)})
+		ground_dy_max = maxf(ground_dy_max, absf(ground_dy))
+	correction_us = Time.get_ticks_usec() - t0
 
 
 func state_name() -> String:

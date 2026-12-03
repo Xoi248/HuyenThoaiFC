@@ -1,0 +1,293 @@
+{
+ "schema": "huyen_thoai_fc.rig_hash_snapshot.v1",
+ "module": "08",
+ "taken_at_commit": "c3966f2e91a3c2907a1a09e4336a899ebf681dfc",
+ "baseline_manifest": "tests/animation/baseline/accepted_rig_manifest.json",
+ "accepted_rig_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454",
+ "files": [
+  {
+   "group": "base_image",
+   "path": "assets/characters/base/source/base_idle_34.png",
+   "sha256": "6b44d3aa1cbef62bd14bbbcb84e7757a19871c8fe7b30b014b87423ac0b40896",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_textures",
+   "path": "assets/characters/base/parts_completed_v2/arm_far.png",
+   "sha256": "f16cd6579dbf08912de862b3d4121eeff134f07d0e5afaa73708d180513c9810",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_textures",
+   "path": "assets/characters/base/parts_completed_v2/arm_near.png",
+   "sha256": "ab3b8e50983ae63967ff2f50cb0fe31d2df49fd0299fd27b24bee0c4b3068341",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_textures",
+   "path": "assets/characters/base/parts_completed_v2/boot_far.png",
+   "sha256": "fe8761ac86fa5ba068e403444d19bb7c3fa31544a47ee69b5b206a376c211201",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_textures",
+   "path": "assets/characters/base/parts_completed_v2/boot_near.png",
+   "sha256": "b0fe0e803fbf8085c2128721035bda49109434489f927182967f6db34d404291",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_textures",
+   "path": "assets/characters/base/parts_completed_v2/head.png",
+   "sha256": "1eabde93b3ac9542d4ea4c7f1afdb257ccc3a2d21bb3e32e75eaaf1d357d22e9",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_textures",
+   "path": "assets/characters/base/parts_completed_v2/leg_far.png",
+   "sha256": "6002c10551d40b88d0fbc94b16eec06ba5340386e2d52e4180e8be424af3e0d8",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_textures",
+   "path": "assets/characters/base/parts_completed_v2/pelvis.png",
+   "sha256": "d43af69a17c09f5ed710471e114338df97534cfcc50c0577d42adeeebc55985a",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_textures",
+   "path": "assets/characters/base/parts_completed_v2/torso.png",
+   "sha256": "b00f3643f8389f33a5cc543428fdda10f88f0a7243968c96d85caa23f80ad6f3",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_textures",
+   "path": "assets/characters/base/parts_completed_v3/leg_near_v3.png",
+   "sha256": "0c5d4e9aa177adfc1b38d52ddb1620bf91290ef63c1ec97c0089830cafc97ed6",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_textures",
+   "path": "assets/characters/base/parts_completed_v3/neck_v3.png",
+   "sha256": "a3d34371a6fc15c117990243d5118486d4e5d9de3485f24940e3beac33b4f79c",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "character_definition",
+   "path": "assets/characters/base/metadata/character_definition_v4.json",
+   "sha256": "c5d1de0162b3f98bac8d9e999b6e80a4ca2dc340e095d7b8105580e9762a3935",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "skeleton_definition_landmarks_joint_limits_origin",
+   "path": "assets/characters/base/metadata/skeleton_definition.json",
+   "sha256": "4f16e55061335c07aab25b2f6c1d2476b70f070a733b11b16b6b7684f1034484",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "mesh_definitions",
+   "path": "assets/characters/base/metadata/mesh_definition_v1_3.json",
+   "sha256": "018120f8bd8c1e1eba38ece45734fe153766d22a9fdcc6d5a2700e64cab660e0",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "mesh_definitions",
+   "path": "assets/characters/base/metadata/mesh_smoke_test_weights_v1_3.json",
+   "sha256": "2f7e29f3f98151d13adb9ad376d72956d72eeb79cecaa1dcfb37350f776e2e9f",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "skin_weight_definitions",
+   "path": "assets/characters/base/metadata/skin_weights_definition_v3.json",
+   "sha256": "b6f0ef293b94c084615f7f0d40a0b695974a69848cd86b81c357f461a8908cbc",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "final_rig_candidate",
+   "path": "assets/characters/base/metadata/final_rig_candidate_definition.json",
+   "sha256": "264fbe4fc7abcbd088dc02667d84f8852c5c0d72e772ffc79d3b0d7945b86515",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "production_scene",
+   "path": "scenes/characters/MeshBaseCharacterWeighted_v3.tscn",
+   "sha256": "bfd85b1bc005b495cc8db437b679b80cfb8f17b9a3b076ffe787f58dfc81e07a",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/character_assembler.gd",
+   "sha256": "10e9c6ab78b8210c9f1b21d3f15b9fb38973c649c8d72c52c64257515c934ce9",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/character_debug_renderer.gd",
+   "sha256": "66f6c73a35d792435e85b1d0765c4aa5634c0b4db0e2672cfc9f887b445c37cf",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/character_definition.gd",
+   "sha256": "3b971520a9f322887d9f25b8b161dd10db63e11db93fd687e9b6782a55252bfc",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/character_depth_sorter.gd",
+   "sha256": "eaa6d3d323b113c886446e159df1dad168a21c02b6af5538eab49c95c8371656",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/character_multi_instance_test.gd",
+   "sha256": "2a88fa96a3bf0f372c809c1280fb479e55a0449af0035e9e27146489a09a284a",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/character_part.gd",
+   "sha256": "8db8a544e30e8f26de667f0afd6cb8d6e73e1d4cc2a583f60f44c7fee6d9eb00",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/character_preview.gd",
+   "sha256": "55c7557673c550becb3d1bd4b2b166238d84e06f1bcd010c125d8aa7750cabff",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/coordinate_converter.gd",
+   "sha256": "a6266d918903484f7961fa050720b52916503b447d503d92e0b44876c50aefef",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/mesh/corrective_deformer.gd",
+   "sha256": "8d1b3930bb8f8aadb7642e74614fe43d95828a0211e42d0cf8ad9b5344307583",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/mesh/mesh_character.gd",
+   "sha256": "2ef43d5c10f64cb2b4a37ab2545d5599886f48223680d34ba441a92070aee442",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/mesh/mesh_debug_renderer.gd",
+   "sha256": "06bade6470d7b53af5b3a1b27258b56de189f7ef82d1aae5489aa559d7b91364",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/mesh/mesh_definition.gd",
+   "sha256": "481a475519ef806dadf5dccbdf7f1277564b16dcf0728dcedc6eedbcc63dd0fd",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/mesh/mesh_multi_instance_test.gd",
+   "sha256": "b953ccbe955ba7efc010a4cc00184effed9aa139847518372341390aaa27d97f",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/mesh/mesh_preview.gd",
+   "sha256": "bc6f76ecc2d1dd955b17460139692f9beba26a60ab26f7ba5a5980042e533f96",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/mesh/mesh_registry.gd",
+   "sha256": "a147d9f5aa2e39659bdf8f37c69bc5d81274cd41d6d60fdcc2e9356613051643",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/mesh/mesh_renderer_builder.gd",
+   "sha256": "e6bfe7cb0c748ae68238acf38b5fbf0fa0a411dffec1be824208b9d4a6df84f5",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/mesh/skin_weights_definition.gd",
+   "sha256": "7ee52bc953f05d90f9a47db9c9973196e96aefc3fedc54b945110034254ee7b0",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/skeleton/bone_pose_controller.gd",
+   "sha256": "5b75c7bb5e6deb34275a06883fe8612348809eb98e57a028d58533dc8446d3b3",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/skeleton/bone_registry.gd",
+   "sha256": "61c0f37b54bf70edc7f5d51335cd35213b806da5398d53a1e63cfb4209ce234a",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/skeleton/rigged_character.gd",
+   "sha256": "6a0b6372ae744e5e243e4dbe9607cb3d3b4620906343a07acd7236309911c0d9",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/skeleton/rigid_attachment_controller.gd",
+   "sha256": "c8f5413bfe2a79f4f041c995585387cea7af1e9cf2adcb206a9e5212c5087fc1",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/skeleton/skeleton_debug_renderer.gd",
+   "sha256": "6b7db662a0dc8400e4c412f7e9932045649e74d8239b449c9761eeda1d24435e",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/skeleton/skeleton_definition.gd",
+   "sha256": "5efedc76a2daa785bc10b0dec9ca850c00c4d7fd9c7c9467ae04431378c3e585",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/skeleton/skeleton_generator.gd",
+   "sha256": "4d34f1609977db157726561e7c9e955ef139e2b5591e8ea89b25ff5ff74fe025",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/skeleton/skeleton_multi_instance_test.gd",
+   "sha256": "f0eb59ab3b3b364890fda8441fb2e5bd1a362c869e45dfcf47d4b9626f2f103d",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/skeleton/skeleton_pose_probes.gd",
+   "sha256": "b7a66eab3dbc0b8818ae21d19434a09c5b5dd015ec92ea5740a32da9610163f3",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "part_bone_registry_runtime_renderer",
+   "path": "scripts/characters/skeleton/skeleton_preview.gd",
+   "sha256": "a05d769eee2ab1e01570ef8bcb8ba0b5c45a14251f0ea2f03e4a17fdad6ca8d9",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "configs",
+   "path": "project.godot",
+   "sha256": "674f3022ef1fe12a4cf48c42448ae6182e30fff2e21bff76ddec07daa18a053c",
+   "matches_06_2_manifest": true
+  },
+  {
+   "group": "configs",
+   "path": "tools/character_factory/deformation_refine/hybrids/final_v1_3.json",
+   "sha256": "96b5df647c1b2ca74daa11e5d3c3d2c62091cb86943f943a175a6a6f6dfbba30",
+   "matches_06_2_manifest": true
+  }
+ ],
+ "all_match": true,
+ "count": 47
+}

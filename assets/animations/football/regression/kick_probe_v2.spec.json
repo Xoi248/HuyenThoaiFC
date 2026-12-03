@@ -1,0 +1,176 @@
+{
+ "motion_id": "kick_probe_v2",
+ "display_name": "kick probe v2 (Module 08 foot lock, Module 07 keys)",
+ "motion_type": "regression",
+ "category": "action",
+ "priority": "regression",
+ "duration_seconds": 1.4,
+ "loop": false,
+ "fps": 30,
+ "interpolation": "smooth",
+ "keys": [
+  {
+   "t": 0.0,
+   "pose": {}
+  },
+  {
+   "t": 0.25,
+   "pose": {
+    "pelvis": -10,
+    "spine": -8,
+    "chest": -6,
+    "thigh_near": -30,
+    "shin_near": 100,
+    "foot_near": -18,
+    "thigh_far": 8,
+    "shin_far": 25,
+    "upper_arm_near": 30,
+    "forearm_near": 40,
+    "upper_arm_far": -25,
+    "forearm_far": 35
+   }
+  },
+  {
+   "t": 0.321429,
+   "pose": {
+    "thigh_far": 1.5,
+    "forearm_near": 37.5,
+    "forearm_far": 32.5,
+    "thigh_near": 0,
+    "pelvis": -1.0,
+    "shin_near": 75,
+    "spine": 1.0,
+    "upper_arm_far": 0.0,
+    "shin_far": 30.0,
+    "chest": -0.5,
+    "foot_near": -19.0,
+    "upper_arm_near": 5.0
+   }
+  },
+  {
+   "t": 0.392857,
+   "pose": {
+    "pelvis": 8,
+    "spine": 10,
+    "chest": 5,
+    "thigh_near": 25,
+    "shin_near": 30,
+    "foot_near": -20,
+    "thigh_far": -5,
+    "shin_far": 35,
+    "upper_arm_near": -20,
+    "forearm_near": 35,
+    "upper_arm_far": 25,
+    "forearm_far": 30
+   },
+   "interp": "linear"
+  },
+  {
+   "t": 0.571429,
+   "pose": {
+    "pelvis": 15,
+    "spine": 12,
+    "chest": 8,
+    "thigh_near": 30,
+    "shin_near": 10,
+    "foot_near": -10,
+    "thigh_far": -20,
+    "shin_far": 45,
+    "upper_arm_near": -30,
+    "forearm_near": 50,
+    "upper_arm_far": 30,
+    "forearm_far": 40
+   }
+  },
+  {
+   "t": 1.0,
+   "pose": {}
+  }
+ ],
+ "contacts": [
+  {
+   "side": "far",
+   "from": 0.0,
+   "to": 1.0,
+   "type": "PLANTED",
+   "anchor": "rest"
+  },
+  {
+   "side": "near",
+   "from": 0.0,
+   "to": 0.06,
+   "type": "PLANTED",
+   "anchor": "rest"
+  },
+  {
+   "side": "near",
+   "from": 0.94,
+   "to": 1.0,
+   "type": "PLANTED",
+   "anchor": "rest"
+  }
+ ],
+ "phases": [
+  {
+   "name": "anticipation",
+   "from": 0.0,
+   "to": 0.25
+  },
+  {
+   "name": "backswing",
+   "from": 0.25,
+   "to": 0.32
+  },
+  {
+   "name": "acceleration",
+   "from": 0.32,
+   "to": 0.392857
+  },
+  {
+   "name": "contact",
+   "from": 0.392857,
+   "to": 0.41
+  },
+  {
+   "name": "follow_through",
+   "from": 0.41,
+   "to": 0.75
+  },
+  {
+   "name": "recovery",
+   "from": 0.75,
+   "to": 1.0
+  }
+ ],
+ "events": [
+  {
+   "id": "ball_contact",
+   "t": 0.392857,
+   "bone": "foot_near",
+   "socket": "instep_near",
+   "payload": {
+    "contact_type": "shot",
+    "contact_side": "near"
+   }
+  },
+  {
+   "id": "animation_peak",
+   "t": 0.571429
+  }
+ ],
+ "ball": {
+  "t": 0.392857,
+  "socket": "instep_near",
+  "contact_type": "shot",
+  "suggested_direction": [
+   1.0,
+   -0.1
+  ]
+ },
+ "transition_profile": "action",
+ "solver": {
+  "lock_fps": 120,
+  "ramp_s": 0.04,
+  "root_x_comp": true
+ }
+}

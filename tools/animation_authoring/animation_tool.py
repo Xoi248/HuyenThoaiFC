@@ -220,7 +220,7 @@ def cmd_batch(a) -> int:
             jobs.append({"cmd": "evaluate", "clip": _abs(cp), "out": _abs(od / f"{cp.stem}.evaluate.json")})
         if "export" in steps:
             clip = A.load(cp)
-            jobs.append({"cmd": "export", "clip": _abs(cp), "resource": f"res://assets/animations/runtime/{clip['animation_id']}.tres",
+            jobs.append({"cmd": "export", "clip": _abs(cp), "resource": f"res://{m.get('resource_dir', 'assets/animations/runtime')}/{clip['animation_id']}.tres", "bake_fps": int(m.get("bake_fps", 120)),
                          "out": _abs(od / f"{cp.stem}.export.json")})
         res["results"].append(row)
     if jobs:

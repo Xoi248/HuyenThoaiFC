@@ -1,0 +1,217 @@
+{
+ "tests": [
+  {
+   "detail": null,
+   "id": "F46",
+   "name": "1 character(s): registry playback + forced transitions for 45 frames without error",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": null,
+   "id": "F47",
+   "name": "11 character(s): registry playback + forced transitions for 45 frames without error",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": null,
+   "id": "F48",
+   "name": "22 characters: registry playback + forced transitions for 45 frames without error",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": null,
+   "id": "F49",
+   "name": "independent animation state: 22 players -> 22 distinct (clip, time) states",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": null,
+   "id": "F50",
+   "name": "shared immutable clips: 0 new file parses for 22 players x 30 clips (cache entries 33)",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": null,
+   "id": "F51",
+   "name": "CharacterDepthSorter with 22 animated players: z bands follow the LOGICAL ground y (animation root offsets do not reorder)",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "nodes": 0.0,
+    "objects": 1.0
+   },
+   "id": "F52",
+   "name": "resource cleanup: after freeing 34 players the node count delta is 0, object delta 1",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": null,
+   "id": "F53",
+   "name": "animation transition performance: advance during a ground-aware blend 218 us / frame (ground correction median 35 us) on llvmpipe CI",
+   "status": "PASS",
+   "suite": "godot_runtime"
+  },
+  {
+   "detail": {
+    "clips_seen": [
+     "gk_ready",
+     "run",
+     "dribble_run",
+     "idle",
+     "jump",
+     "short_pass",
+     "normal_shot",
+     "landing",
+     "gk_catch",
+     "sprint",
+     "standing_tackle",
+     "turn_with_ball",
+     "walk",
+     "dribble_walk",
+     "hit_reaction",
+     "long_pass",
+     "power_shot",
+     "disappointed",
+     "gk_dive",
+     "celebration",
+     "run_stop"
+    ],
+    "depth_order_ok": true,
+    "events": 652,
+    "gameplay_events": 48,
+    "replay_ok": true
+   },
+   "id": "F55b",
+   "name": "22-player demo: 21 different clips, 652 events (48 gameplay), depth order by logical ground y, replay",
+   "status": "PASS",
+   "suite": "godot_ui"
+  },
+  {
+   "detail": {
+    "blend_m07_vs_ground_aware_m08": {
+     "characters": 2,
+     "frames": 72,
+     "ground_aware_pen_px": 0.00342559814453125,
+     "labels": [
+      "Module 07 linear crossfade",
+      "Module 08 ground-aware crossfade"
+     ]
+    },
+    "kick_probe_m07_vs_shot_m08": {
+     "characters": 2,
+     "frames": 1,
+     "ground_aware_pen_px": 0.0,
+     "labels": [
+      "kick_probe (Module 07)",
+      "normal_shot"
+     ]
+    },
+    "normal_vs_power_shot": {
+     "characters": 2,
+     "frames": 72,
+     "ground_aware_pen_px": 0.0,
+     "labels": [
+      "normal_shot",
+      "power_shot"
+     ]
+    },
+    "run_vs_dribble": {
+     "characters": 2,
+     "frames": 1,
+     "ground_aware_pen_px": 0.0,
+     "labels": [
+      "run",
+      "dribble_run"
+     ]
+    },
+    "short_vs_long_pass": {
+     "characters": 2,
+     "frames": 1,
+     "ground_aware_pen_px": 0.0,
+     "labels": [
+      "short_pass",
+      "long_pass"
+     ]
+    },
+    "walk_run_sprint": {
+     "characters": 3,
+     "frames": 72,
+     "ground_aware_pen_px": 0.0,
+     "labels": [
+      "walk",
+      "run",
+      "sprint"
+     ]
+    }
+   },
+   "id": "F56b",
+   "name": "Football Animation Showcase: clip select, play/replay/loop/speed/scale, skeleton/ground/ball overlays, 6 comparison modes",
+   "status": "PASS",
+   "suite": "godot_ui"
+  }
+ ],
+ "depth_sorter": {
+  "order_ok": true,
+  "z": [
+   0,
+   64,
+   128,
+   192,
+   256,
+   320,
+   32,
+   96,
+   160,
+   224,
+   288,
+   16,
+   80,
+   144,
+   208,
+   272,
+   336,
+   48,
+   112,
+   176,
+   240,
+   304
+  ]
+ },
+ "demo": {
+  "clips_seen": [
+   "gk_ready",
+   "run",
+   "dribble_run",
+   "idle",
+   "jump",
+   "short_pass",
+   "normal_shot",
+   "landing",
+   "gk_catch",
+   "sprint",
+   "standing_tackle",
+   "turn_with_ball",
+   "walk",
+   "dribble_walk",
+   "hit_reaction",
+   "long_pass",
+   "power_shot",
+   "disappointed",
+   "gk_dive",
+   "celebration",
+   "run_stop"
+  ],
+  "depth_order_ok": true,
+  "events": 652,
+  "gameplay_events": 48,
+  "replay_ok": true
+ }
+}

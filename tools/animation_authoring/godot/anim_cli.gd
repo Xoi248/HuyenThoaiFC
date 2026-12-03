@@ -162,24 +162,19 @@ func _ground_setup(rig: AnimRig) -> Dictionary:
 		for b: String in g["contact_points"][side]:
 			low = maxf(low, maxf((rest[b]["start"] as Vector2).y, (rest[b]["end"] as Vector2).y))
 		sides[side] = {"bones": g["contact_points"][side], "rest_low": low}
-	return {"sides": sides, "contact_tolerance_px": float(g["contact_tolerance_px"]), "penetration_tolerance_px": float(g["penetration_tolerance_px"])}
+	return {"sides": sides, "contact_tolerance_px": FootContacts.get_default().contact_tol, "penetration_tolerance_px": FootContacts.get_default().penetration_tol,
+		"method": "foot_contact_definition.json (boot outline)"}
 
 
 func _ground_sample(ch: MeshCharacter, ground: Dictionary) -> Dictionary:
+	## Module 08: outline-based contact (accepted boot textures, foot_contact_definition.json) instead of the Module 07 bone points
 	var out := {}
-	var rig := AnimRig.get_default()
-	for side: String in (ground["sides"] as Dictionary).keys():
-		var low := Vector2(0, -1e9)
-		for b: String in ground["sides"][side]["bones"]:
-			var t := ch.get_registry().character_transform(b)
-			for p: Vector2 in [t.origin, t * (rig.end_local[b] as Vector2)]:
-				if p.y > low.y:
-					low = p
-		var rl := float(ground["sides"][side]["rest_low"])
-		# slide is measured at the ankle (foot bone start): the lowest point can jump between heel and toe
-		var ankle := ch.get_registry().character_transform(String(ground["sides"][side]["bones"][0])).origin
-		out[side] = {"x": snappedf(ankle.x, 0.001), "y": snappedf(low.y, 0.001), "contact": low.y >= rl - float(ground["contact_tolerance_px"]),
-			"penetration_px": snappedf(maxf(0.0, low.y - rl), 0.001), "lift_px": snappedf(maxf(0.0, rl - low.y), 0.001)}
+	var smp := FootContacts.get_default().sample(ch)
+	for side: String in FootContacts.SIDES:
+		var ankle := ch.get_registry().character_transform(String(FootContacts.get_default().sides[side]["bone"])).origin
+		out[side] = {"x": snappedf(ankle.x, 0.001), "y": snappedf(float(smp[side]["lowest_y"]), 0.001), "contact": String(smp[side]["state"]) in ["PLANTED", "TOE_CONTACT", "HEEL_CONTACT"],
+			"penetration_px": snappedf(float(smp[side]["penetration_px"]), 0.001), "lift_px": snappedf(float(smp[side]["clearance_px"]), 0.001),
+			"state": smp[side]["state"]}
 	return out
 
 
@@ -254,7 +249,7 @@ class EventSink extends Node:
 		got.append({"event_id": String(id), "time_seconds": float(t)})
 
 
-func cmd_export(path: String, out_res: String) -> Dictionary:
+func cmd_export(path: String, out_res: String, bake_fps: int = 120) -> Dictionary:
 	var clip := _load(path)
 	if clip == null:
 		return {"status": "FAIL", "error": "cannot read %s" % path}
@@ -271,7 +266,7 @@ func cmd_export(path: String, out_res: String) -> Dictionary:
 	if out_res == "":
 		out_res = "res://assets/animations/runtime/%s.tres" % clip.animation_id
 	DirAccess.make_dir_recursive_absolute(_abs(out_res).get_base_dir())
-	var anim := AnimExporter.to_animation(clip, b)
+	var anim := AnimExporter.to_animation(clip, b, bake_fps)
 	var err := ResourceSaver.save(anim, out_res)
 	var loaded := ResourceLoader.load(out_res, "", ResourceLoader.CACHE_MODE_IGNORE) as Animation
 	var sink := EventSink.new()
@@ -326,8 +321,8 @@ func cmd_export(path: String, out_res: String) -> Dictionary:
 	if not ok:
 		exit_code = 1
 	return {"status": "PASS" if ok else "FAIL", "clip": path, "resource": out_res, "events_match": events_match, "save_error": err, "tracks": anim.get_track_count(),
-		"bake_fps": 120, "samples": n + 1, "max_rotation_diff_deg": max_rot, "max_bone_end_diff_px": max_px, "worst": worst,
-		"tolerance": {"deg": 0.5, "px": 2.0, "reason": "baked linear 120 Hz + key-adjacent samples; smooth segments are curves between samples"},
+		"bake_fps": bake_fps, "samples": n + 1, "max_rotation_diff_deg": max_rot, "max_bone_end_diff_px": max_px, "worst": worst,
+		"tolerance": {"deg": 0.5, "px": 2.0, "reason": "baked linear %d Hz + key-adjacent samples; smooth segments are curves between samples" % bake_fps},
 		"events_animplayer": ev_a, "events_exported": ev_b,
 		"events_note": "AnimationPlayer method tracks follow Godot's own dispatch rules (looping wrap included); compare counts per pass"}
 
@@ -401,7 +396,7 @@ func cmd_batch(manifest_path: String) -> Dictionary:
 		elif c == "evaluate":
 			r = await cmd_evaluate(clip)
 		elif c == "export":
-			r = await cmd_export(clip, _res(String(j.get("resource", ""))))
+			r = await cmd_export(clip, _res(String(j.get("resource", ""))), int(j.get("bake_fps", 120)))
 		if j.has("out"):
 			_write(String(j["out"]), r)
 		var st := String(r.get("status", "FAIL"))

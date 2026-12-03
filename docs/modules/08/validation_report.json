@@ -1,0 +1,17 @@
+{
+ "module": "08",
+ "levels": "FAST / FULL / BATCH (assets/animations/registry/animation_quality_profiles.json)",
+ "counts": {
+  "VALIDATED": 1,
+  "NEEDS_REVIEW": 29
+ },
+ "per_clip_metrics": "review/module08/per_clip_metrics.json",
+ "rig_integrity": {
+  "files_checked": 47,
+  "changed": [],
+  "missing": [],
+  "status": "PASS",
+  "manifest": "tests/animation/baseline/accepted_rig_manifest.json",
+  "accepted_commit": "c8a0df29989ffe59db5273d3803b8b17f1453454"
+ }
+}

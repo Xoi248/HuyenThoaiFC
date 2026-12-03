@@ -30,7 +30,8 @@ POSE_SCHEMA_ID = "huyen_thoai_fc.animation_pose"
 INTERP = ("step", "linear", "smooth")
 LOOP_MODES = ("loop", "once")
 ROOT_MODES = ("in_place",)
-CATEGORIES = ("probe", "locomotion", "action", "idle", "transition", "test")
+CATEGORIES = ("probe", "locomotion", "action", "idle", "transition", "test", "ball_control", "passing", "shooting", "defending", "aerial", "reaction",
+              "goalkeeper")   # Module 08 football categories
 QUALITY = ("DRAFT", "VALIDATED", "NEEDS_REVIEW", "REJECTED", "APPROVED")
 TRACK_TYPES = ("rotation_delta_degrees", "position_delta_px", "scale")
 TOP_FIELDS = ("schema", "schema_version", "animation_id", "animation_name", "category", "rig_family_id", "compatible_rig_version", "rig_signature",

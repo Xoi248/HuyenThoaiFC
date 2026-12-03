@@ -1,0 +1,197 @@
+{
+ "module": "08A",
+ "audited": [
+  "kick_probe",
+  "blend_transition_probe",
+  "run_cycle_probe",
+  "ik_target_probe"
+ ],
+ "cause_classes": [
+  "animation_authoring",
+  "ik_solver",
+  "interpolation",
+  "blending",
+  "base_rig_deformation",
+  "texture_coverage",
+  "ground_contact_measurement",
+  "runtime_player"
+ ],
+ "defects": [
+  {
+   "id": "D1",
+   "probe": "kick_probe",
+   "issue": "support-foot IK lock hits production joint limits",
+   "m07": {
+    "ik_lock_clamped_frames": 9,
+    "ik_lock_max_error_px": 32.387413
+   },
+   "remeasured": {
+    "note": "the probe clip is unchanged; the residual is baked into it"
+   },
+   "causes": [
+    "animation_authoring",
+    "ik_solver"
+   ],
+   "reason": "the authored kick asks the far ankle to stay at its rest spot while the pelvis rotates and drops; the two-bone solver clamps to the production range and Module 07 had no pelvis / visual-root compensation nor foot roll (flat-foot lock only)",
+   "module08_fix": "08C contact-aware foot lock: foot roll about heel / toe pivot, visual root compensation inside the translation policy, residual + LIMIT_REACHED reporting"
+  },
+  {
+   "id": "D2",
+   "probe": "kick_probe",
+   "issue": "toe below the pitch between authoring frames",
+   "m07": {
+    "subframe_penetration_px": 3.83,
+    "t": 0.5222
+   },
+   "remeasured": {
+    "px": 0.638,
+    "t": 0.42,
+    "side": "far",
+    "on_frame": false
+   },
+   "causes": [
+    "interpolation",
+    "ground_contact_measurement"
+   ],
+   "reason": "Module 07 baked ground correction on authoring frames only; smooth interpolation between keys lets the swinging foot dip. Module 07 measured bone points (ankle/foot/toe bone ends), Module 08 measures the boot outline -> the two numbers differ by method",
+   "module08_fix": "solver on a 120-240 Hz grid + adaptive refinement at 1/4, 1/2, 3/4 of every key interval (no dip > 0.25 px between keys)"
+  },
+  {
+   "id": "D3",
+   "probe": "blend_transition_probe",
+   "issue": "ground penetration during the linear crossfade",
+   "m07": {
+    "max_penetration_px": 21.2
+   },
+   "remeasured": {
+    "px": 9.297,
+    "t": 2.413333333,
+    "side": "far",
+    "on_frame": false
+   },
+   "causes": [
+    "blending"
+   ],
+   "reason": "linear interpolation of two local rotation sets is not linear in foot position: hip/knee/foot rotations blended independently shorten or lengthen the leg and the blended sole can end below the ground line although both source poses touch it",
+   "module08_fix": "08D ground-aware crossfade (runtime visual-root correction only while blending, contact priority) - see F13-F20"
+  },
+  {
+   "id": "D4",
+   "probe": "run_cycle_probe",
+   "issue": "stance foot slides in the world (in-place cycle measured without virtual speed)",
+   "m07": {
+    "max_penetration_px": 0.47600000000000003,
+    "near": {
+     "contact_samples": 11,
+     "lift_samples": 62,
+     "max_slide_in_contact_px": 13.135999999999967,
+     "max_lift_px": 175.548
+    },
+    "far": {
+     "contact_samples": 13,
+     "lift_samples": 60,
+     "max_slide_in_contact_px": 8.025000000000006,
+     "max_lift_px": 69.976
+    }
+   },
+   "remeasured": {
+    "near": {
+     "ground_y": 0.0,
+     "max_penetration_px": 0.0,
+     "max_clearance_px": 218.189,
+     "declared_planted_intervals": 0,
+     "declared_planted_seconds": 0.0,
+     "planted_displacement_world_px": 0.0,
+     "foot_slide_world_px": 0.0,
+     "foot_slide_local_px": 0.0,
+     "foot_lock_error_px": 0.0,
+     "detected_states": {
+      "PLANTED": 0,
+      "TOE_CONTACT": 0,
+      "HEEL_CONTACT": 0,
+      "SWING": 0,
+      "AIRBORNE": 121
+     },
+     "state_changes": 0,
+     "max_transition_jump_px": 0.0
+    },
+    "far": {
+     "ground_y": -10.0,
+     "max_penetration_px": 0.0,
+     "max_clearance_px": 106.0,
+     "declared_planted_intervals": 0,
+     "declared_planted_seconds": 0.0,
+     "planted_displacement_world_px": 0.0,
+     "foot_slide_world_px": 0.0,
+     "foot_slide_local_px": 0.0,
+     "foot_lock_error_px": 0.0,
+     "detected_states": {
+      "PLANTED": 0,
+      "TOE_CONTACT": 0,
+      "HEEL_CONTACT": 0,
+      "SWING": 0,
+      "AIRBORNE": 121
+     },
+     "state_changes": 0,
+     "max_transition_jump_px": 0.0
+    }
+   },
+   "causes": [
+    "animation_authoring",
+    "ground_contact_measurement"
+   ],
+   "reason": "Module 07 measured slide in character-local space; an in-place run must slide locally at the virtual speed. Module 08 measures world-space slide with virtual_speed = stride / stance time and locks the stance foot to x0 - v*t",
+   "module08_fix": "08B world-space foot lock + metric"
+  },
+  {
+   "id": "D5",
+   "probe": "ik_target_probe",
+   "issue": "none beyond rig limitations (validated)",
+   "m07": "VALIDATED",
+   "remeasured": {
+    "px": 0.0,
+    "t": 2.0,
+    "side": "far",
+    "on_frame": true
+   },
+   "causes": [],
+   "reason": "kept as regression reference",
+   "module08_fix": "-"
+  },
+  {
+   "id": "D6",
+   "probe": "elbow_bend_probe",
+   "issue": "strongly compressed triangles at full elbow flexion (min area ratio 0.032)",
+   "m07": {
+    "min_area_ratio": 0.032
+   },
+   "causes": [
+    "base_rig_deformation"
+   ],
+   "reason": "LBS at the accepted 06.2 mesh / weights; no inverted or degenerate triangle (threshold 0.01 kept)",
+   "module08_fix": "not fixed (accepted rig is read-only); tracked by the visual validator and TD-22"
+  },
+  {
+   "id": "D7",
+   "probe": "knee / elbow seams",
+   "issue": "sock / sleeve seams opening at large flexion",
+   "causes": [
+    "base_rig_deformation",
+    "texture_coverage"
+   ],
+   "reason": "accepted 06.2 limitation (TD-16 / TD-22)",
+   "module08_fix": "visual validator classifies frames against the 06.2 per-joint envelope"
+  },
+  {
+   "id": "D8",
+   "probe": "runtime player",
+   "issue": "no runtime defect reproduced (events, seek, loop, speed tests of Module 07 re-run in F30-F35)",
+   "causes": [
+    "runtime_player"
+   ],
+   "reason": "-",
+   "module08_fix": "gameplay events emitted once per play instance (anti-duplicate contract)"
+  }
+ ],
+ "note": "Module 07 numbers come from the Module 07 result files; remeasured numbers use the Module 08 method. Different methods are labelled, never mixed"
+}

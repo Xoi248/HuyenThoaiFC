@@ -1,0 +1,43 @@
+{
+ "comment": "Module 08 football library: Godot runtime validation (geometry + outline ground contact), evaluate parity, runtime export (240 Hz bake: football clips have fast swings; tolerance 0.5 deg / 2 px unchanged)",
+ "clips": [
+  "assets/animations/football/locomotion/idle.json",
+  "assets/animations/football/locomotion/walk.json",
+  "assets/animations/football/locomotion/run.json",
+  "assets/animations/football/locomotion/sprint.json",
+  "assets/animations/football/locomotion/run_start.json",
+  "assets/animations/football/locomotion/run_stop.json",
+  "assets/animations/football/ball_control/dribble_run.json",
+  "assets/animations/football/ball_control/receive_ball.json",
+  "assets/animations/football/passing/short_pass.json",
+  "assets/animations/football/passing/long_pass.json",
+  "assets/animations/football/shooting/normal_shot.json",
+  "assets/animations/football/shooting/power_shot.json",
+  "assets/animations/football/defending/standing_tackle.json",
+  "assets/animations/football/aerial/jump.json",
+  "assets/animations/football/aerial/landing.json",
+  "assets/animations/football/reactions/celebration.json",
+  "assets/animations/football/goalkeeper/gk_ready.json",
+  "assets/animations/football/goalkeeper/gk_catch.json",
+  "assets/animations/football/ball_control/dribble_walk.json",
+  "assets/animations/football/ball_control/trap_ball.json",
+  "assets/animations/football/ball_control/turn_with_ball.json",
+  "assets/animations/football/passing/through_pass.json",
+  "assets/animations/football/shooting/volley.json",
+  "assets/animations/football/defending/sliding_tackle.json",
+  "assets/animations/football/defending/block.json",
+  "assets/animations/football/defending/interception.json",
+  "assets/animations/football/aerial/header.json",
+  "assets/animations/football/reactions/disappointed.json",
+  "assets/animations/football/reactions/hit_reaction.json",
+  "assets/animations/football/goalkeeper/gk_dive.json"
+ ],
+ "steps": [
+  "validate",
+  "evaluate",
+  "export"
+ ],
+ "out_dir": "tests/animation/results/football",
+ "resource_dir": "assets/animations/runtime/football",
+ "bake_fps": 240
+}
