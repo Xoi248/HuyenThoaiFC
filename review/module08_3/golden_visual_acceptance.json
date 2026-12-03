@@ -1,0 +1,4702 @@
+{
+ "schema": "huyen_thoai_fc.golden_visual_acceptance",
+ "module": "08.3",
+ "rule": " tests/animation/results/visual_v3_3/visual_validation_v3.json (validator v3.1 + lineart_v1; 5 unchanged clips = their 08.2 renders,\nsprint = 08.3 render). Every warning sample is grouped per (clip, warning type, joint); consecutive samples form one defect group with a\nduration. Classification (rule fixed here, applied mechanically; the owner decides):\n  V2 EXISTING ACCEPTED RIG LIMITATION  the validator classified the sample ACCEPTED_BASELINE_LIMITATION, i.e. it is inside the envelope\n       measured on the ACCEPTED Module 06.2 rig at the same joint (gap: 06.2 per-joint v13 envelope; tear / rec_unexpected: static rig at the\n       same joint angle). Reference = the 06.2 acceptance record condition naming that joint (A08 elbow far, A09 knee far, A10 neck,\n       A11 creases / outline / stress, A15 idle & pass gap) - joints only covered by the generic A11 wording are flagged as such\n  V3 MEASUREMENT ARTIFACT              gap warning whose largest connected component is <= 2 px and total excess <= 12 px (isolated\n       anti-aliasing specks, no opening) - evidence: source-scale zoom + gameplay-scale renders\n  V4 MINOR ISSUE (user acceptance)     real but small: gap largest component <= 15 px, tear <= 2 x static envelope + 2, rec_unexpected\n       excess <= 100 px; motion correctness unaffected\n  V1 NEW PRODUCTION DEFECT             anything larger, any line-art (lineart_v1) warning\nGameplay scale: the worst frame of every V1 / V3 / V4 gap group is rendered by Godot at character heights 64 / 96 / 128 / 192 / 256 px\n(same frame_render, linear filtering as in game); the enclosed see-through pixels inside the joint ROI are MEASURED on each render and the\nsame ROI of the accepted rest pose rendered at the same height is subtracted (visible = excess >= 1 px).\n",
+ "source": "tests/animation/results/visual_v3_3/visual_validation_v3.json",
+ "heights_px": [
+  64,
+  96,
+  128,
+  192,
+  256
+ ],
+ "clips": {
+  "idle": {
+   "technical_validation": "PASS",
+   "technical_class_a": [],
+   "visual_warning_samples": 121,
+   "warning_groups": 5,
+   "class_counts": {
+    "V1": 0,
+    "V2": 4,
+    "V3": 1,
+    "V4": 0
+   },
+   "groups": [
+    {
+     "type": "gap",
+     "joint": "wrist_far",
+     "class": "V3",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0083,
+     "time_ranges_s": [
+      [
+       0.466667,
+       0.466667
+      ]
+     ],
+     "worst": {
+      "t": 0.466667,
+      "type": "gap",
+      "joint": "wrist_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 7,
+      "largest_px": 1,
+      "frame": "idle__014__full"
+     },
+     "reference": null,
+     "proposed_action": "none (measurement artifact) - owner confirms on the zoom",
+     "gameplay_key": "idle_wrist_far_0",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/idle_wrist_far_0__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/idle_wrist_far_0__h96.png"
+      },
+      "128": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/idle_wrist_far_0__h128.png"
+      },
+      "192": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/idle_wrist_far_0__h192.png"
+      },
+      "256": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/idle_wrist_far_0__h256.png"
+      },
+      "1170": {
+       "see_through_px": 3,
+       "largest_px": 1,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 2,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/idle_wrist_far_0__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      128,
+      192,
+      256
+     ],
+     "visibility": "visible down to 128 px"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_far",
+     "class": "V2",
+     "samples": 49,
+     "occurrences": 12,
+     "longest_duration_s": 0.375,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.133333
+      ],
+      [
+       0.2,
+       0.266667
+      ],
+      [
+       0.333333,
+       0.433333
+      ],
+      [
+       0.533333,
+       0.6
+      ],
+      [
+       0.666667,
+       0.7
+      ],
+      [
+       0.766667,
+       0.8
+      ],
+      [
+       0.866667,
+       0.866667
+      ],
+      [
+       0.933333,
+       1.066667
+      ],
+      [
+       1.166667,
+       1.2
+      ],
+      [
+       1.266667,
+       1.633333
+      ],
+      [
+       1.7,
+       1.733333
+      ],
+      [
+       1.8,
+       2.0
+      ]
+     ],
+     "worst": {
+      "t": 0.6,
+      "type": "gap",
+      "joint": "elbow_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 15,
+      "largest_px": 2,
+      "frame": "idle__018__full"
+     },
+     "reference": "A08 (elbow far mid-angle regression)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_near",
+     "class": "V2",
+     "samples": 48,
+     "occurrences": 13,
+     "longest_duration_s": 0.2083,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.066667
+      ],
+      [
+       0.133333,
+       0.166667
+      ],
+      [
+       0.233333,
+       0.4
+      ],
+      [
+       0.466667,
+       0.533333
+      ],
+      [
+       0.6,
+       0.733333
+      ],
+      [
+       0.8,
+       0.833333
+      ],
+      [
+       0.9,
+       0.966667
+      ],
+      [
+       1.033333,
+       1.066667
+      ],
+      [
+       1.133333,
+       1.2
+      ],
+      [
+       1.333333,
+       1.333333
+      ],
+      [
+       1.4,
+       1.6
+      ],
+      [
+       1.666667,
+       1.866667
+      ]
+     ],
+     "worst": {
+      "t": 0.3,
+      "type": "gap",
+      "joint": "elbow_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 11,
+      "largest_px": 8,
+      "frame": "idle__009__full"
+     },
+     "reference": "A11 (creases / outline / stress) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "shoulder_far",
+     "class": "V2",
+     "samples": 22,
+     "occurrences": 12,
+     "longest_duration_s": 0.075,
+     "time_ranges_s": [
+      [
+       0.066667,
+       0.066667
+      ],
+      [
+       0.166667,
+       0.2
+      ],
+      [
+       0.333333,
+       0.333333
+      ],
+      [
+       0.633333,
+       0.666667
+      ],
+      [
+       0.733333,
+       0.733333
+      ],
+      [
+       0.9,
+       0.933333
+      ],
+      [
+       1.066667,
+       1.1
+      ],
+      [
+       1.233333,
+       1.266667
+      ],
+      [
+       1.333333,
+       1.4
+      ],
+      [
+       1.566667,
+       1.6
+      ],
+      [
+       1.666667,
+       1.7
+      ],
+      [
+       1.8,
+       1.833333
+      ]
+     ],
+     "worst": {
+      "t": 0.2,
+      "type": "gap",
+      "joint": "shoulder_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 8,
+      "largest_px": 3,
+      "frame": "idle__006__full"
+     },
+     "reference": "A11 (stress deformation) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "neck",
+     "class": "V2",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0083,
+     "time_ranges_s": [
+      [
+       0.966667,
+       0.966667
+      ]
+     ],
+     "worst": {
+      "t": 0.966667,
+      "type": "gap",
+      "joint": "neck",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 0,
+      "largest_px": 13,
+      "frame": "idle__029__full"
+     },
+     "reference": "A10 (neck coverage)",
+     "proposed_action": "keep (accepted rig limitation)"
+    }
+   ],
+   "new_defects_V1": [],
+   "accepted_limitations_V2": [
+    "gap:elbow_far (A08 (elbow far mid-angle regression))",
+    "gap:elbow_near (A11 (creases / outline / stress) - generic)",
+    "gap:shoulder_far (A11 (stress deformation) - generic)",
+    "gap:neck (A10 (neck coverage))"
+   ],
+   "measurement_artifacts_V3": [
+    "gap:wrist_far"
+   ],
+   "minor_issues_V4": [],
+   "worst_case_frames": [],
+   "recommended_status": "TECHNICALLY_VALIDATED / READY_FOR_VISUAL_ACCEPTANCE",
+   "approved": false
+  },
+  "walk": {
+   "technical_validation": "PASS",
+   "technical_class_a": [],
+   "visual_warning_samples": 239,
+   "warning_groups": 15,
+   "class_counts": {
+    "V1": 2,
+    "V2": 8,
+    "V3": 0,
+    "V4": 5
+   },
+   "groups": [
+    {
+     "type": "gap",
+     "joint": "knee_far",
+     "class": "V1",
+     "samples": 7,
+     "occurrences": 2,
+     "longest_duration_s": 0.0367,
+     "time_ranges_s": [
+      [
+       0.083333,
+       0.116667
+      ],
+      [
+       0.2,
+       0.233333
+      ]
+     ],
+     "worst": {
+      "t": 0.116667,
+      "type": "gap",
+      "joint": "knee_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 28,
+      "largest_px": 26,
+      "frame": "walk__006__full"
+     },
+     "reference": null,
+     "proposed_action": "fix (local animation correction) or owner decision",
+     "gameplay_key": "walk_knee_far_0",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_knee_far_0__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_knee_far_0__h96.png"
+      },
+      "128": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_knee_far_0__h128.png"
+      },
+      "192": {
+       "see_through_px": 2,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 2,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_knee_far_0__h192.png"
+      },
+      "256": {
+       "see_through_px": 4,
+       "largest_px": 4,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 4,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_knee_far_0__h256.png"
+      },
+      "1170": {
+       "see_through_px": 109,
+       "largest_px": 109,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 108,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_knee_far_0__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      128,
+      192,
+      256
+     ],
+     "visibility": "visible down to 128 px"
+    },
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V1",
+     "samples": 2,
+     "occurrences": 1,
+     "longest_duration_s": 0.02,
+     "time_ranges_s": [
+      [
+       0.833333,
+       0.85
+      ]
+     ],
+     "worst": {
+      "t": 0.833333,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 21,
+      "largest_px": 18,
+      "frame": "walk__044__full"
+     },
+     "reference": null,
+     "proposed_action": "fix (local animation correction) or owner decision",
+     "gameplay_key": "walk_ankle_far_1",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_1__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_1__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_1__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_1__h192.png"
+      },
+      "256": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_1__h256.png"
+      },
+      "1170": {
+       "see_through_px": 12,
+       "largest_px": 9,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": 10,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_1__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [],
+     "visibility": "visible at source scale only"
+    },
+    {
+     "type": "reconstruction_exposure",
+     "joint": "knee_near/neck ROI",
+     "class": "V4",
+     "samples": 24,
+     "occurrences": 7,
+     "longest_duration_s": 0.12,
+     "time_ranges_s": [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.15,
+       0.166667
+      ],
+      [
+       0.22,
+       0.22
+      ],
+      [
+       0.283333,
+       0.333333
+      ],
+      [
+       0.55,
+       0.566667
+      ],
+      [
+       0.6,
+       0.716667
+      ],
+      [
+       0.8,
+       0.9
+      ]
+     ],
+     "worst": {
+      "t": 0.65,
+      "type": "reconstruction_exposure",
+      "joint": "knee_near/neck ROI",
+      "status": "NEEDS_REVIEW",
+      "rec_unexpected_excess": 79,
+      "explained_by_rig": 20,
+      "frame": "walk__036__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V4",
+     "samples": 15,
+     "occurrences": 6,
+     "longest_duration_s": 0.07,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.05
+      ],
+      [
+       0.266667,
+       0.316667
+      ],
+      [
+       0.366667,
+       0.366667
+      ],
+      [
+       0.733333,
+       0.8
+      ],
+      [
+       0.866667,
+       0.9
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "worst": {
+      "t": 0.8,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 18,
+      "largest_px": 15,
+      "frame": "walk__043__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "walk_ankle_far_3",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_3__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_3__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_3__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_3__h192.png"
+      },
+      "256": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_3__h256.png"
+      },
+      "1170": {
+       "see_through_px": 9,
+       "largest_px": 8,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": 7,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_ankle_far_3__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [],
+     "visibility": "visible at source scale only"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_far",
+     "class": "V4",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0033,
+     "time_ranges_s": [
+      [
+       0.1,
+       0.1
+      ]
+     ],
+     "worst": {
+      "t": 0.1,
+      "type": "texture_tear",
+      "joint": "knee_far",
+      "status": "NEEDS_REVIEW",
+      "branch_excess": 13,
+      "static_envelope": 5.76,
+      "angle_deg": 68.79,
+      "frame": "walk__005__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_near",
+     "class": "V4",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0033,
+     "time_ranges_s": [
+      [
+       0.616667,
+       0.616667
+      ]
+     ],
+     "worst": {
+      "t": 0.616667,
+      "type": "texture_tear",
+      "joint": "knee_near",
+      "status": "NEEDS_REVIEW",
+      "branch_excess": 6,
+      "static_envelope": 3.12,
+      "angle_deg": 50.93,
+      "frame": "walk__034__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "gap",
+     "joint": "wrist_far",
+     "class": "V4",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0033,
+     "time_ranges_s": [
+      [
+       0.833333,
+       0.833333
+      ]
+     ],
+     "worst": {
+      "t": 0.833333,
+      "type": "gap",
+      "joint": "wrist_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 7,
+      "largest_px": 3,
+      "frame": "walk__044__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "walk_wrist_far_6",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_wrist_far_6__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_wrist_far_6__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_wrist_far_6__h128.png"
+      },
+      "192": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_wrist_far_6__h192.png"
+      },
+      "256": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_wrist_far_6__h256.png"
+      },
+      "1170": {
+       "see_through_px": 2,
+       "largest_px": 1,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/walk_wrist_far_6__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      192,
+      256
+     ],
+     "visibility": "visible down to 192 px"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_far",
+     "class": "V2",
+     "samples": 48,
+     "occurrences": 7,
+     "longest_duration_s": 0.3867,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.066667
+      ],
+      [
+       0.1,
+       0.15
+      ],
+      [
+       0.183333,
+       0.216667
+      ],
+      [
+       0.233333,
+       0.266667
+      ],
+      [
+       0.3,
+       0.683333
+      ],
+      [
+       0.716667,
+       0.9
+      ],
+      [
+       0.95,
+       1.0
+      ]
+     ],
+     "worst": {
+      "t": 0.5,
+      "type": "gap",
+      "joint": "elbow_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 13,
+      "largest_px": 2,
+      "frame": "walk__028__full"
+     },
+     "reference": "A08 (elbow far mid-angle regression)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_near",
+     "class": "V2",
+     "samples": 39,
+     "occurrences": 14,
+     "longest_duration_s": 0.1033,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.066667
+      ],
+      [
+       0.1,
+       0.116667
+      ],
+      [
+       0.15,
+       0.15
+      ],
+      [
+       0.183333,
+       0.266667
+      ],
+      [
+       0.3,
+       0.333333
+      ],
+      [
+       0.366667,
+       0.383333
+      ],
+      [
+       0.416667,
+       0.416667
+      ],
+      [
+       0.45,
+       0.466667
+      ],
+      [
+       0.533333,
+       0.6
+      ],
+      [
+       0.65,
+       0.65
+      ],
+      [
+       0.7,
+       0.7
+      ],
+      [
+       0.733333,
+       0.8
+      ]
+     ],
+     "worst": {
+      "t": 0.85,
+      "type": "gap",
+      "joint": "elbow_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 20,
+      "largest_px": 8,
+      "frame": "walk__045__full"
+     },
+     "reference": "A11 (creases / outline / stress) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "shoulder_far",
+     "class": "V2",
+     "samples": 38,
+     "occurrences": 11,
+     "longest_duration_s": 0.3367,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.033333
+      ],
+      [
+       0.083333,
+       0.1
+      ],
+      [
+       0.183333,
+       0.216667
+      ],
+      [
+       0.233333,
+       0.566667
+      ],
+      [
+       0.616667,
+       0.616667
+      ],
+      [
+       0.65,
+       0.666667
+      ],
+      [
+       0.7,
+       0.716667
+      ],
+      [
+       0.766667,
+       0.8
+      ],
+      [
+       0.866667,
+       0.9
+      ],
+      [
+       0.95,
+       0.966667
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "worst": {
+      "t": 0.1,
+      "type": "gap",
+      "joint": "shoulder_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 6,
+      "largest_px": 3,
+      "frame": "walk__005__full"
+     },
+     "reference": "A11 (stress deformation) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_far",
+     "class": "V2",
+     "samples": 21,
+     "occurrences": 5,
+     "longest_duration_s": 0.1033,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.066667
+      ],
+      [
+       0.133333,
+       0.183333
+      ],
+      [
+       0.266667,
+       0.283333
+      ],
+      [
+       0.766667,
+       0.866667
+      ],
+      [
+       0.9,
+       1.0
+      ]
+     ],
+     "worst": {
+      "t": 0.0,
+      "type": "gap",
+      "joint": "knee_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 14,
+      "largest_px": 9,
+      "frame": "walk__000__full"
+     },
+     "reference": "A09 (knee far +60)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "reconstruction_exposure",
+     "joint": "knee_near/neck ROI",
+     "class": "V2",
+     "samples": 15,
+     "occurrences": 9,
+     "longest_duration_s": 0.0367,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.116667,
+       0.133333
+      ],
+      [
+       0.183333,
+       0.216667
+      ],
+      [
+       0.233333,
+       0.266667
+      ],
+      [
+       0.35,
+       0.366667
+      ],
+      [
+       0.533333,
+       0.533333
+      ],
+      [
+       0.583333,
+       0.583333
+      ],
+      [
+       0.733333,
+       0.766667
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "worst": {
+      "t": 0.216667,
+      "type": "reconstruction_exposure",
+      "joint": "knee_near/neck ROI",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "rec_unexpected_excess": 39,
+      "explained_by_rig": 14,
+      "frame": "walk__012__full"
+     },
+     "reference": null,
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_near",
+     "class": "V2",
+     "samples": 15,
+     "occurrences": 13,
+     "longest_duration_s": 0.0533,
+     "time_ranges_s": [
+      [
+       0.116667,
+       0.116667
+      ],
+      [
+       0.183333,
+       0.183333
+      ],
+      [
+       0.22,
+       0.22
+      ],
+      [
+       0.3,
+       0.3
+      ],
+      [
+       0.333333,
+       0.333333
+      ],
+      [
+       0.366667,
+       0.366667
+      ],
+      [
+       0.4,
+       0.4
+      ],
+      [
+       0.433333,
+       0.433333
+      ],
+      [
+       0.6,
+       0.6
+      ],
+      [
+       0.633333,
+       0.633333
+      ],
+      [
+       0.666667,
+       0.666667
+      ],
+      [
+       0.716667,
+       0.766667
+      ]
+     ],
+     "worst": {
+      "t": 0.116667,
+      "type": "gap",
+      "joint": "knee_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 6,
+      "largest_px": 11,
+      "frame": "walk__006__full"
+     },
+     "reference": "A11 (creases) / TD-16 / TD-22 - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_far",
+     "class": "V2",
+     "samples": 9,
+     "occurrences": 4,
+     "longest_duration_s": 0.0867,
+     "time_ranges_s": [
+      [
+       0.083333,
+       0.083333
+      ],
+      [
+       0.116667,
+       0.116667
+      ],
+      [
+       0.183333,
+       0.266667
+      ],
+      [
+       0.95,
+       0.95
+      ]
+     ],
+     "worst": {
+      "t": 0.116667,
+      "type": "texture_tear",
+      "joint": "knee_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "branch_excess": 7,
+      "static_envelope": 5.13,
+      "angle_deg": 65.66,
+      "frame": "walk__006__full"
+     },
+     "reference": "A09 (knee far +60)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_near",
+     "class": "V2",
+     "samples": 3,
+     "occurrences": 1,
+     "longest_duration_s": 0.07,
+     "time_ranges_s": [
+      [
+       0.733333,
+       0.8
+      ]
+     ],
+     "worst": {
+      "t": 0.733333,
+      "type": "texture_tear",
+      "joint": "knee_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "branch_excess": 4,
+      "static_envelope": 2.31,
+      "angle_deg": 39.61,
+      "frame": "walk__041__full"
+     },
+     "reference": "A11 (creases) / TD-16 / TD-22 - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    }
+   ],
+   "new_defects_V1": [
+    "gap:knee_far",
+    "gap:ankle_far"
+   ],
+   "accepted_limitations_V2": [
+    "gap:elbow_far (A08 (elbow far mid-angle regression))",
+    "gap:elbow_near (A11 (creases / outline / stress) - generic)",
+    "gap:shoulder_far (A11 (stress deformation) - generic)",
+    "gap:knee_far (A09 (knee far +60))",
+    "reconstruction_exposure:knee_near/neck ROI (None)",
+    "gap:knee_near (A11 (creases) / TD-16 / TD-22 - generic)",
+    "texture_tear:knee_far (A09 (knee far +60))",
+    "texture_tear:knee_near (A11 (creases) / TD-16 / TD-22 - generic)"
+   ],
+   "measurement_artifacts_V3": [],
+   "minor_issues_V4": [
+    "reconstruction_exposure:knee_near/neck ROI",
+    "gap:ankle_far",
+    "texture_tear:knee_far",
+    "texture_tear:knee_near",
+    "gap:wrist_far"
+   ],
+   "worst_case_frames": [
+    "walk__006__full",
+    "walk__044__full",
+    "walk__036__full",
+    "walk__043__full",
+    "walk__005__full",
+    "walk__034__full"
+   ],
+   "recommended_status": "TECHNICALLY_VALIDATED / NEEDS_VISUAL_REFINEMENT",
+   "approved": false
+  },
+  "run": {
+   "technical_validation": "PASS",
+   "technical_class_a": [],
+   "visual_warning_samples": 309,
+   "warning_groups": 19,
+   "class_counts": {
+    "V1": 3,
+    "V2": 9,
+    "V3": 1,
+    "V4": 6
+   },
+   "groups": [
+    {
+     "type": "gap",
+     "joint": "knee_far",
+     "class": "V1",
+     "samples": 8,
+     "occurrences": 3,
+     "longest_duration_s": 0.0435,
+     "time_ranges_s": [
+      [
+       0.05,
+       0.05
+      ],
+      [
+       0.090667,
+       0.133333
+      ],
+      [
+       0.483333,
+       0.516667
+      ]
+     ],
+     "worst": {
+      "t": 0.116667,
+      "type": "gap",
+      "joint": "knee_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 31,
+      "largest_px": 27,
+      "frame": "run__007__full"
+     },
+     "reference": null,
+     "proposed_action": "fix (local animation correction) or owner decision",
+     "gameplay_key": "run_knee_far_0",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_0__h64.png"
+      },
+      "96": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_0__h96.png"
+      },
+      "128": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_0__h128.png"
+      },
+      "192": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_0__h192.png"
+      },
+      "256": {
+       "see_through_px": 3,
+       "largest_px": 2,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 3,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_0__h256.png"
+      },
+      "1170": {
+       "see_through_px": 16,
+       "largest_px": 13,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 15,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_0__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      96,
+      128,
+      192,
+      256
+     ],
+     "visibility": "visible down to 96 px"
+    },
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V1",
+     "samples": 3,
+     "occurrences": 3,
+     "longest_duration_s": 0.0008,
+     "time_ranges_s": [
+      [
+       0.116667,
+       0.116667
+      ],
+      [
+       0.166667,
+       0.166667
+      ],
+      [
+       0.233333,
+       0.233333
+      ]
+     ],
+     "worst": {
+      "t": 0.116667,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 22,
+      "largest_px": 22,
+      "frame": "run__007__full"
+     },
+     "reference": null,
+     "proposed_action": "fix (local animation correction) or owner decision",
+     "gameplay_key": "run_ankle_far_1",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_1__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_1__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_1__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_1__h192.png"
+      },
+      "256": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_1__h256.png"
+      },
+      "1170": {
+       "see_through_px": 8,
+       "largest_px": 6,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": 6,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_1__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [],
+     "visibility": "visible at source scale only"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_near",
+     "class": "V1",
+     "samples": 3,
+     "occurrences": 2,
+     "longest_duration_s": 0.0175,
+     "time_ranges_s": [
+      [
+       0.166667,
+       0.166667
+      ],
+      [
+       0.4,
+       0.416667
+      ]
+     ],
+     "worst": {
+      "t": 0.416667,
+      "type": "gap",
+      "joint": "knee_near",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 50,
+      "largest_px": 57,
+      "frame": "run__025__full"
+     },
+     "reference": null,
+     "proposed_action": "fix (local animation correction) or owner decision",
+     "gameplay_key": "run_knee_near_2",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_near_2__h64.png"
+      },
+      "96": {
+       "see_through_px": 2,
+       "largest_px": 2,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 2,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_near_2__h96.png"
+      },
+      "128": {
+       "see_through_px": 2,
+       "largest_px": 2,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 2,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_near_2__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_near_2__h192.png"
+      },
+      "256": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_near_2__h256.png"
+      },
+      "1170": {
+       "see_through_px": 17,
+       "largest_px": 9,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 16,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_near_2__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      64,
+      96,
+      128,
+      256
+     ],
+     "visibility": "visible down to 64 px"
+    },
+    {
+     "type": "reconstruction_exposure",
+     "joint": "knee_near/neck ROI",
+     "class": "V4",
+     "samples": 37,
+     "occurrences": 3,
+     "longest_duration_s": 0.3101,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.033333
+      ],
+      [
+       0.090667,
+       0.4
+      ],
+      [
+       0.516667,
+       0.7
+      ]
+     ],
+     "worst": {
+      "t": 0.233333,
+      "type": "reconstruction_exposure",
+      "joint": "knee_near/neck ROI",
+      "status": "NEEDS_REVIEW",
+      "rec_unexpected_excess": 99,
+      "explained_by_rig": 33,
+      "frame": "run__014__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "gap",
+     "joint": "shoulder_far",
+     "class": "V4",
+     "samples": 26,
+     "occurrences": 9,
+     "longest_duration_s": 0.1341,
+     "time_ranges_s": [
+      [
+       0.016667,
+       0.016667
+      ],
+      [
+       0.05,
+       0.1
+      ],
+      [
+       0.133333,
+       0.133333
+      ],
+      [
+       0.166667,
+       0.183333
+      ],
+      [
+       0.216667,
+       0.216667
+      ],
+      [
+       0.266667,
+       0.333333
+      ],
+      [
+       0.4,
+       0.416667
+      ],
+      [
+       0.483333,
+       0.616667
+      ],
+      [
+       0.65,
+       0.65
+      ]
+     ],
+     "worst": {
+      "t": 0.6,
+      "type": "gap",
+      "joint": "shoulder_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 17,
+      "largest_px": 9,
+      "frame": "run__037__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "run_shoulder_far_4",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_shoulder_far_4__h64.png"
+      },
+      "96": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_shoulder_far_4__h96.png"
+      },
+      "128": {
+       "see_through_px": 2,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 2,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_shoulder_far_4__h128.png"
+      },
+      "192": {
+       "see_through_px": 4,
+       "largest_px": 4,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 4,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_shoulder_far_4__h192.png"
+      },
+      "256": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_shoulder_far_4__h256.png"
+      },
+      "1170": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": -1,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_shoulder_far_4__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      64,
+      96,
+      128,
+      192,
+      256
+     ],
+     "visibility": "visible down to 64 px"
+    },
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V4",
+     "samples": 21,
+     "occurrences": 4,
+     "longest_duration_s": 0.2175,
+     "time_ranges_s": [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.133333,
+       0.15
+      ],
+      [
+       0.183333,
+       0.216667
+      ],
+      [
+       0.25,
+       0.466667
+      ]
+     ],
+     "worst": {
+      "t": 0.133333,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 20,
+      "largest_px": 14,
+      "frame": "run__008__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "run_ankle_far_5",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_5__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_5__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_5__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_5__h192.png"
+      },
+      "256": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_5__h256.png"
+      },
+      "1170": {
+       "see_through_px": 9,
+       "largest_px": 7,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": 7,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_ankle_far_5__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [],
+     "visibility": "visible at source scale only"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_near",
+     "class": "V4",
+     "samples": 6,
+     "occurrences": 4,
+     "longest_duration_s": 0.0341,
+     "time_ranges_s": [
+      [
+       0.183333,
+       0.183333
+      ],
+      [
+       0.216667,
+       0.216667
+      ],
+      [
+       0.25,
+       0.283333
+      ],
+      [
+       0.416667,
+       0.416667
+      ]
+     ],
+     "worst": {
+      "t": 0.216667,
+      "type": "texture_tear",
+      "joint": "knee_near",
+      "status": "NEEDS_REVIEW",
+      "branch_excess": 21,
+      "static_envelope": 10.06,
+      "angle_deg": 90.21,
+      "frame": "run__013__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_far",
+     "class": "V4",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0008,
+     "time_ranges_s": [
+      [
+       0.016667,
+       0.016667
+      ]
+     ],
+     "worst": {
+      "t": 0.016667,
+      "type": "texture_tear",
+      "joint": "knee_far",
+      "status": "NEEDS_REVIEW",
+      "branch_excess": 13,
+      "static_envelope": 8.0,
+      "angle_deg": 79.98,
+      "frame": "run__001__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_far",
+     "class": "V4",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0008,
+     "time_ranges_s": [
+      [
+       0.066667,
+       0.066667
+      ]
+     ],
+     "worst": {
+      "t": 0.066667,
+      "type": "gap",
+      "joint": "knee_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 18,
+      "largest_px": 13,
+      "frame": "run__004__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "run_knee_far_8",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_8__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_8__h96.png"
+      },
+      "128": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_8__h128.png"
+      },
+      "192": {
+       "see_through_px": 4,
+       "largest_px": 4,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 4,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_8__h192.png"
+      },
+      "256": {
+       "see_through_px": 5,
+       "largest_px": 4,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 5,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_8__h256.png"
+      },
+      "1170": {
+       "see_through_px": 23,
+       "largest_px": 11,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 22,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_knee_far_8__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      128,
+      192,
+      256
+     ],
+     "visibility": "visible down to 128 px"
+    },
+    {
+     "type": "gap",
+     "joint": "wrist_far",
+     "class": "V3",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0008,
+     "time_ranges_s": [
+      [
+       0.216667,
+       0.216667
+      ]
+     ],
+     "worst": {
+      "t": 0.216667,
+      "type": "gap",
+      "joint": "wrist_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 6,
+      "largest_px": 2,
+      "frame": "run__013__full"
+     },
+     "reference": null,
+     "proposed_action": "none (measurement artifact) - owner confirms on the zoom",
+     "gameplay_key": "run_wrist_far_9",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_wrist_far_9__h64.png"
+      },
+      "96": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_wrist_far_9__h96.png"
+      },
+      "128": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_wrist_far_9__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_wrist_far_9__h192.png"
+      },
+      "256": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_wrist_far_9__h256.png"
+      },
+      "1170": {
+       "see_through_px": 3,
+       "largest_px": 2,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 2,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/run_wrist_far_9__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      96,
+      128
+     ],
+     "visibility": "visible down to 96 px"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_near",
+     "class": "V2",
+     "samples": 46,
+     "occurrences": 1,
+     "longest_duration_s": 0.7008,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.7
+      ]
+     ],
+     "worst": {
+      "t": 0.033333,
+      "type": "gap",
+      "joint": "elbow_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 27,
+      "largest_px": 12,
+      "frame": "run__002__full"
+     },
+     "reference": "A11 (creases / outline / stress) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_far",
+     "class": "V2",
+     "samples": 46,
+     "occurrences": 1,
+     "longest_duration_s": 0.7008,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.7
+      ]
+     ],
+     "worst": {
+      "t": 0.266667,
+      "type": "gap",
+      "joint": "elbow_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 32,
+      "largest_px": 24,
+      "frame": "run__016__full"
+     },
+     "reference": "A08 (elbow far mid-angle regression)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_far",
+     "class": "V2",
+     "samples": 27,
+     "occurrences": 6,
+     "longest_duration_s": 0.1175,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.033333,
+       0.133333
+      ],
+      [
+       0.35,
+       0.35
+      ],
+      [
+       0.383333,
+       0.4
+      ],
+      [
+       0.466667,
+       0.55
+      ],
+      [
+       0.583333,
+       0.7
+      ]
+     ],
+     "worst": {
+      "t": 0.633333,
+      "type": "texture_tear",
+      "joint": "knee_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "branch_excess": 12,
+      "static_envelope": 10.98,
+      "angle_deg": 89.94,
+      "frame": "run__039__full"
+     },
+     "reference": "A09 (knee far +60)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_far",
+     "class": "V2",
+     "samples": 24,
+     "occurrences": 6,
+     "longest_duration_s": 0.1349,
+     "time_ranges_s": [
+      [
+       0.016667,
+       0.033333
+      ],
+      [
+       0.15,
+       0.166667
+      ],
+      [
+       0.3,
+       0.366667
+      ],
+      [
+       0.433333,
+       0.466667
+      ],
+      [
+       0.533333,
+       0.667467
+      ],
+      [
+       0.691667,
+       0.691667
+      ]
+     ],
+     "worst": {
+      "t": 0.033333,
+      "type": "gap",
+      "joint": "knee_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 11,
+      "largest_px": 9,
+      "frame": "run__002__full"
+     },
+     "reference": "A09 (knee far +60)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "shoulder_far",
+     "class": "V2",
+     "samples": 20,
+     "occurrences": 10,
+     "longest_duration_s": 0.0341,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.033333,
+       0.033333
+      ],
+      [
+       0.116667,
+       0.116667
+      ],
+      [
+       0.15,
+       0.15
+      ],
+      [
+       0.2,
+       0.2
+      ],
+      [
+       0.233333,
+       0.25
+      ],
+      [
+       0.35,
+       0.383333
+      ],
+      [
+       0.433333,
+       0.466667
+      ],
+      [
+       0.633333,
+       0.633333
+      ],
+      [
+       0.666667,
+       0.7
+      ]
+     ],
+     "worst": {
+      "t": 0.033333,
+      "type": "gap",
+      "joint": "shoulder_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 10,
+      "largest_px": 4,
+      "frame": "run__002__full"
+     },
+     "reference": "A11 (stress deformation) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_near",
+     "class": "V2",
+     "samples": 16,
+     "occurrences": 9,
+     "longest_duration_s": 0.0341,
+     "time_ranges_s": [
+      [
+       0.016667,
+       0.016667
+      ],
+      [
+       0.05,
+       0.05
+      ],
+      [
+       0.15,
+       0.15
+      ],
+      [
+       0.183333,
+       0.183333
+      ],
+      [
+       0.366667,
+       0.383333
+      ],
+      [
+       0.433333,
+       0.45
+      ],
+      [
+       0.483333,
+       0.516667
+      ],
+      [
+       0.583333,
+       0.583333
+      ],
+      [
+       0.616667,
+       0.65
+      ]
+     ],
+     "worst": {
+      "t": 0.183333,
+      "type": "gap",
+      "joint": "knee_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 29,
+      "largest_px": 27,
+      "frame": "run__011__full"
+     },
+     "reference": "A11 (creases) / TD-16 / TD-22 - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_near",
+     "class": "V2",
+     "samples": 15,
+     "occurrences": 6,
+     "longest_duration_s": 0.1008,
+     "time_ranges_s": [
+      [
+       0.133333,
+       0.166667
+      ],
+      [
+       0.2,
+       0.2
+      ],
+      [
+       0.233333,
+       0.233333
+      ],
+      [
+       0.3,
+       0.4
+      ],
+      [
+       0.433333,
+       0.440667
+      ],
+      [
+       0.616667,
+       0.616667
+      ]
+     ],
+     "worst": {
+      "t": 0.2,
+      "type": "texture_tear",
+      "joint": "knee_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "branch_excess": 13,
+      "static_envelope": 10.6,
+      "angle_deg": 84.02,
+      "frame": "run__012__full"
+     },
+     "reference": "A11 (creases) / TD-16 / TD-22 - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "reconstruction_exposure",
+     "joint": "knee_near/neck ROI",
+     "class": "V2",
+     "samples": 7,
+     "occurrences": 3,
+     "longest_duration_s": 0.0341,
+     "time_ranges_s": [
+      [
+       0.066667,
+       0.066667
+      ],
+      [
+       0.416667,
+       0.440667
+      ],
+      [
+       0.466667,
+       0.5
+      ]
+     ],
+     "worst": {
+      "t": 0.416667,
+      "type": "reconstruction_exposure",
+      "joint": "knee_near/neck ROI",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "rec_unexpected_excess": 46,
+      "explained_by_rig": 24,
+      "frame": "run__025__full"
+     },
+     "reference": null,
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "wrist_far",
+     "class": "V2",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0008,
+     "time_ranges_s": [
+      [
+       0.183333,
+       0.183333
+      ]
+     ],
+     "worst": {
+      "t": 0.183333,
+      "type": "gap",
+      "joint": "wrist_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 3,
+      "largest_px": 5,
+      "frame": "run__011__full"
+     },
+     "reference": "A15 (idle / pass gap metric) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    }
+   ],
+   "new_defects_V1": [
+    "gap:knee_far",
+    "gap:ankle_far",
+    "gap:knee_near"
+   ],
+   "accepted_limitations_V2": [
+    "gap:elbow_near (A11 (creases / outline / stress) - generic)",
+    "gap:elbow_far (A08 (elbow far mid-angle regression))",
+    "texture_tear:knee_far (A09 (knee far +60))",
+    "gap:knee_far (A09 (knee far +60))",
+    "gap:shoulder_far (A11 (stress deformation) - generic)",
+    "gap:knee_near (A11 (creases) / TD-16 / TD-22 - generic)",
+    "texture_tear:knee_near (A11 (creases) / TD-16 / TD-22 - generic)",
+    "reconstruction_exposure:knee_near/neck ROI (None)",
+    "gap:wrist_far (A15 (idle / pass gap metric) - generic)"
+   ],
+   "measurement_artifacts_V3": [
+    "gap:wrist_far"
+   ],
+   "minor_issues_V4": [
+    "reconstruction_exposure:knee_near/neck ROI",
+    "gap:shoulder_far",
+    "gap:ankle_far",
+    "texture_tear:knee_near",
+    "texture_tear:knee_far",
+    "gap:knee_far"
+   ],
+   "worst_case_frames": [
+    "run__007__full",
+    "run__007__full",
+    "run__025__full",
+    "run__014__full",
+    "run__037__full",
+    "run__008__full"
+   ],
+   "recommended_status": "TECHNICALLY_VALIDATED / NEEDS_VISUAL_REFINEMENT",
+   "approved": false
+  },
+  "sprint": {
+   "technical_validation": "PASS",
+   "technical_class_a": [],
+   "visual_warning_samples": 254,
+   "warning_groups": 19,
+   "class_counts": {
+    "V1": 3,
+    "V2": 8,
+    "V3": 1,
+    "V4": 7
+   },
+   "groups": [
+    {
+     "type": "gap",
+     "joint": "knee_far",
+     "class": "V1",
+     "samples": 2,
+     "occurrences": 1,
+     "longest_duration_s": 0.0181,
+     "time_ranges_s": [
+      [
+       0.116667,
+       0.133333
+      ]
+     ],
+     "worst": {
+      "t": 0.133333,
+      "type": "gap",
+      "joint": "knee_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 28,
+      "largest_px": 22,
+      "frame": "sprint__010__full"
+     },
+     "reference": null,
+     "proposed_action": "fix (local animation correction) or owner decision",
+     "gameplay_key": "sprint_knee_far_0",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_0__h64.png"
+      },
+      "96": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_0__h96.png"
+      },
+      "128": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_0__h128.png"
+      },
+      "192": {
+       "see_through_px": 2,
+       "largest_px": 2,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 2,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_0__h192.png"
+      },
+      "256": {
+       "see_through_px": 3,
+       "largest_px": 2,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 3,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_0__h256.png"
+      },
+      "1170": {
+       "see_through_px": 13,
+       "largest_px": 11,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 12,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_0__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      96,
+      128,
+      192,
+      256
+     ],
+     "visibility": "visible down to 96 px"
+    },
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V1",
+     "samples": 2,
+     "occurrences": 1,
+     "longest_duration_s": 0.0181,
+     "time_ranges_s": [
+      [
+       0.15,
+       0.166667
+      ]
+     ],
+     "worst": {
+      "t": 0.15,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 24,
+      "largest_px": 21,
+      "frame": "sprint__011__full"
+     },
+     "reference": null,
+     "proposed_action": "fix (local animation correction) or owner decision",
+     "gameplay_key": "sprint_ankle_far_1",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_1__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_1__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_1__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_1__h192.png"
+      },
+      "256": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_1__h256.png"
+      },
+      "1170": {
+       "see_through_px": 9,
+       "largest_px": 9,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": 7,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_1__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [],
+     "visibility": "visible at source scale only"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_far",
+     "class": "V1",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0015,
+     "time_ranges_s": [
+      [
+       0.016667,
+       0.016667
+      ]
+     ],
+     "worst": {
+      "t": 0.016667,
+      "type": "texture_tear",
+      "joint": "knee_far",
+      "status": "NEEDS_REVIEW",
+      "branch_excess": 22,
+      "static_envelope": 9.71,
+      "angle_deg": 96.47,
+      "frame": "sprint__002__full"
+     },
+     "reference": null,
+     "proposed_action": "fix (local animation correction) or owner decision"
+    },
+    {
+     "type": "reconstruction_exposure",
+     "joint": "knee_near/neck ROI",
+     "class": "V4",
+     "samples": 36,
+     "occurrences": 3,
+     "longest_duration_s": 0.3015,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.033333
+      ],
+      [
+       0.066667,
+       0.366667
+      ],
+      [
+       0.416667,
+       0.52
+      ]
+     ],
+     "worst": {
+      "t": 0.183333,
+      "type": "reconstruction_exposure",
+      "joint": "knee_near/neck ROI",
+      "status": "NEEDS_REVIEW",
+      "rec_unexpected_excess": 96,
+      "explained_by_rig": 10.0,
+      "frame": "sprint__013__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "gap",
+     "joint": "shoulder_far",
+     "class": "V4",
+     "samples": 24,
+     "occurrences": 7,
+     "longest_duration_s": 0.1015,
+     "time_ranges_s": [
+      [
+       0.007507,
+       0.081867
+      ],
+      [
+       0.1,
+       0.15
+      ],
+      [
+       0.183333,
+       0.283333
+      ],
+      [
+       0.316667,
+       0.316667
+      ],
+      [
+       0.341867,
+       0.35
+      ],
+      [
+       0.4,
+       0.4
+      ],
+      [
+       0.45,
+       0.45
+      ]
+     ],
+     "worst": {
+      "t": 0.25,
+      "type": "gap",
+      "joint": "shoulder_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 21,
+      "largest_px": 10,
+      "frame": "sprint__018__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "sprint_shoulder_far_4",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_shoulder_far_4__h64.png"
+      },
+      "96": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_shoulder_far_4__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_shoulder_far_4__h128.png"
+      },
+      "192": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_shoulder_far_4__h192.png"
+      },
+      "256": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_shoulder_far_4__h256.png"
+      },
+      "1170": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_shoulder_far_4__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      96,
+      192,
+      256
+     ],
+     "visibility": "visible down to 96 px"
+    },
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V4",
+     "samples": 15,
+     "occurrences": 1,
+     "longest_duration_s": 0.1848,
+     "time_ranges_s": [
+      [
+       0.183333,
+       0.366667
+      ]
+     ],
+     "worst": {
+      "t": 0.206667,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 16,
+      "largest_px": 15,
+      "frame": "sprint__015__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "sprint_ankle_far_5",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_5__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_5__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_5__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_5__h192.png"
+      },
+      "256": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_5__h256.png"
+      },
+      "1170": {
+       "see_through_px": 5,
+       "largest_px": 5,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": 3,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_5__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      256
+     ],
+     "visibility": "visible down to 256 px"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_near",
+     "class": "V4",
+     "samples": 6,
+     "occurrences": 5,
+     "longest_duration_s": 0.0081,
+     "time_ranges_s": [
+      [
+       0.2,
+       0.2
+      ],
+      [
+       0.233333,
+       0.233333
+      ],
+      [
+       0.26,
+       0.266667
+      ],
+      [
+       0.316667,
+       0.316667
+      ],
+      [
+       0.341867,
+       0.341867
+      ]
+     ],
+     "worst": {
+      "t": 0.266667,
+      "type": "texture_tear",
+      "joint": "knee_near",
+      "status": "NEEDS_REVIEW",
+      "branch_excess": 24,
+      "static_envelope": 12.33,
+      "angle_deg": 97.77,
+      "frame": "sprint__020__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_far",
+     "class": "V4",
+     "samples": 5,
+     "occurrences": 4,
+     "longest_duration_s": 0.0031,
+     "time_ranges_s": [
+      [
+       0.007507,
+       0.007507
+      ],
+      [
+       0.033333,
+       0.033333
+      ],
+      [
+       0.466667,
+       0.466667
+      ],
+      [
+       0.51,
+       0.511667
+      ]
+     ],
+     "worst": {
+      "t": 0.007507,
+      "type": "texture_tear",
+      "joint": "knee_far",
+      "status": "NEEDS_REVIEW",
+      "branch_excess": 20,
+      "static_envelope": 9.64,
+      "angle_deg": 96.79,
+      "frame": "sprint__001__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_far",
+     "class": "V4",
+     "samples": 3,
+     "occurrences": 3,
+     "longest_duration_s": 0.0015,
+     "time_ranges_s": [
+      [
+       0.15,
+       0.15
+      ],
+      [
+       0.416667,
+       0.416667
+      ],
+      [
+       0.45,
+       0.45
+      ]
+     ],
+     "worst": {
+      "t": 0.416667,
+      "type": "gap",
+      "joint": "knee_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 22,
+      "largest_px": 15,
+      "frame": "sprint__030__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "sprint_knee_far_8",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_8__h64.png"
+      },
+      "96": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_8__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_8__h128.png"
+      },
+      "192": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_8__h192.png"
+      },
+      "256": {
+       "see_through_px": 3,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 3,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_8__h256.png"
+      },
+      "1170": {
+       "see_through_px": 100,
+       "largest_px": 100,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 99,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_knee_far_8__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      96,
+      192,
+      256
+     ],
+     "visibility": "visible down to 96 px"
+    },
+    {
+     "type": "gap",
+     "joint": "wrist_far",
+     "class": "V4",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0015,
+     "time_ranges_s": [
+      [
+       0.51,
+       0.51
+      ]
+     ],
+     "worst": {
+      "t": 0.51,
+      "type": "gap",
+      "joint": "wrist_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 6,
+      "largest_px": 3,
+      "frame": "sprint__036__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "sprint_wrist_far_9",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_wrist_far_9__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_wrist_far_9__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_wrist_far_9__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_wrist_far_9__h192.png"
+      },
+      "256": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_wrist_far_9__h256.png"
+      },
+      "1170": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": -1,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_wrist_far_9__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [],
+     "visibility": "visible at source scale only"
+    },
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V3",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0015,
+     "time_ranges_s": [
+      [
+       0.45,
+       0.45
+      ]
+     ],
+     "worst": {
+      "t": 0.45,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 6,
+      "largest_px": 1,
+      "frame": "sprint__032__full"
+     },
+     "reference": null,
+     "proposed_action": "none (measurement artifact) - owner confirms on the zoom",
+     "gameplay_key": "sprint_ankle_far_10",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_10__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_10__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_10__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_10__h192.png"
+      },
+      "256": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_10__h256.png"
+      },
+      "1170": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": -2,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/sprint_ankle_far_10__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [],
+     "visibility": "visible at source scale only"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_far",
+     "class": "V2",
+     "samples": 39,
+     "occurrences": 1,
+     "longest_duration_s": 0.5215,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.52
+      ]
+     ],
+     "worst": {
+      "t": 0.233333,
+      "type": "gap",
+      "joint": "elbow_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 34,
+      "largest_px": 25,
+      "frame": "sprint__017__full"
+     },
+     "reference": "A08 (elbow far mid-angle regression)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_near",
+     "class": "V2",
+     "samples": 38,
+     "occurrences": 2,
+     "longest_duration_s": 0.3433,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.341867
+      ],
+      [
+       0.366667,
+       0.52
+      ]
+     ],
+     "worst": {
+      "t": 0.3,
+      "type": "gap",
+      "joint": "elbow_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 23,
+      "largest_px": 13,
+      "frame": "sprint__022__full"
+     },
+     "reference": "A11 (creases / outline / stress) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_far",
+     "class": "V2",
+     "samples": 23,
+     "occurrences": 6,
+     "longest_duration_s": 0.0848,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.083333
+      ],
+      [
+       0.166667,
+       0.166667
+      ],
+      [
+       0.26,
+       0.316667
+      ],
+      [
+       0.383333,
+       0.4
+      ],
+      [
+       0.433333,
+       0.433333
+      ],
+      [
+       0.466667,
+       0.52
+      ]
+     ],
+     "worst": {
+      "t": 0.283333,
+      "type": "gap",
+      "joint": "knee_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 15,
+      "largest_px": 8,
+      "frame": "sprint__021__full"
+     },
+     "reference": "A09 (knee far +60)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_far",
+     "class": "V2",
+     "samples": 19,
+     "occurrences": 7,
+     "longest_duration_s": 0.0848,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.05,
+       0.133333
+      ],
+      [
+       0.26,
+       0.266667
+      ],
+      [
+       0.3,
+       0.3
+      ],
+      [
+       0.383333,
+       0.45
+      ],
+      [
+       0.483333,
+       0.5
+      ],
+      [
+       0.52,
+       0.52
+      ]
+     ],
+     "worst": {
+      "t": 0.05,
+      "type": "texture_tear",
+      "joint": "knee_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "branch_excess": 14,
+      "static_envelope": 10.24,
+      "angle_deg": 93.78,
+      "frame": "sprint__004__full"
+     },
+     "reference": "A09 (knee far +60)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "shoulder_far",
+     "class": "V2",
+     "samples": 15,
+     "occurrences": 8,
+     "longest_duration_s": 0.0548,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.083333,
+       0.083333
+      ],
+      [
+       0.166667,
+       0.166667
+      ],
+      [
+       0.3,
+       0.3
+      ],
+      [
+       0.333333,
+       0.333333
+      ],
+      [
+       0.366667,
+       0.383333
+      ],
+      [
+       0.416667,
+       0.433333
+      ],
+      [
+       0.466667,
+       0.52
+      ]
+     ],
+     "worst": {
+      "t": 0.0,
+      "type": "gap",
+      "joint": "shoulder_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 9,
+      "largest_px": 4,
+      "frame": "sprint__000__full"
+     },
+     "reference": "A11 (stress deformation) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_near",
+     "class": "V2",
+     "samples": 14,
+     "occurrences": 7,
+     "longest_duration_s": 0.0515,
+     "time_ranges_s": [
+      [
+       0.133333,
+       0.183333
+      ],
+      [
+       0.206667,
+       0.216667
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.283333,
+       0.3
+      ],
+      [
+       0.333333,
+       0.333333
+      ],
+      [
+       0.35,
+       0.383333
+      ],
+      [
+       0.45,
+       0.45
+      ]
+     ],
+     "worst": {
+      "t": 0.183333,
+      "type": "texture_tear",
+      "joint": "knee_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "branch_excess": 16,
+      "static_envelope": 11.37,
+      "angle_deg": 94.58,
+      "frame": "sprint__013__full"
+     },
+     "reference": "A11 (creases) / TD-16 / TD-22 - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_near",
+     "class": "V2",
+     "samples": 9,
+     "occurrences": 9,
+     "longest_duration_s": 0.0015,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.016667,
+       0.016667
+      ],
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.15,
+       0.15
+      ],
+      [
+       0.383333,
+       0.383333
+      ],
+      [
+       0.433333,
+       0.433333
+      ],
+      [
+       0.483333,
+       0.483333
+      ],
+      [
+       0.51,
+       0.51
+      ],
+      [
+       0.52,
+       0.52
+      ]
+     ],
+     "worst": {
+      "t": 0.15,
+      "type": "gap",
+      "joint": "knee_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 20,
+      "largest_px": 19,
+      "frame": "sprint__011__full"
+     },
+     "reference": "A11 (creases) / TD-16 / TD-22 - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "reconstruction_exposure",
+     "joint": "knee_near/neck ROI",
+     "class": "V2",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0015,
+     "time_ranges_s": [
+      [
+       0.4,
+       0.4
+      ]
+     ],
+     "worst": {
+      "t": 0.4,
+      "type": "reconstruction_exposure",
+      "joint": "knee_near/neck ROI",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "rec_unexpected_excess": 35,
+      "explained_by_rig": 10.0,
+      "frame": "sprint__029__full"
+     },
+     "reference": null,
+     "proposed_action": "keep (accepted rig limitation)"
+    }
+   ],
+   "new_defects_V1": [
+    "gap:knee_far",
+    "gap:ankle_far",
+    "texture_tear:knee_far"
+   ],
+   "accepted_limitations_V2": [
+    "gap:elbow_far (A08 (elbow far mid-angle regression))",
+    "gap:elbow_near (A11 (creases / outline / stress) - generic)",
+    "gap:knee_far (A09 (knee far +60))",
+    "texture_tear:knee_far (A09 (knee far +60))",
+    "gap:shoulder_far (A11 (stress deformation) - generic)",
+    "texture_tear:knee_near (A11 (creases) / TD-16 / TD-22 - generic)",
+    "gap:knee_near (A11 (creases) / TD-16 / TD-22 - generic)",
+    "reconstruction_exposure:knee_near/neck ROI (None)"
+   ],
+   "measurement_artifacts_V3": [
+    "gap:ankle_far"
+   ],
+   "minor_issues_V4": [
+    "reconstruction_exposure:knee_near/neck ROI",
+    "gap:shoulder_far",
+    "gap:ankle_far",
+    "texture_tear:knee_near",
+    "texture_tear:knee_far",
+    "gap:knee_far",
+    "gap:wrist_far"
+   ],
+   "worst_case_frames": [
+    "sprint__010__full",
+    "sprint__011__full",
+    "sprint__002__full",
+    "sprint__013__full",
+    "sprint__018__full",
+    "sprint__015__full"
+   ],
+   "recommended_status": "TECHNICALLY_VALIDATED / NEEDS_VISUAL_REFINEMENT",
+   "approved": false
+  },
+  "short_pass": {
+   "technical_validation": "PASS",
+   "technical_class_a": [],
+   "visual_warning_samples": 144,
+   "warning_groups": 10,
+   "class_counts": {
+    "V1": 0,
+    "V2": 7,
+    "V3": 1,
+    "V4": 2
+   },
+   "groups": [
+    {
+     "type": "reconstruction_exposure",
+     "joint": "knee_near/neck ROI",
+     "class": "V4",
+     "samples": 29,
+     "occurrences": 3,
+     "longest_duration_s": 0.2367,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.233333
+      ],
+      [
+       0.283333,
+       0.366667
+      ],
+      [
+       0.483333,
+       0.652
+      ]
+     ],
+     "worst": {
+      "t": 0.3,
+      "type": "reconstruction_exposure",
+      "joint": "knee_near/neck ROI",
+      "status": "NEEDS_REVIEW",
+      "rec_unexpected_excess": 59,
+      "explained_by_rig": 18,
+      "frame": "short_pass__016__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V4",
+     "samples": 2,
+     "occurrences": 2,
+     "longest_duration_s": 0.0033,
+     "time_ranges_s": [
+      [
+       0.066667,
+       0.066667
+      ],
+      [
+       0.566667,
+       0.566667
+      ]
+     ],
+     "worst": {
+      "t": 0.066667,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 5,
+      "largest_px": 5,
+      "frame": "short_pass__003__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "short_pass_ankle_far_1",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_1__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_1__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_1__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_1__h192.png"
+      },
+      "256": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_1__h256.png"
+      },
+      "1170": {
+       "see_through_px": 11,
+       "largest_px": 11,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": 9,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_1__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [],
+     "visibility": "visible at source scale only"
+    },
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V3",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0033,
+     "time_ranges_s": [
+      [
+       0.5,
+       0.5
+      ]
+     ],
+     "worst": {
+      "t": 0.5,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 6,
+      "largest_px": 2,
+      "frame": "short_pass__030__full"
+     },
+     "reference": null,
+     "proposed_action": "none (measurement artifact) - owner confirms on the zoom",
+     "gameplay_key": "short_pass_ankle_far_2",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_2__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_2__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_2__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_2__h192.png"
+      },
+      "256": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_2__h256.png"
+      },
+      "1170": {
+       "see_through_px": 6,
+       "largest_px": 6,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": 4,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/short_pass_ankle_far_2__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      256
+     ],
+     "visibility": "visible down to 256 px"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_far",
+     "class": "V2",
+     "samples": 35,
+     "occurrences": 4,
+     "longest_duration_s": 0.4845,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.05216,
+       0.533333
+      ],
+      [
+       0.566667,
+       0.6
+      ],
+      [
+       0.652,
+       0.652
+      ]
+     ],
+     "worst": {
+      "t": 0.316667,
+      "type": "gap",
+      "joint": "elbow_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 35,
+      "largest_px": 33,
+      "frame": "short_pass__017__full"
+     },
+     "reference": "A08 (elbow far mid-angle regression)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_near",
+     "class": "V2",
+     "samples": 33,
+     "occurrences": 6,
+     "longest_duration_s": 0.1479,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.033333
+      ],
+      [
+       0.066667,
+       0.1
+      ],
+      [
+       0.133333,
+       0.25
+      ],
+      [
+       0.283333,
+       0.35
+      ],
+      [
+       0.377,
+       0.5216
+      ],
+      [
+       0.542,
+       0.652
+      ]
+     ],
+     "worst": {
+      "t": 0.383333,
+      "type": "gap",
+      "joint": "elbow_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 25,
+      "largest_px": 10,
+      "frame": "short_pass__023__full"
+     },
+     "reference": "A11 (creases / outline / stress) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "shoulder_far",
+     "class": "V2",
+     "samples": 16,
+     "occurrences": 7,
+     "longest_duration_s": 0.0533,
+     "time_ranges_s": [
+      [
+       0.133333,
+       0.133333
+      ],
+      [
+       0.17,
+       0.216667
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.283333,
+       0.333333
+      ],
+      [
+       0.388,
+       0.416667
+      ],
+      [
+       0.5216,
+       0.533333
+      ],
+      [
+       0.566667,
+       0.566667
+      ]
+     ],
+     "worst": {
+      "t": 0.333333,
+      "type": "gap",
+      "joint": "shoulder_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 12,
+      "largest_px": 3,
+      "frame": "short_pass__018__full"
+     },
+     "reference": "A11 (stress deformation) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_near",
+     "class": "V2",
+     "samples": 11,
+     "occurrences": 6,
+     "longest_duration_s": 0.0367,
+     "time_ranges_s": [
+      [
+       0.05216,
+       0.05216
+      ],
+      [
+       0.166667,
+       0.17
+      ],
+      [
+       0.216667,
+       0.216667
+      ],
+      [
+       0.283333,
+       0.316667
+      ],
+      [
+       0.388,
+       0.4
+      ],
+      [
+       0.466667,
+       0.483333
+      ]
+     ],
+     "worst": {
+      "t": 0.3,
+      "type": "gap",
+      "joint": "knee_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 13,
+      "largest_px": 15,
+      "frame": "short_pass__016__full"
+     },
+     "reference": "A11 (creases) / TD-16 / TD-22 - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "neck",
+     "class": "V2",
+     "samples": 11,
+     "occurrences": 2,
+     "longest_duration_s": 0.1133,
+     "time_ranges_s": [
+      [
+       0.19,
+       0.3
+      ],
+      [
+       0.466667,
+       0.5
+      ]
+     ],
+     "worst": {
+      "t": 0.3,
+      "type": "gap",
+      "joint": "neck",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 4,
+      "largest_px": 26,
+      "frame": "short_pass__016__full"
+     },
+     "reference": "A10 (neck coverage)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "reconstruction_exposure",
+     "joint": "knee_near/neck ROI",
+     "class": "V2",
+     "samples": 4,
+     "occurrences": 2,
+     "longest_duration_s": 0.0367,
+     "time_ranges_s": [
+      [
+       0.25,
+       0.266667
+      ],
+      [
+       0.433333,
+       0.466667
+      ]
+     ],
+     "worst": {
+      "t": 0.433333,
+      "type": "reconstruction_exposure",
+      "joint": "knee_near/neck ROI",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "rec_unexpected_excess": 32,
+      "explained_by_rig": 10,
+      "frame": "short_pass__027__full"
+     },
+     "reference": null,
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_near",
+     "class": "V2",
+     "samples": 2,
+     "occurrences": 2,
+     "longest_duration_s": 0.0033,
+     "time_ranges_s": [
+      [
+       0.233333,
+       0.233333
+      ],
+      [
+       0.3,
+       0.3
+      ]
+     ],
+     "worst": {
+      "t": 0.233333,
+      "type": "texture_tear",
+      "joint": "knee_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "branch_excess": 4,
+      "static_envelope": 2.46,
+      "angle_deg": 41.94,
+      "frame": "short_pass__012__full"
+     },
+     "reference": "A11 (creases) / TD-16 / TD-22 - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    }
+   ],
+   "new_defects_V1": [],
+   "accepted_limitations_V2": [
+    "gap:elbow_far (A08 (elbow far mid-angle regression))",
+    "gap:elbow_near (A11 (creases / outline / stress) - generic)",
+    "gap:shoulder_far (A11 (stress deformation) - generic)",
+    "gap:knee_near (A11 (creases) / TD-16 / TD-22 - generic)",
+    "gap:neck (A10 (neck coverage))",
+    "reconstruction_exposure:knee_near/neck ROI (None)",
+    "texture_tear:knee_near (A11 (creases) / TD-16 / TD-22 - generic)"
+   ],
+   "measurement_artifacts_V3": [
+    "gap:ankle_far"
+   ],
+   "minor_issues_V4": [
+    "reconstruction_exposure:knee_near/neck ROI",
+    "gap:ankle_far"
+   ],
+   "worst_case_frames": [
+    "short_pass__016__full",
+    "short_pass__003__full"
+   ],
+   "recommended_status": "TECHNICALLY_VALIDATED / READY_FOR_VISUAL_ACCEPTANCE",
+   "approved": false
+  },
+  "normal_shot": {
+   "technical_validation": "PASS",
+   "technical_class_a": [],
+   "visual_warning_samples": 174,
+   "warning_groups": 14,
+   "class_counts": {
+    "V1": 2,
+    "V2": 9,
+    "V3": 0,
+    "V4": 3
+   },
+   "groups": [
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V1",
+     "samples": 2,
+     "occurrences": 1,
+     "longest_duration_s": 0.0173,
+     "time_ranges_s": [
+      [
+       0.083333,
+       0.1
+      ]
+     ],
+     "worst": {
+      "t": 0.083333,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 17,
+      "largest_px": 16,
+      "frame": "normal_shot__004__full"
+     },
+     "reference": null,
+     "proposed_action": "fix (local animation correction) or owner decision",
+     "gameplay_key": "normal_shot_ankle_far_0",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_0__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_0__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_0__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_0__h192.png"
+      },
+      "256": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_0__h256.png"
+      },
+      "1170": {
+       "see_through_px": 10,
+       "largest_px": 7,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": 8,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_0__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [],
+     "visibility": "visible at source scale only"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_near",
+     "class": "V1",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0007,
+     "time_ranges_s": [
+      [
+       0.25,
+       0.25
+      ]
+     ],
+     "worst": {
+      "t": 0.25,
+      "type": "gap",
+      "joint": "knee_near",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 44,
+      "largest_px": 50,
+      "frame": "normal_shot__014__full"
+     },
+     "reference": null,
+     "proposed_action": "fix (local animation correction) or owner decision",
+     "gameplay_key": "normal_shot_knee_near_1",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_knee_near_1__h64.png"
+      },
+      "96": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_knee_near_1__h96.png"
+      },
+      "128": {
+       "see_through_px": 2,
+       "largest_px": 2,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 2,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_knee_near_1__h128.png"
+      },
+      "192": {
+       "see_through_px": 2,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 2,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_knee_near_1__h192.png"
+      },
+      "256": {
+       "see_through_px": 2,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 2,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_knee_near_1__h256.png"
+      },
+      "1170": {
+       "see_through_px": 25,
+       "largest_px": 10,
+       "rest_see_through_px": 1,
+       "excess_over_rest_px": 24,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_knee_near_1__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      96,
+      128,
+      192,
+      256
+     ],
+     "visibility": "visible down to 96 px"
+    },
+    {
+     "type": "reconstruction_exposure",
+     "joint": "knee_near/neck ROI",
+     "class": "V4",
+     "samples": 30,
+     "occurrences": 6,
+     "longest_duration_s": 0.1507,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.1,
+       0.25
+      ],
+      [
+       0.283333,
+       0.366667
+      ],
+      [
+       0.4032,
+       0.416667
+      ],
+      [
+       0.466667,
+       0.566667
+      ],
+      [
+       0.6048,
+       0.7
+      ]
+     ],
+     "worst": {
+      "t": 0.316667,
+      "type": "reconstruction_exposure",
+      "joint": "knee_near/neck ROI",
+      "status": "NEEDS_REVIEW",
+      "rec_unexpected_excess": 96,
+      "explained_by_rig": 30,
+      "frame": "normal_shot__018__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "gap",
+     "joint": "ankle_far",
+     "class": "V4",
+     "samples": 4,
+     "occurrences": 3,
+     "longest_duration_s": 0.0055,
+     "time_ranges_s": [
+      [
+       0.066667,
+       0.066667
+      ],
+      [
+       0.116667,
+       0.116667
+      ],
+      [
+       0.6,
+       0.6048
+      ]
+     ],
+     "worst": {
+      "t": 0.066667,
+      "type": "gap",
+      "joint": "ankle_far",
+      "status": "NEEDS_REVIEW",
+      "excess_px": 15,
+      "largest_px": 15,
+      "frame": "normal_shot__003__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)",
+     "gameplay_key": "normal_shot_ankle_far_3",
+     "gameplay_scale": {
+      "64": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_3__h64.png"
+      },
+      "96": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_3__h96.png"
+      },
+      "128": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_3__h128.png"
+      },
+      "192": {
+       "see_through_px": 0,
+       "largest_px": 0,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 0,
+       "visible": false,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_3__h192.png"
+      },
+      "256": {
+       "see_through_px": 1,
+       "largest_px": 1,
+       "rest_see_through_px": 0,
+       "excess_over_rest_px": 1,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_3__h256.png"
+      },
+      "1170": {
+       "see_through_px": 8,
+       "largest_px": 7,
+       "rest_see_through_px": 2,
+       "excess_over_rest_px": 6,
+       "visible": true,
+       "png": "tests/animation/results/visual_v3_3/gameplay_scale/normal_shot_ankle_far_3__h1170.png"
+      }
+     },
+     "visible_at_heights_px": [
+      256
+     ],
+     "visibility": "visible down to 256 px"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_near",
+     "class": "V4",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0007,
+     "time_ranges_s": [
+      [
+       0.433333,
+       0.433333
+      ]
+     ],
+     "worst": {
+      "t": 0.433333,
+      "type": "texture_tear",
+      "joint": "knee_near",
+      "status": "NEEDS_REVIEW",
+      "branch_excess": 4,
+      "static_envelope": 1.59,
+      "angle_deg": 31.96,
+      "frame": "normal_shot__029__full"
+     },
+     "reference": null,
+     "proposed_action": "owner acceptance (conditional)"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_far",
+     "class": "V2",
+     "samples": 40,
+     "occurrences": 2,
+     "longest_duration_s": 0.534,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.533333
+      ],
+      [
+       0.566667,
+       0.72
+      ]
+     ],
+     "worst": {
+      "t": 0.1728,
+      "type": "gap",
+      "joint": "elbow_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 42,
+      "largest_px": 32,
+      "frame": "normal_shot__009__full"
+     },
+     "reference": "A08 (elbow far mid-angle regression)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "elbow_near",
+     "class": "V2",
+     "samples": 35,
+     "occurrences": 6,
+     "longest_duration_s": 0.2673,
+     "time_ranges_s": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.066667,
+       0.216667
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.283333,
+       0.35
+      ],
+      [
+       0.366667,
+       0.633333
+      ],
+      [
+       0.7,
+       0.72
+      ]
+     ],
+     "worst": {
+      "t": 0.433333,
+      "type": "gap",
+      "joint": "elbow_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 17,
+      "largest_px": 9,
+      "frame": "normal_shot__029__full"
+     },
+     "reference": "A11 (creases / outline / stress) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "shoulder_far",
+     "class": "V2",
+     "samples": 20,
+     "occurrences": 10,
+     "longest_duration_s": 0.0673,
+     "time_ranges_s": [
+      [
+       0.033333,
+       0.033333
+      ],
+      [
+       0.1,
+       0.133333
+      ],
+      [
+       0.1728,
+       0.1728
+      ],
+      [
+       0.2,
+       0.2
+      ],
+      [
+       0.233333,
+       0.3
+      ],
+      [
+       0.333333,
+       0.35
+      ],
+      [
+       0.366667,
+       0.366667
+      ],
+      [
+       0.3888,
+       0.4032
+      ],
+      [
+       0.466667,
+       0.466667
+      ],
+      [
+       0.533333,
+       0.533333
+      ]
+     ],
+     "worst": {
+      "t": 0.25,
+      "type": "gap",
+      "joint": "shoulder_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 7,
+      "largest_px": 4,
+      "frame": "normal_shot__014__full"
+     },
+     "reference": "A11 (stress deformation) - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "neck",
+     "class": "V2",
+     "samples": 12,
+     "occurrences": 2,
+     "longest_duration_s": 0.1013,
+     "time_ranges_s": [
+      [
+       0.233333,
+       0.334
+      ],
+      [
+       0.5,
+       0.566667
+      ]
+     ],
+     "worst": {
+      "t": 0.3,
+      "type": "gap",
+      "joint": "neck",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 12,
+      "largest_px": 33,
+      "frame": "normal_shot__017__full"
+     },
+     "reference": "A10 (neck coverage)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_near",
+     "class": "V2",
+     "samples": 10,
+     "occurrences": 2,
+     "longest_duration_s": 0.1173,
+     "time_ranges_s": [
+      [
+       0.233333,
+       0.35
+      ],
+      [
+       0.533333,
+       0.533333
+      ]
+     ],
+     "worst": {
+      "t": 0.3,
+      "type": "texture_tear",
+      "joint": "knee_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "branch_excess": 15,
+      "static_envelope": 10.78,
+      "angle_deg": 92.6,
+      "frame": "normal_shot__017__full"
+     },
+     "reference": "A11 (creases) / TD-16 / TD-22 - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_near",
+     "class": "V2",
+     "samples": 9,
+     "occurrences": 4,
+     "longest_duration_s": 0.054,
+     "time_ranges_s": [
+      [
+       0.18,
+       0.233333
+      ],
+      [
+       0.266667,
+       0.283333
+      ],
+      [
+       0.466667,
+       0.466667
+      ],
+      [
+       0.533333,
+       0.55
+      ]
+     ],
+     "worst": {
+      "t": 0.266667,
+      "type": "gap",
+      "joint": "knee_near",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 24,
+      "largest_px": 29,
+      "frame": "normal_shot__015__full"
+     },
+     "reference": "A11 (creases) / TD-16 / TD-22 - generic",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "reconstruction_exposure",
+     "joint": "knee_near/neck ROI",
+     "class": "V2",
+     "samples": 7,
+     "occurrences": 4,
+     "longest_duration_s": 0.0507,
+     "time_ranges_s": [
+      [
+       0.033333,
+       0.083333
+      ],
+      [
+       0.266667,
+       0.266667
+      ],
+      [
+       0.4,
+       0.4
+      ],
+      [
+       0.433333,
+       0.433333
+      ]
+     ],
+     "worst": {
+      "t": 0.266667,
+      "type": "reconstruction_exposure",
+      "joint": "knee_near/neck ROI",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "rec_unexpected_excess": 43,
+      "explained_by_rig": 27,
+      "frame": "normal_shot__015__full"
+     },
+     "reference": null,
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "gap",
+     "joint": "knee_far",
+     "class": "V2",
+     "samples": 2,
+     "occurrences": 1,
+     "longest_duration_s": 0.0173,
+     "time_ranges_s": [
+      [
+       0.1,
+       0.116667
+      ]
+     ],
+     "worst": {
+      "t": 0.116667,
+      "type": "gap",
+      "joint": "knee_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "excess_px": 13,
+      "largest_px": 5,
+      "frame": "normal_shot__006__full"
+     },
+     "reference": "A09 (knee far +60)",
+     "proposed_action": "keep (accepted rig limitation)"
+    },
+    {
+     "type": "texture_tear",
+     "joint": "knee_far",
+     "class": "V2",
+     "samples": 1,
+     "occurrences": 1,
+     "longest_duration_s": 0.0007,
+     "time_ranges_s": [
+      [
+       0.116667,
+       0.116667
+      ]
+     ],
+     "worst": {
+      "t": 0.116667,
+      "type": "texture_tear",
+      "joint": "knee_far",
+      "status": "ACCEPTED_BASELINE_LIMITATION",
+      "branch_excess": 4,
+      "static_envelope": 2.25,
+      "angle_deg": 46.24,
+      "frame": "normal_shot__006__full"
+     },
+     "reference": "A09 (knee far +60)",
+     "proposed_action": "keep (accepted rig limitation)"
+    }
+   ],
+   "new_defects_V1": [
+    "gap:ankle_far",
+    "gap:knee_near"
+   ],
+   "accepted_limitations_V2": [
+    "gap:elbow_far (A08 (elbow far mid-angle regression))",
+    "gap:elbow_near (A11 (creases / outline / stress) - generic)",
+    "gap:shoulder_far (A11 (stress deformation) - generic)",
+    "gap:neck (A10 (neck coverage))",
+    "texture_tear:knee_near (A11 (creases) / TD-16 / TD-22 - generic)",
+    "gap:knee_near (A11 (creases) / TD-16 / TD-22 - generic)",
+    "reconstruction_exposure:knee_near/neck ROI (None)",
+    "gap:knee_far (A09 (knee far +60))",
+    "texture_tear:knee_far (A09 (knee far +60))"
+   ],
+   "measurement_artifacts_V3": [],
+   "minor_issues_V4": [
+    "reconstruction_exposure:knee_near/neck ROI",
+    "gap:ankle_far",
+    "texture_tear:knee_near"
+   ],
+   "worst_case_frames": [
+    "normal_shot__004__full",
+    "normal_shot__014__full",
+    "normal_shot__018__full",
+    "normal_shot__003__full",
+    "normal_shot__029__full"
+   ],
+   "recommended_status": "TECHNICALLY_VALIDATED / NEEDS_VISUAL_REFINEMENT",
+   "approved": false
+  }
+ },
+ "note": "No clip is APPROVED here. READY_FOR_VISUAL_ACCEPTANCE means: no V1 group; V2 / V3 / V4 groups are listed for the owner's decision."
+}

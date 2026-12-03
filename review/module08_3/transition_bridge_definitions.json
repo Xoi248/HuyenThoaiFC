@@ -1,0 +1,662 @@
+{
+ "file": "assets/animations/registry/transition_bridges_v1.json",
+ "sha256": "35ca3da01bcf3225df381f78d3a0562892647f5c914aede89d5669724035a0fb",
+ "transitions": {
+  "idle->walk": {
+   "transition_id": "idle->walk",
+   "source_clip_id": "idle",
+   "destination_clip_id": "walk",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.033333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.25 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 60,
+    "hold": 0
+   },
+   "start_times": [
+    0.5167,
+    0.5333,
+    0.55,
+    0.5667
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.15,
+    "median": 0.1833,
+    "max": 0.2
+   },
+   "supported_source_phases": "all (60 grid points, 60 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 1.6, \"planner_version\": \"2.2\", \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.25, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "idle": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6",
+    "walk": "178b21b0d6fd339aba6212d5601f49a50b95e493dbcaaa44f019512a665b640e"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "walk->idle": {
+   "transition_id": "walk->idle",
+   "source_clip_id": "walk",
+   "destination_clip_id": "idle",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 1.0 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 120,
+    "hold": 0
+   },
+   "start_times": [
+    0.0,
+    0.1,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.11666666666666667,
+    "median": 0.2167,
+    "max": 0.43333333333333335
+   },
+   "supported_source_phases": "all (120 grid points, 120 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.0, \"planner_version\": \"2.2\", \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 1.0, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "walk": "178b21b0d6fd339aba6212d5601f49a50b95e493dbcaaa44f019512a665b640e",
+    "idle": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "walk->run": {
+   "transition_id": "walk->run",
+   "source_clip_id": "walk",
+   "destination_clip_id": "run",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 1.0 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 117,
+    "hold": 0
+   },
+   "start_times": [
+    0.0333,
+    0.05,
+    0.0667,
+    0.1333,
+    0.15,
+    0.1667,
+    0.1833,
+    0.4333,
+    0.45,
+    0.4667,
+    0.4833,
+    0.5
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.25,
+    "median": 0.35,
+    "max": 0.7
+   },
+   "supported_source_phases": "all (120 grid points, 117 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 1.0, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "walk": "178b21b0d6fd339aba6212d5601f49a50b95e493dbcaaa44f019512a665b640e",
+    "run": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "run->walk": {
+   "transition_id": "run->walk",
+   "source_clip_id": "run",
+   "destination_clip_id": "walk",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.7 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 84,
+    "hold": 0
+   },
+   "start_times": [
+    0.0833,
+    0.1,
+    0.1167,
+    0.1333,
+    0.15,
+    0.2167,
+    0.2333,
+    0.6167,
+    0.6333,
+    0.65,
+    0.6667,
+    0.7167,
+    0.75,
+    0.7667,
+    0.7833,
+    0.8,
+    0.8167
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.31666666666666665,
+    "median": 0.4333,
+    "max": 0.55
+   },
+   "supported_source_phases": "all (84 grid points, 84 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.7, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "run": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab",
+    "walk": "178b21b0d6fd339aba6212d5601f49a50b95e493dbcaaa44f019512a665b640e"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "run->sprint": {
+   "transition_id": "run->sprint",
+   "source_clip_id": "run",
+   "destination_clip_id": "sprint",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.7 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 84,
+    "hold": 0
+   },
+   "start_times": [
+    0.0,
+    0.0167,
+    0.0333,
+    0.05,
+    0.0667,
+    0.0833,
+    0.1,
+    0.1167,
+    0.1333,
+    0.1667,
+    0.1833,
+    0.2,
+    0.2167,
+    0.2333,
+    0.25,
+    0.2667,
+    0.2833,
+    0.3,
+    0.3167,
+    0.3333,
+    0.35,
+    0.3667,
+    0.4167,
+    0.4333,
+    0.45,
+    0.4667,
+    0.4833,
+    0.5
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.11666666666666667,
+    "median": 0.25,
+    "max": 0.6166666666666667
+   },
+   "supported_source_phases": "all (84 grid points, 84 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.7, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "run": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab",
+    "sprint": "9863bf1e1ad20977cbaf4bbedacac4c0c55a42670658fcded127b06e7b2ecb92"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "sprint->run": {
+   "transition_id": "sprint->run",
+   "source_clip_id": "sprint",
+   "destination_clip_id": "run",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.52 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 62,
+    "hold": 0
+   },
+   "start_times": [
+    0.0,
+    0.0167,
+    0.0333,
+    0.05,
+    0.0667,
+    0.0833,
+    0.1,
+    0.1167,
+    0.1333,
+    0.15,
+    0.1667,
+    0.1833,
+    0.2,
+    0.2167,
+    0.2333,
+    0.25,
+    0.2667,
+    0.2833,
+    0.3,
+    0.3167,
+    0.3333,
+    0.35,
+    0.3667,
+    0.3833,
+    0.4,
+    0.4167,
+    0.45,
+    0.4833,
+    0.5,
+    0.5167,
+    0.5333,
+    0.55,
+    0.5667,
+    0.5833,
+    0.6,
+    0.6167,
+    0.6333,
+    0.65
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.1,
+    "median": 0.15,
+    "max": 0.25
+   },
+   "supported_source_phases": "all (62 grid points, 62 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.52, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "sprint": "9863bf1e1ad20977cbaf4bbedacac4c0c55a42670658fcded127b06e7b2ecb92",
+    "run": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "run->idle": {
+   "transition_id": "run->idle",
+   "source_clip_id": "run",
+   "destination_clip_id": "idle",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.7 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 45,
+    "hold": 0
+   },
+   "start_times": [
+    0.0,
+    0.1,
+    0.4,
+    1.5
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.5166666666666667,
+    "median": 0.6667,
+    "max": 0.8
+   },
+   "supported_source_phases": "all (84 grid points, 45 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.7, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "run": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab",
+    "idle": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "idle->short_pass": {
+   "transition_id": "idle->short_pass",
+   "source_clip_id": "idle",
+   "destination_clip_id": "short_pass",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.033333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.25 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 60,
+    "hold": 0
+   },
+   "start_times": [
+    0.08
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.08333333333333333,
+    "median": 0.0833,
+    "max": 0.08333333333333333
+   },
+   "supported_source_phases": "all (60 grid points, 60 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": {
+    "min": 0.08,
+    "max": 0.08
+   },
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 1.8, \"planner_version\": \"2.2\", \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.25, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "idle": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6",
+    "short_pass": "b29c5057ef03220d7f2d36b502fb545b0ee5466daa3af507f59c1975f42b0493"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "run->short_pass": {
+   "transition_id": "run->short_pass",
+   "source_clip_id": "run",
+   "destination_clip_id": "short_pass",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.7 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 13,
+    "hold": 71
+   },
+   "start_times": [
+    0.0,
+    0.08
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.21666666666666667,
+    "median": 0.425,
+    "max": 0.6166666666666667
+   },
+   "supported_source_phases": "all (84 grid points, 84 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": {
+    "min": 0.0,
+    "max": 0.08
+   },
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.7, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "run": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab",
+    "short_pass": "b29c5057ef03220d7f2d36b502fb545b0ee5466daa3af507f59c1975f42b0493"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "short_pass->idle": {
+   "transition_id": "short_pass->idle",
+   "source_clip_id": "short_pass",
+   "destination_clip_id": "idle",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source clip; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.2 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 79,
+    "hold": 0
+   },
+   "start_times": [
+    0.0,
+    0.1,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.08333333333333333,
+    "median": 0.3,
+    "max": 0.35
+   },
+   "supported_source_phases": "all (79 grid points, 79 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.2, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "short_pass": "b29c5057ef03220d7f2d36b502fb545b0ee5466daa3af507f59c1975f42b0493",
+    "idle": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "short_pass->run": {
+   "transition_id": "short_pass->run",
+   "source_clip_id": "short_pass",
+   "destination_clip_id": "run",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source clip; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.2 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 78,
+    "hold": 0
+   },
+   "start_times": [
+    0.05,
+    0.0667,
+    0.0833,
+    0.1,
+    0.1167,
+    0.15,
+    0.1667,
+    0.1833,
+    0.4333,
+    0.45,
+    0.4667,
+    0.4833,
+    0.5
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.15,
+    "median": 0.4167,
+    "max": 0.75
+   },
+   "supported_source_phases": "all (79 grid points, 78 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.2, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "short_pass": "b29c5057ef03220d7f2d36b502fb545b0ee5466daa3af507f59c1975f42b0493",
+    "run": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "idle->normal_shot": {
+   "transition_id": "idle->normal_shot",
+   "source_clip_id": "idle",
+   "destination_clip_id": "normal_shot",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.033333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.25 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 60,
+    "hold": 0
+   },
+   "start_times": [
+    0.08
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.05,
+    "median": 0.0667,
+    "max": 0.08333333333333333
+   },
+   "supported_source_phases": "all (60 grid points, 60 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": {
+    "min": 0.08,
+    "max": 0.08
+   },
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 1.6, \"planner_version\": \"2.2\", \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.25, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "idle": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6",
+    "normal_shot": "db1ad95ed6dcf35389b926135af1cfd02abca4ef68a2ca134fabc21d0f1874d8"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "run->normal_shot": {
+   "transition_id": "run->normal_shot",
+   "source_clip_id": "run",
+   "destination_clip_id": "normal_shot",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source cycle; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.7 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 4,
+    "hold": 80
+   },
+   "start_times": [
+    0.0,
+    0.08
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.13333333333333333,
+    "median": 0.3583,
+    "max": 0.5166666666666667
+   },
+   "supported_source_phases": "all (84 grid points, 84 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": {
+    "min": 0.0,
+    "max": 0.08
+   },
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.7, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "run": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab",
+    "normal_shot": "db1ad95ed6dcf35389b926135af1cfd02abca4ef68a2ca134fabc21d0f1874d8"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "normal_shot->idle": {
+   "transition_id": "normal_shot->idle",
+   "source_clip_id": "normal_shot",
+   "destination_clip_id": "idle",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source clip; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.2 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 87,
+    "hold": 0
+   },
+   "start_times": [
+    0.0,
+    0.1,
+    0.4,
+    0.5
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.05,
+    "median": 0.3667,
+    "max": 0.5
+   },
+   "supported_source_phases": "all (87 grid points, 87 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.2, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "normal_shot": "db1ad95ed6dcf35389b926135af1cfd02abca4ef68a2ca134fabc21d0f1874d8",
+    "idle": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6"
+   },
+   "validation_status": "see transition_validation.json"
+  },
+  "normal_shot->run": {
+   "transition_id": "normal_shot->run",
+   "source_clip_id": "normal_shot",
+   "destination_clip_id": "run",
+   "bridge_type": "contact_aware_bridge_v1 (minimax DP weight schedule, Cartesian ankles, ground IK)",
+   "source_phase_policy": "grid 0.008333 s over the source clip; runtime waits (source unchanged) until the first grid time >= the request whose entry is feasible (max wait 0.2 s)",
+   "destination_phase_policy": "planned start_time per entry (locomotion: phase candidates by leg-pose distance; actions: anticipation candidates keeping >= 0.15 s before the ball contact)",
+   "dest_modes": {
+    "play": 81,
+    "hold": 0
+   },
+   "start_times": [
+    0.0667,
+    0.0833,
+    0.1,
+    0.1833,
+    0.2,
+    0.2167,
+    0.2333,
+    0.25,
+    0.2667,
+    0.4333,
+    0.45,
+    0.4667,
+    0.4833
+   ],
+   "bridge_duration_seconds": {
+    "min": 0.06666666666666667,
+    "median": 0.45,
+    "max": 0.6333333333333333
+   },
+   "supported_source_phases": "all (87 grid points, 81 directly feasible)",
+   "support_foot_policy": "Cartesian ankle crossfade (two-bone IK) + ground IK; a foot declared planted by both clips is not snapped",
+   "contact_transfer_policy": "destination contacts / events own the timeline from the bridge start; source events only during the wait",
+   "endpoint_constraints": "w = 0 and lift = 0 at the start (actual source pose), w = 1 and lift = 0 at the end (destination pose)",
+   "root_motion_policy": "in place: visual root lift only (residual penetration), logical position never moves",
+   "event_ownership": "bridge fires nothing; destination gameplay events once per play serial",
+   "action_start_offset_s": null,
+   "interrupt_policy": "new request during a bridge: snapshot of the actual pose + versioned profile crossfade",
+   "motion_profile_version": "transition_bridges_v1 / planner {\"thr_px\": 2.4, \"lift_up_px\": 1.2, \"lift_down_px\": 1.0, \"max_wait_s\": 0.2, \"max_frames\": 48, \"tick_hz\": 120.0}",
+   "input_clip_sha256": {
+    "normal_shot": "db1ad95ed6dcf35389b926135af1cfd02abca4ef68a2ca134fabc21d0f1874d8",
+    "run": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab"
+   },
+   "validation_status": "see transition_validation.json"
+  }
+ }
+}

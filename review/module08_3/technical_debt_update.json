@@ -1,0 +1,26 @@
+{
+ "updated": {
+  "TD-28": "RESOLVED_IN_GOLDEN_SCOPE",
+  "TD-32": "PARTIALLY_RESOLVED",
+  "TD-35": "PARTIALLY_RESOLVED",
+  "TD-36": "OPEN",
+  "TD-37": "USER_ACCEPTANCE_REQUIRED",
+  "TD-38": "USER_ACCEPTANCE_REQUIRED"
+ },
+ "unchanged_open": [
+  "TD-01",
+  "TD-02",
+  "TD-03",
+  "TD-04",
+  "TD-06",
+  "TD-08",
+  "TD-13",
+  "TD-15",
+  "TD-16",
+  "TD-17",
+  "TD-26",
+  "TD-30",
+  "TD-31"
+ ],
+ "rule": "Golden-scope resolution never closes a library-wide item"
+}

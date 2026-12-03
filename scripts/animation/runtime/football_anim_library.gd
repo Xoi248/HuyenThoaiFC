@@ -19,6 +19,7 @@ var registry := {}
 var entries := {}            # animation_id -> registry entry
 var action_map := {}         # ACTION_ID -> animation_id
 var profiles: Array = []
+var bridges := {}            # Module 08.3: "source->destination" -> baked bridge table (transition_bridges_v1.json, Golden pairs only)
 var default_profile := {}
 var errors: Array[String] = []
 
@@ -59,6 +60,12 @@ func load_registry(path: String) -> bool:
 	if tp is Dictionary:
 		profiles = (tp as Dictionary).get("profiles", [])
 		default_profile = (tp as Dictionary).get("default", {})
+	if registry.has("transition_bridges"):
+		var tb: Variant = _json("res://" + String(registry["transition_bridges"]))
+		if tb is Dictionary:
+			bridges = (tb as Dictionary).get("transitions", {})
+		else:
+			errors.append("transition bridges unreadable: " + String(registry["transition_bridges"]))
 	var rig := AnimRig.get_default()
 	if String(registry.get("rig_signature", "")) != rig.signature:
 		errors.append("registry rig_signature does not match the accepted rig")
@@ -107,10 +114,28 @@ func play(player: AnimPlayer, animation_id: String, force := false) -> Dictionar
 		return {"error": "unknown animation " + animation_id}
 	if not force and player.clip != null and not bool(player.can_interrupt(false)["allowed"]):
 		return {"error": "interrupt refused by clip policy (pass force=true when the match simulation requires it)", "phase": player.can_interrupt(false)["phase"]}
-	var p := profile_for(player.clip if player.state != AnimPlayer.State.STOPPED else null, c)
+	return transition(player, c)
+
+
+## Module 08.3: a required Golden transition with a baked bridge table uses the contact-aware bridge (only when the player is not already
+## inside a transition: an interrupted transition restarts from the actual pose through the profile crossfade); everything else keeps
+## the versioned transition profile (frozen clips unchanged).
+func transition(player: AnimPlayer, c: AnimClip) -> Dictionary:
+	var src := player.clip if player.state != AnimPlayer.State.STOPPED else null
+	var tab := bridge_table(src, c)
+	if not tab.is_empty() and not player.is_transitioning() and player.state == AnimPlayer.State.PLAYING:
+		var info := player.play_bridge(c, tab)
+		return {"id": "golden_bridge_v1", "bridge": String(tab.get("transition_id", "")), "entry": info}
+	var p := profile_for(src, c)
 	var prof := profile_args(p, player.clip != null)
 	player.play_with_profile(c, prof)
 	return p
+
+
+func bridge_table(from_clip: AnimClip, to_clip: AnimClip) -> Dictionary:
+	if from_clip == null or to_clip == null:
+		return {}
+	return bridges.get("%s->%s" % [from_clip.animation_id, to_clip.animation_id], {})
 
 
 ## profile entry -> AnimPlayer.play_with_profile arguments. Module 08.2 opt-in keys (Golden transition profiles only): blend_curve,

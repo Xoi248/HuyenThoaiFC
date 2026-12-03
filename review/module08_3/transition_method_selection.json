@@ -1,0 +1,439 @@
+{
+ "transitions": {
+  "idle->walk": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 3.84,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 1.44,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "walk->idle": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 5.98,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 1.92,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "walk->run": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 10.69,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 2.28,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "run->walk": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 6.85,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 2.76,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "run->sprint": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 9.65,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 2.01,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "sprint->run": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 3.55,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 1.99,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "run->idle": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 10.61,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 2.34,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "idle->short_pass": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 5.43,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 1.12,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "run->short_pass": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 18.3,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 2.3,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "short_pass->idle": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 2.83,
+     "result": "within 3 px"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 2.14,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "short_pass->run": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 11.95,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 2.11,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "idle->normal_shot": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 6.64,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 1.4,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "run->normal_shot": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 21.93,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "insufficient (6.4 px best)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": 9.754,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 2.02,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "normal_shot->idle": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 4.66,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 1.82,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  },
+  "normal_shot->run": {
+   "tried": [
+    {
+     "method": "A  refined phase matching / destination window crossfade (08.2 profile)",
+     "excess_px_godot": 11.96,
+     "result": "insufficient"
+    },
+    {
+     "method": "A+ crossfade + source wait + destination start search (offline, run->normal_shot phase 0.52 only)",
+     "excess_px": 6.436,
+     "result": "not run (same family as A)"
+    },
+    {
+     "method": "B0 greedy adaptive weight (first planner, joint crossfade + ground IK)",
+     "excess_px": null,
+     "result": "rejected: budget met on planned ticks but not under sub-frame sampling offsets (fragile)"
+    },
+    {
+     "method": "B  contact-aware trajectory bridge (Cartesian ankles + ground IK, entry selection, minimax DP weight)",
+     "excess_px_godot": 2.05,
+     "result": "SELECTED"
+    },
+    {
+     "method": "C  authored transition bridge clips",
+     "result": "not built: B meets the budget in the planner for 15/15 (stop condition s65)"
+    }
+   ],
+   "selected": "B (with A entry selection)"
+  }
+ }
+}

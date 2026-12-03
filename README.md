@@ -103,3 +103,9 @@ annotated tag `module-<id>-accepted` after acceptance, rollback with `git checko
   5 clip Golden moi trong `assets/animations/football_v3/`; idle (v1) va 24 clip + gk_recover (v2) dong bang, byte-identical.
 * Ky thuat: `docs/animation/GOLDEN_GATE_08_2.md`. Chay: `./run_module08_2_verification.sh --all`.
 * Bao cao: `review/module08_2/module08_2_report.md`, tieu chi: `review/module08_2/acceptance_report.json`.
+
+## Module 08.3 - Transition Finalization & Visual Acceptance (candidate, chua nghiem thu)
+
+* 15 Golden transitions: contact-aware bridge (`assets/animations/registry/transition_bridges_v1.json`, runtime `TransitionBridge`, `FootballAnimLibrary.transition`); moi cap khac giu profile 08.2.
+* Sprint v4 (`assets/animations/football_v3_3/locomotion/sprint.json`), lineart_v1, dossier `review/module08_3/GOLDEN_VISUAL_ACCEPTANCE.md`.
+* Chay: `./run_module08_3_verification.sh --all` (hoac `--transition run->normal_shot`). Bao cao: `review/module08_3/module08_3_report.md`.

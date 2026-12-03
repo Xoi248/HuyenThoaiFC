@@ -7,6 +7,7 @@ extends SceneTree
 ##              "clip": res path, "t0": s, "speed": 1, "loop_override": -1|0|1        (sampled clip, seek per frame)
 ##              | "pose": {bone: deg}, "pos": {"root": [x, y]}                         (static pose)
 ##              | "actions": [{"frame": k, "play": res path, "blend": s, "ground_aware": bool}]  (runtime AnimPlayer, advance dt)
+##                 (Module 08.3: "transition": true -> FootballAnimLibrary.transition = the Golden bridge for the 15 tabled pairs)
 ##   }]}]}
 ## Writes <out_dir>/<name>.png (frames == 1) or <out_dir>/<name>/NNN.png, and <out_dir>/render_meta.json with the
 ## character -> viewport transform of every character and the runtime state of player-driven characters per frame.
@@ -135,6 +136,10 @@ func _run() -> void:
 							if act.has("seek"):
 								p.play(_clip_of(cache, String(act["play"])))
 								p.seek(float(act["seek"]))
+								continue
+							if bool(act.get("transition", false)):   # Module 08.3: FootballAnimLibrary.transition (Golden bridge when tabled)
+								var lc := FootballAnimLibrary.get_default().clip(String(act["play"]).get_file().get_basename())
+								FootballAnimLibrary.get_default().transition(p, lc if lc != null else _clip_of(cache, String(act["play"])))
 								continue
 							p.play_with_profile(_clip_of(cache, String(act["play"])), prof)
 					fstate.append(p.debug_state())

@@ -1,0 +1,914 @@
+{
+ "baseline": "Module 08.2 handover 4db95fa52e1cf084baf37eecb5e9b90143b8e59f",
+ "rule": "byte comparison of canonical clip + runtime resource + registry contract fields",
+ "frozen_count": 25,
+ "golden_unchanged_count": 5,
+ "changed": [],
+ "status": "PASS",
+ "clips": [
+  {
+   "animation_id": "block",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/defending/block.json",
+     "same_path": true,
+     "sha256_082": "681287e5d121b56c457f36aa73deaa608a464f044b99e6a97a9a5237241c5453",
+     "sha256_now": "681287e5d121b56c457f36aa73deaa608a464f044b99e6a97a9a5237241c5453",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/block.tres",
+     "same_path": true,
+     "sha256_082": "347cb9f08fa72d1d91d59c9db57cfa74b3bcfabdf6f677315665ea07b7ccd056",
+     "sha256_now": "347cb9f08fa72d1d91d59c9db57cfa74b3bcfabdf6f677315665ea07b7ccd056",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "celebration",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/reactions/celebration.json",
+     "same_path": true,
+     "sha256_082": "8e51d8a6d3c054359ef3aee8e29ab1acc1c0c7000889f4755d7a58a702f4e108",
+     "sha256_now": "8e51d8a6d3c054359ef3aee8e29ab1acc1c0c7000889f4755d7a58a702f4e108",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/celebration.tres",
+     "same_path": true,
+     "sha256_082": "47373821ccfe0aff34691102550efd945a69d7f9d2a3ff4e7073743db75dd878",
+     "sha256_now": "47373821ccfe0aff34691102550efd945a69d7f9d2a3ff4e7073743db75dd878",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "disappointed",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/reactions/disappointed.json",
+     "same_path": true,
+     "sha256_082": "41b92b59145e51d788a53e4307f5c563c8d86fc2b2197eb15fccfeb687731a74",
+     "sha256_now": "41b92b59145e51d788a53e4307f5c563c8d86fc2b2197eb15fccfeb687731a74",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/disappointed.tres",
+     "same_path": true,
+     "sha256_082": "d9608f257d363650662cb15e54051caa08b90ecbd9391a0055ea6e90187fa67e",
+     "sha256_now": "d9608f257d363650662cb15e54051caa08b90ecbd9391a0055ea6e90187fa67e",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "dribble_run",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/ball_control/dribble_run.json",
+     "same_path": true,
+     "sha256_082": "6c85c0f16b4f082897ec775c29e6e64f0a60f24a7891e2f51a74848894ae9b24",
+     "sha256_now": "6c85c0f16b4f082897ec775c29e6e64f0a60f24a7891e2f51a74848894ae9b24",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/dribble_run.tres",
+     "same_path": true,
+     "sha256_082": "57ecbde18a50aef0623c0dbdb7ff0488bac9fa75a6a89f658437863c41ee83ee",
+     "sha256_now": "57ecbde18a50aef0623c0dbdb7ff0488bac9fa75a6a89f658437863c41ee83ee",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "dribble_walk",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/ball_control/dribble_walk.json",
+     "same_path": true,
+     "sha256_082": "542d04ba9690455922dc19f4ef9aca625d76b884ffbc11b58b7f177f47134348",
+     "sha256_now": "542d04ba9690455922dc19f4ef9aca625d76b884ffbc11b58b7f177f47134348",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/dribble_walk.tres",
+     "same_path": true,
+     "sha256_082": "a3061fb67c8663f03754e8f809a904d6af047dcefcb8d4d1b43a1e6747657d44",
+     "sha256_now": "a3061fb67c8663f03754e8f809a904d6af047dcefcb8d4d1b43a1e6747657d44",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "gk_catch",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/goalkeeper/gk_catch.json",
+     "same_path": true,
+     "sha256_082": "6211791b255e4eca7ca909e4e819c265672785d704682c58e826056a4cae25ab",
+     "sha256_now": "6211791b255e4eca7ca909e4e819c265672785d704682c58e826056a4cae25ab",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/gk_catch.tres",
+     "same_path": true,
+     "sha256_082": "4d69d23aac51b9eb203fef9010f816fcbacc521c19d3a5b6bdecccb8e6f978da",
+     "sha256_now": "4d69d23aac51b9eb203fef9010f816fcbacc521c19d3a5b6bdecccb8e6f978da",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "gk_dive",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/goalkeeper/gk_dive.json",
+     "same_path": true,
+     "sha256_082": "cb06e776f45aadcc6c3cf106d009af5c10469caa735d693834beae9aa8e96e7e",
+     "sha256_now": "cb06e776f45aadcc6c3cf106d009af5c10469caa735d693834beae9aa8e96e7e",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/gk_dive.tres",
+     "same_path": true,
+     "sha256_082": "1cb271701706aea96bde60650ad5ae07aa231f48d28872c117e5511f0195f37f",
+     "sha256_now": "1cb271701706aea96bde60650ad5ae07aa231f48d28872c117e5511f0195f37f",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "gk_ready",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/goalkeeper/gk_ready.json",
+     "same_path": true,
+     "sha256_082": "099d058d43564f95a4c744c43c366b703ebe203e2d793c4737f26bb59f95da4b",
+     "sha256_now": "099d058d43564f95a4c744c43c366b703ebe203e2d793c4737f26bb59f95da4b",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/gk_ready.tres",
+     "same_path": true,
+     "sha256_082": "c0f98880ea36e2c603728d2bb97835f90d308a308d95822323a0c149dd5d8389",
+     "sha256_now": "c0f98880ea36e2c603728d2bb97835f90d308a308d95822323a0c149dd5d8389",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "gk_recover",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/goalkeeper/gk_recover.json",
+     "same_path": true,
+     "sha256_082": "b1878b3a474b208c29bf61ce86bfc309b3e25efc6a6c4e6cb079c6f6724d4fef",
+     "sha256_now": "b1878b3a474b208c29bf61ce86bfc309b3e25efc6a6c4e6cb079c6f6724d4fef",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/gk_recover.tres",
+     "same_path": true,
+     "sha256_082": "72873f4e363ba52313aba9fea1cdecc7adb47bfe5b85c8c2c1dc997bda4602d4",
+     "sha256_now": "72873f4e363ba52313aba9fea1cdecc7adb47bfe5b85c8c2c1dc997bda4602d4",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "header",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/aerial/header.json",
+     "same_path": true,
+     "sha256_082": "9e01b1ffc0b24428893bdb1a75e72828f534a405dcd6985a69e8e90d47c260a6",
+     "sha256_now": "9e01b1ffc0b24428893bdb1a75e72828f534a405dcd6985a69e8e90d47c260a6",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/header.tres",
+     "same_path": true,
+     "sha256_082": "41feba7445abd4a3d1ac508894bd6ef7504e5008ce763092fb7c78300fa303de",
+     "sha256_now": "41feba7445abd4a3d1ac508894bd6ef7504e5008ce763092fb7c78300fa303de",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "hit_reaction",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/reactions/hit_reaction.json",
+     "same_path": true,
+     "sha256_082": "035d62eb38b4b57552c5d66023f01bc6df0544192ae5303abc19aa57bc011c1b",
+     "sha256_now": "035d62eb38b4b57552c5d66023f01bc6df0544192ae5303abc19aa57bc011c1b",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/hit_reaction.tres",
+     "same_path": true,
+     "sha256_082": "e53829b095462c1fa90dc284897dae422742ddfa2b771981bdc93ddcaad15acb",
+     "sha256_now": "e53829b095462c1fa90dc284897dae422742ddfa2b771981bdc93ddcaad15acb",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "idle",
+   "scope": "golden_unchanged",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football/locomotion/idle.json",
+     "same_path": true,
+     "sha256_082": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6",
+     "sha256_now": "4c324b7614582b0dec156f5565c2f16853370ad4870d438d9821a841a65387c6",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football/idle.tres",
+     "same_path": true,
+     "sha256_082": "f43e3f7a17e502ca20b728f18b8bf72bf28ee949cf09378e0087215c9ae42976",
+     "sha256_now": "f43e3f7a17e502ca20b728f18b8bf72bf28ee949cf09378e0087215c9ae42976",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "interception",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/defending/interception.json",
+     "same_path": true,
+     "sha256_082": "3c9f51b64e9f0442d1c00c0e95fca10eab54fbc63594ea3e511d81c22e7f15ad",
+     "sha256_now": "3c9f51b64e9f0442d1c00c0e95fca10eab54fbc63594ea3e511d81c22e7f15ad",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/interception.tres",
+     "same_path": true,
+     "sha256_082": "690906a3ab4a95d2d9512db73582e4bf425234901838e64aca0a8a3fa55db448",
+     "sha256_now": "690906a3ab4a95d2d9512db73582e4bf425234901838e64aca0a8a3fa55db448",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "jump",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/aerial/jump.json",
+     "same_path": true,
+     "sha256_082": "310d9815d8a8993ff4173306220545afb943368d635c914a98b29c0dbbf10f28",
+     "sha256_now": "310d9815d8a8993ff4173306220545afb943368d635c914a98b29c0dbbf10f28",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/jump.tres",
+     "same_path": true,
+     "sha256_082": "dbde4808167bec9ecfdb9750e7a8953072a7aa451d91b1ff8fe8109661c16a31",
+     "sha256_now": "dbde4808167bec9ecfdb9750e7a8953072a7aa451d91b1ff8fe8109661c16a31",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "landing",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/aerial/landing.json",
+     "same_path": true,
+     "sha256_082": "622ee69f40a2bb9347885901b0517bbcef2facc0c298179473d9c566d9338652",
+     "sha256_now": "622ee69f40a2bb9347885901b0517bbcef2facc0c298179473d9c566d9338652",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/landing.tres",
+     "same_path": true,
+     "sha256_082": "b07749730e31b8f25e1ff4c3317224ad5c7c7779f2cb1a2c6299cdb08b64fa45",
+     "sha256_now": "b07749730e31b8f25e1ff4c3317224ad5c7c7779f2cb1a2c6299cdb08b64fa45",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "long_pass",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/passing/long_pass.json",
+     "same_path": true,
+     "sha256_082": "adc3e4155215e7cd7f8f246c25b8f5eb2f4389b0ac753b41ac9925600b7dcfed",
+     "sha256_now": "adc3e4155215e7cd7f8f246c25b8f5eb2f4389b0ac753b41ac9925600b7dcfed",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/long_pass.tres",
+     "same_path": true,
+     "sha256_082": "819ffdf543756921979a5c3034d05298d485001878bee010af69cd5001a17d16",
+     "sha256_now": "819ffdf543756921979a5c3034d05298d485001878bee010af69cd5001a17d16",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "normal_shot",
+   "scope": "golden_unchanged",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v3/shooting/normal_shot.json",
+     "same_path": true,
+     "sha256_082": "db1ad95ed6dcf35389b926135af1cfd02abca4ef68a2ca134fabc21d0f1874d8",
+     "sha256_now": "db1ad95ed6dcf35389b926135af1cfd02abca4ef68a2ca134fabc21d0f1874d8",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v3/normal_shot.tres",
+     "same_path": true,
+     "sha256_082": "6d90b1b3be1f7e1c0f661d7e567ad762266a53556c53f71daa534b3bb4815e7e",
+     "sha256_now": "6d90b1b3be1f7e1c0f661d7e567ad762266a53556c53f71daa534b3bb4815e7e",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "power_shot",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/shooting/power_shot.json",
+     "same_path": true,
+     "sha256_082": "e96baec27213e796edc1b234664009c9dc90c93e49966fb8c2e7f76e4dd76a52",
+     "sha256_now": "e96baec27213e796edc1b234664009c9dc90c93e49966fb8c2e7f76e4dd76a52",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/power_shot.tres",
+     "same_path": true,
+     "sha256_082": "cfbb460619f0bb853652ddc2f66aa34200f1a861678d5b7165f21f5cffc0a609",
+     "sha256_now": "cfbb460619f0bb853652ddc2f66aa34200f1a861678d5b7165f21f5cffc0a609",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "receive_ball",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/ball_control/receive_ball.json",
+     "same_path": true,
+     "sha256_082": "aa5ee34d617c992bc47edb27390d69aa3efef07fe0efecaf2a484e6a6c14f479",
+     "sha256_now": "aa5ee34d617c992bc47edb27390d69aa3efef07fe0efecaf2a484e6a6c14f479",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/receive_ball.tres",
+     "same_path": true,
+     "sha256_082": "b9be3afc43e63d2e5a2e4ff42419f8bf2ed147af834a26879bf5f25808335d97",
+     "sha256_now": "b9be3afc43e63d2e5a2e4ff42419f8bf2ed147af834a26879bf5f25808335d97",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "run",
+   "scope": "golden_unchanged",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v3/locomotion/run.json",
+     "same_path": true,
+     "sha256_082": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab",
+     "sha256_now": "3757c780a8c3eef993d688c75a793b00c769817ada3fc6bd0817ea675860e6ab",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v3/run.tres",
+     "same_path": true,
+     "sha256_082": "4566a99e3cb057aa75db6f36f60a96b3767f98b67319a16e277dccd822007a8a",
+     "sha256_now": "4566a99e3cb057aa75db6f36f60a96b3767f98b67319a16e277dccd822007a8a",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "run_start",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/locomotion/run_start.json",
+     "same_path": true,
+     "sha256_082": "7aa132f9da84607ee4fe8890777677f9adb7f38251a4d3b6a70f50ad55746dc3",
+     "sha256_now": "7aa132f9da84607ee4fe8890777677f9adb7f38251a4d3b6a70f50ad55746dc3",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/run_start.tres",
+     "same_path": true,
+     "sha256_082": "2a5d91ba208660b2c05525a7f31360c7254385f4aa002e79c40ade136094805f",
+     "sha256_now": "2a5d91ba208660b2c05525a7f31360c7254385f4aa002e79c40ade136094805f",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "run_stop",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/locomotion/run_stop.json",
+     "same_path": true,
+     "sha256_082": "d0a8af9cc126352c7b14dea630550eba59bf65448963119d0dd5c53140d1ea0b",
+     "sha256_now": "d0a8af9cc126352c7b14dea630550eba59bf65448963119d0dd5c53140d1ea0b",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/run_stop.tres",
+     "same_path": true,
+     "sha256_082": "0242510cfd6e789ba9a440e489e4f3926504060f184a2569e7ec9c8a8d7e0a20",
+     "sha256_now": "0242510cfd6e789ba9a440e489e4f3926504060f184a2569e7ec9c8a8d7e0a20",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "short_pass",
+   "scope": "golden_unchanged",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v3/passing/short_pass.json",
+     "same_path": true,
+     "sha256_082": "b29c5057ef03220d7f2d36b502fb545b0ee5466daa3af507f59c1975f42b0493",
+     "sha256_now": "b29c5057ef03220d7f2d36b502fb545b0ee5466daa3af507f59c1975f42b0493",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v3/short_pass.tres",
+     "same_path": true,
+     "sha256_082": "8f9c832960bebf49ed445705719cf883f81d2896d1e48ced4ef63b70745cdbc2",
+     "sha256_now": "8f9c832960bebf49ed445705719cf883f81d2896d1e48ced4ef63b70745cdbc2",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "sliding_tackle",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/defending/sliding_tackle.json",
+     "same_path": true,
+     "sha256_082": "183e0af0ea6e16bbb3b8c65f0d8c3e188c92fc4c1612e46d7539f4d730bf23cd",
+     "sha256_now": "183e0af0ea6e16bbb3b8c65f0d8c3e188c92fc4c1612e46d7539f4d730bf23cd",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/sliding_tackle.tres",
+     "same_path": true,
+     "sha256_082": "602356feb5c52b7450883e9dd3e00b0c5475577217fa6f4edb77bc9098ff36c1",
+     "sha256_now": "602356feb5c52b7450883e9dd3e00b0c5475577217fa6f4edb77bc9098ff36c1",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "standing_tackle",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/defending/standing_tackle.json",
+     "same_path": true,
+     "sha256_082": "59c528b5f6f943ecea2d424396ca23fa639bde89d0bbe4afdc45b3f6718115a6",
+     "sha256_now": "59c528b5f6f943ecea2d424396ca23fa639bde89d0bbe4afdc45b3f6718115a6",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/standing_tackle.tres",
+     "same_path": true,
+     "sha256_082": "48da6035680afc78bbe30e2c9329325d49fdac442680b3d4231d1d7394e5f170",
+     "sha256_now": "48da6035680afc78bbe30e2c9329325d49fdac442680b3d4231d1d7394e5f170",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "through_pass",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/passing/through_pass.json",
+     "same_path": true,
+     "sha256_082": "321d1995fe169b9a2a2368ae0401c37096a36b762c6af5bb82548c0629b3685c",
+     "sha256_now": "321d1995fe169b9a2a2368ae0401c37096a36b762c6af5bb82548c0629b3685c",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/through_pass.tres",
+     "same_path": true,
+     "sha256_082": "aa1cd24899a718d2b5b345173b52f3d46084b8a86740a72e2bb51cff0a6b8709",
+     "sha256_now": "aa1cd24899a718d2b5b345173b52f3d46084b8a86740a72e2bb51cff0a6b8709",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "trap_ball",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/ball_control/trap_ball.json",
+     "same_path": true,
+     "sha256_082": "b9913e3c1a1b8ad630ac1139a949e5267745ac1042dcd626366c87eda399f739",
+     "sha256_now": "b9913e3c1a1b8ad630ac1139a949e5267745ac1042dcd626366c87eda399f739",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/trap_ball.tres",
+     "same_path": true,
+     "sha256_082": "17a9c75d32b41b37250d0f3a9437f443f37bbfe4d7bce999174a981bb25a34be",
+     "sha256_now": "17a9c75d32b41b37250d0f3a9437f443f37bbfe4d7bce999174a981bb25a34be",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "turn_with_ball",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/ball_control/turn_with_ball.json",
+     "same_path": true,
+     "sha256_082": "45899e11d0bbcd2cfa1f5ec52411d5c7b35fb6d7b888fef9f4dfdad8a5456b95",
+     "sha256_now": "45899e11d0bbcd2cfa1f5ec52411d5c7b35fb6d7b888fef9f4dfdad8a5456b95",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/turn_with_ball.tres",
+     "same_path": true,
+     "sha256_082": "25b321c672532e7a4f3a449161a5b6a89a1bbd10275fa825250deacf3c7d1409",
+     "sha256_now": "25b321c672532e7a4f3a449161a5b6a89a1bbd10275fa825250deacf3c7d1409",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "volley",
+   "scope": "frozen",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v2/shooting/volley.json",
+     "same_path": true,
+     "sha256_082": "76973b4a300272c0afa44197032923f1b7206be86d9cea673b95a3da3e1de754",
+     "sha256_now": "76973b4a300272c0afa44197032923f1b7206be86d9cea673b95a3da3e1de754",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v2/volley.tres",
+     "same_path": true,
+     "sha256_082": "d6303a7a93801956cecf9b51d8ca32d950d86717185774f08ded65141f83c8bd",
+     "sha256_now": "d6303a7a93801956cecf9b51d8ca32d950d86717185774f08ded65141f83c8bd",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  },
+  {
+   "animation_id": "walk",
+   "scope": "golden_unchanged",
+   "files": {
+    "source_clip": {
+     "path": "assets/animations/football_v3/locomotion/walk.json",
+     "same_path": true,
+     "sha256_082": "178b21b0d6fd339aba6212d5601f49a50b95e493dbcaaa44f019512a665b640e",
+     "sha256_now": "178b21b0d6fd339aba6212d5601f49a50b95e493dbcaaa44f019512a665b640e",
+     "identical": true
+    },
+    "runtime_resource": {
+     "path": "assets/animations/runtime/football_v3/walk.tres",
+     "same_path": true,
+     "sha256_082": "9689bb235074d377af475c45f66f575a5b0ac79fb94df0b1cedc73a8e166587c",
+     "sha256_now": "9689bb235074d377af475c45f66f575a5b0ac79fb94df0b1cedc73a8e166587c",
+     "identical": true
+    }
+   },
+   "registry_fields_identical": {
+    "duration_seconds": true,
+    "events": true,
+    "contact_intervals": true,
+    "loop_mode": true,
+    "transition_profile": true,
+    "interrupt_policy": true,
+    "ball_contact": true
+   },
+   "status": "UNCHANGED"
+  }
+ ],
+ "sprint": {
+  "status": "LOCALLY_REFINED (version 4)",
+  "report": "review/module08_3/sprint_local_refinement.json"
+ }
+}

@@ -1,0 +1,363 @@
+{
+ "metric_version": "visual_metrics_v3 (Module 08.2) / v3.1 hole metric per part group (merge-time) + lineart_v1 (Module 08.3)",
+ "thresholds": {
+  "rec_unexpected_excess": 25,
+  "interior_outline_excess": 150,
+  "boundary_fill_excess": 150,
+  "reject_rec_unexpected": 400,
+  "reject_boundary_fill": 1500,
+  "tear_min_branch_excess": 4,
+  "interior_outline": "reported only",
+  "tear_envelope_rule": "tear <= 1.25 x static envelope(angle) + 2 -> ACCEPTED_BASELINE_LIMITATION",
+  "lineart_run_min_px": 25,
+  "lineart_dark_luma": 100,
+  "lineart_dilation_px": 3,
+  "lineart_fixture_differential_run_min_px": 12
+ },
+ "summary": {
+  "08_2_set_with_lineart_v1": {
+   "TP": 8,
+   "TN": 5,
+   "FP": 0,
+   "FN": 0
+  },
+  "08_2_set_as_recorded_in_08_2": {
+   "TP": 7,
+   "TN": 5,
+   "FP": 0,
+   "FN": 1
+  },
+  "new_fixtures_08_3": {
+   "TP": 1,
+   "TN": 4,
+   "FP": 1,
+   "FN": 1
+  },
+  "holdout_1_08_3": {
+   "TP": 1,
+   "TN": 2,
+   "FP": 0,
+   "FN": 1
+  },
+  "holdout_2_08_3": {
+   "TP": 2,
+   "TN": 2,
+   "FP": 0,
+   "FN": 0
+  },
+  "all_except_holdouts": {
+   "TP": 9,
+   "TN": 9,
+   "FP": 1,
+   "FN": 1
+  }
+ },
+ "fixtures": {
+  "GT_knee_near_tear_90": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "DETECT",
+   "ground_truth": "texture tear: the sock top edge of the near leg is torn into a zig-zag with skin showing (production knee range, accepted rig)",
+   "detected_08_2": true,
+   "outcome_08_2": "TP",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": true,
+   "outcome": "TP",
+   "frame_png": "GT_knee_near_tear_90__000__full"
+  },
+  "GT_knee_far_tear_90": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "DETECT",
+   "ground_truth": "texture tear on the far knee",
+   "detected_08_2": true,
+   "outcome_08_2": "TP",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": true,
+   "outcome": "TP",
+   "frame_png": "GT_knee_far_tear_90__000__full"
+  },
+  "GT_ankle_far_sockboot_15": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "DETECT",
+   "ground_truth": "sock-boot separation: transparent notch between the far sock and the boot heel",
+   "detected_08_2": true,
+   "outcome_08_2": "TP",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": true,
+   "outcome": "TP",
+   "frame_png": "GT_ankle_far_sockboot_15__000__full"
+  },
+  "GT_neck_seam_run081": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "DETECT",
+   "ground_truth": "neck seam separation: Module 08.1 run pose (neck -2.2, head -3.7 against a forward lean) opens the front of the neck",
+   "detected_08_2": true,
+   "outcome_08_2": "TP",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": true,
+   "outcome": "TP",
+   "frame_png": "GT_neck_seam_run081__000__full"
+  },
+  "GT_elbow_gap_84": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "DETECT",
+   "ground_truth": "actual visible joint gap at the near elbow (84 deg flexion in the run pose)",
+   "detected_08_2": true,
+   "outcome_08_2": "TP",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": true,
+   "outcome": "TP",
+   "frame_png": "GT_elbow_gap_84__000__full"
+  },
+  "GT_alpha_hole_test_asset": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "DETECT",
+   "ground_truth": "alpha artifact: TEST-ONLY torso texture with a 16 px transparent hole",
+   "detected_08_2": true,
+   "outcome_08_2": "TP",
+   "lineart_v1_production_rule": true,
+   "lineart_v1_fixture_differential_px": 92,
+   "lineart_v1_detected": true,
+   "detected": true,
+   "outcome": "TP",
+   "frame_png": "GT_alpha_hole_test_asset__000__full"
+  },
+  "GT_missing_lineart_test_asset": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "DETECT",
+   "ground_truth": "missing line art: TEST-ONLY near-arm texture with its whole outline erased (skin colour)",
+   "detected_08_2": false,
+   "outcome_08_2": "FN",
+   "lineart_v1_production_rule": true,
+   "lineart_v1_fixture_differential_px": 536,
+   "lineart_v1_detected": true,
+   "detected": true,
+   "outcome": "TP",
+   "frame_png": "GT_missing_lineart_test_asset__000__full"
+  },
+  "CTRL_rest": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "CLEAN",
+   "ground_truth": "accepted rest pose",
+   "detected_08_2": false,
+   "outcome_08_2": "TN",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": false,
+   "outcome": "TN",
+   "frame_png": "CTRL_rest__000__full"
+  },
+  "CTRL_arm_swing": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "CLEAN",
+   "ground_truth": "natural silhouette opening between arm and torso (background visible between them is NOT a gap)",
+   "detected_08_2": false,
+   "outcome_08_2": "TN",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": false,
+   "outcome": "TN",
+   "frame_png": "CTRL_arm_swing__000__full"
+  },
+  "CTRL_stride": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "CLEAN",
+   "ground_truth": "legitimate space between the legs",
+   "detected_08_2": false,
+   "outcome_08_2": "TN",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": false,
+   "outcome": "TN",
+   "frame_png": "CTRL_stride__000__full"
+  },
+  "CTRL_neck_nod_expected_rec": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "CLEAN",
+   "ground_truth": "valid reconstruction visibility: a forward nod shows the EXPECTED neck reconstruction (blue class), not a defect",
+   "detected_08_2": false,
+   "outcome_08_2": "TN",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": false,
+   "outcome": "TN",
+   "frame_png": "CTRL_neck_nod_expected_rec__000__full"
+  },
+  "CTRL_knee_far_tear_occluded": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "DETECT",
+   "ground_truth": "occluded defect: a far-knee crease hidden behind the near leg is not visible in the full render (must not be reported as visible) | CORRECTED: visible far-knee tear (the pose did NOT hide the far knee behind the near leg, see the annotated render); occlusion handling therefore has no verified fixture - limitation",
+   "detected_08_2": true,
+   "outcome_08_2": "TP",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": true,
+   "outcome": "TP",
+   "frame_png": "CTRL_knee_far_tear_occluded__000__full"
+  },
+  "CTRL_run082_neutral_neck": {
+   "set": "08.2 ground truth (unchanged record)",
+   "expected": "CLEAN",
+   "ground_truth": "Module 08.2 run pose at t=0 (neck 0, head 0)",
+   "detected_08_2": false,
+   "outcome_08_2": "TN",
+   "lineart_v1_production_rule": false,
+   "lineart_v1_fixture_differential_px": null,
+   "lineart_v1_detected": false,
+   "detected": false,
+   "outcome": "TN",
+   "frame_png": "CTRL_run082_neutral_neck__000__full"
+  },
+  "GT_lineart_segment_missing": {
+   "set": "08.3 new fixture",
+   "expected": "DETECT",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 185,
+   "ground_truth": "missing line-art SEGMENT (~24 px box) on the near shin outline",
+   "detected": true,
+   "detected_by": {
+    "lineart_v1_fixture_differential": true,
+    "lineart_v1_differential_run_px": 13,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -111,
+   "outcome": "TP",
+   "frame_png": "GT_lineart_segment_missing__000__full"
+  },
+  "CTRL_lineart_thinner": {
+   "set": "08.3 new fixture",
+   "expected": "CLEAN",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 2195,
+   "ground_truth": "thinner near-arm outline (outer 1-2 px kept): valid",
+   "detected": true,
+   "detected_by": {
+    "lineart_v1_fixture_differential": true,
+    "lineart_v1_differential_run_px": 15,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -2110,
+   "outcome": "FP",
+   "frame_png": "CTRL_lineart_thinner__000__full"
+  },
+  "CTRL_lineart_antialiased": {
+   "set": "08.3 new fixture",
+   "expected": "CLEAN",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 6209,
+   "ground_truth": "softer (anti-aliased, blur 1.2 px) near-arm outline: valid",
+   "detected": false,
+   "detected_by": {
+    "lineart_v1_fixture_differential": false,
+    "lineart_v1_differential_run_px": 0,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -316,
+   "outcome": "TN",
+   "frame_png": "CTRL_lineart_antialiased__000__full"
+  },
+  "CTRL_natural_shading": {
+   "set": "08.3 new fixture",
+   "expected": "CLEAN",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 32431,
+   "ground_truth": "natural shading gradient on the torso fill: valid",
+   "detected": false,
+   "detected_by": {
+    "lineart_v1_fixture_differential": false,
+    "lineart_v1_differential_run_px": 5,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": 35,
+   "outcome": "TN",
+   "frame_png": "CTRL_natural_shading__000__full"
+  },
+  "CTRL_lineart_occluded_missing": {
+   "set": "08.3 new fixture",
+   "expected": "CLEAN",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 0,
+   "ground_truth": "missing outline segment at the TOP of the far upper arm (behind the torso at rest)",
+   "detected": false,
+   "detected_by": {
+    "lineart_v1_fixture_differential": false,
+    "lineart_v1_differential_run_px": 0,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": 0,
+   "outcome": "TN",
+   "frame_png": "CTRL_lineart_occluded_missing__000__full"
+  },
+  "GT_exposed_internal_outline": {
+   "set": "08.3 new fixture",
+   "expected": "DETECT",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 329,
+   "ground_truth": "dark internal line across the torso fill (exposed internal outline)",
+   "detected": false,
+   "detected_by": {
+    "lineart_v1_fixture_differential": false,
+    "lineart_v1_differential_run_px": 0,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": 329,
+   "outcome": "FN",
+   "frame_png": "GT_exposed_internal_outline__000__full"
+  },
+  "CTRL_deformed_valid_083": {
+   "set": "08.3 new fixture",
+   "expected": "CLEAN",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": null,
+   "ground_truth": "moderate production deformation (elbow 45, knee 35, hip -15): valid",
+   "detected": false,
+   "detected_by": {
+    "lineart_v1_fixture_differential": false,
+    "lineart_v1_differential_run_px": null,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": 441,
+   "outcome": "TN",
+   "frame_png": "CTRL_deformed_valid_083__000__full"
+  }
+ },
+ "traceability": {
+  "CTRL_knee_far_tear_occluded": "08.2 ground truth corrected (original: occluded defect, CLEAN; corrected: the tear is visible in the full render -> DETECT); kept under its original id with the reason",
+  "GT_missing_lineart_test_asset": "08.2 FN -> 08.3 TP (lineart_v1)"
+ }
+}

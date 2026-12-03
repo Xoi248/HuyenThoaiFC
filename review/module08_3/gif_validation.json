@@ -1,0 +1,448 @@
+{
+ "fps": 50,
+ "frame_duration_ms": 20,
+ "rule": "Godot renders, real time (50 fps), no frame dropped / duplicated, no motion blur; 08.2 vs 08.3 comparisons: same camera, scale, playback speed, source state, request at the same frame",
+ "reencode": "all GIFs re-encoded with gifsicle -O3 --lossy=60 (palette compression only; stored frame count and frame durations unchanged, checked against the originals)",
+ "gifs": [
+  {
+   "file": "review/module08_3/gifs/golden_transition_sequence.gif",
+   "label": "golden transition sequence",
+   "stored_frames": 509,
+   "distinct_frames": 509,
+   "distinct_frames_before_reencode": 509,
+   "frames_before_reencode": 509,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 10.18,
+   "size": [
+    300,
+    340
+   ],
+   "bytes": 2917439,
+   "sha256": "1c2d86089d0a2dd27e4d8fbbc180f7812d7a866c1fb8350bdccb5a961c9e70ba",
+   "status": "PASS",
+   "reencode": "gifsicle -O3 --lossy=150 --colors 128 (continuous sequence preview; frames and durations unchanged) to keep the package under 50 MB"
+  },
+  {
+   "file": "review/module08_3/gifs/idle_golden_final.gif",
+   "label": "idle golden final",
+   "stored_frames": 200,
+   "distinct_frames": 113,
+   "distinct_frames_before_reencode": 100,
+   "frames_before_reencode": 200,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 4.0,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 1414396,
+   "sha256": "24ef481bc9f7c3696d303ced256f275f5ae150d1c8951a4ff4d7324bfd8619c0",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/idle_to_walk.gif",
+   "label": "08.2 vs 08.3",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    604,
+    340
+   ],
+   "bytes": 1186352,
+   "sha256": "6bda93fc895e62c75031840062ca55abb88735bd63ff86307b425025078c1600",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/multi_character_transition_preview.gif",
+   "label": "multi character transition preview",
+   "stored_frames": 200,
+   "distinct_frames": 200,
+   "distinct_frames_before_reencode": 200,
+   "frames_before_reencode": 200,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 4.0,
+   "size": [
+    1290,
+    330
+   ],
+   "bytes": 6370547,
+   "sha256": "29208fb008e65d0d0525a2ff6ef90da71e1979f0db731e2a4031d41eadfabf79",
+   "status": "PASS",
+   "reencode": "gifsicle -O3 --lossy=150 --colors 96 (non-critical crowd preview; frames and durations unchanged) to keep the package near 50 MB"
+  },
+  {
+   "file": "review/module08_3/gifs/normal_shot_golden_final.gif",
+   "label": "normal shot golden final",
+   "stored_frames": 56,
+   "distinct_frames": 56,
+   "distinct_frames_before_reencode": 56,
+   "frames_before_reencode": 56,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.12,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 368168,
+   "sha256": "92ddf35ec7ed2b2adfa8502e6d4637516e44a8545cfc9d1d3ef7c39b52a48655",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/normal_shot_to_run.gif",
+   "label": "08.2 vs 08.3",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    604,
+    340
+   ],
+   "bytes": 1212331,
+   "sha256": "61fc2295356faa2832d6d6779f1679b353e11d3534835742761c2734a9adec19",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/other_six_transitions.gif",
+   "label": "other six transitions",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    910,
+    340
+   ],
+   "bytes": 2318676,
+   "sha256": "f4f25b6de26b2595cc1af292328e25dbf1475362615db86826dfc6bdfae6b222",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/run_golden_final.gif",
+   "label": "run golden final",
+   "stored_frames": 100,
+   "distinct_frames": 66,
+   "distinct_frames_before_reencode": 35,
+   "frames_before_reencode": 100,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 751772,
+   "sha256": "41883a64c81cfcfd67c921b812946739e0cb1b47a12bb05f0cf2f9a2cf1022d2",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/run_to_idle.gif",
+   "label": "08.2 vs 08.3",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    604,
+    340
+   ],
+   "bytes": 1195079,
+   "sha256": "1ca98601442d103e9075011e7f75fb03302a772e93450e0a86427c020c002685",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/run_to_normal_shot.gif",
+   "label": "08.2 vs 08.3",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    604,
+    340
+   ],
+   "bytes": 1128243,
+   "sha256": "87d65e4aed409aecbb5c334d964560d9f8c459ecfe7829272c93352d2415376a",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/run_to_normal_shot_ball_contact.gif",
+   "label": "run to normal shot ball contact",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    360,
+    360
+   ],
+   "bytes": 668568,
+   "sha256": "971b65d182203d5ecf4946b2e4a756b56f36242a822389bec6dc2061d145234f",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/run_to_short_pass.gif",
+   "label": "08.2 vs 08.3",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    604,
+    340
+   ],
+   "bytes": 1138732,
+   "sha256": "fd837cadb014c446941bea33029a9df5ab1f3703851657785c6d02dfb6e85de2",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/run_to_short_pass_ball_contact.gif",
+   "label": "run to short pass ball contact",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    360,
+    360
+   ],
+   "bytes": 706174,
+   "sha256": "b66ec4c2d9d647a5cd8f15ea3f4b95f815a57c104e69dd20a9d1cb82dd79786f",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/run_to_sprint.gif",
+   "label": "08.2 vs 08.3",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    604,
+    340
+   ],
+   "bytes": 1207306,
+   "sha256": "f9664409e3decdb0b627b8065ef3428016c76960c06d0842b7427e8622944167",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/short_pass_golden_final.gif",
+   "label": "short pass golden final",
+   "stored_frames": 53,
+   "distinct_frames": 53,
+   "distinct_frames_before_reencode": 53,
+   "frames_before_reencode": 53,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.06,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 326470,
+   "sha256": "da3cad1f6c0f77fc1c3c7c077f71d796a2566954ed4b23f64290923f89e3984d",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/short_pass_to_run.gif",
+   "label": "08.2 vs 08.3",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    604,
+    340
+   ],
+   "bytes": 1209232,
+   "sha256": "42fb1108e1fa6d0c138cf48a2b8781730035f383be39630a2b86ef9a0de34a22",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/sprint_5_cycles.gif",
+   "label": "sprint 5 cycles",
+   "stored_frames": 130,
+   "distinct_frames": 50,
+   "distinct_frames_before_reencode": 26,
+   "frames_before_reencode": 130,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.6,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 1012703,
+   "sha256": "976e32772e00365c0b7325d11bbdd34facb386bf65ea1d20e9f721744ed3bce8",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/sprint_geometry_before_after.gif",
+   "label": "sprint geometry before after",
+   "stored_frames": 78,
+   "distinct_frames": 50,
+   "distinct_frames_before_reencode": 26,
+   "frames_before_reencode": 78,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.56,
+   "size": [
+    524,
+    330
+   ],
+   "bytes": 1160686,
+   "sha256": "03c6e299b6b07d15409265226837325675b874345322855c3e4afcf20591fe34",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/sprint_golden_final.gif",
+   "label": "sprint golden final",
+   "stored_frames": 100,
+   "distinct_frames": 50,
+   "distinct_frames_before_reencode": 26,
+   "frames_before_reencode": 100,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 778168,
+   "sha256": "8e089ac793f853524335aa75a1f50a2ba64c7a42199caac13a22ad891b2402d5",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/sprint_moving_preview.gif",
+   "label": "sprint moving preview",
+   "stored_frames": 139,
+   "distinct_frames": 139,
+   "distinct_frames_before_reencode": 139,
+   "frames_before_reencode": 139,
+   "frame_duration_ms": [
+    20,
+    240
+   ],
+   "total_seconds": 3.0,
+   "size": [
+    1500,
+    300
+   ],
+   "bytes": 1057872,
+   "sha256": "0f36e94766aa90dbe1eac58cf697edd540db8d277699de62d2fe26a7361adaf7",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/sprint_to_run.gif",
+   "label": "08.2 vs 08.3",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    604,
+    340
+   ],
+   "bytes": 1191839,
+   "sha256": "35daad33b57ef5f951ebee41f7d5aad0b37c495001e990c081225dd80a1ce02e",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/walk_golden_final.gif",
+   "label": "walk golden final",
+   "stored_frames": 100,
+   "distinct_frames": 72,
+   "distinct_frames_before_reencode": 50,
+   "frames_before_reencode": 100,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 2.0,
+   "size": [
+    260,
+    330
+   ],
+   "bytes": 772298,
+   "sha256": "367b3bb5a6c0cf87d4bd13aa519edd0aba4535d0d0ad761e12bf1c165623e59a",
+   "status": "PASS"
+  },
+  {
+   "file": "review/module08_3/gifs/walk_to_run.gif",
+   "label": "08.2 vs 08.3",
+   "stored_frames": 75,
+   "distinct_frames": 75,
+   "distinct_frames_before_reencode": 75,
+   "frames_before_reencode": 75,
+   "frame_duration_ms": [
+    20
+   ],
+   "total_seconds": 1.5,
+   "size": [
+    604,
+    340
+   ],
+   "bytes": 1194778,
+   "sha256": "e77357404f220ef5ceac966b64b2586b13bb6a626f1f7b059640e9fd09cb6121",
+   "status": "PASS"
+  }
+ ]
+}

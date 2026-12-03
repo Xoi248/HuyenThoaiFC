@@ -1,0 +1,347 @@
+{
+ "golden_transitions": {
+  "idle->normal_shot": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "idle->short_pass": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "idle->walk": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  },
+  "normal_shot->idle": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  },
+  "normal_shot->run": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  },
+  "run->idle": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  },
+  "run->normal_shot": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "run->short_pass": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "run->sprint": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  },
+  "run->walk": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  },
+  "short_pass->idle": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  },
+  "short_pass->run": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  },
+  "sprint->run": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  },
+  "walk->idle": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  },
+  "walk->run": {
+   "dup_gameplay_events": 0,
+   "ball_contact_events_per_case": []
+  }
+ },
+ "runtime_sequence": {
+  "ball_contacts": [
+   {
+    "bridging": false,
+    "clip": "short_pass",
+    "clip_time": 0.373233333333339,
+    "from": "",
+    "t": 6.83333333333331
+   },
+   {
+    "bridging": false,
+    "clip": "normal_shot",
+    "clip_time": 0.38,
+    "from": "",
+    "t": 8.83333333333335
+   }
+  ],
+  "duplicate_gameplay_events": 0,
+  "bridge_log": [
+   {
+    "destination": "walk",
+    "event": "request",
+    "mode": "play",
+    "source": "idle",
+    "source_time": 1.0,
+    "start_time": 0.5333,
+    "status": "FEASIBLE",
+    "ticks": 12,
+    "wait": 0.0
+   },
+   {
+    "destination": "run",
+    "event": "request",
+    "mode": "play",
+    "source": "walk",
+    "source_time": 0.133300000000003,
+    "start_time": 0.4833,
+    "status": "FEASIBLE",
+    "ticks": 18,
+    "wait": 3.33333333304708e-05
+   },
+   {
+    "destination": "sprint",
+    "event": "request",
+    "mode": "play",
+    "source": "run",
+    "source_time": 0.483266666666671,
+    "start_time": 0.0333,
+    "status": "FEASIBLE",
+    "ticks": 17,
+    "wait": 6.6666666662385e-05
+   },
+   {
+    "destination": "run",
+    "event": "request",
+    "mode": "play",
+    "source": "sprint",
+    "source_time": 0.193233333333338,
+    "start_time": 0.2,
+    "status": "FEASIBLE",
+    "ticks": 9,
+    "wait": 0.00676666666666223
+   },
+   {
+    "destination": "short_pass",
+    "event": "request",
+    "mode": "hold",
+    "source": "run",
+    "source_time": 0.493233333333338,
+    "start_time": 0.08,
+    "status": "FEASIBLE",
+    "ticks": 20,
+    "wait": 0.00676666666666137
+   },
+   {
+    "destination": "normal_shot",
+    "event": "request",
+    "mode": "hold",
+    "source": "run",
+    "source_time": 0.400000000000001,
+    "start_time": 0.08,
+    "status": "FEASIBLE",
+    "ticks": 19,
+    "wait": 0.0
+   }
+  ]
+ },
+ "interrupts": {
+  "bridge_interrupted_by_run": {
+   "ball_contact_events": 0,
+   "balls": [],
+   "duplicate_events": 0,
+   "final_bridging": false,
+   "final_clip": "run",
+   "first": "normal_shot",
+   "interrupt_after_s": 0.1,
+   "max_penetration_px": 0.1966552734375,
+   "max_step_after_px": 60.1804428100586,
+   "pose_jump_at_interrupt_px": 0.0,
+   "second": "run",
+   "second_method": "golden_action_run",
+   "source": "run",
+   "stale_root_offset_px": 0.0,
+   "was_bridging": true
+  },
+  "fast_forward_after_contact": {
+   "ball_contacts": 1,
+   "fast_forward_ok": true,
+   "final_state": "FINISHED"
+  },
+  "interrupt_after_contact": {
+   "ball_contact_events": 1,
+   "balls": [
+    {
+     "bridging": false,
+     "clip": "normal_shot",
+     "clip_time": 0.38,
+     "from": "",
+     "t": 0.800000000000001
+    }
+   ],
+   "duplicate_events": 0,
+   "final_bridging": false,
+   "final_clip": "idle",
+   "first": "normal_shot",
+   "interrupt_after_s": 0.45,
+   "max_penetration_px": 0.017333984375,
+   "max_step_after_px": 157.120300292969,
+   "pose_jump_at_interrupt_px": 0.0,
+   "second": "idle",
+   "second_method": "golden_bridge_v1",
+   "source": "idle",
+   "stale_root_offset_px": 0.0,
+   "was_bridging": false
+  },
+  "interrupt_before_contact": {
+   "ball_contact_events": 0,
+   "balls": [],
+   "duplicate_events": 0,
+   "final_bridging": false,
+   "final_clip": "run",
+   "first": "normal_shot",
+   "interrupt_after_s": 0.25,
+   "max_penetration_px": 0.017333984375,
+   "max_step_after_px": 152.619049072266,
+   "pose_jump_at_interrupt_px": 0.0,
+   "second": "run",
+   "second_method": "golden_bridge_v1",
+   "source": "idle",
+   "stale_root_offset_px": 0.0,
+   "was_bridging": false
+  },
+  "pause_resume_in_bridge": {
+   "final_bridging": false,
+   "max_step_after_resume_px": 43.8608093261719,
+   "pose_frozen_while_paused": true
+  },
+  "replace_destination": {
+   "ball_contact_events": 1,
+   "balls": [
+    {
+     "bridging": false,
+     "clip": "normal_shot",
+     "clip_time": 0.383333333333333,
+     "from": "",
+     "t": 0.533333333333333
+    }
+   ],
+   "duplicate_events": 0,
+   "final_bridging": false,
+   "final_clip": "normal_shot",
+   "first": "short_pass",
+   "interrupt_after_s": 0.05,
+   "max_penetration_px": 3.0517578125e-05,
+   "max_step_after_px": 166.266265869141,
+   "pose_jump_at_interrupt_px": 6.103515625e-05,
+   "second": "normal_shot",
+   "second_method": "action_to_base",
+   "source": "run",
+   "stale_root_offset_px": 0.0,
+   "was_bridging": true
+  },
+  "restart_action": {
+   "ball_contact_events": 2,
+   "balls": [
+    {
+     "bridging": false,
+     "clip": "short_pass",
+     "clip_time": 0.363333333333333,
+     "from": "",
+     "t": 0.783333333333334
+    },
+    {
+     "bridging": false,
+     "clip": "short_pass",
+     "clip_time": 0.366666666666667,
+     "from": "",
+     "t": 1.16666666666667
+    }
+   ],
+   "duplicate_events": 0,
+   "final_bridging": false,
+   "final_clip": "short_pass",
+   "first": "short_pass",
+   "interrupt_after_s": 0.3,
+   "max_penetration_px": 0.00278472900390625,
+   "max_step_after_px": 71.1850280761719,
+   "pose_jump_at_interrupt_px": 0.00128173828125,
+   "second": "short_pass",
+   "second_method": "action_to_base",
+   "source": "idle",
+   "stale_root_offset_px": 0.0,
+   "was_bridging": false
+  },
+  "walk_bridge_to_sprint": {
+   "ball_contact_events": 0,
+   "balls": [],
+   "duplicate_events": 0,
+   "final_bridging": false,
+   "final_clip": "sprint",
+   "first": "run",
+   "interrupt_after_s": 0.1,
+   "max_penetration_px": 0.0448837280273438,
+   "max_step_after_px": 96.5471954345703,
+   "pose_jump_at_interrupt_px": 0.0,
+   "second": "sprint",
+   "second_method": "golden_run_sprint",
+   "source": "walk",
+   "stale_root_offset_px": 0.0,
+   "was_bridging": true
+  }
+ },
+ "ball_after_transition": {
+  "idle->normal_shot": {
+   "status": "PASS",
+   "bridge_active_at_contact": false,
+   "max_pose_diff_px": 0.0
+  },
+  "idle->short_pass": {
+   "status": "PASS",
+   "bridge_active_at_contact": false,
+   "max_pose_diff_px": 0.0
+  },
+  "run->normal_shot": {
+   "status": "PASS",
+   "bridge_active_at_contact": false,
+   "max_pose_diff_px": 0.0
+  },
+  "run->short_pass": {
+   "status": "PASS",
+   "bridge_active_at_contact": false,
+   "max_pose_diff_px": 0.0
+  }
+ },
+ "status": "PASS"
+}

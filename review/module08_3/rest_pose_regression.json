@@ -1,0 +1,20 @@
+{
+ "reference": "tests/deformation_refine/results/rest_render/rest__v13__tex.png",
+ "comparisons": {
+  "rest_static": {
+   "changed_px_vs_06_2": 0,
+   "max_channel_diff": 0
+  },
+  "rest_idle_t0": {
+   "changed_px_vs_06_2": 0,
+   "max_channel_diff": 0
+  }
+ },
+ "status": "PASS",
+ "module": "08.3",
+ "compared": {
+  "accepted_06_2": "tests/deformation_refine/results/rest_render/rest__v13__tex.png",
+  "08.2": "same rig + same AnimPlayer path (review/module08_2/rest_pose_regression.json: 0 px)",
+  "08.3": "this render"
+ }
+}

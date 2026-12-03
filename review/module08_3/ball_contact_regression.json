@@ -1,0 +1,485 @@
+{
+ "method": "Module 08.3 ball-contact regression (spec s50-s52).",
+ "clip_level": {
+  "short_pass": {
+   "status": "PASS",
+   "contact_time_s": null,
+   "surface_gap_px": null,
+   "timing_error_s": 0.0,
+   "socket_speed_px_s": null,
+   "tolerance_px": null,
+   "ball_radius_px": 40.0,
+   "target": {
+    "centre": [
+     -84.666,
+     -40.0
+    ],
+    "radius_px": 40.0,
+    "support_plant_x": 64.0,
+    "support_shift_px": 23.615,
+    "rest_instep_x": -108.282,
+    "rule": "ground ball beside the support foot (moved with the support step), centred below the rest instep of the kicking leg",
+    "independent_of": "the evaluated clip (rig rest + motion spec only)"
+   },
+   "negatives_08_2": {
+    "target_moved_80px": {
+     "status": "FAIL",
+     "detected": true
+    },
+    "event_moved_+0.1s": {
+     "status": "FAIL",
+     "detected": true
+    },
+    "kick_leg_frozen_event_still_fires": {
+     "status": "FAIL",
+     "detected": true
+    },
+    "target_30px_into_foot": {
+     "status": "FAIL",
+     "detected": true
+    }
+   }
+  },
+  "normal_shot": {
+   "status": "PASS",
+   "contact_time_s": null,
+   "surface_gap_px": null,
+   "timing_error_s": 0.0,
+   "socket_speed_px_s": null,
+   "tolerance_px": null,
+   "ball_radius_px": 40.0,
+   "target": {
+    "centre": [
+     -78.666,
+     -40.0
+    ],
+    "radius_px": 40.0,
+    "support_plant_x": 70.0,
+    "support_shift_px": 29.615,
+    "rest_instep_x": -108.282,
+    "rule": "ground ball beside the support foot (moved with the support step), centred below the rest instep of the kicking leg",
+    "independent_of": "the evaluated clip (rig rest + motion spec only)"
+   },
+   "negatives_08_2": {
+    "target_moved_80px": {
+     "status": "FAIL",
+     "detected": true
+    },
+    "event_moved_+0.1s": {
+     "status": "FAIL",
+     "detected": true
+    },
+    "kick_leg_frozen_event_still_fires": {
+     "status": "FAIL",
+     "detected": true
+    },
+    "target_30px_into_foot": {
+     "status": "FAIL",
+     "detected": true
+    }
+   }
+  }
+ },
+ "transition_level": {
+  "idle->normal_shot": {
+   "cases": [
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3883,
+     "phase": 0.05,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3083,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3883,
+     "phase": 0.2,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3083,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3867,
+     "phase": 0.37,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3333,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3867,
+     "phase": 0.52,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3333,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3875,
+     "phase": 0.71,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3208,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3858,
+     "phase": 0.88,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3125,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    }
+   ],
+   "status": "PASS",
+   "request_to_contact_s": [
+    0.3083,
+    0.3083,
+    0.3333,
+    0.3333,
+    0.3208,
+    0.3125
+   ]
+  },
+  "idle->short_pass": {
+   "cases": [
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3758,
+     "phase": 0.05,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.2958,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3758,
+     "phase": 0.2,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.2958,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3742,
+     "phase": 0.37,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3208,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3742,
+     "phase": 0.52,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3208,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.375,
+     "phase": 0.71,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3083,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3733,
+     "phase": 0.88,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    }
+   ],
+   "status": "PASS",
+   "request_to_contact_s": [
+    0.2958,
+    0.2958,
+    0.3208,
+    0.3208,
+    0.3083,
+    0.3
+   ]
+  },
+  "run->normal_shot": {
+   "cases": [
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.385,
+     "phase": 0.05,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3917,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3867,
+     "phase": 0.2,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.5083,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3848,
+     "phase": 0.37,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.7625,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3857,
+     "phase": 0.52,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.6583,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3853,
+     "phase": 0.71,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.5417,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.3888,
+     "clip_time_at_event": 0.3877,
+     "phase": 0.88,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.7417,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    }
+   ],
+   "status": "PASS",
+   "request_to_contact_s": [
+    0.3917,
+    0.5083,
+    0.7625,
+    0.6583,
+    0.5417,
+    0.7417
+   ]
+  },
+  "run->short_pass": {
+   "cases": [
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3767,
+     "phase": 0.05,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.3833,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3733,
+     "phase": 0.2,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.375,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3765,
+     "phase": 0.37,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.8542,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3732,
+     "phase": 0.52,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.7458,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3728,
+     "phase": 0.71,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.6292,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    },
+    {
+     "canonical_contact_time": 0.377,
+     "clip_time_at_event": 0.3752,
+     "phase": 0.88,
+     "pose_diff_vs_canonical_px": 0.0,
+     "request_to_contact_s": 0.7625,
+     "check": {
+      "violations": [],
+      "status": "PASS"
+     }
+    }
+   ],
+   "status": "PASS",
+   "request_to_contact_s": [
+    0.3833,
+    0.375,
+    0.8542,
+    0.7458,
+    0.6292,
+    0.7625
+   ]
+  }
+ },
+ "transition_negatives": {
+  "target_wrong_after_transition": {
+   "violations": [
+    "independent ball target moved by 30.0 px after the transition (contact no longer on the target)"
+   ],
+   "status": "FAIL",
+   "detected": true
+  },
+  "destination_seeked_to_wrong_phase": {
+   "violations": [
+    "contact at destination time 0.4388 != canonical 0.3888"
+   ],
+   "status": "FAIL",
+   "detected": true
+  },
+  "contact_event_in_bridge": {
+   "violations": [
+    "ball_contact fired inside the bridge"
+   ],
+   "status": "FAIL",
+   "detected": true
+  },
+  "duplicate_ball_contact": {
+   "violations": [
+    "duplicate ball_contact"
+   ],
+   "status": "FAIL",
+   "detected": true
+  },
+  "root_offset_not_reset": {
+   "violations": [
+    "visual root offset not reset after the bridge"
+   ],
+   "status": "FAIL",
+   "detected": true
+  },
+  "missed_contact_after_interruption": {
+   "violations": [
+    "missed ball_contact"
+   ],
+   "status": "FAIL",
+   "detected": true
+  }
+ },
+ "base_case_for_negatives": "idle->normal_shot",
+ "interrupt_cases": {
+  "bridge_interrupted_by_run": {
+   "ball_contact_events": 0,
+   "duplicate_events": 0,
+   "final_clip": "run",
+   "stale_root_offset_px": 0.0
+  },
+  "interrupt_after_contact": {
+   "ball_contact_events": 1,
+   "duplicate_events": 0,
+   "final_clip": "idle",
+   "stale_root_offset_px": 0.0
+  },
+  "interrupt_before_contact": {
+   "ball_contact_events": 0,
+   "duplicate_events": 0,
+   "final_clip": "run",
+   "stale_root_offset_px": 0.0
+  },
+  "replace_destination": {
+   "ball_contact_events": 1,
+   "duplicate_events": 0,
+   "final_clip": "normal_shot",
+   "stale_root_offset_px": 0.0
+  },
+  "restart_action": {
+   "ball_contact_events": 2,
+   "duplicate_events": 0,
+   "final_clip": "short_pass",
+   "stale_root_offset_px": 0.0
+  },
+  "walk_bridge_to_sprint": {
+   "ball_contact_events": 0,
+   "duplicate_events": 0,
+   "final_clip": "sprint",
+   "stale_root_offset_px": 0.0
+  }
+ },
+ "status": "PASS"
+}

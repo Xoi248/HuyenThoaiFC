@@ -1,0 +1,71 @@
+{
+ "golden_tests_083": {
+  "PASS": 50,
+  "NEEDS_REVIEW": 6,
+  "NOT_TESTED": 1
+ },
+ "golden_gate": {
+  "VALIDATED": 0,
+  "NEEDS_REVIEW": 6,
+  "REJECTED": 0
+ },
+ "transitions_v2_pass": 15,
+ "visual_ground_truth": {
+  "08_2_set_with_lineart_v1": {
+   "TP": 8,
+   "TN": 5,
+   "FP": 0,
+   "FN": 0
+  },
+  "08_2_set_as_recorded_in_08_2": {
+   "TP": 7,
+   "TN": 5,
+   "FP": 0,
+   "FN": 1
+  },
+  "new_fixtures_08_3": {
+   "TP": 1,
+   "TN": 4,
+   "FP": 1,
+   "FN": 1
+  },
+  "holdout_1_08_3": {
+   "TP": 1,
+   "TN": 2,
+   "FP": 0,
+   "FN": 1
+  },
+  "holdout_2_08_3": {
+   "TP": 2,
+   "TN": 2,
+   "FP": 0,
+   "FN": 0
+  },
+  "all_except_holdouts": {
+   "TP": 9,
+   "TN": 9,
+   "FP": 1,
+   "FN": 1
+  }
+ },
+ "historical": {
+  "module08_godot": {
+   "PASS": 38
+  },
+  "module08_1_godot": {
+   "FAIL": 3,
+   "NEEDS_REVIEW": 1,
+   "PASS": 9
+  },
+  "module08_python": {
+   "PASS": 26,
+   "FAIL": 2,
+   "NEEDS_REVIEW": 2
+  },
+  "module08_2_golden_tests": {
+   "PASS": 31,
+   "NEEDS_REVIEW": 23,
+   "FAIL": 1
+  }
+ }
+}

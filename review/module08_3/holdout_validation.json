@@ -1,0 +1,798 @@
+{
+ "transitions": {
+  "0.5": {
+   "idle->normal_shot": {
+    "excess_px": 1.084,
+    "pop_px": 0.0,
+    "pen_px": 0.018,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "idle->short_pass": {
+    "excess_px": 0.882,
+    "pop_px": 0.0,
+    "pen_px": 0.003,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "idle->walk": {
+    "excess_px": 1.491,
+    "pop_px": 0.0,
+    "pen_px": 0.0,
+    "dup": 0,
+    "ball": []
+   },
+   "normal_shot->idle": {
+    "excess_px": 1.142,
+    "pop_px": 0.0,
+    "pen_px": 0.004,
+    "dup": 0,
+    "ball": []
+   },
+   "normal_shot->run": {
+    "excess_px": 1.276,
+    "pop_px": 0.0,
+    "pen_px": 0.189,
+    "dup": 0,
+    "ball": []
+   },
+   "run->idle": {
+    "excess_px": 1.182,
+    "pop_px": 0.0,
+    "pen_px": 0.152,
+    "dup": 0,
+    "ball": []
+   },
+   "run->normal_shot": {
+    "excess_px": 1.189,
+    "pop_px": 0.0,
+    "pen_px": 0.018,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "run->short_pass": {
+    "excess_px": 1.8,
+    "pop_px": 0.0,
+    "pen_px": 0.009,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "run->sprint": {
+    "excess_px": 1.192,
+    "pop_px": 0.0,
+    "pen_px": 0.03,
+    "dup": 0,
+    "ball": []
+   },
+   "run->walk": {
+    "excess_px": 1.533,
+    "pop_px": 0.0,
+    "pen_px": 0.217,
+    "dup": 0,
+    "ball": []
+   },
+   "short_pass->idle": {
+    "excess_px": 1.19,
+    "pop_px": 0.0,
+    "pen_px": 0.001,
+    "dup": 0,
+    "ball": []
+   },
+   "short_pass->run": {
+    "excess_px": 3.62,
+    "pop_px": 0.0,
+    "pen_px": 0.156,
+    "dup": 0,
+    "ball": []
+   },
+   "sprint->run": {
+    "excess_px": 1.165,
+    "pop_px": 0.0,
+    "pen_px": 0.017,
+    "dup": 0,
+    "ball": []
+   },
+   "walk->idle": {
+    "excess_px": 1.477,
+    "pop_px": 0.0,
+    "pen_px": 0.001,
+    "dup": 0,
+    "ball": []
+   },
+   "walk->run": {
+    "excess_px": 1.169,
+    "pop_px": 0.0,
+    "pen_px": 0.16,
+    "dup": 0,
+    "ball": []
+   }
+  },
+  "1.0": {
+   "idle->normal_shot": {
+    "excess_px": 2.055,
+    "pop_px": 0.0,
+    "pen_px": 0.01,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "idle->short_pass": {
+    "excess_px": 1.928,
+    "pop_px": 0.0,
+    "pen_px": 0.002,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "idle->walk": {
+    "excess_px": 2.749,
+    "pop_px": 0.0,
+    "pen_px": 0.0,
+    "dup": 0,
+    "ball": []
+   },
+   "normal_shot->idle": {
+    "excess_px": 1.95,
+    "pop_px": 0.0,
+    "pen_px": 0.004,
+    "dup": 0,
+    "ball": []
+   },
+   "normal_shot->run": {
+    "excess_px": 2.243,
+    "pop_px": 0.0,
+    "pen_px": 0.037,
+    "dup": 0,
+    "ball": []
+   },
+   "run->idle": {
+    "excess_px": 2.353,
+    "pop_px": 0.0,
+    "pen_px": 0.025,
+    "dup": 0,
+    "ball": []
+   },
+   "run->normal_shot": {
+    "excess_px": 2.159,
+    "pop_px": 0.0,
+    "pen_px": 0.018,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "run->short_pass": {
+    "excess_px": 2.372,
+    "pop_px": 0.0,
+    "pen_px": 0.009,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "run->sprint": {
+    "excess_px": 3.44,
+    "pop_px": 0.0,
+    "pen_px": 0.03,
+    "dup": 0,
+    "ball": []
+   },
+   "run->walk": {
+    "excess_px": 2.184,
+    "pop_px": 0.0,
+    "pen_px": 0.217,
+    "dup": 0,
+    "ball": []
+   },
+   "short_pass->idle": {
+    "excess_px": 2.187,
+    "pop_px": 0.0,
+    "pen_px": 0.001,
+    "dup": 0,
+    "ball": []
+   },
+   "short_pass->run": {
+    "excess_px": 2.306,
+    "pop_px": 0.0,
+    "pen_px": 0.129,
+    "dup": 0,
+    "ball": []
+   },
+   "sprint->run": {
+    "excess_px": 2.005,
+    "pop_px": 0.0,
+    "pen_px": 0.017,
+    "dup": 0,
+    "ball": []
+   },
+   "walk->idle": {
+    "excess_px": 3.208,
+    "pop_px": 0.0,
+    "pen_px": 0.0,
+    "dup": 0,
+    "ball": []
+   },
+   "walk->run": {
+    "excess_px": 2.328,
+    "pop_px": 0.0,
+    "pen_px": 0.09,
+    "dup": 0,
+    "ball": []
+   }
+  },
+  "1.5": {
+   "idle->normal_shot": {
+    "excess_px": 5.63,
+    "pop_px": 0.0,
+    "pen_px": 0.012,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "idle->short_pass": {
+    "excess_px": 2.958,
+    "pop_px": 0.0,
+    "pen_px": 0.002,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "idle->walk": {
+    "excess_px": 9.41,
+    "pop_px": 0.0,
+    "pen_px": 0.0,
+    "dup": 0,
+    "ball": []
+   },
+   "normal_shot->idle": {
+    "excess_px": 2.755,
+    "pop_px": 0.0,
+    "pen_px": 0.004,
+    "dup": 0,
+    "ball": []
+   },
+   "normal_shot->run": {
+    "excess_px": 3.199,
+    "pop_px": 0.0,
+    "pen_px": 0.145,
+    "dup": 0,
+    "ball": []
+   },
+   "run->idle": {
+    "excess_px": 3.179,
+    "pop_px": 0.0,
+    "pen_px": 0.006,
+    "dup": 0,
+    "ball": []
+   },
+   "run->normal_shot": {
+    "excess_px": 2.941,
+    "pop_px": 0.0,
+    "pen_px": 0.016,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "run->short_pass": {
+    "excess_px": 3.441,
+    "pop_px": 0.0,
+    "pen_px": 0.008,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "run->sprint": {
+    "excess_px": 4.004,
+    "pop_px": 0.0,
+    "pen_px": 0.013,
+    "dup": 0,
+    "ball": []
+   },
+   "run->walk": {
+    "excess_px": 3.451,
+    "pop_px": 0.0,
+    "pen_px": 0.175,
+    "dup": 0,
+    "ball": []
+   },
+   "short_pass->idle": {
+    "excess_px": 3.333,
+    "pop_px": 0.0,
+    "pen_px": 0.001,
+    "dup": 0,
+    "ball": []
+   },
+   "short_pass->run": {
+    "excess_px": 3.448,
+    "pop_px": 0.0,
+    "pen_px": 0.129,
+    "dup": 0,
+    "ball": []
+   },
+   "sprint->run": {
+    "excess_px": 3.482,
+    "pop_px": 0.0,
+    "pen_px": 0.017,
+    "dup": 0,
+    "ball": []
+   },
+   "walk->idle": {
+    "excess_px": 4.114,
+    "pop_px": 0.0,
+    "pen_px": 0.0,
+    "dup": 0,
+    "ball": []
+   },
+   "walk->run": {
+    "excess_px": 3.379,
+    "pop_px": 0.0,
+    "pen_px": 0.149,
+    "dup": 0,
+    "ball": []
+   }
+  },
+  "2.0": {
+   "idle->normal_shot": {
+    "excess_px": 3.209,
+    "pop_px": 0.0,
+    "pen_px": 0.01,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "idle->short_pass": {
+    "excess_px": 3.428,
+    "pop_px": 0.0,
+    "pen_px": 0.002,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "idle->walk": {
+    "excess_px": 13.694,
+    "pop_px": 0.0,
+    "pen_px": 0.0,
+    "dup": 0,
+    "ball": []
+   },
+   "normal_shot->idle": {
+    "excess_px": 3.367,
+    "pop_px": 0.0,
+    "pen_px": 0.001,
+    "dup": 0,
+    "ball": []
+   },
+   "normal_shot->run": {
+    "excess_px": 4.06,
+    "pop_px": 0.0,
+    "pen_px": 0.033,
+    "dup": 0,
+    "ball": []
+   },
+   "run->idle": {
+    "excess_px": 4.706,
+    "pop_px": 0.0,
+    "pen_px": 0.006,
+    "dup": 0,
+    "ball": []
+   },
+   "run->normal_shot": {
+    "excess_px": 3.662,
+    "pop_px": 0.0,
+    "pen_px": 0.018,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "run->short_pass": {
+    "excess_px": 4.688,
+    "pop_px": 0.0,
+    "pen_px": 0.009,
+    "dup": 0,
+    "ball": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "run->sprint": {
+    "excess_px": 4.564,
+    "pop_px": 0.0,
+    "pen_px": 0.013,
+    "dup": 0,
+    "ball": []
+   },
+   "run->walk": {
+    "excess_px": 4.219,
+    "pop_px": 0.0,
+    "pen_px": 0.048,
+    "dup": 0,
+    "ball": []
+   },
+   "short_pass->idle": {
+    "excess_px": 4.084,
+    "pop_px": 0.0,
+    "pen_px": 0.001,
+    "dup": 0,
+    "ball": []
+   },
+   "short_pass->run": {
+    "excess_px": 3.869,
+    "pop_px": 0.0,
+    "pen_px": 0.129,
+    "dup": 0,
+    "ball": []
+   },
+   "sprint->run": {
+    "excess_px": 4.721,
+    "pop_px": 0.0,
+    "pen_px": 0.013,
+    "dup": 0,
+    "ball": []
+   },
+   "walk->idle": {
+    "excess_px": 4.814,
+    "pop_px": 0.0,
+    "pen_px": 0.0,
+    "dup": 0,
+    "ball": []
+   },
+   "walk->run": {
+    "excess_px": 4.105,
+    "pop_px": 0.0,
+    "pen_px": 0.024,
+    "dup": 0,
+    "ball": []
+   }
+  }
+ },
+ "phases": [
+  0.0391,
+  0.1188,
+  0.1874,
+  0.2766,
+  0.3572,
+  0.4411,
+  0.5297,
+  0.6045,
+  0.6812,
+  0.7633,
+  0.8449,
+  0.9235
+ ],
+ "phase_seed_note": "holdout #2: 12 phases chosen AFTER the planner v2.2 margin change, none equal to the 6 test phases; never used for tuning",
+ "holdout_1_used_for_tuning": {
+  "phases": [
+   0.0613,
+   0.1427,
+   0.2238,
+   0.3391,
+   0.4174,
+   0.4952,
+   0.5866,
+   0.6487,
+   0.7323,
+   0.8105,
+   0.8761,
+   0.9548
+  ],
+  "result_before_tuning": {
+   "idle->normal_shot": 3.138,
+   "idle->short_pass": 2.158,
+   "idle->walk": 5.054,
+   "normal_shot->idle": 1.879,
+   "normal_shot->run": 2.14,
+   "run->idle": 2.366,
+   "run->normal_shot": 2.134,
+   "run->short_pass": 2.371,
+   "run->sprint": 2.145,
+   "run->walk": 2.865,
+   "short_pass->idle": 2.285,
+   "short_pass->run": 2.221,
+   "sprint->run": 2.08,
+   "walk->idle": 3.025,
+   "walk->run": 2.52
+  },
+  "tuning": "planner v2.2 margins (idle->walk 1.6, idle->short_pass 1.8, idle->normal_shot 1.6, walk->idle 2.0 px) after this holdout"
+ },
+ "variable_dt": {
+  "idle->normal_shot": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 9562.13836669922,
+   "max_point_speed_variable_px_s": 4846.80170418902,
+   "source_time": 0.699294030666351
+  },
+  "idle->short_pass": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 4179.1877746582,
+   "max_point_speed_variable_px_s": 4001.23733224454,
+   "source_time": 0.149470940232277
+  },
+  "idle->walk": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 2570.33088684082,
+   "max_point_speed_variable_px_s": 1897.00885570126,
+   "source_time": 1.48305082321167
+  },
+  "normal_shot->idle": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 1306.85108184814,
+   "max_point_speed_variable_px_s": 943.598791512693,
+   "source_time": 0.39734956741333
+  },
+  "normal_shot->run": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 3637.04864501953,
+   "max_point_speed_variable_px_s": 3647.21745642445,
+   "source_time": 0.486084723472595
+  },
+  "run->idle": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 2651.22184753418,
+   "max_point_speed_variable_px_s": 2256.72772974393,
+   "source_time": 0.369794762134552
+  },
+  "run->normal_shot": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 10245.0375366211,
+   "max_point_speed_variable_px_s": 10770.9968058611,
+   "source_time": 0.334231072664261
+  },
+  "run->short_pass": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 4096.61819458008,
+   "max_point_speed_variable_px_s": 4006.74691126986,
+   "source_time": 0.57931244969368
+  },
+  "run->sprint": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 5948.96621704102,
+   "max_point_speed_variable_px_s": 4142.28873338302,
+   "source_time": 0.0380468904972076
+  },
+  "run->walk": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 2408.51028442383,
+   "max_point_speed_variable_px_s": 2497.787475542,
+   "source_time": 0.629294985532761
+  },
+  "short_pass->idle": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 350.466299057007,
+   "max_point_speed_variable_px_s": 311.814365504707,
+   "source_time": 0.524829808712006
+  },
+  "short_pass->run": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 3644.3293762207,
+   "max_point_speed_variable_px_s": 3498.13778562757,
+   "source_time": 0.562181850910187
+  },
+  "sprint->run": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 3626.15913391113,
+   "max_point_speed_variable_px_s": 3500.35929990608,
+   "source_time": 0.256580184698105
+  },
+  "walk->idle": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 1942.0344543457,
+   "max_point_speed_variable_px_s": 1748.71499516054,
+   "source_time": 0.604711890220642
+  },
+  "walk->run": {
+   "max_bone_diff_fixed_vs_variable_dt_px": 0.0,
+   "max_point_speed_fixed_px_s": 3622.95387268066,
+   "max_point_speed_variable_px_s": 3411.74416123742,
+   "source_time": 0.748622477054596
+  }
+ },
+ "multi_22": {
+  "status": "PASS",
+  "max_bone_diff_vs_solo_px": 0.000732421875,
+  "logical_position_change_px": 0.0,
+  "seed": 8303
+ },
+ "interrupts": [
+  "bridge_interrupted_by_run",
+  "fast_forward_after_contact",
+  "interrupt_after_contact",
+  "interrupt_before_contact",
+  "pause_resume_in_bridge",
+  "replace_destination",
+  "restart_action",
+  "walk_bridge_to_sprint"
+ ],
+ "visual_holdout": "visual_validator_holdout.json"
+}

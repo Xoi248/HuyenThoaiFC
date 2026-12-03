@@ -1,0 +1,179 @@
+{
+ "seeds": [
+  8302,
+  8305
+ ],
+ "rule": "ground truth by construction + visibility (differential vs byte-copy control), never used for tuning",
+ "tuning_log": [
+  "line-alpha 128 -> 40 tried on the tuning fixture CTRL_lineart_thinner (FP): REJECTED (it hid the missing-segment fixtures behind their anti-aliased fringe); final rule = alpha 128 (as evaluated on holdout #1)"
+ ],
+ "summary": {
+  "holdout_1": {
+   "TP": 1,
+   "TN": 2,
+   "FP": 0,
+   "FN": 1
+  },
+  "holdout_2": {
+   "TP": 2,
+   "TN": 2,
+   "FP": 0,
+   "FN": 0
+  }
+ },
+ "fixtures": {
+  "HO_missing_segment_0": {
+   "set": "08.3 holdout #1 (seed 8302, never used for tuning)",
+   "expected": "DETECT",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 237,
+   "ground_truth": "holdout: missing outline box 34 px on pelvis.png at (140,185)",
+   "detected": true,
+   "detected_by": {
+    "lineart_v1_fixture_differential": true,
+    "lineart_v1_differential_run_px": 29,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -151,
+   "outcome": "TP",
+   "frame_png": "HO_missing_segment_0__000__full"
+  },
+  "HO_missing_segment_1": {
+   "set": "08.3 holdout #1 (seed 8302, never used for tuning)",
+   "expected": "DETECT",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 48,
+   "ground_truth": "holdout: missing outline box 38 px on leg_near_v3.png at (88,350)",
+   "detected": false,
+   "detected_by": {
+    "lineart_v1_fixture_differential": false,
+    "lineart_v1_differential_run_px": 5,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -21,
+   "outcome": "FN",
+   "frame_png": "HO_missing_segment_1__000__full"
+  },
+  "HO_thin": {
+   "set": "08.3 holdout #1 (seed 8302, never used for tuning)",
+   "expected": "CLEAN",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 1296,
+   "ground_truth": "holdout: thinner outline on leg_near_v3.png",
+   "detected": false,
+   "detected_by": {
+    "lineart_v1_fixture_differential": false,
+    "lineart_v1_differential_run_px": 1,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -1249,
+   "outcome": "TN",
+   "frame_png": "HO_thin__000__full"
+  },
+  "HO_antialias": {
+   "set": "08.3 holdout #1 (seed 8302, never used for tuning)",
+   "expected": "CLEAN",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 4385,
+   "ground_truth": "holdout: anti-aliased outline on arm_far.png",
+   "detected": false,
+   "detected_by": {
+    "lineart_v1_fixture_differential": false,
+    "lineart_v1_differential_run_px": 0,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -285,
+   "outcome": "TN",
+   "frame_png": "HO_antialias__000__full"
+  },
+  "HO2_missing_segment_0": {
+   "set": "08.3 holdout #2 (seed 8305, never used for tuning)",
+   "expected": "DETECT",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 165,
+   "ground_truth": "holdout: missing outline box 20 px on arm_far.png at (81,52)",
+   "detected": true,
+   "detected_by": {
+    "lineart_v1_fixture_differential": true,
+    "lineart_v1_differential_run_px": 13,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -101,
+   "outcome": "TP",
+   "frame_png": "HO2_missing_segment_0__000__full"
+  },
+  "HO2_missing_segment_1": {
+   "set": "08.3 holdout #2 (seed 8305, never used for tuning)",
+   "expected": "DETECT",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 271,
+   "ground_truth": "holdout: missing outline box 34 px on arm_far.png at (197,300)",
+   "detected": true,
+   "detected_by": {
+    "lineart_v1_fixture_differential": true,
+    "lineart_v1_differential_run_px": 32,
+    "lineart_v1_production_rule": true,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -144,
+   "outcome": "TP",
+   "frame_png": "HO2_missing_segment_1__000__full"
+  },
+  "HO2_thin": {
+   "set": "08.3 holdout #2 (seed 8305, never used for tuning)",
+   "expected": "CLEAN",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 1741,
+   "ground_truth": "holdout: thinner outline on pelvis.png",
+   "detected": false,
+   "detected_by": {
+    "lineart_v1_fixture_differential": false,
+    "lineart_v1_differential_run_px": 8,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -1682,
+   "outcome": "TN",
+   "frame_png": "HO2_thin__000__full"
+  },
+  "HO2_antialias": {
+   "set": "08.3 holdout #2 (seed 8305, never used for tuning)",
+   "expected": "CLEAN",
+   "expected_rule": "construction + visibility (full render vs the byte-copy control of the same texture, > 20 px changed)",
+   "visible_changed_px": 6855,
+   "ground_truth": "holdout: anti-aliased outline on pelvis.png",
+   "detected": false,
+   "detected_by": {
+    "lineart_v1_fixture_differential": false,
+    "lineart_v1_differential_run_px": 0,
+    "lineart_v1_production_rule": false,
+    "gap_joints": [],
+    "enclosed_hole": false,
+    "exposure": false
+   },
+   "interior_outline_excess_vs_control_px (reported only)": -65,
+   "outcome": "TN",
+   "frame_png": "HO2_antialias__000__full"
+  }
+ },
+ "scope": "rest pose test-asset fixtures (5 parts); production frames use the rest-relative rule (largest uncovered run excess >= 25 px)"
+}
