@@ -1,0 +1,278 @@
+{
+ "candidate": {
+  "idle": {
+   "f27_codes": [],
+   "f27_pass": true,
+   "seam": {
+    "1/30": {
+     "seam_max_velocity_jump_deg_s": 6.3,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 3.2,
+     "cycle_max_velocity_jump_deg_s": 54.5
+    },
+    "1/60": {
+     "seam_max_velocity_jump_deg_s": 3.2,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 1.6,
+     "cycle_max_velocity_jump_deg_s": 54.4
+    },
+    "1/120": {
+     "seam_max_velocity_jump_deg_s": 1.6,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 0.8,
+     "cycle_max_velocity_jump_deg_s": 108.7
+    }
+   },
+   "root_drift_per_cycle_px": [
+    0.0,
+    0.0
+   ],
+   "solver_loop_start_s": null
+  },
+  "walk": {
+   "f27_codes": [],
+   "f27_pass": true,
+   "seam": {
+    "1/30": {
+     "seam_max_velocity_jump_deg_s": 178.1,
+     "bone": "thigh_near",
+     "cycle_median_velocity_jump_deg_s": 313.6,
+     "cycle_max_velocity_jump_deg_s": 626.8
+    },
+    "1/60": {
+     "seam_max_velocity_jump_deg_s": 90.1,
+     "bone": "thigh_near",
+     "cycle_median_velocity_jump_deg_s": 212.8,
+     "cycle_max_velocity_jump_deg_s": 1000.7
+    },
+    "1/120": {
+     "seam_max_velocity_jump_deg_s": 45.1,
+     "bone": "thigh_near",
+     "cycle_median_velocity_jump_deg_s": 146.8,
+     "cycle_max_velocity_jump_deg_s": 1307.8
+    }
+   },
+   "root_drift_per_cycle_px": [
+    0.0,
+    0.0
+   ],
+   "solver_loop_start_s": null
+  },
+  "run": {
+   "f27_codes": [],
+   "f27_pass": true,
+   "seam": {
+    "1/30": {
+     "seam_max_velocity_jump_deg_s": 267.0,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 267.0,
+     "cycle_max_velocity_jump_deg_s": 492.4
+    },
+    "1/60": {
+     "seam_max_velocity_jump_deg_s": 235.9,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 194.0,
+     "cycle_max_velocity_jump_deg_s": 462.2
+    },
+    "1/120": {
+     "seam_max_velocity_jump_deg_s": 46.7,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 136.0,
+     "cycle_max_velocity_jump_deg_s": 848.2
+    }
+   },
+   "root_drift_per_cycle_px": [
+    0.0,
+    0.0
+   ],
+   "solver_loop_start_s": null
+  },
+  "sprint": {
+   "f27_codes": [
+    "W_LOOP_VELOCITY"
+   ],
+   "f27_pass": false,
+   "seam": {
+    "1/30": {
+     "seam_max_velocity_jump_deg_s": 415.3,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 415.3,
+     "cycle_max_velocity_jump_deg_s": 703.4
+    },
+    "1/60": {
+     "seam_max_velocity_jump_deg_s": 114.8,
+     "bone": "foot_far",
+     "cycle_median_velocity_jump_deg_s": 320.1,
+     "cycle_max_velocity_jump_deg_s": 709.5
+    },
+    "1/120": {
+     "seam_max_velocity_jump_deg_s": 79.8,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 196.4,
+     "cycle_max_velocity_jump_deg_s": 915.1
+    }
+   },
+   "root_drift_per_cycle_px": [
+    0.0,
+    0.0
+   ],
+   "solver_loop_start_s": null
+  },
+  "dribble_run": {
+   "f27_codes": [],
+   "f27_pass": true,
+   "seam": {
+    "1/30": {
+     "seam_max_velocity_jump_deg_s": 206.3,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 220.1,
+     "cycle_max_velocity_jump_deg_s": 532.3
+    },
+    "1/60": {
+     "seam_max_velocity_jump_deg_s": 150.1,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 182.3,
+     "cycle_max_velocity_jump_deg_s": 408.8
+    },
+    "1/120": {
+     "seam_max_velocity_jump_deg_s": 83.0,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 108.6,
+     "cycle_max_velocity_jump_deg_s": 471.1
+    }
+   },
+   "root_drift_per_cycle_px": [
+    0.0,
+    0.0
+   ],
+   "solver_loop_start_s": null
+  },
+  "gk_ready": {
+   "f27_codes": [],
+   "f27_pass": true,
+   "seam": {
+    "1/30": {
+     "seam_max_velocity_jump_deg_s": 20.7,
+     "bone": "shin_near",
+     "cycle_median_velocity_jump_deg_s": 17.6,
+     "cycle_max_velocity_jump_deg_s": 296.7
+    },
+    "1/60": {
+     "seam_max_velocity_jump_deg_s": 10.6,
+     "bone": "shin_near",
+     "cycle_median_velocity_jump_deg_s": 8.6,
+     "cycle_max_velocity_jump_deg_s": 401.4
+    },
+    "1/120": {
+     "seam_max_velocity_jump_deg_s": 5.4,
+     "bone": "shin_near",
+     "cycle_median_velocity_jump_deg_s": 4.1,
+     "cycle_max_velocity_jump_deg_s": 416.7
+    }
+   },
+   "root_drift_per_cycle_px": [
+    0.0,
+    0.0
+   ],
+   "solver_loop_start_s": null
+  },
+  "dribble_walk": {
+   "f27_codes": [],
+   "f27_pass": true,
+   "seam": {
+    "1/30": {
+     "seam_max_velocity_jump_deg_s": 144.8,
+     "bone": "shin_near",
+     "cycle_median_velocity_jump_deg_s": 156.3,
+     "cycle_max_velocity_jump_deg_s": 968.0
+    },
+    "1/60": {
+     "seam_max_velocity_jump_deg_s": 74.9,
+     "bone": "thigh_near",
+     "cycle_median_velocity_jump_deg_s": 201.9,
+     "cycle_max_velocity_jump_deg_s": 1439.6
+    },
+    "1/120": {
+     "seam_max_velocity_jump_deg_s": 37.4,
+     "bone": "thigh_near",
+     "cycle_median_velocity_jump_deg_s": 106.3,
+     "cycle_max_velocity_jump_deg_s": 1207.4
+    }
+   },
+   "root_drift_per_cycle_px": [
+    0.0,
+    0.0
+   ],
+   "solver_loop_start_s": null
+  }
+ },
+ "baseline": {
+  "idle": {
+   "f27": [],
+   "seam_1_30": {
+    "seam_max_velocity_jump_deg_s": 6.3,
+    "bone": "shin_far",
+    "cycle_median_velocity_jump_deg_s": 3.2,
+    "cycle_max_velocity_jump_deg_s": 54.5
+   }
+  },
+  "walk": {
+   "f27": [],
+   "seam_1_30": {
+    "seam_max_velocity_jump_deg_s": 88.4,
+    "bone": "shin_near",
+    "cycle_median_velocity_jump_deg_s": 297.2,
+    "cycle_max_velocity_jump_deg_s": 1235.7
+   }
+  },
+  "run": {
+   "f27": [],
+   "seam_1_30": {
+    "seam_max_velocity_jump_deg_s": 86.6,
+    "bone": "thigh_near",
+    "cycle_median_velocity_jump_deg_s": 724.7,
+    "cycle_max_velocity_jump_deg_s": 2567.4
+   }
+  },
+  "sprint": {
+   "f27": [
+    "W_LOOP_VELOCITY"
+   ],
+   "seam_1_30": {
+    "seam_max_velocity_jump_deg_s": 1511.7,
+    "bone": "shin_far",
+    "cycle_median_velocity_jump_deg_s": 646.3,
+    "cycle_max_velocity_jump_deg_s": 1511.7
+   }
+  },
+  "dribble_run": {
+   "f27": [
+    "W_LOOP_VELOCITY"
+   ],
+   "seam_1_30": {
+    "seam_max_velocity_jump_deg_s": 1702.2,
+    "bone": "shin_far",
+    "cycle_median_velocity_jump_deg_s": 506.4,
+    "cycle_max_velocity_jump_deg_s": 3409.9
+   }
+  },
+  "gk_ready": {
+   "f27": [],
+   "seam_1_30": {
+    "seam_max_velocity_jump_deg_s": 8.0,
+    "bone": "shin_far",
+    "cycle_median_velocity_jump_deg_s": 4.8,
+    "cycle_max_velocity_jump_deg_s": 55.2
+   }
+  },
+  "dribble_walk": {
+   "f27": [],
+   "seam_1_30": {
+    "seam_max_velocity_jump_deg_s": 35.9,
+    "bone": "shin_near",
+    "cycle_median_velocity_jump_deg_s": 196.0,
+    "cycle_max_velocity_jump_deg_s": 1529.3
+   }
+  }
+ }
+}

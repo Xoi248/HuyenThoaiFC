@@ -155,7 +155,8 @@ def contact_state(fp: dict, tol: float = CONTACT_TOL) -> dict:
     return {s: (v if v != "OFF" else ("SWING" if any_down else "AIRBORNE")) for s, v in st.items()}
 
 
-def measure(clip: dict, rig: A.Rig | None = None, subframes: int = 4, virtual_speed: float = 0.0, contacts: list | None = None) -> dict:
+def measure(clip: dict, rig: A.Rig | None = None, subframes: int = 4, virtual_speed: float = 0.0, contacts: list | None = None,
+            virtual_accel: float = 0.0) -> dict:
     """Ground metrics of a clip (authoring frames + `subframes` samples per frame interval).
     virtual_speed (px/s, +x = facing direction) turns the in-place clip into a world-space preview: world_x = local_x + v*t.
     contacts = declared contact intervals [{"side", "from", "to", "type": PLANTED|TOE_CONTACT|HEEL_CONTACT, "lock": bool}]
@@ -174,7 +175,7 @@ def measure(clip: dict, rig: A.Rig | None = None, subframes: int = 4, virtual_sp
         pos = {k: tuple(v) for k, v in ev["position_delta_px"].items()}
         fp = foot_points(rig, ev["rotation_delta_degrees"], pos)
         rows.append({"t": t, "on_frame": abs(t * fps - round(t * fps)) < 1e-6, "fp": fp, "state": contact_state(fp)})
-    res = {"samples": len(rows), "subframes": subframes, "virtual_speed_px_s": virtual_speed, "sides": {}}
+    res = {"samples": len(rows), "subframes": subframes, "virtual_speed_px_s": virtual_speed, "virtual_accel_px_s2": virtual_accel, "sides": {}}
     worst_pen = {"px": 0.0}
     for r in rows:
         for side, f in r["fp"].items():
@@ -204,7 +205,7 @@ def measure(clip: dict, rig: A.Rig | None = None, subframes: int = 4, virtual_sp
                 if len(down) < 2:
                     continue
                 lx = [q[0] for q in down]
-                wx = [q[0] + virtual_speed * q[1] for q in down]
+                wx = [q[0] + virtual_speed * q[1] + 0.5 * virtual_accel * q[1] * q[1] for q in down]     # 08.1: accelerating body (run_start)
                 slide_local = max(slide_local, max(lx) - min(lx))
                 slide_world = max(slide_world, max(wx) - min(wx))
                 disp = max(disp, max(math.hypot(wx[j] - wx[0], down[j][2] - down[0][2]) for j in range(len(down))))

@@ -1,0 +1,33 @@
+{
+ "module": "08.1",
+ "criteria": {
+  "A01_baseline_integrity": "PASS",
+  "A02_rest_pose": "PASS",
+  "A03_contact_acquisition": "FAIL",
+  "A04_contact_release": "FAIL",
+  "A05_loop_velocity": "FAIL",
+  "A06_transition_continuity": "FAIL",
+  "A07_ground_penetration": "PASS",
+  "A08_foot_lock": "FAIL",
+  "A09_full_visual_validator": "PASS",
+  "A10_geometry": "PASS",
+  "A11_golden_six": "FAIL",
+  "A12_core_library": "FAIL",
+  "A13_complete_library": "PASS",
+  "A14_ball_contact": "FAIL",
+  "A15_runtime_parity": "PASS",
+  "A16_in_place": "PASS",
+  "A17_runtime_independence": "PASS",
+  "A18_depth_sorting": "PASS",
+  "A19_regression": "FAIL",
+  "A20_evidence": "NEEDS_REVIEW (owner visual review)"
+ },
+ "library": {
+  "VALIDATED": 1,
+  "NEEDS_REVIEW": 29,
+  "REJECTED": 0
+ },
+ "recommendation": "NEEDS_ANIMATION_REFINEMENT",
+ "approved": false,
+ "rule": "APPROVED only by the owner; no criterion relaxed; historical tests unchanged"
+}

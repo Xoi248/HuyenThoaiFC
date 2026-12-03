@@ -1,0 +1,295 @@
+{
+ "method": "Module 08.1 kick regression (spec 17): the Module 07 kick_probe, the Module 08 kick_probe_v2 (solver v1) and the 08.1 candidate\nkick_probe_v3 = the SAME spec (same keys, same contact intervals, same phase, same lock targets) through solver v2. One measurement method\nfor all three: contacts.measure (boot-outline contact points, world slide with the clip's virtual speed) - never mixed with ankle metrics.\nWrites assets/animations/football_v2/regression/kick_probe_v3.json and tests/animation/results/football_v2/kick_regression.json\n(key module08_kick_probe_v2 = the candidate under test, so the historical F09 condition applies unchanged; the Module 08 result is kept\nunder module08_baseline_kick_probe_v2).",
+ "module07_kick_probe": {
+  "max_penetration_px": 0.638,
+  "support_far": {
+   "ground_y": -10.0,
+   "max_penetration_px": 0.638,
+   "max_clearance_px": 33.489,
+   "declared_planted_intervals": 1,
+   "declared_planted_seconds": 1.4,
+   "planted_displacement_world_px": 3.176,
+   "foot_slide_world_px": 4.697,
+   "foot_slide_local_px": 4.697,
+   "foot_lock_error_px": 33.489,
+   "detected_states": {
+    "PLANTED": 133,
+    "TOE_CONTACT": 0,
+    "HEEL_CONTACT": 0,
+    "SWING": 30,
+    "AIRBORNE": 48
+   },
+   "state_changes": 6,
+   "max_transition_jump_px": 5.965
+  },
+  "solver": {},
+  "validation": "VALIDATED",
+  "contact_boundaries_f11_fail": []
+ },
+ "module08_baseline_kick_probe_v2": {
+  "max_penetration_px": 0.126,
+  "support_far": {
+   "ground_y": -10.0,
+   "max_penetration_px": 0.126,
+   "max_clearance_px": 3.0,
+   "declared_planted_intervals": 1,
+   "declared_planted_seconds": 1.4,
+   "planted_displacement_world_px": 2.002,
+   "foot_slide_world_px": 0.753,
+   "foot_slide_local_px": 0.753,
+   "foot_lock_error_px": 3.0,
+   "detected_states": {
+    "PLANTED": 52,
+    "TOE_CONTACT": 63,
+    "HEEL_CONTACT": 96,
+    "SWING": 0,
+    "AIRBORNE": 0
+   },
+   "state_changes": 4,
+   "max_transition_jump_px": 2.271
+  },
+  "solver": {
+   "lock_fps": 120,
+   "ramp_s": 0.04,
+   "virtual_speed_px_s": 0.0,
+   "samples": 169,
+   "locked_samples": 253,
+   "status": {
+    "ROLL_TOE": 120,
+    "OK": 68,
+    "ROLL_HEEL": 87
+   },
+   "max_residual_px": {
+    "near": 0.4903,
+    "far": 0.4998
+   },
+   "root_comp_px": [
+    3.0,
+    5.962
+   ],
+   "root_comp_samples": 75,
+   "swing_lift_samples": 32,
+   "root_raise_samples": 0,
+   "refined_samples": 70
+  },
+  "validation": "VALIDATED",
+  "contact_boundaries_f11_fail": [
+   [
+    "release",
+    "near",
+    26.302,
+    3.0
+   ]
+  ]
+ },
+ "module08_kick_probe_v2": {
+  "max_penetration_px": 0.01,
+  "support_far": {
+   "ground_y": -10.0,
+   "max_penetration_px": 0.01,
+   "max_clearance_px": 2.0,
+   "declared_planted_intervals": 1,
+   "declared_planted_seconds": 1.4,
+   "planted_displacement_world_px": 1.874,
+   "foot_slide_world_px": 0.144,
+   "foot_slide_local_px": 0.144,
+   "foot_lock_error_px": 2.0,
+   "detected_states": {
+    "PLANTED": 137,
+    "TOE_CONTACT": 74,
+    "HEEL_CONTACT": 0,
+    "SWING": 0,
+    "AIRBORNE": 0
+   },
+   "state_changes": 1,
+   "max_transition_jump_px": 1.222
+  },
+  "solver": {
+   "version": 2,
+   "virtual_accel_px_s2": 0.0,
+   "lock_fps": 120,
+   "ramp_s": 0.04,
+   "root_env_s": 0.02,
+   "virtual_speed_px_s": 0.0,
+   "samples": 169,
+   "need_search": {
+    "reached": 166,
+    "limit": 3,
+    "free": 0
+   },
+   "status": {
+    "OK": 104,
+    "ROLL_TOE": 75,
+    "LIFT": 26,
+    "ROLL_HEEL": 12
+   },
+   "max_residual_px": {
+    "near": 0.0,
+    "far": 0.0
+   },
+   "passes": 1,
+   "swing_lift_samples": 26,
+   "uniform_grid": true,
+   "need_root_px": {
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     -8.0,
+     0.0
+    ]
+   },
+   "stance_dp": [
+    {
+     "contact": 0,
+     "side": "far",
+     "samples": 169,
+     "closed_cycle": false,
+     "max_roll_deg": 6.0,
+     "max_step_deg": 2.281
+    },
+    {
+     "contact": 1,
+     "side": "near",
+     "samples": 11,
+     "closed_cycle": false,
+     "max_roll_deg": 0.0,
+     "max_step_deg": 0.0
+    },
+    {
+     "contact": 2,
+     "side": "near",
+     "samples": 11,
+     "closed_cycle": false,
+     "max_roll_deg": 13.0,
+     "max_step_deg": 1.989
+    }
+   ],
+   "contact_transitions": [
+    {
+     "contact": 0,
+     "side": "far",
+     "edge": "acquisition",
+     "time_s": 0.0,
+     "decay_s": 0.0,
+     "ankle_offset_px": 8.63
+    },
+    {
+     "contact": 0,
+     "side": "far",
+     "edge": "release",
+     "time_s": 1.4,
+     "decay_s": 0.0,
+     "ankle_offset_px": 299.96
+    },
+    {
+     "contact": 1,
+     "side": "near",
+     "edge": "acquisition",
+     "time_s": 0.0,
+     "decay_s": 0.0,
+     "ankle_offset_px": 334.05
+    },
+    {
+     "contact": 1,
+     "side": "near",
+     "edge": "release",
+     "time_s": 0.08333,
+     "decay_s": 0.1271,
+     "ankle_offset_px": 334.05
+    },
+    {
+     "contact": 2,
+     "side": "near",
+     "edge": "acquisition",
+     "time_s": 1.31667,
+     "decay_s": 0.04,
+     "ankle_offset_px": 26.17
+    },
+    {
+     "contact": 2,
+     "side": "near",
+     "edge": "release",
+     "time_s": 1.4,
+     "decay_s": 0.0,
+     "ankle_offset_px": 32.16
+    }
+   ],
+   "env_root_px": {
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     -8.0,
+     0.0
+    ]
+   },
+   "unresolved_penetration_px": 0.0,
+   "refined_samples": 0
+  },
+  "validation": "VALIDATED",
+  "contact_boundaries_f11_fail": [
+   [
+    "release",
+    "near",
+    4.107,
+    3.0
+   ]
+  ]
+ },
+ "candidate_is": "kick_probe_v3 (stored under the historical key module08_kick_probe_v2 for F09)",
+ "summary": {
+  "module07_kick_probe": {
+   "penetration_px": 0.638,
+   "support_lock_error_px": 33.489,
+   "world_slide_px": 4.697,
+   "unreachable": 0,
+   "limit_reached": 0,
+   "f11_f12_failing_boundaries": 0
+  },
+  "module08_baseline_kick_probe_v2": {
+   "penetration_px": 0.126,
+   "support_lock_error_px": 3.0,
+   "world_slide_px": 0.753,
+   "unreachable": 0,
+   "limit_reached": 0,
+   "f11_f12_failing_boundaries": 1
+  },
+  "module08_kick_probe_v2": {
+   "penetration_px": 0.01,
+   "support_lock_error_px": 2.0,
+   "world_slide_px": 0.144,
+   "unreachable": 0,
+   "limit_reached": 0,
+   "f11_f12_failing_boundaries": 1
+  }
+ },
+ "result": {
+  "module07_kick_probe": {
+   "penetration_px": 0.638,
+   "support_lock_error_px": 33.489,
+   "world_slide_px": 4.697,
+   "unreachable": 0,
+   "limit_reached": 0,
+   "f11_f12_failing_boundaries": 0
+  },
+  "module08_baseline_kick_probe_v2": {
+   "penetration_px": 0.126,
+   "support_lock_error_px": 3.0,
+   "world_slide_px": 0.753,
+   "unreachable": 0,
+   "limit_reached": 0,
+   "f11_f12_failing_boundaries": 1
+  },
+  "module08_kick_probe_v2": {
+   "penetration_px": 0.01,
+   "support_lock_error_px": 2.0,
+   "world_slide_px": 0.144,
+   "unreachable": 0,
+   "limit_reached": 0,
+   "f11_f12_failing_boundaries": 1
+  }
+ }
+}

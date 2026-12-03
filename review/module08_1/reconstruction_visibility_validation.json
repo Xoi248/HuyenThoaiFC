@@ -1,0 +1,382 @@
+{
+ "method": "diagnostic texture pass: reconstruction masks neck_v3 (expected = pose_needed_mask) and leg_near_v3 (expected = hip_extension U transition); magenta = unexpected reconstruction visible",
+ "diag_texture_stats": {
+  "head.png": {
+   "line_art_texels": 11211,
+   "reconstruction_unexpected_texels": 0,
+   "reconstruction_expected_texels": 0
+  },
+  "boot_near.png": {
+   "line_art_texels": 3865,
+   "reconstruction_unexpected_texels": 0,
+   "reconstruction_expected_texels": 0
+  },
+  "boot_far.png": {
+   "line_art_texels": 4532,
+   "reconstruction_unexpected_texels": 0,
+   "reconstruction_expected_texels": 0
+  },
+  "neck_v3.png": {
+   "line_art_texels": 541,
+   "reconstruction_unexpected_texels": 724,
+   "reconstruction_expected_texels": 458
+  },
+  "torso.png": {
+   "line_art_texels": 5111,
+   "reconstruction_unexpected_texels": 0,
+   "reconstruction_expected_texels": 0
+  },
+  "arm_near.png": {
+   "line_art_texels": 6374,
+   "reconstruction_unexpected_texels": 0,
+   "reconstruction_expected_texels": 0
+  },
+  "arm_far.png": {
+   "line_art_texels": 5886,
+   "reconstruction_unexpected_texels": 0,
+   "reconstruction_expected_texels": 0
+  },
+  "pelvis.png": {
+   "line_art_texels": 4466,
+   "reconstruction_unexpected_texels": 0,
+   "reconstruction_expected_texels": 0
+  },
+  "leg_near_v3.png": {
+   "line_art_texels": 4886,
+   "reconstruction_unexpected_texels": 10276,
+   "reconstruction_expected_texels": 7865
+  },
+  "leg_far.png": {
+   "line_art_texels": 4486,
+   "reconstruction_unexpected_texels": 0,
+   "reconstruction_expected_texels": 0
+  }
+ },
+ "rest": {
+  "rec_unexpected_px": 0,
+  "rec_expected_px": 0,
+  "interior_outline_px": 30790,
+  "boundary_fill_px": 0,
+  "opaque_px": 360363
+ },
+ "per_clip_max_rec_unexpected_excess_px": {
+  "idle": 15,
+  "run": 97,
+  "run_start": 71,
+  "dribble_run": 100,
+  "short_pass": 56,
+  "normal_shot": 91,
+  "standing_tackle": 88,
+  "landing": 73,
+  "gk_ready": 61,
+  "dribble_walk": 68,
+  "turn_with_ball": 63,
+  "volley": 101,
+  "block": 89,
+  "header": 139,
+  "hit_reaction": 106,
+  "gk_recover": 93,
+  "walk": 67,
+  "sprint": 114,
+  "run_stop": 73,
+  "receive_ball": 69,
+  "long_pass": 84,
+  "power_shot": 110,
+  "jump": 68,
+  "celebration": 100,
+  "gk_catch": 62,
+  "trap_ball": 94,
+  "through_pass": 75,
+  "sliding_tackle": 70,
+  "interception": 86,
+  "disappointed": 85,
+  "gk_dive": 99
+ },
+ "per_clip_max_rec_expected_px": {
+  "idle": 7,
+  "run": 47,
+  "run_start": 41,
+  "dribble_run": 2,
+  "short_pass": 15,
+  "normal_shot": 16,
+  "standing_tackle": 10,
+  "landing": 60,
+  "gk_ready": 97,
+  "dribble_walk": 2,
+  "turn_with_ball": 14,
+  "volley": 17,
+  "block": 121,
+  "header": 154,
+  "hit_reaction": 141,
+  "gk_recover": 97,
+  "walk": 6,
+  "sprint": 116,
+  "run_stop": 22,
+  "receive_ball": 15,
+  "long_pass": 15,
+  "power_shot": 14,
+  "jump": 60,
+  "celebration": 132,
+  "gk_catch": 97,
+  "trap_ball": 22,
+  "through_pass": 14,
+  "sliding_tackle": 17,
+  "interception": 5,
+  "disappointed": 43,
+  "gk_dive": 123
+ },
+ "fixtures": {
+  "NEG_neck_60": {
+   "status": "NEEDS_REVIEW",
+   "exposure_status": "NEEDS_REVIEW",
+   "expected": "FAIL",
+   "detected_as_expected": true,
+   "max": {
+    "excess_px": 0,
+    "largest_component_px": 0,
+    "rec_unexpected_excess": 45,
+    "interior_outline_excess": -631,
+    "boundary_fill_excess": 48,
+    "rec_expected_px": 136,
+    "opaque_ratio_range": [
+     0.9815,
+     0.9815
+    ]
+   }
+  },
+  "NEG_neck_m55_head_m40": {
+   "status": "NEEDS_REVIEW",
+   "exposure_status": "NEEDS_REVIEW",
+   "expected": "FAIL",
+   "detected_as_expected": true,
+   "max": {
+    "excess_px": 46,
+    "largest_component_px": 21,
+    "rec_unexpected_excess": 190,
+    "interior_outline_excess": -671,
+    "boundary_fill_excess": 150,
+    "rec_expected_px": 250,
+    "opaque_ratio_range": [
+     0.9261,
+     0.9261
+    ]
+   }
+  },
+  "NEG_knee_near_175": {
+   "status": "NEEDS_REVIEW",
+   "exposure_status": "NEEDS_REVIEW",
+   "expected": "FAIL",
+   "detected_as_expected": true,
+   "max": {
+    "excess_px": 0,
+    "largest_component_px": 0,
+    "rec_unexpected_excess": 54,
+    "interior_outline_excess": -3260,
+    "boundary_fill_excess": 24,
+    "rec_expected_px": 0,
+    "opaque_ratio_range": [
+     0.8986,
+     0.8986
+    ]
+   }
+  },
+  "NEG_elbow_near_m175": {
+   "status": "PASS",
+   "exposure_status": "PASS",
+   "expected": "FAIL",
+   "detected_as_expected": false,
+   "max": {
+    "excess_px": 0,
+    "largest_component_px": 0,
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": -605,
+    "boundary_fill_excess": 7,
+    "rec_expected_px": 0,
+    "opaque_ratio_range": [
+     0.9517,
+     0.9517
+    ]
+   }
+  },
+  "NEG_hip_near_120": {
+   "status": "NEEDS_REVIEW",
+   "exposure_status": "PASS",
+   "expected": "FAIL",
+   "detected_as_expected": true,
+   "max": {
+    "excess_px": 19,
+    "largest_component_px": 12,
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": -2716,
+    "boundary_fill_excess": 0,
+    "rec_expected_px": 0,
+    "opaque_ratio_range": [
+     0.9156,
+     0.9156
+    ]
+   }
+  },
+  "NEG_ankle_far_80": {
+   "status": "NEEDS_REVIEW",
+   "exposure_status": "NEEDS_REVIEW",
+   "expected": "FAIL",
+   "detected_as_expected": true,
+   "max": {
+    "excess_px": 0,
+    "largest_component_px": 0,
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": 212,
+    "boundary_fill_excess": 31,
+    "rec_expected_px": 0,
+    "opaque_ratio_range": [
+     1.0037,
+     1.0037
+    ]
+   }
+  },
+  "NEG_spine_m60": {
+   "status": "ACCEPTED_BASELINE_LIMITATION",
+   "exposure_status": "PASS",
+   "expected": "FAIL",
+   "detected_as_expected": false,
+   "max": {
+    "excess_px": 6,
+    "largest_component_px": 4,
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": -590,
+    "boundary_fill_excess": 131,
+    "rec_expected_px": 0,
+    "opaque_ratio_range": [
+     0.9266,
+     0.9266
+    ]
+   }
+  },
+  "CTRL_rest": {
+   "status": "PASS",
+   "exposure_status": "PASS",
+   "expected": "PASS",
+   "detected_as_expected": true,
+   "max": {
+    "excess_px": 0,
+    "largest_component_px": 0,
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": 0,
+    "boundary_fill_excess": 0,
+    "rec_expected_px": 0,
+    "opaque_ratio_range": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "CTRL_arm_swing": {
+   "status": "ACCEPTED_BASELINE_LIMITATION",
+   "exposure_status": "PASS",
+   "expected": "PASS",
+   "detected_as_expected": true,
+   "max": {
+    "excess_px": 10,
+    "largest_component_px": 4,
+    "rec_unexpected_excess": 0,
+    "interior_outline_excess": 57,
+    "boundary_fill_excess": 90,
+    "rec_expected_px": 0,
+    "opaque_ratio_range": [
+     1.0084,
+     1.0084
+    ]
+   }
+  },
+  "CTRL_stride": {
+   "status": "ACCEPTED_BASELINE_LIMITATION",
+   "exposure_status": "PASS",
+   "expected": "PASS",
+   "detected_as_expected": true,
+   "max": {
+    "excess_px": 4,
+    "largest_component_px": 5,
+    "rec_unexpected_excess": 11,
+    "interior_outline_excess": -1419,
+    "boundary_fill_excess": 0,
+    "rec_expected_px": 0,
+    "opaque_ratio_range": [
+     0.949,
+     0.949
+    ]
+   }
+  }
+ },
+ "v2_1_envelope_06_2_per_joint": {
+  "neck": {
+   "rec_unexpected": 28,
+   "boundary_fill": 46,
+   "interior_outline": 16
+  },
+  "shoulder_near": {
+   "rec_unexpected": 0,
+   "boundary_fill": 0,
+   "interior_outline": 32
+  },
+  "shoulder_far": {
+   "rec_unexpected": 0,
+   "boundary_fill": 0,
+   "interior_outline": 7
+  },
+  "elbow_near": {
+   "rec_unexpected": 0,
+   "boundary_fill": 0,
+   "interior_outline": 288
+  },
+  "elbow_far": {
+   "rec_unexpected": 0,
+   "boundary_fill": 22,
+   "interior_outline": 138
+  },
+  "wrist_near": {
+   "rec_unexpected": 0,
+   "boundary_fill": 0,
+   "interior_outline": 76
+  },
+  "wrist_far": {
+   "rec_unexpected": 0,
+   "boundary_fill": 1,
+   "interior_outline": 517
+  },
+  "waist": {
+   "rec_unexpected": 0,
+   "boundary_fill": 0,
+   "interior_outline": 545
+  },
+  "hip_near": {
+   "rec_unexpected": 0,
+   "boundary_fill": 0,
+   "interior_outline": 1406
+  },
+  "hip_far": {
+   "rec_unexpected": 0,
+   "boundary_fill": 0,
+   "interior_outline": 272
+  },
+  "knee_near": {
+   "rec_unexpected": 24,
+   "boundary_fill": 0,
+   "interior_outline": 332
+  },
+  "knee_far": {
+   "rec_unexpected": 0,
+   "boundary_fill": 0,
+   "interior_outline": 446
+  },
+  "ankle_near": {
+   "rec_unexpected": 62,
+   "boundary_fill": 5,
+   "interior_outline": 22
+  },
+  "ankle_far": {
+   "rec_unexpected": 0,
+   "boundary_fill": 6,
+   "interior_outline": 357
+  }
+ }
+}

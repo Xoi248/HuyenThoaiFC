@@ -1,0 +1,43 @@
+{
+ "comment": "Module 08.1 football library v2 (candidate): Godot runtime validation, evaluate parity, runtime export at 240 Hz (same tolerances as Module 08). Carried-over clips (idle) keep their Module 08 runtime resource.",
+ "clips": [
+  "assets/animations/football_v2/locomotion/walk.json",
+  "assets/animations/football_v2/locomotion/run.json",
+  "assets/animations/football_v2/locomotion/sprint.json",
+  "assets/animations/football_v2/locomotion/run_start.json",
+  "assets/animations/football_v2/locomotion/run_stop.json",
+  "assets/animations/football_v2/ball_control/dribble_run.json",
+  "assets/animations/football_v2/ball_control/receive_ball.json",
+  "assets/animations/football_v2/passing/short_pass.json",
+  "assets/animations/football_v2/passing/long_pass.json",
+  "assets/animations/football_v2/shooting/normal_shot.json",
+  "assets/animations/football_v2/shooting/power_shot.json",
+  "assets/animations/football_v2/defending/standing_tackle.json",
+  "assets/animations/football_v2/aerial/jump.json",
+  "assets/animations/football_v2/aerial/landing.json",
+  "assets/animations/football_v2/reactions/celebration.json",
+  "assets/animations/football_v2/goalkeeper/gk_ready.json",
+  "assets/animations/football_v2/goalkeeper/gk_catch.json",
+  "assets/animations/football_v2/ball_control/dribble_walk.json",
+  "assets/animations/football_v2/ball_control/trap_ball.json",
+  "assets/animations/football_v2/ball_control/turn_with_ball.json",
+  "assets/animations/football_v2/passing/through_pass.json",
+  "assets/animations/football_v2/shooting/volley.json",
+  "assets/animations/football_v2/defending/sliding_tackle.json",
+  "assets/animations/football_v2/defending/block.json",
+  "assets/animations/football_v2/defending/interception.json",
+  "assets/animations/football_v2/aerial/header.json",
+  "assets/animations/football_v2/reactions/disappointed.json",
+  "assets/animations/football_v2/reactions/hit_reaction.json",
+  "assets/animations/football_v2/goalkeeper/gk_dive.json",
+  "assets/animations/football_v2/goalkeeper/gk_recover.json"
+ ],
+ "steps": [
+  "validate",
+  "evaluate",
+  "export"
+ ],
+ "out_dir": "tests/animation/results/football_v2",
+ "resource_dir": "assets/animations/runtime/football_v2",
+ "bake_fps": 240
+}

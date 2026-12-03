@@ -22,6 +22,20 @@ import motion as M  # noqa: E402
 RES = ROOT / "tests/animation/results"
 FB = RES / "football"
 REG = ROOT / "assets/animations/registry/football_animation_registry.json"
+# Module 08.1: the SAME tests (ids, conditions, thresholds unchanged) re-run on the versioned candidate library (FOOTBALL_LIB_VERSION=2):
+# only the evidence paths change (v2 registry / specs / per-clip reports / Godot results / visual v2 / isolated regression 08.1)
+import os as _os  # noqa: E402
+V2 = _os.environ.get("FOOTBALL_LIB_VERSION") == "2"
+P = {"godot": RES / "football_godot_tests.json", "specs": ROOT / "assets/animations/football/motion_specifications.json",
+     "per_clip": ROOT / "review/module08/per_clip_metrics.json", "visual": RES / "visual/visual_validation.json", "visual_fx": RES / "visual/visual_fixtures.json",
+     "iso": RES / "regression_isolation_08.json", "out": RES / "football_python_tests.json", "suite": "Module 08 python tests"}
+if V2:
+    FB = RES / "football_v2"
+    REG = ROOT / "assets/animations/registry/football_animation_registry_v2.json"
+    P.update({"godot": RES / "m081/football_godot_tests_v2.json", "specs": ROOT / "assets/animations/football_v2/motion_specifications_v2.json",
+              "per_clip": ROOT / "review/module08_1/per_clip_metrics.json", "visual": RES / "visual_v2/visual_validation_v2.json",
+              "visual_fx": RES / "visual_v2/visual_fixtures_v2.json", "iso": RES / "regression_isolation_081.json",
+              "out": RES / "m081/football_python_tests_v2.json", "suite": "Module 08 python tests re-run on the Module 08.1 candidate (v2)"})
 results = []
 
 
@@ -61,7 +75,7 @@ def main():
     reg = jl(REG)
     ents = {e["animation_id"]: e for e in reg["animations"]}
     clips = {i: A.load(ROOT / e["source_clip"]) for i, e in ents.items()}
-    gt = jl(RES / "football_godot_tests.json") or {"tests": []}
+    gt = jl(P["godot"]) or {"tests": []}
     gmap = {t["id"]: t for t in gt["tests"]}
     # ---- F00 Module 07 acceptance record
     ua = (ROOT / "review/module07/USER_ACCEPTANCE.md").read_text() if (ROOT / "review/module07/USER_ACCEPTANCE.md").exists() else ""
@@ -149,7 +163,9 @@ def main():
     bad = {i: A.validate(c, rig)["status"] for i, c in clips.items()}
     rec("F23", "clip compatibility: 30 clips pass the Python validator on the accepted rig (not REJECTED)", all(v != "REJECTED" for v in bad.values()), bad)
     # ---- F24 / F25 motion spec generation determinism + canonical serialization
-    specs = {s["motion_id"]: s for s in json.loads((ROOT / "assets/animations/football/motion_specifications.json").read_text())["motions"]}
+    specs = {s["motion_id"]: s for s in json.loads(P["specs"].read_text())["motions"]}
+    if V2:      # carried-over clips (idle) keep their Module 08 spec
+        specs = {**{s["motion_id"]: s for s in json.loads((ROOT / "assets/animations/football/motion_specifications.json").read_text())["motions"]}, **specs}
     regen = {}
     for i in ("short_pass", "landing"):
         g = M.generate_clip(specs[i], rig)
@@ -159,8 +175,8 @@ def main():
         "spec_sha256 matches its current spec", all(regen.values()) and spec_link, {"regenerated_identical": regen, "spec_links_ok": spec_link})
     rec("F25", "canonical serialization: dumps(load(file)) == file for all 30 clips", all(A.dumps(c) == (ROOT / ents[i]["source_clip"]).read_text() for i, c in clips.items()))
     # ---- F26 runtime export
-    ex = {i: (jl(FB / f"{i}.export.json") or {}).get("status", "MISSING") for i in clips}
-    exd = {i: (jl(FB / f"{i}.export.json") or {}).get("max_rotation_diff_deg") for i in clips}
+    ex = {i: (jl(FB / f"{i}.export.json") or jl(RES / "football" / f"{i}.export.json") or {}).get("status", "MISSING") for i in clips}
+    exd = {i: (jl(FB / f"{i}.export.json") or jl(RES / "football" / f"{i}.export.json") or {}).get("max_rotation_diff_deg") for i in clips}
     rec("F26", f"runtime export: 30 Godot Animation resources, AnimationPlayer vs AnimPlayer parity (max {max([v for v in exd.values() if v is not None] or [0]):.3f} deg), events match",
         all(v == "PASS" for v in ex.values()), ex)
     # ---- F27 loops
@@ -187,9 +203,11 @@ def main():
     rec("F29", f"distinct clip content: pose-space RMS distance of the required pairs >= 4 deg (min pair {min(dist.values())}); closest pair overall {allp[0]}",
         min(dist.values()) >= 4.0 and allp[0][0] > 0.5, {"pairs": dist, "closest_5": allp[:5]})
     # ---- F38-F45 deformation (from the quality gate)
-    pc = jl(ROOT / "review/module08/per_clip_metrics.json")
-    vis = jl(RES / "visual/visual_validation.json")
-    vfx = jl(RES / "visual/visual_fixtures.json")
+    pc = jl(P["per_clip"])
+    vis = jl(P["visual"])
+    vfx = jl(P["visual_fx"])
+    if V2 and vfx and "CTRL_rest" in vfx["clips"]:          # v2 fixture set names its rest control CTRL_rest
+        vfx["clips"]["NEG_rest_control"] = vfx["clips"]["CTRL_rest"]
     if pc is None:
         for k in ("F38", "F39", "F40", "F41", "F42", "F43", "F44", "F45"):
             rec(k, "deformation quality (gate report missing)", "NOT_TESTED")
@@ -222,8 +240,15 @@ def main():
         else:
             rec("F42", "visual seam gap", "NOT_TESTED")
             rec("F43", "outline validation", "NOT_TESTED")
-        rec("F44", "hidden reconstruction visibility / texture exposure: requires per-part tinted render passes (06.2 refine renderer) - NOT integrated in the "
-            "Module 08 frame renderer", "NOT_TESTED")
+        if V2 and vis and all(not c.get("not_integrated") for c in vis["clips"].values()):
+            ex = {k: c.get("exposure_core_status", c.get("exposure_status")) for k, c in vis["clips"].items()}
+            fxd = {k: v.get("detected_as_expected") for k, v in (vfx or {}).get("clips", {}).items() if k != "NEG_rest_control"}
+            rec("F44", f"hidden reconstruction visibility / texture exposure (Module 08.1: diagnostic texture pass integrated in FULL / BATCH): "
+                f"{sum(v == 'PASS' for v in ex.values())} / {len(ex)} clips PASS, fixtures detected as expected {sum(bool(v) for v in fxd.values())} / {len(fxd)}",
+                "PASS" if all(v == "PASS" for v in ex.values()) and all(fxd.values()) else "NEEDS_REVIEW", {"clips": ex, "fixtures": fxd})
+        else:
+            rec("F44", "hidden reconstruction visibility / texture exposure: requires per-part tinted render passes (06.2 refine renderer) - NOT integrated in the "
+                "Module 08 frame renderer", "NOT_TESTED")
         samp = {r["animation_id"]: r["evaluated_samples"] for r in rows}
         rec("F45", "continuous motion validation: every clip evaluated on authoring frames + key boundaries + subframes (Python 4 subframes, Godot runtime samples)",
             all(isinstance(v["ground"], int) and v["ground"] >= 40 for v in samp.values()), samp)
@@ -244,7 +269,7 @@ def main():
     rec("F57", f"batch validation: Godot batch over 30 clips (validate + evaluate + export) status {(bl or {}).get('status')}",
         bl is not None and all(r.get("export") == "PASS" and r.get("evaluate") == "PASS" and r.get("validate") != "REJECTED" for r in bl["results"]),
         {r["clip"].split("/")[-1]: {k: r.get(k) for k in ("validate", "evaluate", "export")} for r in (bl or {}).get("results", [])})
-    iso = jl(RES / "regression_isolation_08.json")
+    iso = jl(P["iso"])
     rec("F58", "regression runner isolation: old runners (03.1-06.2 chain) executed in a temporary git worktree; none of the files they regenerate "
         "appears changed in the working tree; accepted rig verifies",
         "NOT_TESTED" if iso is None else iso.get("status") == "PASS",
@@ -293,7 +318,8 @@ def main():
     counts = {}
     for r in results:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    (RES / "football_python_tests.json").write_text(json.dumps({"suite": "Module 08 python tests", "counts": counts, "tests": results}, indent=1) + "\n")
+    P["out"].parent.mkdir(parents=True, exist_ok=True)
+    P["out"].write_text(json.dumps({"suite": P["suite"], "counts": counts, "tests": results}, indent=1) + "\n")
     print(counts)
     return 1 if counts.get("FAIL") else 0
 

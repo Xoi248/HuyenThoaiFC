@@ -51,3 +51,18 @@ Quality gate (`football_gate.py`): REJECTED khi validator REJECTED / tam giác p
 warning, xuyên sân > 2 px (authoring hoặc runtime 60 Hz), foot lock > 5 px, world slide > 5 px, visual NEEDS_REVIEW hoặc thiếu bằng chứng;
 VALIDATED khi mọi đo lường đạt. APPROVED chỉ do chủ dự án.
 Negative fixtures (`football_python_tests.py` N01–N12, `visual_validator.py --fixtures`) chứng minh validator bắt được lỗi thật.
+
+## Module 08.1 - visual validator v2 / v2.1 (`visual_validator_v2.py`, `visual_exposure_roi.py`)
+
+* **Diagnostic texture pass** (`frame_render.gd` `diag_textures`): for one render, every production texture is swapped (in memory) for a
+  same-size category image: white fill, green line art, blue reconstruction EXPECTED to show (neck_v3 pose_needed, leg_near_v3
+  hip_extension + transition), magenta reconstruction NOT expected. Production files are never written.
+* **v2.0** (whole image, excess over the rest render): `rec_unexpected` (hidden reconstruction visibility), `boundary_fill` (missing outline /
+  cut edge / internal cap), `interior_outline` (hidden contour). Gating (`per-clip status`) = Module 08 gap metric + `rec_unexpected <= 25`
+  + `boundary_fill <= 150`; `interior_outline` is reported, not gating (occlusion: a carried-over idle breathing scored +193 px).
+* **v2.1** (joint ROI, envelope = 78 PRODUCTION single-joint poses of the accepted 06.2 table): PASS / ACCEPTED_BASELINE_LIMITATION /
+  NEEDS_REVIEW per joint. Controls pass; it misses knee / ankle fixtures that v2.0 catches -> reported side by side, v2.0 gates.
+* **FULL sampling**: 10 Hz frames + every contact edge + events + phase starts + loop seam (coverage per clip in
+  `review/module08_1/visual_validation_coverage.json`). BATCH = FULL for every clip, 2 shards.
+* **Fixtures** (`--fixtures`): neck 60 / neck -55 + head -40 / knee 175 / elbow -175 / hip 120 / ankle 80 / spine -60 must not pass;
+  rest / arm swing / stride controls must pass. Result per metric version in `texture_exposure_validation.json`.

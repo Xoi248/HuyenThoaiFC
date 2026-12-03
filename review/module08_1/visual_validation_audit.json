@@ -1,0 +1,563 @@
+{
+ "module08_visual": {
+  "idle": {
+   "status": "ACCEPTED_BASELINE_LIMITATION",
+   "worst_joints": [
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far"
+   ],
+   "max": {
+    "excess_px": 13,
+    "largest_component_px": 5,
+    "outline_breaks": 0,
+    "opaque_ratio_range": [
+     0.9982,
+     1.0019
+    ]
+   }
+  },
+  "walk": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "elbow_near",
+    "elbow_far",
+    "knee_near",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 27,
+    "largest_component_px": 24,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9455,
+     0.9945
+    ]
+   }
+  },
+  "run": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "knee_far"
+   ],
+   "max": {
+    "excess_px": 86,
+    "largest_component_px": 100,
+    "outline_breaks": 2,
+    "opaque_ratio_range": [
+     0.8837,
+     0.9597
+    ]
+   }
+  },
+  "sprint": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_near",
+    "knee_near",
+    "knee_far"
+   ],
+   "max": {
+    "excess_px": 59,
+    "largest_component_px": 65,
+    "outline_breaks": 2,
+    "opaque_ratio_range": [
+     0.9109,
+     0.9578
+    ]
+   }
+  },
+  "run_start": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "elbow_near",
+    "elbow_far",
+    "knee_far",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 95,
+    "largest_component_px": 116,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9262,
+     1.0006
+    ]
+   }
+  },
+  "run_stop": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_near",
+    "knee_near"
+   ],
+   "max": {
+    "excess_px": 53,
+    "largest_component_px": 54,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.905,
+     0.9988
+    ]
+   }
+  },
+  "dribble_run": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "knee_near",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 59,
+    "largest_component_px": 65,
+    "outline_breaks": 2,
+    "opaque_ratio_range": [
+     0.9021,
+     0.9778
+    ]
+   }
+  },
+  "receive_ball": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "shoulder_far",
+    "elbow_far",
+    "knee_near",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 24,
+    "largest_component_px": 23,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     1.0002,
+     1.0044
+    ]
+   }
+  },
+  "short_pass": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_far",
+    "knee_near",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 37,
+    "largest_component_px": 35,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9739,
+     1.0024
+    ]
+   }
+  },
+  "long_pass": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "knee_near"
+   ],
+   "max": {
+    "excess_px": 41,
+    "largest_component_px": 46,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9668,
+     1.0074
+    ]
+   }
+  },
+  "normal_shot": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 36,
+    "largest_component_px": 32,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9714,
+     1.0087
+    ]
+   }
+  },
+  "power_shot": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "knee_near",
+    "knee_far"
+   ],
+   "max": {
+    "excess_px": 42,
+    "largest_component_px": 30,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9646,
+     1.0109
+    ]
+   }
+  },
+  "standing_tackle": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 40,
+    "largest_component_px": 25,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9551,
+     1.0022
+    ]
+   }
+  },
+  "jump": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_far",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 59,
+    "largest_component_px": 72,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9572,
+     0.999
+    ]
+   }
+  },
+  "landing": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_far",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 82,
+    "largest_component_px": 74,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9636,
+     1.0006
+    ]
+   }
+  },
+  "celebration": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far"
+   ],
+   "max": {
+    "excess_px": 51,
+    "largest_component_px": 65,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9504,
+     1.0124
+    ]
+   }
+  },
+  "gk_ready": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "elbow_near",
+    "elbow_far",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 41,
+    "largest_component_px": 49,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9718,
+     0.978
+    ]
+   }
+  },
+  "gk_catch": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "knee_near"
+   ],
+   "max": {
+    "excess_px": 62,
+    "largest_component_px": 78,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9605,
+     0.9844
+    ]
+   }
+  },
+  "dribble_walk": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "knee_far",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 26,
+    "largest_component_px": 24,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.958,
+     0.9962
+    ]
+   }
+  },
+  "trap_ball": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "elbow_near",
+    "elbow_far",
+    "wrist_far",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 14,
+    "largest_component_px": 16,
+    "outline_breaks": 0,
+    "opaque_ratio_range": [
+     1.0021,
+     1.0058
+    ]
+   }
+  },
+  "turn_with_ball": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "elbow_near",
+    "elbow_far"
+   ],
+   "max": {
+    "excess_px": 45,
+    "largest_component_px": 35,
+    "outline_breaks": 0,
+    "opaque_ratio_range": [
+     0.949,
+     0.9976
+    ]
+   }
+  },
+  "through_pass": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_far",
+    "knee_near",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 58,
+    "largest_component_px": 63,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9924,
+     1.0078
+    ]
+   }
+  },
+  "volley": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "knee_near"
+   ],
+   "max": {
+    "excess_px": 46,
+    "largest_component_px": 53,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9282,
+     1.0039
+    ]
+   }
+  },
+  "sliding_tackle": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "elbow_far",
+    "knee_near"
+   ],
+   "max": {
+    "excess_px": 36,
+    "largest_component_px": 43,
+    "outline_breaks": 3,
+    "opaque_ratio_range": [
+     0.9,
+     1.0046
+    ]
+   }
+  },
+  "block": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "elbow_near",
+    "elbow_far",
+    "knee_near",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 85,
+    "largest_component_px": 98,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9676,
+     1.0114
+    ]
+   }
+  },
+  "interception": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 17,
+    "largest_component_px": 13,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9718,
+     1.0045
+    ]
+   }
+  },
+  "header": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far"
+   ],
+   "max": {
+    "excess_px": 39,
+    "largest_component_px": 56,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.9571,
+     1.0093
+    ]
+   }
+  },
+  "disappointed": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "shoulder_far",
+    "elbow_near",
+    "knee_near",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 30,
+    "largest_component_px": 22,
+    "outline_breaks": 0,
+    "opaque_ratio_range": [
+     0.9379,
+     0.9954
+    ]
+   }
+  },
+  "hit_reaction": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "elbow_near",
+    "elbow_far",
+    "knee_near",
+    "ankle_far"
+   ],
+   "max": {
+    "excess_px": 42,
+    "largest_component_px": 38,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.961,
+     1.0102
+    ]
+   }
+  },
+  "gk_dive": {
+   "status": "NEEDS_REVIEW",
+   "worst_joints": [
+    "neck",
+    "shoulder_far",
+    "elbow_near",
+    "elbow_far",
+    "knee_far"
+   ],
+   "max": {
+    "excess_px": 77,
+    "largest_component_px": 95,
+    "outline_breaks": 1,
+    "opaque_ratio_range": [
+     0.8965,
+     0.9948
+    ]
+   }
+  }
+ },
+ "classification": {
+  "neck": "Base Rig limitation (TD-24, accepted neck v3 envelope 46 px) - not fixed by animation",
+  "elbow / shoulder": "real seams above the 06.2 envelope at production angles combined with spine / chest rotation (new combination, not a single-joint pose)",
+  "interior line art (v2.0)": "measurement artifact: occlusion, see v2.1",
+  "natural openings": "not counted: part-group renders exclude arm-torso / leg-leg background (Module 06 method)"
+ },
+ "samples_module08": 404
+}

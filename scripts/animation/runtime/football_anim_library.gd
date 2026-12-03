@@ -6,8 +6,12 @@ extends RefCounted
 ## Presentation only: gameplay asks for an ACTION id (or an animation id); this class never decides outcomes, positions or timing
 ## of the match - it only chooses the clip and HOW the switch looks (blend, ground policy, phase match).
 
-const REGISTRY := "res://assets/animations/registry/football_animation_registry.json"
+## Module 08.1: the default is the versioned v2 registry (candidate); the Module 08 registry stays loadable for regression / comparison:
+## command line user arg  --football-registry=v1  (or a res:// path)
+const REGISTRY := "res://assets/animations/registry/football_animation_registry_v2.json"
+const REGISTRY_V1 := "res://assets/animations/registry/football_animation_registry.json"
 static var _default: FootballAnimLibrary = null
+var support := {}            # supporting clips (v2: gk_recover) - resolvable by id, NOT part of the main library ids()
 
 var registry := {}
 var entries := {}            # animation_id -> registry entry
@@ -20,7 +24,12 @@ var errors: Array[String] = []
 static func get_default() -> FootballAnimLibrary:
 	if _default == null:
 		_default = FootballAnimLibrary.new()
-		_default.load_registry(REGISTRY)
+		var path := REGISTRY
+		for a: String in OS.get_cmdline_user_args():
+			if a.begins_with("--football-registry="):
+				var v := a.get_slice("=", 1)
+				path = REGISTRY_V1 if v == "v1" else v
+		_default.load_registry(path)
 	return _default
 
 
@@ -39,6 +48,8 @@ func load_registry(path: String) -> bool:
 	registry = r
 	for e: Variant in registry.get("animations", []):
 		entries[String((e as Dictionary)["animation_id"])] = e
+	for e: Variant in registry.get("supporting", []):
+		support[String((e as Dictionary)["animation_id"])] = e
 	var m: Variant = _json("res://" + String(registry.get("action_mapping", "")))
 	if m is Dictionary:
 		action_map = (m as Dictionary).get("mapping", {})
@@ -57,9 +68,11 @@ func ids() -> Array:
 
 
 func clip(animation_id: String) -> AnimClip:
-	if not entries.has(animation_id):
-		return null
-	return AnimClipLibrary.get_clip("res://" + String(entries[animation_id]["source_clip"]))
+	if entries.has(animation_id):
+		return AnimClipLibrary.get_clip("res://" + String(entries[animation_id]["source_clip"]))
+	if support.has(animation_id):
+		return AnimClipLibrary.get_clip("res://" + String(support[animation_id]["source_clip"]))
+	return null
 
 
 func clip_for_action(action_id: String) -> AnimClip:

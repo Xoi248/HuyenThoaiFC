@@ -1,0 +1,137 @@
+{
+ "baseline_commit": "16170090080dfc14ccd7e7abd351b925c872184a",
+ "verified_against": "tests/animation/results/football_python_tests.json + review/module08/*",
+ "module08_tests": {
+  "PASS": 25,
+  "FAIL": 3,
+  "NEEDS_REVIEW": 1,
+  "NOT_TESTED": 1
+ },
+ "module08_godot_tests": {
+  "PASS": 38,
+  "FAIL": 0,
+  "NEEDS_REVIEW": 0
+ },
+ "f11_f12_reproduced": {
+  "label": "module08_baseline",
+  "registry": "assets/animations/registry/football_animation_registry.json",
+  "boundaries": 91,
+  "f11_failing_boundaries": 27,
+  "f12_failing_boundaries": 24,
+  "worst_acquire": [
+   [
+    126.027,
+    "run",
+    0.525,
+    "far"
+   ],
+   [
+    118.403,
+    "dribble_walk",
+    0.75,
+    "far"
+   ],
+   [
+    115.228,
+    "run",
+    0.175,
+    "near"
+   ],
+   [
+    104.751,
+    "sprint",
+    0.13,
+    "near"
+   ],
+   [
+    77.447,
+    "sprint",
+    0.39,
+    "far"
+   ],
+   [
+    74.005,
+    "dribble_run",
+    0.555,
+    "far"
+   ]
+  ],
+  "worst_release": [
+   [
+    99.144,
+    "gk_dive",
+    0.12,
+    "far"
+   ],
+   [
+    89.888,
+    "sliding_tackle",
+    0.18,
+    "far"
+   ],
+   [
+    66.111,
+    "run",
+    0.7,
+    "far"
+   ],
+   [
+    64.267,
+    "dribble_run",
+    0.0814,
+    "far"
+   ],
+   [
+    64.041,
+    "run",
+    0.049,
+    "far"
+   ],
+   [
+    62.107,
+    "sprint",
+    0.0052,
+    "far"
+   ]
+  ],
+  "cause_histogram": {
+   "D_ABRUPT_ROOT_COMPENSATION": 19,
+   "B_IK_TARGET_OR_BRANCH_DISCONTINUITY": 37,
+   "C_HARD_CONTACT_STATE_SWITCH": 10,
+   "UNCLASSIFIED": 3,
+   "A_RAW_AUTHORED_POSE_DISCONTINUITY": 5
+  },
+  "f27_failing": [
+   "sprint",
+   "dribble_run"
+  ]
+ },
+ "f27_reproduced": {
+  "idle": [],
+  "walk": [],
+  "run": [],
+  "sprint": [
+   "W_LOOP_VELOCITY"
+  ],
+  "dribble_run": [
+   "W_LOOP_VELOCITY"
+  ],
+  "gk_ready": [],
+  "dribble_walk": []
+ },
+ "library": {
+  "clips": 30,
+  "validated": [
+   "idle"
+  ],
+  "needs_review": 29,
+  "approved": 0
+ },
+ "same_conditions": {
+  "godot": "4.7.2-stable",
+  "renderer": "opengl3 / llvmpipe",
+  "rig": "accepted 06.2 (47 files verified)",
+  "sampling": "1/240 s (F11/F12), h = 1/30 s (F27)",
+  "thresholds": "unchanged"
+ }
+}

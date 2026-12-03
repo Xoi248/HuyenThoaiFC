@@ -1,0 +1,5558 @@
+{
+ "summary": {
+  "module08_tests_on_v2_ui": {
+   "PASS": 3,
+   "FAIL": 0,
+   "NEEDS_REVIEW": 0
+  },
+  "module08_tests_on_v2_python": {
+   "PASS": 24,
+   "FAIL": 3,
+   "NEEDS_REVIEW": 2,
+   "NOT_TESTED": 1
+  },
+  "module08_tests_on_v2_godot": {
+   "PASS": 38,
+   "FAIL": 0,
+   "NEEDS_REVIEW": 0,
+   "NOT_TESTED": 0
+  },
+  "module08_1_python_R": {
+   "PASS": 29,
+   "FAIL": 8,
+   "NEEDS_REVIEW": 1,
+   "NOT_TESTED": 2
+  },
+  "module08_1_godot_R": {
+   "FAIL": 3,
+   "NEEDS_REVIEW": 1,
+   "PASS": 9
+  }
+ },
+ "tests": [
+  {
+   "id": "F00",
+   "name": "Module 07 acceptance record: USER_ACCEPTANCE.md = ACCEPTED_WITH_CONDITIONS, original acceptance_report.json byte-identical to the reviewed handover (counts {'PASS': 70, 'NEEDS_REVIEW': 2, 'ACCEPTED_BASELINE_LIMITATION': 1, 'NOT_TESTED': 1})",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "id": "F01",
+   "name": "accepted rig integrity: 47 accepted files hash-identical to the Module 06.2 manifest",
+   "status": "PASS",
+   "detail": {
+    "status": "PASS",
+    "files_checked": 47,
+    "changed": [],
+    "missing": []
+   }
+  },
+  {
+   "id": "F02",
+   "name": "skeleton compatibility: registry + 30 clips carry the accepted rig signature / family",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "id": "F04",
+   "name": "existing clip regression: Module 07 Godot suite re-run (49 PASS, FAIL []); 11 probe clips + specs unchanged vs the accepted Module 07 commit",
+   "status": "PASS",
+   "detail": {
+    "probe_diff": ""
+   }
+  },
+  {
+   "id": "F09",
+   "name": "foot-lock IK (kick, support foot planted the whole clip): penetration 0.638 -> 0.01 px, support lock error 33.489 -> 2.0 px, world slide 4.697 -> 0.144 px, limit samples 0",
+   "status": "PASS",
+   "detail": {
+    "module07_kick_probe": {
+     "penetration_px": 0.638,
+     "support_lock_error_px": 33.489,
+     "world_slide_px": 4.697,
+     "unreachable": 0,
+     "limit_reached": 0,
+     "f11_f12_failing_boundaries": 0
+    },
+    "module08_baseline_kick_probe_v2": {
+     "penetration_px": 0.126,
+     "support_lock_error_px": 3.0,
+     "world_slide_px": 0.753,
+     "unreachable": 0,
+     "limit_reached": 0,
+     "f11_f12_failing_boundaries": 1
+    },
+    "module08_kick_probe_v2": {
+     "penetration_px": 0.01,
+     "support_lock_error_px": 2.0,
+     "world_slide_px": 0.144,
+     "unreachable": 0,
+     "limit_reached": 0,
+     "f11_f12_failing_boundaries": 1
+    }
+   }
+  },
+  {
+   "id": "F10",
+   "name": "unreachable foot target (900 px away): status UNREACHABLE, residual 704.5 px reported, bone length error 2.84e-14 px, joints inside production range",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "id": "F11",
+   "name": "contact acquisition: ankle path continuous around every PLANTED start (no step change > max(3 px, 2.5 x local median) per 1/240 s)",
+   "status": "FAIL",
+   "detail": [
+    [
+     8.685,
+     "through_pass",
+     0.101
+    ],
+    [
+     8.554,
+     "volley",
+     0.688
+    ],
+    [
+     6.681,
+     "landing",
+     0.058
+    ],
+    [
+     6.44,
+     "short_pass",
+     0.11
+    ],
+    [
+     5.81,
+     "long_pass",
+     0.688
+    ]
+   ]
+  },
+  {
+   "id": "F12",
+   "name": "contact release: same continuity test around every PLANTED end",
+   "status": "FAIL",
+   "detail": [
+    [
+     57.585,
+     "sliding_tackle",
+     0.18
+    ],
+    [
+     15.385,
+     "jump",
+     0.248
+    ],
+    [
+     11.405,
+     "jump",
+     0.248
+    ],
+    [
+     9.881,
+     "short_pass",
+     0.033
+    ],
+    [
+     9.858,
+     "gk_dive",
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "F22",
+   "name": "registry validation: schema v2, 30 entries, source paths + content hashes match, runtime resources present=True, 30 action ids all resolve",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "id": "F23",
+   "name": "clip compatibility: 30 clips pass the Python validator on the accepted rig (not REJECTED)",
+   "status": "PASS",
+   "detail": {
+    "idle": "VALIDATED",
+    "walk": "VALIDATED",
+    "run": "VALIDATED",
+    "sprint": "NEEDS_REVIEW",
+    "run_start": "VALIDATED",
+    "run_stop": "VALIDATED",
+    "dribble_run": "VALIDATED",
+    "receive_ball": "VALIDATED",
+    "short_pass": "VALIDATED",
+    "long_pass": "VALIDATED",
+    "normal_shot": "VALIDATED",
+    "power_shot": "VALIDATED",
+    "standing_tackle": "VALIDATED",
+    "jump": "VALIDATED",
+    "landing": "VALIDATED",
+    "celebration": "VALIDATED",
+    "gk_ready": "VALIDATED",
+    "gk_catch": "VALIDATED",
+    "dribble_walk": "VALIDATED",
+    "trap_ball": "VALIDATED",
+    "turn_with_ball": "VALIDATED",
+    "through_pass": "VALIDATED",
+    "volley": "VALIDATED",
+    "sliding_tackle": "VALIDATED",
+    "block": "VALIDATED",
+    "interception": "VALIDATED",
+    "header": "VALIDATED",
+    "disappointed": "VALIDATED",
+    "hit_reaction": "VALIDATED",
+    "gk_dive": "VALIDATED"
+   }
+  },
+  {
+   "id": "F24",
+   "name": "motion specification -> canonical clip by code: regenerating short_pass + landing from their specs reproduces the stored bytes; every clip's spec_sha256 matches its current spec",
+   "status": "PASS",
+   "detail": {
+    "regenerated_identical": {
+     "short_pass": true,
+     "landing": true
+    },
+    "spec_links_ok": true
+   }
+  },
+  {
+   "id": "F25",
+   "name": "canonical serialization: dumps(load(file)) == file for all 30 clips",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "id": "F26",
+   "name": "runtime export: 30 Godot Animation resources, AnimationPlayer vs AnimPlayer parity (max 0.000 deg), events match",
+   "status": "PASS",
+   "detail": {
+    "idle": "PASS",
+    "walk": "PASS",
+    "run": "PASS",
+    "sprint": "PASS",
+    "run_start": "PASS",
+    "run_stop": "PASS",
+    "dribble_run": "PASS",
+    "receive_ball": "PASS",
+    "short_pass": "PASS",
+    "long_pass": "PASS",
+    "normal_shot": "PASS",
+    "power_shot": "PASS",
+    "standing_tackle": "PASS",
+    "jump": "PASS",
+    "landing": "PASS",
+    "celebration": "PASS",
+    "gk_ready": "PASS",
+    "gk_catch": "PASS",
+    "dribble_walk": "PASS",
+    "trap_ball": "PASS",
+    "turn_with_ball": "PASS",
+    "through_pass": "PASS",
+    "volley": "PASS",
+    "sliding_tackle": "PASS",
+    "block": "PASS",
+    "interception": "PASS",
+    "header": "PASS",
+    "disappointed": "PASS",
+    "hit_reaction": "PASS",
+    "gk_dive": "PASS"
+   }
+  },
+  {
+   "id": "F27",
+   "name": "locomotion loops: 7 loop clips seamless (pose + velocity seam, root drift)",
+   "status": "FAIL",
+   "detail": {
+    "idle": [],
+    "walk": [],
+    "run": [],
+    "sprint": [
+     "W_LOOP_VELOCITY"
+    ],
+    "dribble_run": [],
+    "gk_ready": [],
+    "dribble_walk": []
+   }
+  },
+  {
+   "id": "F28",
+   "name": "action phases: every action clip has >= 3 phases (anticipation .. recovery) and its gameplay-equivalent event lies in a contact phase",
+   "status": "PASS",
+   "detail": {
+    "run_start": {
+     "phases": [
+      "anticipation",
+      "push_off",
+      "to_locomotion"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "run_stop": {
+     "phases": [
+      "braking",
+      "weight_transfer",
+      "recovery"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "receive_ball": {
+     "phases": [
+      "preparation",
+      "contact",
+      "absorb",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "short_pass": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "long_pass": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "normal_shot": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "power_shot": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "standing_tackle": {
+     "phases": [
+      "approach",
+      "weight_shift",
+      "reach",
+      "contact",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "tackle_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "jump": {
+     "phases": [
+      "crouch",
+      "push_off",
+      "airborne",
+      "apex",
+      "descent"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "landing": {
+     "phases": [
+      "descent",
+      "impact",
+      "stabilization",
+      "recovery"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "celebration": {
+     "phases": [
+      "anticipation",
+      "jump",
+      "fist_pump",
+      "recovery"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "gk_catch": {
+     "phases": [
+      "anticipation",
+      "reach",
+      "contact",
+      "absorb",
+      "stabilization"
+     ],
+     "gameplay_events": [
+      "catch_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "trap_ball": {
+     "phases": [
+      "preparation",
+      "contact",
+      "control",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "turn_with_ball": {
+     "phases": [
+      "weight_shift",
+      "touch",
+      "drive_out",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "through_pass": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "volley": {
+     "phases": [
+      "anticipation",
+      "plant",
+      "backswing",
+      "acceleration",
+      "contact",
+      "follow_through",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "sliding_tackle": {
+     "phases": [
+      "approach",
+      "drop",
+      "slide",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "tackle_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "block": {
+     "phases": [
+      "bracing",
+      "contact",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "block_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "interception": {
+     "phases": [
+      "read",
+      "lunge",
+      "contact",
+      "recovery"
+     ],
+     "gameplay_events": [
+      "ball_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "header": {
+     "phases": [
+      "anticipation",
+      "rise",
+      "contact",
+      "follow_through",
+      "descent"
+     ],
+     "gameplay_events": [
+      "header_contact"
+     ],
+     "event_in_contact_phase": true
+    },
+    "disappointed": {
+     "phases": [
+      "react",
+      "slump",
+      "recovery"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "hit_reaction": {
+     "phases": [
+      "recoil",
+      "balance",
+      "recovery"
+     ],
+     "gameplay_events": [],
+     "event_in_contact_phase": true
+    },
+    "gk_dive": {
+     "phases": [
+      "load",
+      "push_off",
+      "extension",
+      "save",
+      "landing"
+     ],
+     "gameplay_events": [
+      "save_contact"
+     ],
+     "event_in_contact_phase": true
+    }
+   }
+  },
+  {
+   "id": "F29",
+   "name": "distinct clip content: pose-space RMS distance of the required pairs >= 4 deg (min pair 6.34); closest pair overall (3.75, 'long_pass', 'normal_shot')",
+   "status": "PASS",
+   "detail": {
+    "pairs": {
+     "walk~run": 23.15,
+     "run~sprint": 6.53,
+     "run~dribble_run": 9.87,
+     "short_pass~long_pass": 7.7,
+     "short_pass~through_pass": 6.46,
+     "normal_shot~power_shot": 7.38,
+     "standing_tackle~interception": 6.34,
+     "jump~header": 9.61,
+     "celebration~hit_reaction": 13.69,
+     "gk_catch~gk_dive": 17.49,
+     "receive_ball~trap_ball": 6.43,
+     "block~interception": 14.84
+    },
+    "closest_5": [
+     [
+      3.75,
+      "long_pass",
+      "normal_shot"
+     ],
+     [
+      5.73,
+      "dribble_walk",
+      "walk"
+     ],
+     [
+      6.34,
+      "interception",
+      "standing_tackle"
+     ],
+     [
+      6.43,
+      "receive_ball",
+      "trap_ball"
+     ],
+     [
+      6.46,
+      "short_pass",
+      "through_pass"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "F38",
+   "name": "triangle inversion: 0 production samples with inverted triangles in all 30 clips (Godot geometry on the accepted skinning)",
+   "status": "PASS",
+   "detail": {
+    "idle": 0,
+    "walk": 0,
+    "run": 0,
+    "sprint": 0,
+    "run_start": 0,
+    "run_stop": 0,
+    "dribble_run": 0,
+    "receive_ball": 0,
+    "short_pass": 0,
+    "long_pass": 0,
+    "normal_shot": 0,
+    "power_shot": 0,
+    "standing_tackle": 0,
+    "jump": 0,
+    "landing": 0,
+    "celebration": 0,
+    "gk_ready": 0,
+    "gk_catch": 0,
+    "dribble_walk": 0,
+    "trap_ball": 0,
+    "turn_with_ball": 0,
+    "through_pass": 0,
+    "volley": 0,
+    "sliding_tackle": 0,
+    "block": 0,
+    "interception": 0,
+    "header": 0,
+    "disappointed": 0,
+    "hit_reaction": 0,
+    "gk_dive": 0,
+    "gk_recover": 0
+   }
+  },
+  {
+   "id": "F39",
+   "name": "degenerate triangles: min area ratio over all clips 0.019 (threshold 0.01 kept)",
+   "status": "PASS",
+   "detail": {
+    "idle": 0.7670896837264886,
+    "walk": 0.21496595599598228,
+    "run": 0.08108481338122382,
+    "sprint": 0.019173891543595997,
+    "run_start": 0.08107848459136753,
+    "run_stop": 0.08107623406588935,
+    "dribble_run": 0.12078732553041388,
+    "receive_ball": 0.44382591457467746,
+    "short_pass": 0.24049120786826395,
+    "long_pass": 0.08065695983670723,
+    "normal_shot": 0.05326108404660702,
+    "power_shot": 0.05334130711850371,
+    "standing_tackle": 0.3729046201748324,
+    "jump": 0.350598672528785,
+    "landing": 0.2772391187371577,
+    "celebration": 0.10253002009241485,
+    "gk_ready": 0.40390236083151265,
+    "gk_catch": 0.0641636977075445,
+    "dribble_walk": 0.16692696737165333,
+    "trap_ball": 0.25639020699535575,
+    "turn_with_ball": 0.23322893366050487,
+    "through_pass": 0.16824449523978063,
+    "volley": 0.05324687113845596,
+    "sliding_tackle": 0.01907359737987803,
+    "block": 0.06413137079532893,
+    "interception": 0.3513896447988361,
+    "header": 0.05316143559554939,
+    "disappointed": 0.15694903253783746,
+    "hit_reaction": 0.2163366869411413,
+    "gk_dive": 0.06412631036520747,
+    "gk_recover": 0.05462569071250799
+   }
+  },
+  {
+   "id": "F40",
+   "name": "joint limits: no INVALID key / sample; STRESS samples reported per clip",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "id": "F41",
+   "name": "ground checks: authoring (4 subframes) + runtime (60 Hz) penetration <= 2 px; over: {}",
+   "status": "PASS",
+   "detail": {
+    "idle": 0.002,
+    "walk": 0.004,
+    "run": 0.021,
+    "sprint": 0.021,
+    "run_start": 0.021,
+    "run_stop": 0.012,
+    "dribble_run": 0.0,
+    "receive_ball": 0.002,
+    "short_pass": 0.003,
+    "long_pass": 0.046,
+    "normal_shot": 0.016,
+    "power_shot": 0.011,
+    "standing_tackle": 0.029,
+    "jump": 0.054,
+    "landing": 0.035,
+    "celebration": 0.039,
+    "gk_ready": 0.0,
+    "gk_catch": 0.027,
+    "dribble_walk": 0.015,
+    "trap_ball": 0.004,
+    "turn_with_ball": 0.019,
+    "through_pass": 0.074,
+    "volley": 0.023,
+    "sliding_tackle": 0.006,
+    "block": 0.07,
+    "interception": 0.014,
+    "header": 0.038,
+    "disappointed": 0.003,
+    "hit_reaction": 0.025,
+    "gk_dive": 0.166,
+    "gk_recover": 1.113
+   }
+  },
+  {
+   "id": "F42",
+   "name": "visual seam gap (part-group renders, 06 method): hip fixture NEEDS_REVIEW, rest control PASS; fixtures NOT caught (texture tearing without transparent holes - outside the gap metric): ['NEG_elbow_near_m175']; clips above the 06.2 envelope: {'run': 'NEEDS_REVIEW', 'run_start': 'NEEDS_REVIEW', 'dribble_run': 'NEEDS_REVIEW', 'short_pass': 'NEEDS_REVIEW', 'normal_shot': 'NEEDS_REVIEW', 'standing_tackle': 'NEEDS_REVIEW', 'landing': 'NEEDS_REVIEW', 'gk_ready': 'NEEDS_REVIEW', 'dribble_walk': 'NEEDS_REVIEW', 'turn_with_ball': 'NEEDS_REVIEW', 'volley': 'NEEDS_REVIEW', 'block': 'NEEDS_REVIEW', 'header': 'NEEDS_REVIEW', 'hit_reaction': 'NEEDS_REVIEW', 'gk_recover': 'NEEDS_REVIEW', 'walk': 'NEEDS_REVIEW', 'sprint': 'NEEDS_REVIEW', 'run_stop': 'NEEDS_REVIEW', 'receive_ball': 'NEEDS_REVIEW', 'long_pass': 'NEEDS_REVIEW', 'power_shot': 'NEEDS_REVIEW', 'jump': 'NEEDS_REVIEW', 'celebration': 'NEEDS_REVIEW', 'gk_catch': 'NEEDS_REVIEW', 'trap_ball': 'NEEDS_REVIEW', 'through_pass': 'NEEDS_REVIEW', 'sliding_tackle': 'NEEDS_REVIEW', 'interception': 'NEEDS_REVIEW', 'disappointed': 'NEEDS_REVIEW', 'gk_dive': 'NEEDS_REVIEW'}",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "clips": {
+     "idle": "ACCEPTED_BASELINE_LIMITATION",
+     "run": "NEEDS_REVIEW",
+     "run_start": "NEEDS_REVIEW",
+     "dribble_run": "NEEDS_REVIEW",
+     "short_pass": "NEEDS_REVIEW",
+     "normal_shot": "NEEDS_REVIEW",
+     "standing_tackle": "NEEDS_REVIEW",
+     "landing": "NEEDS_REVIEW",
+     "gk_ready": "NEEDS_REVIEW",
+     "dribble_walk": "NEEDS_REVIEW",
+     "turn_with_ball": "NEEDS_REVIEW",
+     "volley": "NEEDS_REVIEW",
+     "block": "NEEDS_REVIEW",
+     "header": "NEEDS_REVIEW",
+     "hit_reaction": "NEEDS_REVIEW",
+     "gk_recover": "NEEDS_REVIEW",
+     "walk": "NEEDS_REVIEW",
+     "sprint": "NEEDS_REVIEW",
+     "run_stop": "NEEDS_REVIEW",
+     "receive_ball": "NEEDS_REVIEW",
+     "long_pass": "NEEDS_REVIEW",
+     "power_shot": "NEEDS_REVIEW",
+     "jump": "NEEDS_REVIEW",
+     "celebration": "NEEDS_REVIEW",
+     "gk_catch": "NEEDS_REVIEW",
+     "trap_ball": "NEEDS_REVIEW",
+     "through_pass": "NEEDS_REVIEW",
+     "sliding_tackle": "NEEDS_REVIEW",
+     "interception": "NEEDS_REVIEW",
+     "disappointed": "NEEDS_REVIEW",
+     "gk_dive": "NEEDS_REVIEW"
+    },
+    "fixtures": {
+     "NEG_neck_60": "NEEDS_REVIEW",
+     "NEG_neck_m55_head_m40": "NEEDS_REVIEW",
+     "NEG_knee_near_175": "NEEDS_REVIEW",
+     "NEG_elbow_near_m175": "PASS",
+     "NEG_hip_near_120": "NEEDS_REVIEW",
+     "NEG_ankle_far_80": "NEEDS_REVIEW",
+     "NEG_spine_m60": "ACCEPTED_BASELINE_LIMITATION",
+     "CTRL_rest": "PASS",
+     "CTRL_arm_swing": "ACCEPTED_BASELINE_LIMITATION",
+     "CTRL_stride": "ACCEPTED_BASELINE_LIMITATION",
+     "NEG_rest_control": "PASS"
+    },
+    "not_detected": [
+     "NEG_elbow_near_m175"
+    ]
+   }
+  },
+  {
+   "id": "F43",
+   "name": "outline validation: dark-stroke components vs rest per joint ROI measured on 440 Godot frames (max new breaks 3)",
+   "status": "PASS",
+   "detail": {
+    "idle": 0,
+    "run": 2,
+    "run_start": 1,
+    "dribble_run": 2,
+    "short_pass": 1,
+    "normal_shot": 1,
+    "standing_tackle": 1,
+    "landing": 1,
+    "gk_ready": 1,
+    "dribble_walk": 1,
+    "turn_with_ball": 1,
+    "volley": 1,
+    "block": 1,
+    "header": 1,
+    "hit_reaction": 1,
+    "gk_recover": 3,
+    "walk": 0,
+    "sprint": 1,
+    "run_stop": 1,
+    "receive_ball": 1,
+    "long_pass": 0,
+    "power_shot": 1,
+    "jump": 1,
+    "celebration": 1,
+    "gk_catch": 1,
+    "trap_ball": 0,
+    "through_pass": 1,
+    "sliding_tackle": 3,
+    "interception": 1,
+    "disappointed": 0,
+    "gk_dive": 1
+   }
+  },
+  {
+   "id": "F44",
+   "name": "hidden reconstruction visibility / texture exposure (Module 08.1: diagnostic texture pass integrated in FULL / BATCH): 1 / 31 clips PASS, fixtures detected as expected 8 / 10",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "clips": {
+     "idle": "PASS",
+     "run": "NEEDS_REVIEW",
+     "run_start": "NEEDS_REVIEW",
+     "dribble_run": "NEEDS_REVIEW",
+     "short_pass": "NEEDS_REVIEW",
+     "normal_shot": "NEEDS_REVIEW",
+     "standing_tackle": "NEEDS_REVIEW",
+     "landing": "NEEDS_REVIEW",
+     "gk_ready": "NEEDS_REVIEW",
+     "dribble_walk": "NEEDS_REVIEW",
+     "turn_with_ball": "NEEDS_REVIEW",
+     "volley": "NEEDS_REVIEW",
+     "block": "NEEDS_REVIEW",
+     "header": "NEEDS_REVIEW",
+     "hit_reaction": "NEEDS_REVIEW",
+     "gk_recover": "NEEDS_REVIEW",
+     "walk": "NEEDS_REVIEW",
+     "sprint": "NEEDS_REVIEW",
+     "run_stop": "NEEDS_REVIEW",
+     "receive_ball": "NEEDS_REVIEW",
+     "long_pass": "NEEDS_REVIEW",
+     "power_shot": "NEEDS_REVIEW",
+     "jump": "NEEDS_REVIEW",
+     "celebration": "NEEDS_REVIEW",
+     "gk_catch": "NEEDS_REVIEW",
+     "trap_ball": "NEEDS_REVIEW",
+     "through_pass": "NEEDS_REVIEW",
+     "sliding_tackle": "NEEDS_REVIEW",
+     "interception": "NEEDS_REVIEW",
+     "disappointed": "NEEDS_REVIEW",
+     "gk_dive": "NEEDS_REVIEW"
+    },
+    "fixtures": {
+     "NEG_neck_60": true,
+     "NEG_neck_m55_head_m40": true,
+     "NEG_knee_near_175": true,
+     "NEG_elbow_near_m175": false,
+     "NEG_hip_near_120": true,
+     "NEG_ankle_far_80": true,
+     "NEG_spine_m60": false,
+     "CTRL_rest": true,
+     "CTRL_arm_swing": true,
+     "CTRL_stride": true
+    }
+   }
+  },
+  {
+   "id": "F45",
+   "name": "continuous motion validation: every clip evaluated on authoring frames + key boundaries + subframes (Python 4 subframes, Godot runtime samples)",
+   "status": "PASS",
+   "detail": {
+    "idle": {
+     "python": {
+      "sample_count": 1201,
+      "classes": {
+       "PRODUCTION": 1201,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 6.28
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        0.0,
+        1.5
+       ]
+      }
+     },
+     "ground": 301,
+     "godot": {
+      "sample_count": 721,
+      "classes": {
+       "PRODUCTION": 721,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 6.280267698584101
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "walk": {
+     "python": {
+      "sample_count": 1201,
+      "classes": {
+       "PRODUCTION": 1201,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 178.123
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        -6.427,
+        6.942
+       ]
+      }
+     },
+     "ground": 151,
+     "godot": {
+      "sample_count": 721,
+      "classes": {
+       "PRODUCTION": 721,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 178.12264346052325
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "run": {
+     "python": {
+      "sample_count": 841,
+      "classes": {
+       "PRODUCTION": 841,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 267.048
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        -1.961,
+        21.42
+       ]
+      }
+     },
+     "ground": 106,
+     "godot": {
+      "sample_count": 505,
+      "classes": {
+       "PRODUCTION": 505,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 267.0477378929685
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "sprint": {
+     "python": {
+      "sample_count": 626,
+      "classes": {
+       "PRODUCTION": 626,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 415.315
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        -10.195,
+        30.951
+       ]
+      }
+     },
+     "ground": 77,
+     "godot": {
+      "sample_count": 376,
+      "classes": {
+       "PRODUCTION": 376,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 415.3147007199418
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "run_start": {
+     "python": {
+      "sample_count": 206,
+      "classes": {
+       "PRODUCTION": 206,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 70.0,
+       "position_delta_px": 0.8,
+       "seam_velocity_jump_deg_s": 803.784
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -0.8
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        -0.8,
+        9.989
+       ]
+      }
+     },
+     "ground": 52,
+     "godot": {
+      "sample_count": 124,
+      "classes": {
+       "PRODUCTION": 124,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 70.0,
+       "position_delta_px": 0.800000011920929,
+       "seam_velocity_jump_deg_s": 803.7844386762453
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -0.800000011920929
+       ]
+      }
+     }
+    },
+    "run_stop": {
+     "python": {
+      "sample_count": 256,
+      "classes": {
+       "PRODUCTION": 256,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 70.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 219.598
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        0.0,
+        9.998
+       ]
+      }
+     },
+     "ground": 62,
+     "godot": {
+      "sample_count": 154,
+      "classes": {
+       "PRODUCTION": 154,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 70.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 219.5983156587473
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "dribble_run": {
+     "python": {
+      "sample_count": 891,
+      "classes": {
+       "PRODUCTION": 891,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 206.314
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        2.375,
+        29.85
+       ]
+      }
+     },
+     "ground": 112,
+     "godot": {
+      "sample_count": 535,
+      "classes": {
+       "PRODUCTION": 535,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 206.31445170480285
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "receive_ball": {
+     "python": {
+      "sample_count": 301,
+      "classes": {
+       "PRODUCTION": 301,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 14.36827,
+       "position_delta_px": 2.0,
+       "seam_velocity_jump_deg_s": 97.902
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        2.0
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        0.0,
+        8.0
+       ]
+      }
+     },
+     "ground": 76,
+     "godot": {
+      "sample_count": 181,
+      "classes": {
+       "PRODUCTION": 181,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 14.368269999999999,
+       "position_delta_px": 2.0,
+       "seam_velocity_jump_deg_s": 97.90176923446124
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        2.0
+       ]
+      }
+     }
+    },
+    "short_pass": {
+     "python": {
+      "sample_count": 356,
+      "classes": {
+       "PRODUCTION": 356,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 9.21807,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 252.661
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        3.992
+       ],
+       "y_range_px": [
+        -1.948,
+        7.987
+       ]
+      }
+     },
+     "ground": 82,
+     "godot": {
+      "sample_count": 214,
+      "classes": {
+       "PRODUCTION": 214,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 9.21807,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 252.66097357811373
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "long_pass": {
+     "python": {
+      "sample_count": 481,
+      "classes": {
+       "PRODUCTION": 481,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 9.496,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 118.2
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        3.999
+       ],
+       "y_range_px": [
+        -1.995,
+        7.999
+       ]
+      }
+     },
+     "ground": 121,
+     "godot": {
+      "sample_count": 289,
+      "classes": {
+       "PRODUCTION": 289,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 9.495999999999999,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 118.20015388768897
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "normal_shot": {
+     "python": {
+      "sample_count": 436,
+      "classes": {
+       "PRODUCTION": 436,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 14.64164,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 241.919
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        5.983
+       ],
+       "y_range_px": [
+        0.0,
+        7.999
+       ]
+      }
+     },
+     "ground": 107,
+     "godot": {
+      "sample_count": 262,
+      "classes": {
+       "PRODUCTION": 262,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 14.641639999999999,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 241.91852970962333
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "power_shot": {
+     "python": {
+      "sample_count": 581,
+      "classes": {
+       "PRODUCTION": 581,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 15.25695,
+       "position_delta_px": 6.0,
+       "seam_velocity_jump_deg_s": 100.768
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -6.0
+       ],
+       "x_range_px": [
+        0.0,
+        13.997
+       ],
+       "y_range_px": [
+        -6.0,
+        8.325
+       ]
+      }
+     },
+     "ground": 142,
+     "godot": {
+      "sample_count": 349,
+      "classes": {
+       "PRODUCTION": 349,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 15.256950000000002,
+       "position_delta_px": 6.0,
+       "seam_velocity_jump_deg_s": 100.76797956737144
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -6.0
+       ]
+      }
+     }
+    },
+    "standing_tackle": {
+     "python": {
+      "sample_count": 361,
+      "classes": {
+       "PRODUCTION": 361,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 6.0,
+       "position_delta_px": 8.0,
+       "seam_velocity_jump_deg_s": 124.205
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -8.0
+       ],
+       "x_range_px": [
+        0.0,
+        8.0
+       ],
+       "y_range_px": [
+        -9.542,
+        6.0
+       ]
+      }
+     },
+     "ground": 91,
+     "godot": {
+      "sample_count": 217,
+      "classes": {
+       "PRODUCTION": 217,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 6.0,
+       "position_delta_px": 8.0,
+       "seam_velocity_jump_deg_s": 124.20479793616519
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -8.0
+       ]
+      }
+     }
+    },
+    "jump": {
+     "python": {
+      "sample_count": 376,
+      "classes": {
+       "PRODUCTION": 376,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 19.17889,
+       "position_delta_px": 6.32,
+       "seam_velocity_jump_deg_s": 162.738
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -6.32
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        -119.62,
+        9.955
+       ]
+      }
+     },
+     "ground": 92,
+     "godot": {
+      "sample_count": 226,
+      "classes": {
+       "PRODUCTION": 226,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 19.178890000000003,
+       "position_delta_px": 6.319999694824219,
+       "seam_velocity_jump_deg_s": 162.73770023998102
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -6.319999694824219
+       ]
+      }
+     }
+    },
+    "landing": {
+     "python": {
+      "sample_count": 221,
+      "classes": {
+       "PRODUCTION": 221,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 39.87448,
+       "position_delta_px": 22.08,
+       "seam_velocity_jump_deg_s": 559.788
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -22.08
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        -33.787,
+        -0.38
+       ]
+      }
+     },
+     "ground": 52,
+     "godot": {
+      "sample_count": 133,
+      "classes": {
+       "PRODUCTION": 133,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 39.87448,
+       "position_delta_px": 22.080001831054688,
+       "seam_velocity_jump_deg_s": 559.7881717422606
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -22.080001831054688
+       ]
+      }
+     }
+    },
+    "celebration": {
+     "python": {
+      "sample_count": 961,
+      "classes": {
+       "PRODUCTION": 961,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 19.15231,
+       "position_delta_px": 0.64,
+       "seam_velocity_jump_deg_s": 233.383
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.64
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        -59.999,
+        6.0
+       ]
+      }
+     },
+     "ground": 241,
+     "godot": {
+      "sample_count": 577,
+      "classes": {
+       "PRODUCTION": 577,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 19.15231,
+       "position_delta_px": 0.6399999856948853,
+       "seam_velocity_jump_deg_s": 233.38266364290854
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.6399999856948853
+       ]
+      }
+     }
+    },
+    "gk_ready": {
+     "python": {
+      "sample_count": 841,
+      "classes": {
+       "PRODUCTION": 841,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 20.737
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        -3.0,
+        3.0
+       ],
+       "y_range_px": [
+        -6.0,
+        -2.0
+       ]
+      }
+     },
+     "ground": 211,
+     "godot": {
+      "sample_count": 505,
+      "classes": {
+       "PRODUCTION": 505,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 20.73661383489327
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "gk_catch": {
+     "python": {
+      "sample_count": 361,
+      "classes": {
+       "PRODUCTION": 361,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 34.0,
+       "position_delta_px": 18.0,
+       "seam_velocity_jump_deg_s": 198.003
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -18.0
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        -20.0,
+        -2.0
+       ]
+      }
+     },
+     "ground": 91,
+     "godot": {
+      "sample_count": 217,
+      "classes": {
+       "PRODUCTION": 217,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 34.0,
+       "position_delta_px": 18.0,
+       "seam_velocity_jump_deg_s": 198.00299402447797
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -18.0
+       ]
+      }
+     }
+    },
+    "dribble_walk": {
+     "python": {
+      "sample_count": 1201,
+      "classes": {
+       "PRODUCTION": 1201,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 144.798
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        6.382,
+        13.255
+       ]
+      }
+     },
+     "ground": 151,
+     "godot": {
+      "sample_count": 721,
+      "classes": {
+       "PRODUCTION": 721,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 0.0,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 144.79753791696703
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "trap_ball": {
+     "python": {
+      "sample_count": 301,
+      "classes": {
+       "PRODUCTION": 301,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 14.36136,
+       "position_delta_px": 2.0,
+       "seam_velocity_jump_deg_s": 83.957
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        2.0
+       ],
+       "x_range_px": [
+        -2.0,
+        0.0
+       ],
+       "y_range_px": [
+        0.0,
+        6.0
+       ]
+      }
+     },
+     "ground": 76,
+     "godot": {
+      "sample_count": 181,
+      "classes": {
+       "PRODUCTION": 181,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 14.36136,
+       "position_delta_px": 2.0,
+       "seam_velocity_jump_deg_s": 83.95677854571636
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        2.0
+       ]
+      }
+     }
+    },
+    "turn_with_ball": {
+     "python": {
+      "sample_count": 301,
+      "classes": {
+       "PRODUCTION": 301,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 21.13812,
+       "position_delta_px": 14.64,
+       "seam_velocity_jump_deg_s": 90.865
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        14.64
+       ],
+       "x_range_px": [
+        -11.959,
+        0.0
+       ],
+       "y_range_px": [
+        -4.857,
+        10.02
+       ]
+      }
+     },
+     "ground": 76,
+     "godot": {
+      "sample_count": 181,
+      "classes": {
+       "PRODUCTION": 181,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 21.13812,
+       "position_delta_px": 14.639999389648438,
+       "seam_velocity_jump_deg_s": 90.8647469162467
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        14.639999389648438
+       ]
+      }
+     }
+    },
+    "through_pass": {
+     "python": {
+      "sample_count": 381,
+      "classes": {
+       "PRODUCTION": 381,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 15.63938,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 555.006
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        0.0,
+        9.912
+       ],
+       "y_range_px": [
+        0.0,
+        7.999
+       ]
+      }
+     },
+     "ground": 82,
+     "godot": {
+      "sample_count": 229,
+      "classes": {
+       "PRODUCTION": 229,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 15.63938,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 555.0057246147817
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "volley": {
+     "python": {
+      "sample_count": 481,
+      "classes": {
+       "PRODUCTION": 481,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 5.05331,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 149.311
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ],
+       "x_range_px": [
+        -5.975,
+        3.999
+       ],
+       "y_range_px": [
+        0.0,
+        11.979
+       ]
+      }
+     },
+     "ground": 121,
+     "godot": {
+      "sample_count": 289,
+      "classes": {
+       "PRODUCTION": 289,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 5.05331,
+       "position_delta_px": 0.0,
+       "seam_velocity_jump_deg_s": 149.3106382289416
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "sliding_tackle": {
+     "python": {
+      "sample_count": 601,
+      "classes": {
+       "PRODUCTION": 601,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 58.7963,
+       "position_delta_px": 30.72,
+       "seam_velocity_jump_deg_s": 115.476
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        30.72
+       ],
+       "x_range_px": [
+        -34.0,
+        0.0
+       ],
+       "y_range_px": [
+        -43.621,
+        21.697
+       ]
+      }
+     },
+     "ground": 151,
+     "godot": {
+      "sample_count": 361,
+      "classes": {
+       "PRODUCTION": 361,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 58.796299999999995,
+       "position_delta_px": 30.719999313354492,
+       "seam_velocity_jump_deg_s": 115.47641562275018
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        30.719999313354492
+       ]
+      }
+     }
+    },
+    "block": {
+     "python": {
+      "sample_count": 301,
+      "classes": {
+       "PRODUCTION": 301,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 10.0,
+       "position_delta_px": 12.0,
+       "seam_velocity_jump_deg_s": 289.703
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -12.0
+       ],
+       "x_range_px": [
+        -7.993,
+        0.0
+       ],
+       "y_range_px": [
+        -8.0,
+        11.998
+       ]
+      }
+     },
+     "ground": 76,
+     "godot": {
+      "sample_count": 181,
+      "classes": {
+       "PRODUCTION": 181,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 10.0,
+       "position_delta_px": 12.0,
+       "seam_velocity_jump_deg_s": 289.7027934125271
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -12.0
+       ]
+      }
+     }
+    },
+    "interception": {
+     "python": {
+      "sample_count": 301,
+      "classes": {
+       "PRODUCTION": 301,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 15.27918,
+       "position_delta_px": 6.0,
+       "seam_velocity_jump_deg_s": 295.843
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -6.0
+       ],
+       "x_range_px": [
+        0.0,
+        14.0
+       ],
+       "y_range_px": [
+        -4.0,
+        16.0
+       ]
+      }
+     },
+     "ground": 76,
+     "godot": {
+      "sample_count": 181,
+      "classes": {
+       "PRODUCTION": 181,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 15.27918,
+       "position_delta_px": 6.0,
+       "seam_velocity_jump_deg_s": 295.84335203983676
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -6.0
+       ]
+      }
+     }
+    },
+    "header": {
+     "python": {
+      "sample_count": 436,
+      "classes": {
+       "PRODUCTION": 436,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 13.42189,
+       "position_delta_px": 10.08,
+       "seam_velocity_jump_deg_s": 160.755
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -10.08
+       ],
+       "x_range_px": [
+        0.0,
+        4.0
+       ],
+       "y_range_px": [
+        -103.978,
+        7.911
+       ]
+      }
+     },
+     "ground": 107,
+     "godot": {
+      "sample_count": 262,
+      "classes": {
+       "PRODUCTION": 262,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 13.421890000000001,
+       "position_delta_px": 10.079999923706055,
+       "seam_velocity_jump_deg_s": 160.75499937604997
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -10.079999923706055
+       ]
+      }
+     }
+    },
+    "disappointed": {
+     "python": {
+      "sample_count": 721,
+      "classes": {
+       "PRODUCTION": 721,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 14.16578,
+       "position_delta_px": 2.0,
+       "seam_velocity_jump_deg_s": 17.427
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        2.0
+       ],
+       "x_range_px": [
+        0.0,
+        0.0
+       ],
+       "y_range_px": [
+        0.0,
+        8.0
+       ]
+      }
+     },
+     "ground": 181,
+     "godot": {
+      "sample_count": 433,
+      "classes": {
+       "PRODUCTION": 433,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 14.16578,
+       "position_delta_px": 2.0,
+       "seam_velocity_jump_deg_s": 17.426631869450535
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        2.0
+       ]
+      }
+     }
+    },
+    "hit_reaction": {
+     "python": {
+      "sample_count": 241,
+      "classes": {
+       "PRODUCTION": 241,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 12.0,
+       "position_delta_px": 5.44,
+       "seam_velocity_jump_deg_s": 277.423
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -5.44
+       ],
+       "x_range_px": [
+        -13.843,
+        0.0
+       ],
+       "y_range_px": [
+        -6.0,
+        3.993
+       ]
+      }
+     },
+     "ground": 61,
+     "godot": {
+      "sample_count": 145,
+      "classes": {
+       "PRODUCTION": 145,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 12.0,
+       "position_delta_px": 5.440000057220459,
+       "seam_velocity_jump_deg_s": 277.42346615070795
+      },
+      "root": {
+       "end_minus_start_px": [
+        0.0,
+        -5.440000057220459
+       ]
+      }
+     }
+    },
+    "gk_dive": {
+     "python": {
+      "sample_count": 761,
+      "classes": {
+       "PRODUCTION": 761,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 80.0,
+       "position_delta_px": 40.0,
+       "seam_velocity_jump_deg_s": 62.472
+      },
+      "root": {
+       "end_minus_start_px": [
+        40.0,
+        -22.8269
+       ],
+       "x_range_px": [
+        -5.986,
+        40.0
+       ],
+       "y_range_px": [
+        -119.623,
+        -2.016
+       ]
+      }
+     },
+     "ground": 151,
+     "godot": {
+      "sample_count": 457,
+      "classes": {
+       "PRODUCTION": 457,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 80.0,
+       "position_delta_px": 40.0,
+       "seam_velocity_jump_deg_s": 62.472092104631656
+      },
+      "root": {
+       "end_minus_start_px": [
+        40.0,
+        -22.826900482177734
+       ]
+      }
+     }
+    },
+    "gk_recover": {
+     "python": {
+      "sample_count": 1026,
+      "classes": {
+       "PRODUCTION": 1026,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 80.0,
+       "position_delta_px": 40.0,
+       "seam_velocity_jump_deg_s": 66.322
+      },
+      "root": {
+       "end_minus_start_px": [
+        -40.0,
+        20.8723
+       ],
+       "x_range_px": [
+        0.0,
+        40.0
+       ],
+       "y_range_px": [
+        -26.872,
+        69.996
+       ]
+      }
+     },
+     "ground": 136,
+     "godot": {
+      "sample_count": 616,
+      "classes": {
+       "PRODUCTION": 616,
+       "STRESS": 0,
+       "INVALID": 0
+      },
+      "non_production_samples": [],
+      "loop": {
+       "pose_delta_deg": 80.0,
+       "position_delta_px": 40.0,
+       "seam_velocity_jump_deg_s": 66.32165615550761
+      },
+      "root": {
+       "end_minus_start_px": [
+        -40.0,
+        20.872299194335938
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "F55",
+   "name": "AI authoring API: a new motion spec (not in the library) -> canonical clip by code, validator VALIDATED, penetration 0.0 px",
+   "status": "PASS",
+   "detail": {
+    "validation": "VALIDATED",
+    "warnings": []
+   }
+  },
+  {
+   "id": "F56",
+   "name": "headless generation: the whole library is built by football_library.py build (no GUI, no manual key) and exported by the Godot batch",
+   "status": "PASS",
+   "detail": {
+    "batch_status": "PASS"
+   }
+  },
+  {
+   "id": "F57",
+   "name": "batch validation: Godot batch over 30 clips (validate + evaluate + export) status PASS",
+   "status": "PASS",
+   "detail": {
+    "walk.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "run.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "sprint.json": {
+     "validate": "NEEDS_REVIEW",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "run_start.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "run_stop.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "dribble_run.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "receive_ball.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "short_pass.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "long_pass.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "normal_shot.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "power_shot.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "standing_tackle.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "jump.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "landing.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "celebration.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "gk_ready.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "gk_catch.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "dribble_walk.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "trap_ball.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "turn_with_ball.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "through_pass.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "volley.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "sliding_tackle.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "block.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "interception.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "header.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "disappointed.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "hit_reaction.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "gk_dive.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    },
+    "gk_recover.json": {
+     "validate": "VALIDATED",
+     "evaluate": "PASS",
+     "export": "PASS"
+    }
+   }
+  },
+  {
+   "id": "F58",
+   "name": "regression runner isolation: old runners (03.1-06.2 chain) executed in a temporary git worktree; none of the files they regenerate appears changed in the working tree; accepted rig verifies",
+   "status": "NOT_TESTED",
+   "detail": null
+  },
+  {
+   "id": "F59",
+   "name": "accepted assets integrity: 47 files of the Module 08 start snapshot unchanged",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "id": "F62",
+   "name": "negative fixtures: 13/13 injected defects detected (fixtures are never registered as production clips)",
+   "status": "PASS",
+   "detail": {
+    "N01 invalid JSON field type": {
+     "expected": "E_DURATION",
+     "codes": [
+      "E_DURATION"
+     ],
+     "detected": true
+    },
+    "N02 invalid bone": {
+     "expected": "E_UNKNOWN_BONE",
+     "codes": [
+      "E_UNKNOWN_BONE"
+     ],
+     "detected": true
+    },
+    "N03 invalid event timestamp": {
+     "expected": "E_EVENT_TIME",
+     "codes": [
+      "E_EVENT_TIME"
+     ],
+     "detected": true
+    },
+    "N04 forbidden scale": {
+     "expected": "E_SCALE_NOT_ALLOWED",
+     "codes": [
+      "E_SCALE_NOT_ALLOWED"
+     ],
+     "detected": true
+    },
+    "N04b forbidden translation": {
+     "expected": "E_TRANSLATION_NOT_ALLOWED",
+     "codes": [
+      "E_TRANSLATION_NOT_ALLOWED"
+     ],
+     "detected": true
+    },
+    "N05 production limit violation": {
+     "expected": "E_LIMIT_INVALID",
+     "codes": [
+      "E_LIMIT_INVALID"
+     ],
+     "detected": true
+    },
+    "N10 incompatible rig signature": {
+     "expected": "E_RIG_SIGNATURE",
+     "codes": [
+      "E_RIG_SIGNATURE"
+     ],
+     "detected": true
+    },
+    "N06 ground penetration (root +12 px)": {
+     "expected": "max_penetration_px >= 12",
+     "measured": 13.948,
+     "detected": true
+    },
+    "N07 unreachable IK target": {
+     "expected": "UNREACHABLE / LIMIT_REACHED + residual",
+     "status": "UNREACHABLE",
+     "residual_px": 4757.5,
+     "detected": true
+    },
+    "N08 incorrect contact metadata (PLANTED declared during the jump flight)": {
+     "expected": "foot_lock_error_px > 5",
+     "measured": 74.144,
+     "detected": true
+    },
+    "N09 duplicate event dispatch": {
+     "expected": "Godot F21/F33: gameplay event once per play instance, loop events once per cycle",
+     "detected": true
+    },
+    "N11 geometry inversion": {
+     "expected": "Godot geometry flags the stress fixture",
+     "source": "Module 07 E43 (run_animation_tests.gd) re-run in F04",
+     "detected": true
+    },
+    "N12 visual deformation regression (transparent gap)": {
+     "expected": "visual validator flags the hip 120 deg fixture",
+     "detected": true,
+     "limitation": "knee 175 / elbow -175 / neck 60 fixtures tear the texture without opening a transparent hole and are NOT detected"
+    }
+   }
+  },
+  {
+   "detail": {
+    "lib_errors": [],
+    "rejected": {}
+   },
+   "id": "F03",
+   "name": "animation schema compatibility: 30 registry clips load through AnimClipLibrary and pass the Godot validator (not REJECTED); registry signature == rig",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "vertices": 1283
+   },
+   "id": "F05",
+   "name": "runtime renderer compatibility: production scene (7 Polygon2D, 3 Sprite2D, 22 Bone2D) unchanged, 1283 vertices",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "far": {
+     "clearance_px": 5.340576171875e-05,
+     "heel_gap": 6.103515625e-05,
+     "lowest_y": -10.0000534057617,
+     "penetration_px": 0.0,
+     "state": "PLANTED",
+     "toe_gap": 7.62939453125e-05
+    },
+    "near": {
+     "clearance_px": 1.52587890625e-05,
+     "heel_gap": 1.52587890625e-05,
+     "lowest_y": -1.52587890625e-05,
+     "penetration_px": 0.0,
+     "state": "PLANTED",
+     "toe_gap": 0.0
+    }
+   },
+   "id": "F06",
+   "name": "foot contact points: rest pose -> both boot outlines exactly on their ground lines (sum error 0.0001 px), state PLANTED",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F07",
+   "name": "ground penetration detection (negative fixture: root pushed 10 px into the pitch): measured 10.000 / 10.000 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "block": 0.0,
+    "celebration": 0.0,
+    "disappointed": 0.0,
+    "dribble_run": 0.0,
+    "dribble_walk": 0.012,
+    "gk_catch": 0.0,
+    "gk_dive": 0.0,
+    "gk_ready": 0.0,
+    "header": 0.0,
+    "hit_reaction": 0.0,
+    "idle": 0.0,
+    "interception": 0.0,
+    "jump": 0.0,
+    "landing": 0.0,
+    "long_pass": 0.0,
+    "normal_shot": 0.0,
+    "power_shot": 0.0,
+    "receive_ball": 0.0,
+    "run": 0.0,
+    "run_start": 0.0,
+    "run_stop": 0.0,
+    "short_pass": 0.0,
+    "sliding_tackle": 0.003,
+    "sprint": 0.0,
+    "standing_tackle": 0.0,
+    "through_pass": 0.013,
+    "trap_ball": 0.0,
+    "turn_with_ball": 0.0,
+    "volley": 0.0,
+    "walk": 0.0
+   },
+   "id": "F08",
+   "name": "planted / ground validation at runtime (60 Hz playback of every clip on the real Bone2D chain): max penetration 0.01 px; clips over 2 px: []",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 4.84561157226562,
+    "max_step_px": 1.82701110839844,
+    "off": 4.84561157226562,
+    "on": 5.340576171875e-05,
+    "profile": "idle_to_locomotion",
+    "root_drift_px": 0.0
+   },
+   "id": "F14",
+   "name": "transition idle -> walk (idle_to_locomotion): ground-aware max penetration 0.00 px (linear crossfade 4.85 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 4.8 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 15.5088653564453,
+    "max_step_px": 74.7811279296875,
+    "off": 15.5088653564453,
+    "on": 0.0307769775390625,
+    "profile": "locomotion_to_locomotion",
+    "root_drift_px": 0.0
+   },
+   "id": "F15",
+   "name": "transition walk -> run (locomotion_to_locomotion): ground-aware max penetration 0.03 px (linear crossfade 15.51 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 15.5 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 3.98689270019531,
+    "max_step_px": 108.563842773438,
+    "off": 1.03865051269531,
+    "on": 0.0110931396484375,
+    "profile": "locomotion_to_locomotion",
+    "root_drift_px": 0.0
+   },
+   "id": "F16",
+   "name": "transition run -> sprint (locomotion_to_locomotion): ground-aware max penetration 0.01 px (linear crossfade 1.04 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 4.0 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 3.82200622558594,
+    "max_step_px": 81.6025238037109,
+    "off": 1.30381774902344,
+    "on": 0.015899658203125,
+    "profile": "locomotion_to_locomotion",
+    "root_drift_px": 0.0
+   },
+   "id": "F17",
+   "name": "transition sprint -> run (locomotion_to_locomotion): ground-aware max penetration 0.02 px (linear crossfade 1.30 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 3.8 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 34.2866668701172,
+    "max_step_px": 47.1031494140625,
+    "off": 34.2866668701172,
+    "on": 3.0517578125e-05,
+    "profile": "locomotion_to_idle",
+    "root_drift_px": 0.0
+   },
+   "id": "F14b",
+   "name": "transition run -> idle (locomotion_to_idle): ground-aware max penetration 0.00 px (linear crossfade 34.29 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 34.3 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 3.99407958984375,
+    "max_step_px": 54.9498748779297,
+    "off": 0.0,
+    "on": 3.0517578125e-05,
+    "profile": "locomotion_to_locomotion",
+    "root_drift_px": 0.0
+   },
+   "id": "F15b",
+   "name": "transition run -> dribble_run (locomotion_to_locomotion): ground-aware max penetration 0.00 px (linear crossfade 0.00 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 4.0 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 13.008056640625,
+    "max_step_px": 66.2050476074219,
+    "off": 13.008056640625,
+    "on": 3.0517578125e-05,
+    "profile": "to_action",
+    "root_drift_px": 0.0
+   },
+   "id": "F18",
+   "name": "transition run -> short_pass (to_action): ground-aware max penetration 0.00 px (linear crossfade 13.01 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 13.0 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 21.7469787597656,
+    "max_step_px": 68.7280960083008,
+    "off": 21.7469787597656,
+    "on": 4.57763671875e-05,
+    "profile": "to_action",
+    "root_drift_px": 0.0
+   },
+   "id": "F19",
+   "name": "transition run -> normal_shot (to_action): ground-aware max penetration 0.00 px (linear crossfade 21.75 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 21.7 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 1.99490356445312,
+    "max_step_px": 5.20931243896484,
+    "off": 1.99490356445312,
+    "on": 3.0517578125e-05,
+    "profile": "action_to_base",
+    "root_drift_px": 0.0
+   },
+   "id": "F19b",
+   "name": "transition normal_shot -> idle (action_to_base): ground-aware max penetration 0.00 px (linear crossfade 1.99 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 2.0 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 0.83160400390625,
+    "max_step_px": 12.9813232421875,
+    "off": 0.83160400390625,
+    "on": 3.0517578125e-05,
+    "profile": "aerial_to_landing",
+    "root_drift_px": 0.0
+   },
+   "id": "F20",
+   "name": "transition jump -> landing (aerial_to_landing): ground-aware max penetration 0.00 px (linear crossfade 0.83 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 0.8 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 1.86445617675781,
+    "max_step_px": 3.96826934814453,
+    "off": 1.14334106445312,
+    "on": 4.57763671875e-05,
+    "profile": "action_to_base",
+    "root_drift_px": 0.0
+   },
+   "id": "F20b",
+   "name": "transition standing_tackle -> idle (action_to_base): ground-aware max penetration 0.00 px (linear crossfade 1.14 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 1.9 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 18.2347564697266,
+    "max_step_px": 13.9512023925781,
+    "off": 18.2347564697266,
+    "on": 4.57763671875e-05,
+    "profile": "action_to_base",
+    "root_drift_px": 0.0
+   },
+   "id": "F20c",
+   "name": "transition sliding_tackle -> idle (action_to_base): ground-aware max penetration 0.00 px (linear crossfade 18.23 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 18.2 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 1.67402648925781,
+    "max_step_px": 1.88157653808594,
+    "off": 0.051116943359375,
+    "on": 3.814697265625e-05,
+    "profile": "goalkeeper_save",
+    "root_drift_px": 0.0
+   },
+   "id": "F20d",
+   "name": "transition gk_ready -> gk_catch (goalkeeper_save): ground-aware max penetration 0.00 px (linear crossfade 0.05 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 1.7 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dup_gameplay_events": 0,
+    "max_correction_px": 0.0764312744140625,
+    "max_step_px": 0.645057678222656,
+    "off": 0.0764312744140625,
+    "on": 2.288818359375e-05,
+    "profile": "goalkeeper_save",
+    "root_drift_px": 0.0
+   },
+   "id": "F20e",
+   "name": "transition gk_ready -> gk_dive (goalkeeper_save): ground-aware max penetration 0.00 px (linear crossfade 0.08 px), root drift 0.0, duplicate gameplay events 0, max visual root correction 0.1 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "ground_aware": 0.0,
+    "linear_m07": 9.133
+   },
+   "id": "F13",
+   "name": "ground-aware compensation on the Module 07 blend scenario (idle->run->kick probes, 0.3 s): linear 9.13 px -> ground-aware 0.00 px",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "events": [
+     "foot_release_far",
+     "foot_release_near",
+     "foot_contact_far",
+     "animation_peak",
+     "ball_contact",
+     "foot_contact_near",
+     "recovery_start"
+    ],
+    "policies": {
+     "acceleration": {
+      "allowed": false,
+      "phase": "acceleration",
+      "reason": "after_contact"
+     },
+     "anticipation": {
+      "allowed": false,
+      "phase": "anticipation",
+      "reason": "on_force"
+     },
+     "backswing": {
+      "allowed": false,
+      "phase": "backswing",
+      "reason": "after_contact"
+     },
+     "contact": {
+      "allowed": false,
+      "phase": "contact",
+      "reason": "after_contact"
+     },
+     "follow_through": {
+      "allowed": true,
+      "phase": "follow_through",
+      "reason": "interruptible"
+     },
+     "plant": {
+      "allowed": false,
+      "phase": "plant",
+      "reason": "on_force"
+     },
+     "recovery": {
+      "allowed": true,
+      "phase": "recovery",
+      "reason": "interruptible"
+     }
+    },
+    "refused": {
+     "error": "interrupt refused by clip policy (pass force=true when the match simulation requires it)",
+     "phase": "anticipation"
+    }
+   },
+   "id": "F21",
+   "name": "interrupt + event ownership: phase policies [\"anticipation\", \"plant\", \"backswing\", \"acceleration\", \"contact\", \"follow_through\", \"recovery\"]; non-forced interrupt during anticipation/contact refused=true; during the run->short_pass blend only target events fire (leaked 0); fast_forward_to(recovery)=true",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "block": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "celebration": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "disappointed": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "dribble_run": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "dribble_walk": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "gk_catch": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "gk_dive": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "gk_ready": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "header": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "hit_reaction": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "idle": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "interception": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "jump": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "landing": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "long_pass": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "normal_shot": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "power_shot": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "receive_ball": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "run": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "run_start": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": false,
+     "planted": false
+    },
+    "run_stop": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "short_pass": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "sliding_tackle": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "sprint": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "standing_tackle": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "through_pass": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "trap_ball": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "turn_with_ball": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "volley": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    },
+    "walk": {
+     "ball_event_matches_metadata": true,
+     "foot_contact_event": true,
+     "planted": true
+    }
+   },
+   "id": "F30",
+   "name": "foot contact events: every clip with a declared stance acquisition (PLANTED interval starting after t = 0) emits foot_contact_*",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F31",
+   "name": "ball contact events: gameplay-equivalent event time == metadata.ball_contact.time_seconds for every ball clip",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "dribble_run": {
+     "expected": 6,
+     "got": {
+      "speed0.5_dt0.033": 6,
+      "speed1.0_dt0.017": 6,
+      "speed1.0_dt0.250": 6,
+      "speed1.0_dt0.710": 6,
+      "speed2.0_dt0.017": 6
+     }
+    },
+    "gk_catch": {
+     "expected": 3,
+     "got": {
+      "speed0.5_dt0.033": 3,
+      "speed1.0_dt0.017": 3,
+      "speed1.0_dt0.250": 3,
+      "speed1.0_dt0.710": 3,
+      "speed2.0_dt0.017": 3
+     }
+    },
+    "header": {
+     "expected": 5,
+     "got": {
+      "speed0.5_dt0.033": 5,
+      "speed1.0_dt0.017": 5,
+      "speed1.0_dt0.250": 5,
+      "speed1.0_dt0.710": 5,
+      "speed2.0_dt0.017": 5
+     }
+    },
+    "normal_shot": {
+     "expected": 8,
+     "got": {
+      "speed0.5_dt0.033": 8,
+      "speed1.0_dt0.017": 8,
+      "speed1.0_dt0.250": 8,
+      "speed1.0_dt0.710": 8,
+      "speed2.0_dt0.017": 8
+     }
+    },
+    "power_shot": {
+     "expected": 8,
+     "got": {
+      "speed0.5_dt0.033": 8,
+      "speed1.0_dt0.017": 8,
+      "speed1.0_dt0.250": 8,
+      "speed1.0_dt0.710": 8,
+      "speed2.0_dt0.017": 8
+     }
+    },
+    "run": {
+     "expected": 5,
+     "got": {
+      "speed0.5_dt0.033": 5,
+      "speed1.0_dt0.017": 5,
+      "speed1.0_dt0.250": 5,
+      "speed1.0_dt0.710": 5,
+      "speed2.0_dt0.017": 5
+     }
+    },
+    "short_pass": {
+     "expected": 8,
+     "got": {
+      "speed0.5_dt0.033": 8,
+      "speed1.0_dt0.017": 8,
+      "speed1.0_dt0.250": 8,
+      "speed1.0_dt0.710": 8,
+      "speed2.0_dt0.017": 8
+     }
+    }
+   },
+   "id": "F32",
+   "name": "event timing: one cycle at speed 0.5 / 1 / 2 and dt 1/60 .. 0.71 s (several markers inside one update) dispatches exactly the clip's event set",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "animation_peak": 4,
+    "foot_contact_far": 4,
+    "foot_contact_near": 4,
+    "foot_release_far": 4,
+    "foot_release_near": 4
+   },
+   "id": "F33",
+   "name": "event loop behaviour: 4 run cycles -> every event exactly 4 times ({ \"foot_release_far\": 4, \"foot_contact_near\": 4, \"animation_peak\": 4, \"foot_release_near\": 4, \"foot_contact_far\": 4 })",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F34",
+   "name": "variable delta time: pose at clip time 0.4 s identical through dt 1/60, 0.1, 0.013 (max deviation 0 deg)",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F35",
+   "name": "variable playback speed 0.5x / 2x reaches the same pose at the same clip time (included in F34 paths)",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F36",
+   "name": "in-place behaviour: all 30 clips keep the visual root offset inside the translation policy (max |x| 40.0, |y| 118.8 px)",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F37",
+   "name": "logical position isolation: character node stays at its logical position (321.0, 654.0) after playing all clips (now (321.0, 654.0))",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F46",
+   "name": "1 character(s): registry playback + forced transitions for 45 frames without error",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F47",
+   "name": "11 character(s): registry playback + forced transitions for 45 frames without error",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F51",
+   "name": "CharacterDepthSorter with 22 animated players: z bands follow the LOGICAL ground y (animation root offsets do not reorder)",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F49",
+   "name": "independent animation state: 22 players -> 22 distinct (clip, time) states",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F50",
+   "name": "shared immutable clips: 0 new file parses for 22 players x 30 clips (cache entries 33)",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F48",
+   "name": "22 characters: registry playback + forced transitions for 45 frames without error",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "nodes": 0.0,
+    "objects": 1.0
+   },
+   "id": "F52",
+   "name": "resource cleanup: after freeing 34 players the node count delta is 0, object delta 1",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "F53",
+   "name": "animation transition performance: advance during a ground-aware blend 269 us / frame (ground correction median 44 us) on llvmpipe CI",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "cases": 48,
+    "dup_gameplay": 0,
+    "interrupt_cases": 9,
+    "max_pen_ground_aware": 0.68658447265625,
+    "max_pen_linear": 33.3745422363281,
+    "seed": 4242,
+    "worst": {
+     "from": "celebration",
+     "pen": 0.68658447265625,
+     "phase": 0.679557383060455,
+     "speed": 1.10312759876251,
+     "then": "",
+     "to": "gk_dive"
+    }
+   },
+   "id": "H01",
+   "name": "holdout transitions (seed 4242): 48 random pairs, random source phase, speed 0.8-1.25, 9 with a second switch mid-blend: ground-aware max 0.69 px (linear 33.37 px), duplicate gameplay events 0",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "categories": 8,
+    "ground_label": "ground: near TOE_CONTACT (1.5 px)  far PLANTED (-0.0 px)",
+    "info_has_phases": true,
+    "opened": true,
+    "shooting_clips": 3,
+    "transition_profile": "action_to_base",
+    "worst_t": 0.3
+   },
+   "id": "F54",
+   "name": "Animation Library Browser (Module 07 editor extension): categories, registry clip opens in the editor, phases / contacts / ball / validation shown, live ground state, worst-frame jump, transition preview",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "blend_m07_vs_ground_aware_m08": {
+     "characters": 2,
+     "frames": 72,
+     "ground_aware_pen_px": 0.00054931640625,
+     "labels": [
+      "Module 07 linear crossfade",
+      "Module 08 ground-aware crossfade"
+     ]
+    },
+    "kick_probe_m07_vs_shot_m08": {
+     "characters": 2,
+     "frames": 1,
+     "ground_aware_pen_px": 0.0,
+     "labels": [
+      "kick_probe (Module 07)",
+      "normal_shot"
+     ]
+    },
+    "normal_vs_power_shot": {
+     "characters": 2,
+     "frames": 72,
+     "ground_aware_pen_px": 0.0,
+     "labels": [
+      "normal_shot",
+      "power_shot"
+     ]
+    },
+    "run_vs_dribble": {
+     "characters": 2,
+     "frames": 1,
+     "ground_aware_pen_px": 0.0,
+     "labels": [
+      "run",
+      "dribble_run"
+     ]
+    },
+    "short_vs_long_pass": {
+     "characters": 2,
+     "frames": 1,
+     "ground_aware_pen_px": 0.0,
+     "labels": [
+      "short_pass",
+      "long_pass"
+     ]
+    },
+    "walk_run_sprint": {
+     "characters": 3,
+     "frames": 72,
+     "ground_aware_pen_px": 0.0,
+     "labels": [
+      "walk",
+      "run",
+      "sprint"
+     ]
+    }
+   },
+   "id": "F56b",
+   "name": "Football Animation Showcase: clip select, play/replay/loop/speed/scale, skeleton/ground/ball overlays, 6 comparison modes",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "clips_seen": [
+     "gk_ready",
+     "run",
+     "dribble_run",
+     "idle",
+     "jump",
+     "short_pass",
+     "normal_shot",
+     "landing",
+     "gk_catch",
+     "sprint",
+     "standing_tackle",
+     "turn_with_ball",
+     "walk",
+     "dribble_walk",
+     "hit_reaction",
+     "long_pass",
+     "power_shot",
+     "disappointed",
+     "gk_dive",
+     "celebration",
+     "run_stop"
+    ],
+    "depth_order_ok": true,
+    "events": 652,
+    "gameplay_events": 48,
+    "replay_ok": true
+   },
+   "id": "F55b",
+   "name": "22-player demo: 21 different clips, 652 events (48 gameplay), depth order by logical ground y, replay",
+   "status": "PASS"
+  },
+  {
+   "id": "R00",
+   "name": "accepted rig hash integrity: 47 / 47 files of the accepted rig manifest unchanged",
+   "status": "PASS",
+   "detail": "PASS 47 files [] []"
+  },
+  {
+   "id": "R01",
+   "name": "Module 08 clip baseline integrity: 65 Module 08 clips / runtime resources / registry unchanged",
+   "status": "PASS",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "id": "R02",
+   "name": "historical report integrity: review/module06_2, review/module07, review/module08 identical to the Module 08 handover commit",
+   "status": "PASS",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "id": "R03",
+   "name": "git baseline traceability: branch module/08.1 descends from the Module 08 commit 16170090080d",
+   "status": "PASS",
+   "detail": {
+    "branch": "module/08.1",
+    "parent": "16170090080dfc14ccd7e7abd351b925c872184a"
+   }
+  },
+  {
+   "id": "R04",
+   "name": "rest pose regression: 0 changed pixels vs the accepted 06.2 rest render",
+   "status": "PASS",
+   "detail": {
+    "reference": "tests/deformation_refine/results/rest_render/rest__v13__tex.png",
+    "comparisons": {
+     "rest_static": {
+      "changed_px_vs_06_2": 0,
+      "max_channel_diff": 0
+     },
+     "rest_idle_t0": {
+      "changed_px_vs_06_2": 0,
+      "max_channel_diff": 0
+     }
+    },
+    "status": "PASS"
+   }
+  },
+  {
+   "id": "R05",
+   "name": "contact acquire POSITION continuity: ankle displacement over 1/3840 s <= 2 px at every PLANTED boundary (43 boundaries; Module 08: 19 over)",
+   "status": "PASS",
+   "detail": {
+    "over": []
+   }
+  },
+  {
+   "id": "R06",
+   "name": "contact acquire VELOCITY continuity (F11/F12 rule: step change <= max(3 px, 2.5 x median) per 1/240 s): 7 / 43 boundaries over (Module 08: 27; worst 8.685 px vs Module 08 126.027 px)",
+   "status": "FAIL",
+   "detail": {
+    "over": [
+     [
+      "walk",
+      "near",
+      0.25,
+      5.068,
+      3.0
+     ],
+     [
+      "short_pass",
+      "far",
+      0.11,
+      6.44,
+      3.0
+     ],
+     [
+      "long_pass",
+      "near",
+      0.688,
+      5.81,
+      3.0
+     ],
+     [
+      "landing",
+      "far",
+      0.0576,
+      6.681,
+      3.0
+     ],
+     [
+      "through_pass",
+      "far",
+      0.1008,
+      8.685,
+      3.291
+     ],
+     [
+      "through_pass",
+      "near",
+      0.4368,
+      4.391,
+      3.0
+     ],
+     [
+      "volley",
+      "near",
+      0.688,
+      8.554,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "R07",
+   "name": "contact release POSITION continuity: ankle displacement over 1/3840 s <= 2 px at every PLANTED boundary (48 boundaries; Module 08: 17 over)",
+   "status": "FAIL",
+   "detail": {
+    "over": [
+     [
+      "jump",
+      "near",
+      0.248,
+      2.034
+     ],
+     [
+      "sliding_tackle",
+      "far",
+      0.18,
+      5.21
+     ]
+    ]
+   }
+  },
+  {
+   "id": "R08",
+   "name": "contact release VELOCITY continuity (F11/F12 rule: step change <= max(3 px, 2.5 x median) per 1/240 s): 6 / 48 boundaries over (Module 08: 24; worst 57.585 px vs Module 08 99.144 px)",
+   "status": "FAIL",
+   "detail": {
+    "over": [
+     [
+      "run_start",
+      "near",
+      0.306,
+      8.846,
+      4.753
+     ],
+     [
+      "short_pass",
+      "far",
+      0.033,
+      9.881,
+      3.506
+     ],
+     [
+      "standing_tackle",
+      "near",
+      0.108,
+      9.702,
+      8.908
+     ],
+     [
+      "jump",
+      "near",
+      0.248,
+      15.385,
+      8.328
+     ],
+     [
+      "jump",
+      "far",
+      0.248,
+      11.405,
+      10.355
+     ],
+     [
+      "sliding_tackle",
+      "far",
+      0.18,
+      57.585,
+      16.164
+     ]
+    ]
+   }
+  },
+  {
+   "id": "R09",
+   "name": "unreachable target handling: residual reported, never hidden (7 clip(s) with LIMIT_REACHED / UNREACHABLE samples, max residual listed)",
+   "status": "PASS",
+   "detail": {
+    "clips": {
+     "jump": {
+      "UNREACHABLE": 5
+     },
+     "landing": {
+      "UNREACHABLE": 15
+     },
+     "celebration": {
+      "UNREACHABLE": 4
+     },
+     "sliding_tackle": {
+      "LIMIT_REACHED": 9,
+      "UNREACHABLE": 22
+     },
+     "header": {
+      "UNREACHABLE": 6
+     },
+     "gk_dive": {
+      "LIMIT_REACHED": 1,
+      "UNREACHABLE": 3
+     },
+     "gk_recover": {
+      "UNREACHABLE": 1
+     }
+    },
+    "max_residual": {
+     "jump": {
+      "near": 17.9486,
+      "far": 16.6589
+     },
+     "landing": {
+      "near": 6.8517,
+      "far": 0.0
+     },
+     "celebration": {
+      "near": 13.1822,
+      "far": 7.3145
+     },
+     "sliding_tackle": {
+      "near": 18.026,
+      "far": 21.0186
+     },
+     "header": {
+      "near": 10.7744,
+      "far": 21.0763
+     },
+     "gk_dive": {
+      "near": 9.9864,
+      "far": 0.0
+     },
+     "gk_recover": {
+      "near": 4.5814,
+      "far": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "R10",
+   "name": "dual-foot contact (21 clips start with both feet planted): penetration <= 2 px and lock error <= 5 px",
+   "status": "FAIL",
+   "detail": {
+    "over": {
+     "jump": {
+      "max_penetration_px": 0.054,
+      "runtime_60hz_penetration_px": 0.0,
+      "foot_lock_error_px": 24.608,
+      "foot_slide_world_px": 0.244,
+      "worst": {
+       "px": 0.054,
+       "t": 0.186666667,
+       "side": "far",
+       "on_frame": false
+      }
+     },
+     "celebration": {
+      "max_penetration_px": 0.039,
+      "runtime_60hz_penetration_px": 0.0,
+      "foot_lock_error_px": 18.373,
+      "foot_slide_world_px": 1.493,
+      "worst": {
+       "px": 0.039,
+       "t": 0.26,
+       "side": "far",
+       "on_frame": false
+      }
+     },
+     "sliding_tackle": {
+      "max_penetration_px": 0.006,
+      "runtime_60hz_penetration_px": 0.003,
+      "foot_lock_error_px": 30.68,
+      "foot_slide_world_px": 22.334,
+      "worst": {
+       "px": 0.006,
+       "t": 0.08,
+       "side": "near",
+       "on_frame": false
+      }
+     },
+     "header": {
+      "max_penetration_px": 0.038,
+      "runtime_60hz_penetration_px": 0.0,
+      "foot_lock_error_px": 22.102,
+      "foot_slide_world_px": 0.068,
+      "worst": {
+       "px": 0.038,
+       "t": 0.186666667,
+       "side": "far",
+       "on_frame": false
+      }
+     },
+     "gk_dive": {
+      "max_penetration_px": 0.166,
+      "runtime_60hz_penetration_px": 0.0,
+      "foot_lock_error_px": 12.057,
+      "foot_slide_world_px": 9.493,
+      "worst": {
+       "px": 0.166,
+       "t": 0.28,
+       "side": "far",
+       "on_frame": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "R11",
+   "name": "airborne contact policy: no PLANTED lock declared inside a flight / extension / descent phase (ground correction never pulls a foot down in the air)",
+   "status": "PASS",
+   "detail": {
+    "jump": {
+     "airborne_phases": [
+      "airborne",
+      "apex",
+      "descent"
+     ],
+     "phases_with_a_locked_foot": []
+    },
+    "header": {
+     "airborne_phases": [
+      "descent"
+     ],
+     "phases_with_a_locked_foot": []
+    },
+    "gk_dive": {
+     "airborne_phases": [
+      "extension"
+     ],
+     "phases_with_a_locked_foot": []
+    },
+    "landing": {
+     "airborne_phases": [
+      "descent"
+     ],
+     "phases_with_a_locked_foot": []
+    },
+    "sliding_tackle": {
+     "airborne_phases": [
+      "slide"
+     ],
+     "phases_with_a_locked_foot": []
+    }
+   }
+  },
+  {
+   "id": "R12",
+   "name": "contact correction reset: correction is BAKED at authoring (regenerating run from its spec gives identical bytes); the runtime player keeps no contact solver state (only the blend-time ground correction, reset at every play())",
+   "status": "PASS",
+   "detail": {
+    "regenerated_identical": true
+   }
+  },
+  {
+   "id": "R13",
+   "name": "sprint loop POSITION seam: first / last pose identical (rotation, translation)",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "R14",
+   "name": "sprint loop VELOCITY seam (F27 rule, h = 1/30 s): 415.3 deg/s <= 360 (1/120 s: 79.8 deg/s)",
+   "status": "FAIL",
+   "detail": {
+    "1/30": {
+     "seam_max_velocity_jump_deg_s": 415.3,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 415.3,
+     "cycle_max_velocity_jump_deg_s": 703.4
+    },
+    "1/60": {
+     "seam_max_velocity_jump_deg_s": 114.8,
+     "bone": "foot_far",
+     "cycle_median_velocity_jump_deg_s": 320.1,
+     "cycle_max_velocity_jump_deg_s": 709.5
+    },
+    "1/120": {
+     "seam_max_velocity_jump_deg_s": 79.8,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 196.4,
+     "cycle_max_velocity_jump_deg_s": 915.1
+    }
+   }
+  },
+  {
+   "id": "R15",
+   "name": "dribble_run loop POSITION seam: first / last pose identical (rotation, translation)",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "R16",
+   "name": "dribble_run loop VELOCITY seam (F27 rule, h = 1/30 s): 206.3 deg/s <= 360 (1/120 s: 83.0 deg/s)",
+   "status": "PASS",
+   "detail": {
+    "1/30": {
+     "seam_max_velocity_jump_deg_s": 206.3,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 220.1,
+     "cycle_max_velocity_jump_deg_s": 532.3
+    },
+    "1/60": {
+     "seam_max_velocity_jump_deg_s": 150.1,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 182.3,
+     "cycle_max_velocity_jump_deg_s": 408.8
+    },
+    "1/120": {
+     "seam_max_velocity_jump_deg_s": 83.0,
+     "bone": "shin_far",
+     "cycle_median_velocity_jump_deg_s": 108.6,
+     "cycle_max_velocity_jump_deg_s": 471.1
+    }
+   }
+  },
+  {
+   "id": "R17",
+   "name": "multi-cycle root drift: visual root identical at 0 and duration for every loop (no accumulation over cycles)",
+   "status": "PASS",
+   "detail": {
+    "idle": [
+     0.0,
+     0.0
+    ],
+    "walk": [
+     0.0,
+     0.0
+    ],
+    "run": [
+     0.0,
+     0.0
+    ],
+    "sprint": [
+     0.0,
+     0.0
+    ],
+    "dribble_run": [
+     0.0,
+     0.0
+    ],
+    "gk_ready": [
+     0.0,
+     0.0
+    ],
+    "dribble_walk": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "R18",
+   "name": "loop event consistency: no loop event at t = duration (an event at 0 fires once per cycle)",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "id": "R27",
+   "name": "hidden reconstruction visibility INTEGRATED (FULL / BATCH): diagnostic pass on every sample; neck fixtures detected",
+   "status": "PASS",
+   "detail": {
+    "not_integrated": [],
+    "fixtures": {
+     "NEG_neck_60": "NEEDS_REVIEW",
+     "NEG_neck_m55_head_m40": "NEEDS_REVIEW"
+    }
+   }
+  },
+  {
+   "id": "R28",
+   "name": "texture exposure INTEGRATED: knee fold + ankle fixtures detected by exposure (boundary fill / interior line art / reconstruction)",
+   "status": "PASS",
+   "detail": {
+    "NEG_knee_near_175": {
+     "status": "NEEDS_REVIEW",
+     "exposure": "NEEDS_REVIEW"
+    },
+    "NEG_ankle_far_80": {
+     "status": "NEEDS_REVIEW",
+     "exposure": "NEEDS_REVIEW"
+    }
+   }
+  },
+  {
+   "id": "R29",
+   "name": "actual seam gap fixture (hip 120) detected; elbow -175 / spine -60 fixtures reported as they are",
+   "status": "PASS",
+   "detail": {
+    "NEG_neck_60": {
+     "status": "NEEDS_REVIEW",
+     "detected": true
+    },
+    "NEG_neck_m55_head_m40": {
+     "status": "NEEDS_REVIEW",
+     "detected": true
+    },
+    "NEG_knee_near_175": {
+     "status": "NEEDS_REVIEW",
+     "detected": true
+    },
+    "NEG_elbow_near_m175": {
+     "status": "PASS",
+     "detected": false
+    },
+    "NEG_hip_near_120": {
+     "status": "NEEDS_REVIEW",
+     "detected": true
+    },
+    "NEG_ankle_far_80": {
+     "status": "NEEDS_REVIEW",
+     "detected": true
+    },
+    "NEG_spine_m60": {
+     "status": "ACCEPTED_BASELINE_LIMITATION",
+     "detected": false
+    }
+   }
+  },
+  {
+   "id": "R30",
+   "name": "natural silhouette opening (arm-torso, between the legs) + rest pose controls are NOT flagged (PASS / accepted envelope)",
+   "status": "PASS",
+   "detail": {
+    "CTRL_rest": "PASS",
+    "CTRL_arm_swing": "ACCEPTED_BASELINE_LIMITATION",
+    "CTRL_stride": "ACCEPTED_BASELINE_LIMITATION"
+   }
+  },
+  {
+   "id": "R31",
+   "name": "missing outline: boundary pixels without line art are measured on every sample (boundary_fill excess) and the knee-fold fixture trips it",
+   "status": "PASS",
+   "detail": {
+    "knee_fixture": {
+     "excess_px": 0,
+     "largest_component_px": 0,
+     "rec_unexpected_excess": 54,
+     "interior_outline_excess": -3260,
+     "boundary_fill_excess": 24,
+     "rec_expected_px": 0,
+     "opaque_ratio_range": [
+      0.8986,
+      0.8986
+     ]
+    }
+   }
+  },
+  {
+   "id": "R32",
+   "name": "minimum triangle area ratio (Godot geometry of the production skinning, every sample): 2 clip(s) below the Module 06 production figure 0.03 (library profile threshold 0.01) - same metric as Module 06 geometry (area / rest area of every triangle)",
+   "status": "NEEDS_REVIEW",
+   "detail": {
+    "min_area_ratio": {
+     "idle": 0.7670896837264886,
+     "walk": 0.21496595599598228,
+     "run": 0.08108481338122382,
+     "sprint": 0.019173891543595997,
+     "run_start": 0.08107848459136753,
+     "run_stop": 0.08107623406588935,
+     "dribble_run": 0.12078732553041388,
+     "receive_ball": 0.44382591457467746,
+     "short_pass": 0.24049120786826395,
+     "long_pass": 0.08065695983670723,
+     "normal_shot": 0.05326108404660702,
+     "power_shot": 0.05334130711850371,
+     "standing_tackle": 0.3729046201748324,
+     "jump": 0.350598672528785,
+     "landing": 0.2772391187371577,
+     "celebration": 0.10253002009241485,
+     "gk_ready": 0.40390236083151265,
+     "gk_catch": 0.0641636977075445,
+     "dribble_walk": 0.16692696737165333,
+     "trap_ball": 0.25639020699535575,
+     "turn_with_ball": 0.23322893366050487,
+     "through_pass": 0.16824449523978063,
+     "volley": 0.05324687113845596,
+     "sliding_tackle": 0.01907359737987803,
+     "block": 0.06413137079532893,
+     "interception": 0.3513896447988361,
+     "header": 0.05316143559554939,
+     "disappointed": 0.15694903253783746,
+     "hit_reaction": 0.2163366869411413,
+     "gk_dive": 0.06412631036520747
+    },
+    "below_0_03": {
+     "sprint": 0.019173891543595997,
+     "sliding_tackle": 0.01907359737987803
+    }
+   }
+  },
+  {
+   "id": "R33",
+   "name": "worst-frame sampling: 440 visual samples over 31 clips (Module 08: 404), every contact edge + event + loop seam sampled, largest unsampled interval 0.100 s",
+   "status": "PASS",
+   "detail": {
+    "idle": {
+     "visual_samples": 22,
+     "contact_boundary_samples": 0,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "run": {
+     "visual_samples": 15,
+     "contact_boundary_samples": 4,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "run_start": {
+     "visual_samples": 10,
+     "contact_boundary_samples": 2,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "dribble_run": {
+     "visual_samples": 17,
+     "contact_boundary_samples": 5,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "short_pass": {
+     "visual_samples": 15,
+     "contact_boundary_samples": 5,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "normal_shot": {
+     "visual_samples": 17,
+     "contact_boundary_samples": 5,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "standing_tackle": {
+     "visual_samples": 13,
+     "contact_boundary_samples": 2,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "landing": {
+     "visual_samples": 8,
+     "contact_boundary_samples": 2,
+     "largest_unsampled_interval_s": 0.06
+    },
+    "gk_ready": {
+     "visual_samples": 17,
+     "contact_boundary_samples": 0,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "dribble_walk": {
+     "visual_samples": 18,
+     "contact_boundary_samples": 4,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "turn_with_ball": {
+     "visual_samples": 11,
+     "contact_boundary_samples": 2,
+     "largest_unsampled_interval_s": 0.08
+    },
+    "volley": {
+     "visual_samples": 17,
+     "contact_boundary_samples": 4,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "block": {
+     "visual_samples": 8,
+     "contact_boundary_samples": 0,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "header": {
+     "visual_samples": 14,
+     "contact_boundary_samples": 1,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "hit_reaction": {
+     "visual_samples": 7,
+     "contact_boundary_samples": 0,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "gk_recover": {
+     "visual_samples": 14,
+     "contact_boundary_samples": 1,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "walk": {
+     "visual_samples": 17,
+     "contact_boundary_samples": 4,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "sprint": {
+     "visual_samples": 14,
+     "contact_boundary_samples": 5,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "run_stop": {
+     "visual_samples": 9,
+     "contact_boundary_samples": 2,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "receive_ball": {
+     "visual_samples": 10,
+     "contact_boundary_samples": 1,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "long_pass": {
+     "visual_samples": 16,
+     "contact_boundary_samples": 4,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "power_shot": {
+     "visual_samples": 19,
+     "contact_boundary_samples": 5,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "jump": {
+     "visual_samples": 12,
+     "contact_boundary_samples": 1,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "celebration": {
+     "visual_samples": 22,
+     "contact_boundary_samples": 2,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "gk_catch": {
+     "visual_samples": 11,
+     "contact_boundary_samples": 0,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "trap_ball": {
+     "visual_samples": 11,
+     "contact_boundary_samples": 2,
+     "largest_unsampled_interval_s": 0.09
+    },
+    "through_pass": {
+     "visual_samples": 15,
+     "contact_boundary_samples": 5,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "sliding_tackle": {
+     "visual_samples": 18,
+     "contact_boundary_samples": 5,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "interception": {
+     "visual_samples": 11,
+     "contact_boundary_samples": 2,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "disappointed": {
+     "visual_samples": 16,
+     "contact_boundary_samples": 0,
+     "largest_unsampled_interval_s": 0.1
+    },
+    "gk_dive": {
+     "visual_samples": 16,
+     "contact_boundary_samples": 2,
+     "largest_unsampled_interval_s": 0.1
+    }
+   }
+  },
+  {
+   "id": "R34",
+   "name": "golden six numerical validation: 1 / 6 VALIDATED",
+   "status": "FAIL",
+   "detail": {
+    "idle": {
+     "status": "VALIDATED",
+     "reasons": []
+    },
+    "walk": {
+     "status": "NEEDS_REVIEW",
+     "reasons": [
+      "contact acquire near t=0.25: step change 5.068 px > 3.0 px (F11/F12 rule)",
+      "visual NEEDS_REVIEW at t=0.52 (elbow_near, knee_near, knee_far)"
+     ]
+    },
+    "run": {
+     "status": "NEEDS_REVIEW",
+     "reasons": [
+      "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_near, elbow_far, knee_far)"
+     ]
+    },
+    "sprint": {
+     "status": "NEEDS_REVIEW",
+     "reasons": [
+      "python W_LOOP_VELOCITY",
+      "godot W_LOOP_VELOCITY",
+      "loop seam velocity 415.3 deg/s > 360 (F27 rule)",
+      "visual NEEDS_REVIEW at t=0.39 (neck, shoulder_far, elbow_near, ankle_far)"
+     ]
+    },
+    "short_pass": {
+     "status": "NEEDS_REVIEW",
+     "reasons": [
+      "contact acquire far t=0.11: step change 6.44 px > 3.0 px (F11/F12 rule)",
+      "contact release far t=0.033: step change 9.881 px > 3.506 px (F11/F12 rule)",
+      "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_far, knee_near, ankle_far)"
+     ]
+    },
+    "normal_shot": {
+     "status": "NEEDS_REVIEW",
+     "reasons": [
+      "visual NEEDS_REVIEW at t=0.2 (shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "R35",
+   "name": "locomotion distinction: pose-space RMS distance >= 4 deg for every pair {'walk~run': 23.82, 'run~sprint': 6.71, 'walk~sprint': 28.93}; durations {'walk': 1.0, 'run': 0.7, 'sprint': 0.52}",
+   "status": "PASS",
+   "detail": {
+    "rms_deg": {
+     "walk~run": 23.82,
+     "run~sprint": 6.71,
+     "walk~sprint": 28.93
+    },
+    "durations_s": {
+     "walk": 1.0,
+     "run": 0.7,
+     "sprint": 0.52
+    }
+   }
+  },
+  {
+   "id": "R36",
+   "name": "passing distinction: pose-space RMS distance >= 4 deg for every pair {'short_pass~long_pass': 7.92, 'short_pass~through_pass': 6.65}; durations {'short_pass': 0.55, 'long_pass': 0.8, 'through_pass': 0.56}",
+   "status": "PASS",
+   "detail": {
+    "rms_deg": {
+     "short_pass~long_pass": 7.92,
+     "short_pass~through_pass": 6.65
+    },
+    "durations_s": {
+     "short_pass": 0.55,
+     "long_pass": 0.8,
+     "through_pass": 0.56
+    }
+   }
+  },
+  {
+   "id": "R37",
+   "name": "shooting distinction: pose-space RMS distance >= 4 deg for every pair {'normal_shot~power_shot': 7.6, 'normal_shot~volley': 9.24}; durations {'normal_shot': 0.72, 'power_shot': 0.96, 'volley': 0.8}",
+   "status": "PASS",
+   "detail": {
+    "rms_deg": {
+     "normal_shot~power_shot": 7.6,
+     "normal_shot~volley": 9.24
+    },
+    "durations_s": {
+     "normal_shot": 0.72,
+     "power_shot": 0.96,
+     "volley": 0.8
+    }
+   }
+  },
+  {
+   "id": "R38",
+   "name": "ball contact consistency: 18 clips with ball_contact - event/timestamp consistent, ground-contact height, kick speed peak at contact; flagged ['dribble_walk']",
+   "status": "FAIL",
+   "detail": {
+    "dribble_run": {
+     "socket_height_above_ground_px": 59.3,
+     "peak_socket_speed_offset_s": 0.0333,
+     "event_consistent": true
+    },
+    "receive_ball": {
+     "socket_height_above_ground_px": 59.9,
+     "peak_socket_speed_offset_s": 0.15,
+     "event_consistent": true
+    },
+    "short_pass": {
+     "socket_height_above_ground_px": 50.4,
+     "peak_socket_speed_offset_s": -0.0333,
+     "event_consistent": true
+    },
+    "long_pass": {
+     "socket_height_above_ground_px": 56.0,
+     "peak_socket_speed_offset_s": -0.0417,
+     "event_consistent": true
+    },
+    "normal_shot": {
+     "socket_height_above_ground_px": 53.9,
+     "peak_socket_speed_offset_s": -0.0417,
+     "event_consistent": true
+    },
+    "power_shot": {
+     "socket_height_above_ground_px": 61.4,
+     "peak_socket_speed_offset_s": -0.0417,
+     "event_consistent": true
+    },
+    "standing_tackle": {
+     "socket_height_above_ground_px": 57.8,
+     "peak_socket_speed_offset_s": -0.1417,
+     "event_consistent": true
+    },
+    "gk_catch": {
+     "socket_height_above_ground_px": null,
+     "peak_socket_speed_offset_s": 0.1083,
+     "event_consistent": true
+    },
+    "dribble_walk": {
+     "socket_height_above_ground_px": 46.5,
+     "peak_socket_speed_offset_s": -0.1667,
+     "event_consistent": true
+    },
+    "trap_ball": {
+     "socket_height_above_ground_px": 29.2,
+     "peak_socket_speed_offset_s": -0.0333,
+     "event_consistent": true
+    },
+    "turn_with_ball": {
+     "socket_height_above_ground_px": 31.2,
+     "peak_socket_speed_offset_s": -0.1583,
+     "event_consistent": true
+    },
+    "through_pass": {
+     "socket_height_above_ground_px": 68.5,
+     "peak_socket_speed_offset_s": -0.025,
+     "event_consistent": true
+    },
+    "volley": {
+     "socket_height_above_ground_px": 46.8,
+     "peak_socket_speed_offset_s": -0.0583,
+     "event_consistent": true
+    },
+    "sliding_tackle": {
+     "socket_height_above_ground_px": 79.1,
+     "peak_socket_speed_offset_s": -0.1333,
+     "event_consistent": true
+    },
+    "block": {
+     "socket_height_above_ground_px": null,
+     "peak_socket_speed_offset_s": -0.0417,
+     "event_consistent": true
+    },
+    "interception": {
+     "socket_height_above_ground_px": 54.5,
+     "peak_socket_speed_offset_s": -0.0917,
+     "event_consistent": true
+    },
+    "header": {
+     "socket_height_above_ground_px": null,
+     "peak_socket_speed_offset_s": -0.0333,
+     "event_consistent": true
+    },
+    "gk_dive": {
+     "socket_height_above_ground_px": null,
+     "peak_socket_speed_offset_s": -0.1917,
+     "event_consistent": true
+    }
+   }
+  },
+  {
+   "id": "R39",
+   "name": "goalkeeper recovery: gk_recover supporting clip + dive_recovery / recovery_to_ready profiles (Godot R39)",
+   "status": "PASS",
+   "detail": {
+    "max_step_in_recover_px": 106.680198669434,
+    "max_step_into_ready_px": 2.666264295578,
+    "profile_dive_to_recover": "dive_recovery",
+    "profile_recover_to_ready": "recovery_to_ready"
+   }
+  },
+  {
+   "id": "R40",
+   "name": "complete library coverage: 30 main clips + 1 supporting clip(s), canonical + runtime present, every clip gated ({'VALIDATED': 1, 'NEEDS_REVIEW': 29})",
+   "status": "PASS",
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "id": "R48",
+   "name": "portable regression paths: chain run with the project root path in a private mount namespace (no absolute path of the dev machine needed)",
+   "status": "PASS",
+   "detail": {
+    "method": "self-contained local clone bind-mounted over the project root in a private mount namespace (unshare -m)",
+    "clone": "/tmp/htfc_m081_regression",
+    "project_root_seen_by_chain": "/home/claude/huyen_thoai_fc",
+    "python_hash_seed": 0,
+    "godot_import_cache": "copied from the tree, not written back"
+   }
+  },
+  {
+   "id": "R49",
+   "name": "required dependency restoration: git-ignored chain inputs restored into the clone (listed with sha256)",
+   "status": "PASS",
+   "detail": {
+    "paths": [
+     "assets/characters/base/debug"
+    ],
+    "files": 110
+   }
+  },
+  {
+   "id": "R50",
+   "name": "regression runner exit code = 0 (isolated chain 03.1 -> 06.2): 1",
+   "status": "FAIL",
+   "detail": {
+    "status": "FAIL",
+    "runner_exit": 1,
+    "unexplained_differences": [
+     "assets/characters/base/metadata/assembly_validation_report_v2.json"
+    ],
+    "runner_steps": [
+     {
+      "name": "regression_backup",
+      "exit_code": 0
+     },
+     {
+      "name": "regression_module06_runner",
+      "exit_code": 0
+     },
+     {
+      "name": "regression_verify",
+      "exit_code": 0
+     },
+     {
+      "name": "regression_06_1_runtime",
+      "exit_code": 0
+     },
+     {
+      "name": "regression_06_1_outputs",
+      "exit_code": 1
+     },
+     {
+      "name": "godot_import",
+      "exit_code": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "R51",
+   "name": "immutable asset protection: accepted rig verified after the regression run, no runner output leaked into the tree",
+   "status": "PASS",
+   "detail": {
+    "leaked": []
+   }
+  },
+  {
+   "id": "R52",
+   "name": "benchmark comparison Module 08 vs 08.1 (same machine, same scenes)",
+   "status": "PASS",
+   "detail": [
+    {
+     "instances": 1,
+     "scenario": "idle",
+     "module08": {
+      "bone_update_ms_median": 0.192,
+      "bone_update_ms_p95": 0.358,
+      "build_ms": 10.13,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 2,
+      "frame_ms_median": 7.236,
+      "frame_ms_p95": 11.459,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     },
+     "module08_1": {
+      "bone_update_ms_median": 0.181,
+      "bone_update_ms_p95": 0.226,
+      "build_ms": 9.66,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 2,
+      "frame_ms_median": 7.026,
+      "frame_ms_p95": 9.764,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     }
+    },
+    {
+     "instances": 1,
+     "scenario": "locomotion",
+     "module08": {
+      "bone_update_ms_median": 0.189,
+      "bone_update_ms_p95": 0.274,
+      "build_ms": 10.13,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 15,
+      "frame_ms_median": 7.514,
+      "frame_ms_p95": 11.841,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     },
+     "module08_1": {
+      "bone_update_ms_median": 0.187,
+      "bone_update_ms_p95": 0.298,
+      "build_ms": 9.66,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 15,
+      "frame_ms_median": 7.219,
+      "frame_ms_p95": 10.937,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     }
+    },
+    {
+     "instances": 1,
+     "scenario": "independent",
+     "module08": {
+      "bone_update_ms_median": 0.186,
+      "bone_update_ms_p95": 0.312,
+      "build_ms": 10.13,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 21,
+      "frame_ms_median": 7.895,
+      "frame_ms_p95": 11.735,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     },
+     "module08_1": {
+      "bone_update_ms_median": 0.193,
+      "bone_update_ms_p95": 0.3,
+      "build_ms": 9.66,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 21,
+      "frame_ms_median": 7.579,
+      "frame_ms_p95": 11.398,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     }
+    },
+    {
+     "instances": 1,
+     "scenario": "action_heavy",
+     "module08": {
+      "bone_update_ms_median": 0.186,
+      "bone_update_ms_p95": 0.274,
+      "build_ms": 10.13,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 39,
+      "frame_ms_median": 7.226,
+      "frame_ms_p95": 8.684,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     },
+     "module08_1": {
+      "bone_update_ms_median": 0.194,
+      "bone_update_ms_p95": 0.268,
+      "build_ms": 9.66,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 39,
+      "frame_ms_median": 7.173,
+      "frame_ms_p95": 8.628,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     }
+    },
+    {
+     "instances": 1,
+     "scenario": "transition_linear",
+     "module08": {
+      "bone_update_ms_median": 0.239,
+      "bone_update_ms_p95": 0.531,
+      "build_ms": 10.13,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 17,
+      "frame_ms_median": 7.278,
+      "frame_ms_p95": 10.493,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     },
+     "module08_1": {
+      "bone_update_ms_median": 0.237,
+      "bone_update_ms_p95": 0.574,
+      "build_ms": 9.66,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 17,
+      "frame_ms_median": 7.384,
+      "frame_ms_p95": 12.022,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     }
+    },
+    {
+     "instances": 1,
+     "scenario": "transition_ground_aware",
+     "module08": {
+      "bone_update_ms_median": 0.228,
+      "bone_update_ms_p95": 0.656,
+      "build_ms": 10.13,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 17,
+      "frame_ms_median": 7.017,
+      "frame_ms_p95": 10.276,
+      "ground_correction_ms_median": 0.055,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     },
+     "module08_1": {
+      "bone_update_ms_median": 0.24,
+      "bone_update_ms_p95": 0.735,
+      "build_ms": 9.66,
+      "draw_calls_median": 10.0,
+      "events_dispatched": 17,
+      "frame_ms_median": 7.224,
+      "frame_ms_p95": 10.531,
+      "ground_correction_ms_median": 0.066,
+      "node_count": 45.0,
+      "static_mem_delta_mb": 0.48,
+      "video_mem_mb": 28.84
+     }
+    },
+    {
+     "instances": 11,
+     "scenario": "idle",
+     "module08": {
+      "bone_update_ms_median": 1.402,
+      "bone_update_ms_p95": 1.805,
+      "build_ms": 86.96,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 16,
+      "frame_ms_median": 16.763,
+      "frame_ms_p95": 21.63,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.95,
+      "video_mem_mb": 29.54
+     },
+     "module08_1": {
+      "bone_update_ms_median": 1.448,
+      "bone_update_ms_p95": 1.967,
+      "build_ms": 86.42,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 16,
+      "frame_ms_median": 16.369,
+      "frame_ms_p95": 22.185,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.67,
+      "video_mem_mb": 29.54
+     }
+    },
+    {
+     "instances": 11,
+     "scenario": "locomotion",
+     "module08": {
+      "bone_update_ms_median": 1.815,
+      "bone_update_ms_p95": 2.767,
+      "build_ms": 86.96,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 245,
+      "frame_ms_median": 19.969,
+      "frame_ms_p95": 28.916,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.95,
+      "video_mem_mb": 29.54
+     },
+     "module08_1": {
+      "bone_update_ms_median": 1.801,
+      "bone_update_ms_p95": 3.003,
+      "build_ms": 86.42,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 245,
+      "frame_ms_median": 19.723,
+      "frame_ms_p95": 28.49,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.67,
+      "video_mem_mb": 29.54
+     }
+    },
+    {
+     "instances": 11,
+     "scenario": "independent",
+     "module08": {
+      "bone_update_ms_median": 1.906,
+      "bone_update_ms_p95": 2.299,
+      "build_ms": 86.96,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 276,
+      "frame_ms_median": 17.377,
+      "frame_ms_p95": 24.507,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.95,
+      "video_mem_mb": 29.54
+     },
+     "module08_1": {
+      "bone_update_ms_median": 2.025,
+      "bone_update_ms_p95": 2.89,
+      "build_ms": 86.42,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 276,
+      "frame_ms_median": 19.018,
+      "frame_ms_p95": 26.748,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.67,
+      "video_mem_mb": 29.54
+     }
+    },
+    {
+     "instances": 11,
+     "scenario": "action_heavy",
+     "module08": {
+      "bone_update_ms_median": 1.864,
+      "bone_update_ms_p95": 2.741,
+      "build_ms": 86.96,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 295,
+      "frame_ms_median": 18.919,
+      "frame_ms_p95": 26.437,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.95,
+      "video_mem_mb": 29.54
+     },
+     "module08_1": {
+      "bone_update_ms_median": 1.77,
+      "bone_update_ms_p95": 2.526,
+      "build_ms": 86.42,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 295,
+      "frame_ms_median": 17.664,
+      "frame_ms_p95": 25.422,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.67,
+      "video_mem_mb": 29.54
+     }
+    },
+    {
+     "instances": 11,
+     "scenario": "transition_linear",
+     "module08": {
+      "bone_update_ms_median": 2.497,
+      "bone_update_ms_p95": 4.084,
+      "build_ms": 86.96,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 268,
+      "frame_ms_median": 20.779,
+      "frame_ms_p95": 29.059,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.95,
+      "video_mem_mb": 29.54
+     },
+     "module08_1": {
+      "bone_update_ms_median": 2.184,
+      "bone_update_ms_p95": 3.07,
+      "build_ms": 86.42,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 268,
+      "frame_ms_median": 18.051,
+      "frame_ms_p95": 25.089,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.67,
+      "video_mem_mb": 29.54
+     }
+    },
+    {
+     "instances": 11,
+     "scenario": "transition_ground_aware",
+     "module08": {
+      "bone_update_ms_median": 2.657,
+      "bone_update_ms_p95": 4.75,
+      "build_ms": 86.96,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 268,
+      "frame_ms_median": 20.537,
+      "frame_ms_p95": 34.051,
+      "ground_correction_ms_median": 0.513,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.95,
+      "video_mem_mb": 29.54
+     },
+     "module08_1": {
+      "bone_update_ms_median": 2.337,
+      "bone_update_ms_p95": 3.357,
+      "build_ms": 86.42,
+      "draw_calls_median": 80.0,
+      "events_dispatched": 268,
+      "frame_ms_median": 17.745,
+      "frame_ms_p95": 25.065,
+      "ground_correction_ms_median": 0.465,
+      "node_count": 495.0,
+      "static_mem_delta_mb": 7.67,
+      "video_mem_mb": 29.54
+     }
+    },
+    {
+     "instances": 22,
+     "scenario": "idle",
+     "module08": {
+      "bone_update_ms_median": 3.227,
+      "bone_update_ms_p95": 5.387,
+      "build_ms": 162.71,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 36,
+      "frame_ms_median": 29.893,
+      "frame_ms_p95": 38.634,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.62,
+      "video_mem_mb": 30.31
+     },
+     "module08_1": {
+      "bone_update_ms_median": 2.972,
+      "bone_update_ms_p95": 4.058,
+      "build_ms": 157.26,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 36,
+      "frame_ms_median": 26.613,
+      "frame_ms_p95": 34.244,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.69,
+      "video_mem_mb": 30.31
+     }
+    },
+    {
+     "instances": 22,
+     "scenario": "locomotion",
+     "module08": {
+      "bone_update_ms_median": 3.588,
+      "bone_update_ms_p95": 5.665,
+      "build_ms": 162.71,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 484,
+      "frame_ms_median": 32.202,
+      "frame_ms_p95": 43.567,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.62,
+      "video_mem_mb": 30.31
+     },
+     "module08_1": {
+      "bone_update_ms_median": 3.358,
+      "bone_update_ms_p95": 4.909,
+      "build_ms": 157.26,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 484,
+      "frame_ms_median": 29.359,
+      "frame_ms_p95": 38.788,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.69,
+      "video_mem_mb": 30.31
+     }
+    },
+    {
+     "instances": 22,
+     "scenario": "independent",
+     "module08": {
+      "bone_update_ms_median": 4.166,
+      "bone_update_ms_p95": 6.151,
+      "build_ms": 162.71,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 561,
+      "frame_ms_median": 33.713,
+      "frame_ms_p95": 43.581,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.62,
+      "video_mem_mb": 30.31
+     },
+     "module08_1": {
+      "bone_update_ms_median": 4.109,
+      "bone_update_ms_p95": 5.58,
+      "build_ms": 157.26,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 561,
+      "frame_ms_median": 31.831,
+      "frame_ms_p95": 40.01,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.69,
+      "video_mem_mb": 30.31
+     }
+    },
+    {
+     "instances": 22,
+     "scenario": "action_heavy",
+     "module08": {
+      "bone_update_ms_median": 3.518,
+      "bone_update_ms_p95": 4.977,
+      "build_ms": 162.71,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 552,
+      "frame_ms_median": 29.552,
+      "frame_ms_p95": 39.082,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.62,
+      "video_mem_mb": 30.31
+     },
+     "module08_1": {
+      "bone_update_ms_median": 3.836,
+      "bone_update_ms_p95": 5.762,
+      "build_ms": 157.26,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 552,
+      "frame_ms_median": 32.517,
+      "frame_ms_p95": 42.447,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.69,
+      "video_mem_mb": 30.31
+     }
+    },
+    {
+     "instances": 22,
+     "scenario": "transition_linear",
+     "module08": {
+      "bone_update_ms_median": 4.25,
+      "bone_update_ms_p95": 6.45,
+      "build_ms": 162.71,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 524,
+      "frame_ms_median": 30.584,
+      "frame_ms_p95": 40.651,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.62,
+      "video_mem_mb": 30.31
+     },
+     "module08_1": {
+      "bone_update_ms_median": 4.457,
+      "bone_update_ms_p95": 6.444,
+      "build_ms": 157.26,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 524,
+      "frame_ms_median": 32.395,
+      "frame_ms_p95": 44.024,
+      "ground_correction_ms_median": 0.0,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.69,
+      "video_mem_mb": 30.31
+     }
+    },
+    {
+     "instances": 22,
+     "scenario": "transition_ground_aware",
+     "module08": {
+      "bone_update_ms_median": 5.079,
+      "bone_update_ms_p95": 7.393,
+      "build_ms": 162.71,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 524,
+      "frame_ms_median": 34.646,
+      "frame_ms_p95": 41.715,
+      "ground_correction_ms_median": 0.953,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.62,
+      "video_mem_mb": 30.31
+     },
+     "module08_1": {
+      "bone_update_ms_median": 5.468,
+      "bone_update_ms_p95": 8.065,
+      "build_ms": 157.26,
+      "draw_calls_median": 157.0,
+      "events_dispatched": 524,
+      "frame_ms_median": 35.898,
+      "frame_ms_p95": 45.702,
+      "ground_correction_ms_median": 1.036,
+      "node_count": 990.0,
+      "static_mem_delta_mb": 15.69,
+      "video_mem_mb": 30.31
+     }
+    }
+   ]
+  },
+  {
+   "id": "R53",
+   "name": "review package integrity (CRC + SHA256 of every entry)",
+   "status": "NOT_TESTED",
+   "detail": null
+  },
+  {
+   "id": "R54",
+   "name": "review manifest completeness: every listed path exists",
+   "status": "NOT_TESTED",
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "detail": {
+    "dribble_run->run": {
+     "max_excess_step_px": 6.00945281982422,
+     "max_pen": 0.005096435546875
+    },
+    "run->dribble_run": {
+     "max_excess_step_px": 4.20795440673828,
+     "max_pen": 4.57763671875e-05
+    },
+    "run->sprint": {
+     "max_excess_step_px": 15.9530487060547,
+     "max_pen": 0.0106201171875
+    },
+    "sprint->run": {
+     "max_excess_step_px": 3.96750116348267,
+     "max_pen": 0.005096435546875
+    },
+    "walk->run": {
+     "max_excess_step_px": 16.7406311035156,
+     "max_pen": 0.005096435546875
+    }
+   },
+   "id": "R19",
+   "name": "phase-aware locomotion transitions (walk/run/sprint/dribble, profile phase_match): excess step at 1x <= 3 px",
+   "status": "FAIL"
+  },
+  {
+   "detail": {
+    "dribble_run->run": {
+     "excess_1x": 6.00945281982422,
+     "max_step_px": 91.8681182861328,
+     "worst": {
+      "phase": 0.05,
+      "point": "foot_far",
+      "speed": 1.0,
+      "step_blend": 22.7723293304443,
+      "step_destination": 16.7628765106201,
+      "step_source": 16.2889595031738,
+      "tick": 7
+     }
+    },
+    "dribble_run->short_pass": {
+     "excess_1x": 33.5551662445068,
+     "max_step_px": 123.382293701172,
+     "worst": {
+      "phase": 0.2,
+      "point": "foot_far",
+      "speed": 1.0,
+      "step_blend": 52.3980751037598,
+      "step_destination": 18.8429088592529,
+      "step_source": 15.1174926757812,
+      "tick": 6
+     }
+    },
+    "gk_catch->gk_ready": {
+     "excess_1x": 6.75855779647827,
+     "max_step_px": 7.09624624252319,
+     "worst": {
+      "phase": 0.37,
+      "point": "head",
+      "speed": 2.0,
+      "step_blend": 7.01045703887939,
+      "step_destination": 0.219499498605728,
+      "step_source": 0.0,
+      "tick": 9
+     }
+    },
+    "gk_dive->gk_recover": {
+     "excess_1x": 1.1894965171814,
+     "max_step_px": 54.5889663696289,
+     "worst": {
+      "phase": 0.37,
+      "point": "head",
+      "speed": 2.0,
+      "step_blend": 22.2080345153809,
+      "step_destination": 17.4682331085205,
+      "step_source": 0.0,
+      "tick": 2
+     }
+    },
+    "gk_ready->gk_catch": {
+     "excess_1x": 6.24641227722168,
+     "max_step_px": 34.4279022216797,
+     "worst": {
+      "phase": 0.37,
+      "point": "head",
+      "speed": 2.0,
+      "step_blend": 30.1346054077148,
+      "step_destination": 15.3708562850952,
+      "step_source": 0.379843503236771,
+      "tick": 4
+     }
+    },
+    "gk_ready->gk_dive": {
+     "excess_1x": 1.93315887451172,
+     "max_step_px": 87.1078109741211,
+     "worst": {
+      "phase": 0.37,
+      "point": "foot_far",
+      "speed": 2.0,
+      "step_blend": 86.9193649291992,
+      "step_destination": 78.9388961791992,
+      "step_source": 1.1444091796875e-05,
+      "tick": 4
+     }
+    },
+    "idle->walk": {
+     "excess_1x": 2.97079944610596,
+     "max_step_px": 62.8817596435547,
+     "worst": {
+      "phase": 0.37,
+      "point": "foot_far",
+      "speed": 2.0,
+      "step_blend": 62.8817596435547,
+      "step_destination": 54.8532295227051,
+      "step_source": 2.75081729341764e-05,
+      "tick": 11
+     }
+    },
+    "jump->landing": {
+     "excess_1x": 22.5731279850006,
+     "max_step_px": 48.8740348815918,
+     "worst": {
+      "phase": 0.37,
+      "point": "head",
+      "speed": 0.25,
+      "step_blend": 25.4163055419922,
+      "step_destination": 0.361073702573776,
+      "step_source": 2.41774892807007,
+      "tick": 2
+     }
+    },
+    "normal_shot->idle": {
+     "excess_1x": 8.08345317840576,
+     "max_step_px": 40.1840400695801,
+     "worst": {
+      "phase": 0.05,
+      "point": "head",
+      "speed": 1.0,
+      "step_blend": 11.2522277832031,
+      "step_destination": 0.0414826981723309,
+      "step_source": 3.16877460479736,
+      "tick": 1
+     }
+    },
+    "power_shot->run": {
+     "excess_1x": 25.1666831970215,
+     "max_step_px": 81.0815124511719,
+     "worst": {
+      "phase": 0.71,
+      "point": "foot_far",
+      "speed": 1.0,
+      "step_blend": 42.9774742126465,
+      "step_destination": 17.810791015625,
+      "step_source": 0.0,
+      "tick": 9
+     }
+    },
+    "run->dribble_run": {
+     "excess_1x": 4.20795440673828,
+     "max_step_px": 86.5593719482422,
+     "worst": {
+      "phase": 0.2,
+      "point": "foot_far",
+      "speed": 1.0,
+      "step_blend": 20.3012409210205,
+      "step_destination": 11.0135974884033,
+      "step_source": 16.0932865142822,
+      "tick": 4
+     }
+    },
+    "run->idle": {
+     "excess_1x": 20.3711113929749,
+     "max_step_px": 67.6286315917969,
+     "worst": {
+      "phase": 0.37,
+      "point": "pelvis",
+      "speed": 2.0,
+      "step_blend": 25.1550903320312,
+      "step_destination": 0.083099365234375,
+      "step_source": 1.946533203125,
+      "tick": 2
+     }
+    },
+    "run->normal_shot": {
+     "excess_1x": 44.8802990913391,
+     "max_step_px": 209.260559082031,
+     "worst": {
+      "phase": 0.71,
+      "point": "foot_near",
+      "speed": 1.0,
+      "step_blend": 52.1889495849609,
+      "step_destination": 4.31583721365314e-05,
+      "step_source": 7.30865049362183,
+      "tick": 2
+     }
+    },
+    "run->short_pass": {
+     "excess_1x": 37.7329692840576,
+     "max_step_px": 126.261177062988,
+     "worst": {
+      "phase": 0.2,
+      "point": "foot_far",
+      "speed": 1.0,
+      "step_blend": 58.3032035827637,
+      "step_destination": 18.8429088592529,
+      "step_source": 20.5702342987061,
+      "tick": 6
+     }
+    },
+    "run->sprint": {
+     "excess_1x": 15.9530487060547,
+     "max_step_px": 103.199310302734,
+     "worst": {
+      "phase": 0.2,
+      "point": "foot_near",
+      "speed": 1.0,
+      "step_blend": 52.9828567504883,
+      "step_destination": 37.0298080444336,
+      "step_source": 1.92374753952026,
+      "tick": 14
+     }
+    },
+    "sliding_tackle->idle": {
+     "excess_1x": 50.6385998725891,
+     "max_step_px": 78.2200164794922,
+     "worst": {
+      "phase": 0.05,
+      "point": "head",
+      "speed": 1.0,
+      "step_blend": 56.7250671386719,
+      "step_destination": 0.0414826981723309,
+      "step_source": 6.08646726608276,
+      "tick": 1
+     }
+    },
+    "sprint->run": {
+     "excess_1x": 3.96750116348267,
+     "max_step_px": 120.712593078613,
+     "worst": {
+      "phase": 0.37,
+      "point": "head",
+      "speed": 1.5,
+      "step_blend": 12.8901481628418,
+      "step_destination": 2.51294016838074,
+      "step_source": 8.03414249420166,
+      "tick": 2
+     }
+    },
+    "standing_tackle->idle": {
+     "excess_1x": 3.61259377002716,
+     "max_step_px": 24.4746971130371,
+     "worst": {
+      "phase": 0.37,
+      "point": "foot_near",
+      "speed": 0.5,
+      "step_blend": 6.0292501449585,
+      "step_destination": 0.0057513490319252,
+      "step_source": 1.72754609584808,
+      "tick": 2
+     }
+    },
+    "walk->run": {
+     "excess_1x": 16.7406311035156,
+     "max_step_px": 68.3477935791016,
+     "worst": {
+      "phase": 0.37,
+      "point": "foot_near",
+      "speed": 1.0,
+      "step_blend": 39.4662094116211,
+      "step_destination": 22.7255783081055,
+      "step_source": 3.03191947937012,
+      "tick": 14
+     }
+    }
+   },
+   "id": "R21",
+   "name": "blend start / end continuity: excess step (vs source and destination alone) <= 3 px at 1x for all 19 transitions (worst sliding_tackle->idle 50.64 px)",
+   "status": "FAIL"
+  },
+  {
+   "detail": {
+    "dribble_run->run": 3.99688720703125,
+    "dribble_run->short_pass": 25.5568389892578,
+    "gk_catch->gk_ready": 0.731651306152344,
+    "gk_dive->gk_recover": 0.0,
+    "gk_ready->gk_catch": 1.90957641601562,
+    "gk_ready->gk_dive": 0.615219116210938,
+    "idle->walk": 3.02545166015625,
+    "jump->landing": 1.8214111328125,
+    "normal_shot->idle": 0.961502075195312,
+    "power_shot->run": 20.1590728759766,
+    "run->dribble_run": 3.99755859375,
+    "run->idle": 22.3017120361328,
+    "run->normal_shot": 20.5292892456055,
+    "run->short_pass": 19.6214752197266,
+    "run->sprint": 3.99542236328125,
+    "sliding_tackle->idle": 8.26773071289062,
+    "sprint->run": 5.80036926269531,
+    "standing_tackle->idle": 1.21730041503906,
+    "walk->run": 10.0249481201172
+   },
+   "id": "R23",
+   "name": "root compensation continuity: visual root correction changes <= 3 px per 1/60 s tick (no root popping)",
+   "status": "FAIL"
+  },
+  {
+   "detail": {
+    "dribble_run->run": 0.005096435546875,
+    "dribble_run->short_pass": 4.57763671875e-05,
+    "gk_catch->gk_ready": 4.57763671875e-05,
+    "gk_dive->gk_recover": 0.0,
+    "gk_ready->gk_catch": 3.0517578125e-05,
+    "gk_ready->gk_dive": 2.288818359375e-05,
+    "idle->walk": 4.57763671875e-05,
+    "jump->landing": 1.52587890625e-05,
+    "normal_shot->idle": 4.57763671875e-05,
+    "power_shot->run": 3.0517578125e-05,
+    "run->dribble_run": 4.57763671875e-05,
+    "run->idle": 4.57763671875e-05,
+    "run->normal_shot": 4.57763671875e-05,
+    "run->short_pass": 3.814697265625e-05,
+    "run->sprint": 0.0106201171875,
+    "sliding_tackle->idle": 3.0517578125e-05,
+    "sprint->run": 0.005096435546875,
+    "standing_tackle->idle": 5.340576171875e-05,
+    "walk->run": 0.005096435546875
+   },
+   "id": "R24",
+   "name": "ground penetration <= 2 px in the 19 required transitions at 1x (6 source phases each; stress speeds 1 phase)",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "stress_max_excess": 34.9333477020264,
+    "stress_max_pen": 0.798690795898438
+   },
+   "id": "R26",
+   "name": "playback speeds 0.25x / 0.5x / 1.5x / 2x (STRESS speeds; official range per clip 0.8-1.25x): max penetration 0.80 px, max excess step 34.93 px (reported, not gating)",
+   "status": "NEEDS_REVIEW"
+  },
+  {
+   "detail": null,
+   "id": "R44",
+   "name": "event ownership during the 19 transitions x 6 phases x 5 speeds: duplicate gameplay events 0",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "R45",
+   "name": "logical position isolation: character node position never moved by any transition (max drift 0)",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "max_excess": 108.718132019043,
+    "max_pen": 9.918212890625e-05
+   },
+   "id": "R25",
+   "name": "transition interruption (second request mid-blend, 4 chains): penetration 0.00 px; largest raw step 108.72 px/tick (reported)",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "max_step_in_recover_px": 106.680198669434,
+    "max_step_into_ready_px": 2.666264295578,
+    "profile_dive_to_recover": "dive_recovery",
+    "profile_recover_to_ready": "recovery_to_ready"
+   },
+   "id": "R39",
+   "name": "goalkeeper recovery: gk_dive -> gk_recover (supporting clip, profile dive_recovery) -> gk_ready (recovery_to_ready), no snap to the ready pose",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "gk_dive": "ok",
+    "normal_shot": "ok",
+    "run": "ok",
+    "sprint": "ok"
+   },
+   "id": "R42",
+   "name": "deterministic seek: same clip + same time + same context -> same bone positions (out-of-order scrub, restart after another clip; tolerance 0.01 px)",
+   "status": "PASS"
+  },
+  {
+   "detail": {
+    "0.5": 8,
+    "1.0": 8,
+    "2.0": 8
+   },
+   "id": "R43",
+   "name": "playback speed / variable delta: normal_shot fires the same events at 0.5x / 1x / 2x with mixed 1/240..1/15 s frames",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "R46",
+   "name": "22 instances: independent clips / times, character positions unchanged after 60 frames",
+   "status": "PASS"
+  },
+  {
+   "detail": null,
+   "id": "R47",
+   "name": "CharacterDepthSorter present and unchanged (sorting uses the character node position, which animation never moves - R45)",
+   "status": "PASS"
+  }
+ ]
+}

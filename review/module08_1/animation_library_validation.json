@@ -1,0 +1,277 @@
+{
+ "main_clips": 30,
+ "supporting_clips": [
+  "gk_recover"
+ ],
+ "counts_main": {
+  "VALIDATED": 1,
+  "NEEDS_REVIEW": 29,
+  "REJECTED": 0,
+  "APPROVED": 0
+ },
+ "p0": {
+  "idle": "VALIDATED",
+  "walk": "NEEDS_REVIEW",
+  "run": "NEEDS_REVIEW",
+  "sprint": "NEEDS_REVIEW",
+  "run_start": "NEEDS_REVIEW",
+  "run_stop": "NEEDS_REVIEW",
+  "dribble_run": "NEEDS_REVIEW",
+  "receive_ball": "NEEDS_REVIEW",
+  "short_pass": "NEEDS_REVIEW",
+  "long_pass": "NEEDS_REVIEW",
+  "normal_shot": "NEEDS_REVIEW",
+  "power_shot": "NEEDS_REVIEW",
+  "standing_tackle": "NEEDS_REVIEW",
+  "jump": "NEEDS_REVIEW",
+  "landing": "NEEDS_REVIEW",
+  "celebration": "NEEDS_REVIEW",
+  "gk_ready": "NEEDS_REVIEW",
+  "gk_catch": "NEEDS_REVIEW"
+ },
+ "per_clip": {
+  "idle": {
+   "status": "VALIDATED",
+   "reasons": []
+  },
+  "walk": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire near t=0.25: step change 5.068 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.52 (elbow_near, knee_near, knee_far)"
+   ]
+  },
+  "run": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_near, elbow_far, knee_far)"
+   ]
+  },
+  "sprint": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "python W_LOOP_VELOCITY",
+    "godot W_LOOP_VELOCITY",
+    "loop seam velocity 415.3 deg/s > 360 (F27 rule)",
+    "visual NEEDS_REVIEW at t=0.39 (neck, shoulder_far, elbow_near, ankle_far)"
+   ]
+  },
+  "run_start": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact release near t=0.306: step change 8.846 px > 4.753 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.119 (neck, shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  "run_stop": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.0 (neck, shoulder_far, elbow_near)"
+   ]
+  },
+  "dribble_run": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.6 (shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  "receive_ball": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.15 (shoulder_far, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  "short_pass": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire far t=0.11: step change 6.44 px > 3.0 px (F11/F12 rule)",
+    "contact release far t=0.033: step change 9.881 px > 3.506 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  "long_pass": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire near t=0.688: step change 5.81 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.208 (neck, shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  "normal_shot": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.2 (shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  "power_shot": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.48 (neck, shoulder_near, shoulder_far, elbow_far)"
+   ]
+  },
+  "standing_tackle": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact release near t=0.108: step change 9.702 px > 8.908 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.15 (neck, shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  "jump": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 24.61 px",
+    "contact release near t=0.248: step change 15.385 px > 8.328 px (F11/F12 rule)",
+    "contact release far t=0.248: step change 11.405 px > 10.355 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_near, elbow_far, ankle_far)"
+   ]
+  },
+  "landing": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 10.74 px",
+    "contact acquire far t=0.0576: step change 6.681 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.2 (neck, shoulder_far, elbow_near, elbow_far)"
+   ]
+  },
+  "celebration": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 18.37 px",
+    "visual NEEDS_REVIEW at t=0.3 (neck, shoulder_far, elbow_near, elbow_far)"
+   ]
+  },
+  "gk_ready": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.0 (neck, elbow_near, elbow_far, ankle_far)"
+   ]
+  },
+  "gk_catch": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.252 (neck, shoulder_far, elbow_far)"
+   ]
+  },
+  "dribble_walk": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.52 (shoulder_far, elbow_far, knee_near, knee_far, ankle_far)"
+   ]
+  },
+  "trap_ball": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.41 (neck, elbow_near, ankle_far)"
+   ]
+  },
+  "turn_with_ball": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.2 (elbow_far)"
+   ]
+  },
+  "through_pass": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire far t=0.1008: step change 8.685 px > 3.291 px (F11/F12 rule)",
+    "contact acquire near t=0.4368: step change 4.391 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.1848 (neck, shoulder_far, elbow_near, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  "volley": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "contact acquire near t=0.688: step change 8.554 px > 3.0 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.384 (elbow_near, elbow_far, knee_near)"
+   ]
+  },
+  "sliding_tackle": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 30.68 px",
+    "planted foot world slide 22.33 px",
+    "contact release far t=0.18: step change 57.585 px > 16.164 px (F11/F12 rule)",
+    "visual NEEDS_REVIEW at t=0.9 (neck, elbow_far, knee_near, ankle_far)"
+   ]
+  },
+  "block": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.3 (neck, elbow_near, elbow_far, ankle_far)"
+   ]
+  },
+  "interception": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.43 (shoulder_far, elbow_far, ankle_far)"
+   ]
+  },
+  "header": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 22.10 px",
+    "visual NEEDS_REVIEW at t=0.4 (neck, shoulder_far, elbow_near, elbow_far)"
+   ]
+  },
+  "disappointed": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.7 (shoulder_far, elbow_near, knee_near, ankle_far)"
+   ]
+  },
+  "hit_reaction": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "visual NEEDS_REVIEW at t=0.1 (neck, shoulder_far, elbow_near)"
+   ]
+  },
+  "gk_dive": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 12.06 px",
+    "planted foot world slide 9.49 px",
+    "visual NEEDS_REVIEW at t=0.5 (neck, shoulder_far, elbow_near, elbow_far, knee_far)"
+   ]
+  },
+  "gk_recover": {
+   "status": "NEEDS_REVIEW",
+   "reasons": [
+    "planted foot lock error 9.36 px",
+    "visual NEEDS_REVIEW at t=0.5 (neck, shoulder_far, elbow_near, elbow_far, knee_near, knee_far, ankle_far)"
+   ]
+  }
+ },
+ "changed_vs_module08": [
+  "walk",
+  "run",
+  "sprint",
+  "run_start",
+  "run_stop",
+  "dribble_run",
+  "receive_ball",
+  "short_pass",
+  "long_pass",
+  "normal_shot",
+  "power_shot",
+  "standing_tackle",
+  "jump",
+  "landing",
+  "celebration",
+  "gk_ready",
+  "gk_catch",
+  "dribble_walk",
+  "trap_ball",
+  "turn_with_ball",
+  "through_pass",
+  "volley",
+  "sliding_tackle",
+  "block",
+  "interception",
+  "header",
+  "disappointed",
+  "hit_reaction",
+  "gk_dive"
+ ],
+ "kept": [
+  "idle"
+ ]
+}

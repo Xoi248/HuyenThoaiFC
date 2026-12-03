@@ -1,0 +1,188 @@
+{
+ "metrics": [
+  "boundary_fill (missing outline / cut edge / internal cap)",
+  "interior_outline (hidden contour; reported only: occlusion)",
+  "rec_unexpected"
+ ],
+ "per_clip": {
+  "idle": {
+   "boundary_fill_excess": 47,
+   "interior_outline_excess": 193,
+   "rec_unexpected_excess": 15
+  },
+  "run": {
+   "boundary_fill_excess": 114,
+   "interior_outline_excess": -189,
+   "rec_unexpected_excess": 97
+  },
+  "run_start": {
+   "boundary_fill_excess": 57,
+   "interior_outline_excess": 44,
+   "rec_unexpected_excess": 71
+  },
+  "dribble_run": {
+   "boundary_fill_excess": 65,
+   "interior_outline_excess": 72,
+   "rec_unexpected_excess": 100
+  },
+  "short_pass": {
+   "boundary_fill_excess": 103,
+   "interior_outline_excess": 399,
+   "rec_unexpected_excess": 56
+  },
+  "normal_shot": {
+   "boundary_fill_excess": 124,
+   "interior_outline_excess": 417,
+   "rec_unexpected_excess": 91
+  },
+  "standing_tackle": {
+   "boundary_fill_excess": 90,
+   "interior_outline_excess": 210,
+   "rec_unexpected_excess": 88
+  },
+  "landing": {
+   "boundary_fill_excess": 100,
+   "interior_outline_excess": 424,
+   "rec_unexpected_excess": 73
+  },
+  "gk_ready": {
+   "boundary_fill_excess": 124,
+   "interior_outline_excess": -36,
+   "rec_unexpected_excess": 61
+  },
+  "dribble_walk": {
+   "boundary_fill_excess": 53,
+   "interior_outline_excess": 242,
+   "rec_unexpected_excess": 68
+  },
+  "turn_with_ball": {
+   "boundary_fill_excess": 48,
+   "interior_outline_excess": 213,
+   "rec_unexpected_excess": 63
+  },
+  "volley": {
+   "boundary_fill_excess": 111,
+   "interior_outline_excess": 283,
+   "rec_unexpected_excess": 101
+  },
+  "block": {
+   "boundary_fill_excess": 199,
+   "interior_outline_excess": 338,
+   "rec_unexpected_excess": 89
+  },
+  "header": {
+   "boundary_fill_excess": 184,
+   "interior_outline_excess": 474,
+   "rec_unexpected_excess": 139
+  },
+  "hit_reaction": {
+   "boundary_fill_excess": 170,
+   "interior_outline_excess": 659,
+   "rec_unexpected_excess": 106
+  },
+  "gk_recover": {
+   "boundary_fill_excess": 425,
+   "interior_outline_excess": 107,
+   "rec_unexpected_excess": 93
+  },
+  "walk": {
+   "boundary_fill_excess": 88,
+   "interior_outline_excess": 202,
+   "rec_unexpected_excess": 67
+  },
+  "sprint": {
+   "boundary_fill_excess": 146,
+   "interior_outline_excess": 265,
+   "rec_unexpected_excess": 114
+  },
+  "run_stop": {
+   "boundary_fill_excess": 96,
+   "interior_outline_excess": 429,
+   "rec_unexpected_excess": 73
+  },
+  "receive_ball": {
+   "boundary_fill_excess": 79,
+   "interior_outline_excess": 468,
+   "rec_unexpected_excess": 69
+  },
+  "long_pass": {
+   "boundary_fill_excess": 134,
+   "interior_outline_excess": 289,
+   "rec_unexpected_excess": 84
+  },
+  "power_shot": {
+   "boundary_fill_excess": 151,
+   "interior_outline_excess": 621,
+   "rec_unexpected_excess": 110
+  },
+  "jump": {
+   "boundary_fill_excess": 90,
+   "interior_outline_excess": 380,
+   "rec_unexpected_excess": 68
+  },
+  "celebration": {
+   "boundary_fill_excess": 164,
+   "interior_outline_excess": 1102,
+   "rec_unexpected_excess": 100
+  },
+  "gk_catch": {
+   "boundary_fill_excess": 130,
+   "interior_outline_excess": 245,
+   "rec_unexpected_excess": 62
+  },
+  "trap_ball": {
+   "boundary_fill_excess": 127,
+   "interior_outline_excess": 275,
+   "rec_unexpected_excess": 94
+  },
+  "through_pass": {
+   "boundary_fill_excess": 94,
+   "interior_outline_excess": 542,
+   "rec_unexpected_excess": 75
+  },
+  "sliding_tackle": {
+   "boundary_fill_excess": 138,
+   "interior_outline_excess": 383,
+   "rec_unexpected_excess": 70
+  },
+  "interception": {
+   "boundary_fill_excess": 117,
+   "interior_outline_excess": 414,
+   "rec_unexpected_excess": 86
+  },
+  "disappointed": {
+   "boundary_fill_excess": 90,
+   "interior_outline_excess": -79,
+   "rec_unexpected_excess": 85
+  },
+  "gk_dive": {
+   "boundary_fill_excess": 398,
+   "interior_outline_excess": 635,
+   "rec_unexpected_excess": 99
+  }
+ },
+ "fixtures_v2_0": {
+  "NEG_neck_60": true,
+  "NEG_neck_m55_head_m40": true,
+  "NEG_knee_near_175": true,
+  "NEG_elbow_near_m175": false,
+  "NEG_hip_near_120": true,
+  "NEG_ankle_far_80": true,
+  "NEG_spine_m60": false,
+  "CTRL_rest": true,
+  "CTRL_arm_swing": true,
+  "CTRL_stride": true
+ },
+ "fixtures_v2_1": {
+  "NEG_neck_60": true,
+  "NEG_neck_m55_head_m40": true,
+  "NEG_knee_near_175": false,
+  "NEG_elbow_near_m175": false,
+  "NEG_hip_near_120": true,
+  "NEG_ankle_far_80": false,
+  "NEG_spine_m60": false,
+  "CTRL_rest": true,
+  "CTRL_arm_swing": true,
+  "CTRL_stride": true
+ }
+}

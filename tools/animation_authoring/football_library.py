@@ -35,6 +35,21 @@ REG = ROOT / "assets/animations/registry"
 RT = "assets/animations/runtime/football"
 RES = ROOT / "tests/animation/results/football"
 SPECS = LIB / "motion_specifications.json"
+VERSION = 1
+REG_NAME = "football_animation_registry.json"
+SUPPORT: list = []          # supporting clips (not part of the 30-clip main library), v2 only
+
+
+def use_version(v: int) -> None:
+    """Module 08.1: v2 = versioned directories; the Module 08 (v1) clips, runtime resources, reports and registry stay untouched"""
+    global LIB, RT, RES, SPECS, VERSION, REG_NAME
+    VERSION = v
+    if v >= 2:
+        LIB = ROOT / "assets/animations/football_v2"
+        RT = "assets/animations/runtime/football_v2"
+        RES = ROOT / "tests/animation/results/football_v2"
+        SPECS = LIB / "motion_specifications_v2.json"
+        REG_NAME = "football_animation_registry_v2.json"
 
 ACTION_MAP = {
     "IDLE": "idle", "MOVE_SLOW": "walk", "MOVE_NORMAL": "run", "MOVE_FAST": "sprint", "MOVE_START": "run_start", "MOVE_STOP": "run_stop",
@@ -105,7 +120,7 @@ def build_one(spec: dict) -> dict:
     A.save(clip, p)
     v = A.validate(clip, rig, 4)
     vs = (clip["metadata"].get("locomotion") or {}).get("virtual_speed_px_s", 0.0)
-    g = C.measure(clip, rig, 4, vs)
+    g = C.measure(clip, rig, 4, vs, None, float(clip["metadata"].get("virtual_accel_px_s2", 0.0) or 0.0))
     rep = {"animation_id": spec["motion_id"], "clip": str(p.relative_to(ROOT)), "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
            "python_validation": {"status": v["status"], "errors": v["errors"], "warnings": v["warnings"], "samples": v["samples"]},
            "ground": {k: g[k] for k in g if k != "timeline"}, "ground_timeline": g["timeline"], "solver": clip["metadata"]["solver"]}
@@ -135,23 +150,20 @@ def write_definitions(specs: list) -> None:
                  "unchanged; a different signature is rejected (E_RIG_SIGNATURE). Kits / faces (Module 09) do not change the signature."}, indent=1) + "\n")
 
 
-def write_registry(specs: list) -> dict:
-    rig = A.Rig()
-    entries = []
-    for s in specs:
-        p = clip_path(s)
+def _entry(s: dict, p: Path, res: Path, rt: str, rig) -> dict | None:
         if not p.exists():
-            continue
+            return None
         c = A.load(p)
         md = c["metadata"]
-        py = json.loads((RES / f"{s['motion_id']}.python.json").read_text()) if (RES / f"{s['motion_id']}.python.json").exists() else {}
-        gv = RES / f"{s['motion_id']}.godot_validation.json"
+        py = json.loads((res / f"{s['motion_id']}.python.json").read_text()) if (res / f"{s['motion_id']}.python.json").exists() else {}
+        gv = res / f"{s['motion_id']}.godot_validation.json"
         gstat = json.loads(gv.read_text())["status"] if gv.exists() else "NOT_RUN"
-        final = json.loads((RES / f"{s['motion_id']}.final.json").read_text()) if (RES / f"{s['motion_id']}.final.json").exists() else {}
-        entries.append({
+        final = json.loads((res / f"{s['motion_id']}.final.json").read_text()) if (res / f"{s['motion_id']}.final.json").exists() else {}
+        RT_ = rt
+        return {
             "animation_id": c["animation_id"], "display_name": c.get("animation_name"), "category": c["category"], "priority": s.get("priority"),
             "rig_family_id": c["rig_family_id"], "rig_signature": c["rig_signature"], "source_clip": str(p.relative_to(ROOT)),
-            "runtime_resource": f"{RT}/{c['animation_id']}.tres", "duration_seconds": c["duration_seconds"], "authoring_fps": c["authoring_fps"],
+            "runtime_resource": f"{RT_}/{c['animation_id']}.tres", "duration_seconds": c["duration_seconds"], "authoring_fps": c["authoring_fps"],
             "loop_mode": c["loop_mode"], "root_motion_mode": c["root_motion_mode"], "contact_intervals": md.get("contacts", []),
             "events": [{"event_id": e["event_id"], "time_seconds": e["time_seconds"]} for e in c["events"]], "action_phases": md.get("phases", []),
             "supported_directions": md.get("supported_directions"), "recommended_playback_speed": md.get("recommended_speed_range"),
@@ -159,15 +171,67 @@ def write_registry(specs: list) -> dict:
             "ball_contact": md.get("ball_contact"), "locomotion": md.get("locomotion"),
             "validation_status": final.get("final_status", py.get("python_validation", {}).get("status", "NOT_RUN")),
             "python_validation": py.get("python_validation", {}).get("status"), "godot_validation": gstat,
-            "visual_review_status": "PENDING_OWNER_REVIEW", "quality_status": c["quality_status"], "version": 1,
-            "content_hash": hashlib.sha256(p.read_bytes()).hexdigest(), "spec_sha256": md.get("spec_sha256")})
+            "visual_review_status": "PENDING_OWNER_REVIEW", "quality_status": c["quality_status"],
+            "version": 2 if "Module 08.1" in str(md.get("generator", "")) else 1,
+            "content_hash": hashlib.sha256(p.read_bytes()).hexdigest(), "spec_sha256": md.get("spec_sha256")}
+
+
+def write_registry(specs: list) -> dict:
+    rig = A.Rig()
+    entries = []
+    support = []
+    if VERSION >= 2:
+        carry = json.loads(SPECS.read_text()).get("carry_over", {})
+        v1specs = {x["motion_id"]: x for x in json.loads((ROOT / "assets/animations/football/motion_specifications.json").read_text())["motions"]}
+        byid = {x["motion_id"]: x for x in specs}
+        order = [x["motion_id"] for x in json.loads((ROOT / "assets/animations/football/motion_specifications.json").read_text())["motions"]]
+        for mid in order:
+            if mid in carry:          # Module 08 clip kept byte-identical (v1 paths, v1 reports)
+                e = _entry(v1specs[mid], ROOT / "assets/animations/football" / _category_dir(v1specs[mid]["category"]) / f"{mid}.json",
+                           ROOT / "tests/animation/results/football", "assets/animations/runtime/football", rig)
+                if e:
+                    e["carried_over_from"] = "Module 08 (v1)"
+                    e["carry_over_reason"] = carry[mid]
+                    entries.append(e)
+            elif mid in byid:
+                e = _entry(byid[mid], clip_path(byid[mid]), RES, RT, rig)
+                if e:
+                    entries.append(e)
+        for sp in specs:
+            if sp.get("supporting"):
+                e = _entry(sp, clip_path(sp), RES, RT, rig)
+                if e:
+                    e["supporting_for"] = sp.get("supporting")
+                    support.append(e)
+    else:
+        for s in specs:
+            e = _entry(s, clip_path(s), RES, RT, rig)
+            if e:
+                entries.append(e)
     doc = {"schema": "huyen_thoai_fc.football_animation_registry", "schema_version": 1, "library": "Football Animation Library V1", "rig_family_id": "base_body_v2",
            "rig_signature": rig.signature, "action_mapping": "assets/animations/registry/football_action_mapping.json",
            "transition_profiles": "assets/animations/registry/animation_transition_profiles.json",
            "foot_contact_definition": "assets/animations/rig/foot_contact_definition.json", "ball_contact_definition": "assets/animations/rig/ball_contact_definition.json",
-           "motion_specifications": "assets/animations/football/motion_specifications.json", "count": len(entries), "animations": entries,
+           "motion_specifications": str(SPECS.relative_to(ROOT)), "count": len(entries), "animations": entries,
            "rule": "the ONLY list of football animation paths; runtime (FootballAnimLibrary) and tools read this file"}
-    (REG / "football_animation_registry.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    if VERSION >= 2:
+        tp = json.loads(json.dumps(TRANSITIONS))
+        tp["schema_version"] = 2
+        tp["module"] = "Module 08.1 (candidate): Module 08 profiles + goalkeeper recovery chain (TD-33)"
+        for pr in tp["profiles"]:
+            if pr["id"] == "dive_recovery":
+                pr.update({"from": "gk_dive", "to": "gk_recover", "blend_seconds": 0.05,
+                           "note": "gk_recover starts at the exact gk_dive end pose (supporting clip); no snap to the ready pose"})
+        tp["profiles"].insert(0, {"id": "recovery_to_ready", "from": "gk_recover", "to": "gk_ready|idle", "blend_seconds": 0.05, "ground_policy": "ground_aware",
+                                  "phase_match": False, "event_ownership": "target", "note": "gk_recover ends at the exact gk_ready start pose"})
+        tp["recovery_chains"] = {"gk_dive": ["gk_recover", "gk_ready"]}
+        (REG / "animation_transition_profiles_v2.json").write_text(json.dumps(tp, indent=1) + "\n")
+        doc["transition_profiles"] = "assets/animations/registry/animation_transition_profiles_v2.json"
+        doc.update({"schema_version": 2, "library": "Football Animation Library V1.1 (Module 08.1 candidate)",
+                    "baseline_registry": "assets/animations/registry/football_animation_registry.json (Module 08, unchanged)",
+                    "supporting_count": len(support), "supporting": support,
+                    "supporting_rule": "supporting clips (e.g. gk_recover) complete a transition of a main clip; they are NOT part of the 30-clip main library"})
+    (REG / REG_NAME).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     return doc
 
 
@@ -176,12 +240,15 @@ def main() -> int:
     ap.add_argument("cmd", choices=["build", "registry"])
     ap.add_argument("--only")
     ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--version", type=int, default=1)
     a = ap.parse_args()
+    use_version(a.version)
     specs = json.loads(SPECS.read_text())["motions"]
-    write_definitions(specs)
+    if a.version < 2:
+        write_definitions(specs)
     if a.cmd == "build":
         todo = [s for s in specs if not a.only or s["motion_id"] in a.only.split(",")]
-        with ProcessPoolExecutor(a.jobs) as ex:
+        with ProcessPoolExecutor(a.jobs, initializer=use_version, initargs=(a.version,)) as ex:
             for r in ex.map(build_one, todo):
                 print(json.dumps(r))
     doc = write_registry(specs)
